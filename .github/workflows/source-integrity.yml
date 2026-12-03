@@ -15,5 +15,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Validate source and required original PPTX packages
+      - name: Validate source and distribution PPTX provenance
         run: python ci/check_source.py
