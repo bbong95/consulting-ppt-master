@@ -7,9 +7,13 @@ permissions:
 jobs:
   static-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: python ci/check_source.py
+      - name: Validate source and required original PPTX packages
+        run: python ci/check_source.py
