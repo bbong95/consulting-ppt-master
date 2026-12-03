@@ -53,12 +53,16 @@ def main():
             elif name == "render_plan.py":
                 args = [str(src), str(dest)]
             else:
-                args = [str(src), str(dest), str(tmp / "studio-demo.html")]
+                args = [str(src), str(dest), str(tmp / "studio-demo.html"), "--tokens", str(CORE / "references/precision-grid-color-subset.json")]
             subprocess.run([sys.executable, str(engine), *args], cwd=CORE, check=True)
             validate(dest, count)
             records[rel] = {"kind": "REGENERATED_DEMO", "sha256": sha(dest), "size": dest.stat().st_size,
                             "slides": count, "engine": str(engine.relative_to(ROOT)), "engine_sha256": sha(engine),
                             "input": str(src.relative_to(ROOT)), "input_sha256": sha(src)}
+            if name == "studio.py":
+                tokens = CORE / "references/precision-grid-color-subset.json"
+                records[rel]["tokens"] = tokens.relative_to(ROOT).as_posix()
+                records[rel]["tokens_sha256"] = sha(tokens)
         for rel in SPECS:
             target = ASSETS / rel
             target.parent.mkdir(parents=True, exist_ok=True)
