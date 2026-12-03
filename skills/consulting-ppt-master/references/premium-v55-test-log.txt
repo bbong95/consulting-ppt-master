@@ -1,0 +1,97 @@
+test_asset_hash_changed (__main__.PremiumTests.test_asset_hash_changed) ... ok
+test_bad_anchor (__main__.PremiumTests.test_bad_anchor) ... ok
+test_duplicate_asset_key (__main__.PremiumTests.test_duplicate_asset_key) ... ok
+test_empty_art_deck_rejected (__main__.PremiumTests.test_empty_art_deck_rejected) ... ok
+test_font_preflight_blocks_build (__main__.PremiumTests.test_font_preflight_blocks_build) ... ok
+test_font_roles (__main__.PremiumTests.test_font_roles) ... ok
+test_guard_blocks_unqualified_cli (__main__.PremiumTests.test_guard_blocks_unqualified_cli) ... ok
+test_image_presence_does_not_pass_without_plan (__main__.PremiumTests.test_image_presence_does_not_pass_without_plan) ... ok
+test_mandatory_role_native_bypass (__main__.PremiumTests.test_mandatory_role_native_bypass) ... ok
+test_missing_fonts_blocks (__main__.PremiumTests.test_missing_fonts_blocks) ... ok
+test_missing_image_blocks (__main__.PremiumTests.test_missing_image_blocks) ... ok
+test_missing_visual_plan (__main__.PremiumTests.test_missing_visual_plan) ... ok
+test_no_deck_written_on_missing_image (__main__.PremiumTests.test_no_deck_written_on_missing_image) ... ok
+test_record_hash_changed (__main__.PremiumTests.test_record_hash_changed) ... ok
+test_source_hash_mismatch (__main__.PremiumTests.test_source_hash_mismatch) ... ok
+test_unknown_model_not_certified (__main__.PremiumTests.test_unknown_model_not_certified) ... ok
+test_workorder_generated (__main__.PremiumTests.test_workorder_generated) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.894s
+
+OK
+--- /mnt/data/_v52/skills/consulting-ppt-master/scripts/test_universal_v51.py ---
+test_chart_clipping (__main__.Universal.test_chart_clipping) ... ok
+test_education (__main__.Universal.test_education) ... ok
+test_finance (__main__.Universal.test_finance) ... ok
+test_generic_render (__main__.Universal.test_generic_render) ... ok
+test_health_operations (__main__.Universal.test_health_operations) ... ok
+test_invalid_source (__main__.Universal.test_invalid_source) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.101s
+
+OK
+--- /mnt/data/_v52/skills/consulting-ppt-master/scripts/test_universal_v52.py ---
+test_dense_matrix (__main__.Tests.test_dense_matrix) ... ok
+test_duplicate_candidate (__main__.Tests.test_duplicate_candidate) ... /mnt/data/_v52/skills/consulting-ppt-master/scripts/candidate_gate_v52.py:10: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(ImageOps.grayscale(im).resize((16,16)).getdata());avg=sum(px)/len(px);return tuple(x>avg for x in px)
+ok
+test_fake_fact (__main__.Tests.test_fake_fact) ... ok
+test_false_quote (__main__.Tests.test_false_quote) ... ok
+test_feature_render (__main__.Tests.test_feature_render) ... ok
+test_html_safe (__main__.Tests.test_html_safe) ... ok
+test_hwpx_section (__main__.Tests.test_hwpx_section) ... ok
+test_layouts (__main__.Tests.test_layouts) ... ok
+test_outside (__main__.Tests.test_outside) ... ok
+test_path_traversal (__main__.Tests.test_path_traversal) ... ok
+test_unbound_claim (__main__.Tests.test_unbound_claim) ... ok
+test_valid_source (__main__.Tests.test_valid_source) ... ok
+test_wrong_hash (__main__.Tests.test_wrong_hash) ... ok
+test_wrong_page (__main__.Tests.test_wrong_page) ... ok
+test_xlsx_stored_value_and_formula (__main__.Tests.test_xlsx_stored_value_and_formula) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.110s
+
+OK
+--- /mnt/data/_v53/skills/consulting-ppt-master/scripts/test_refine_v53.py ---
+test_dense_text (__main__.RefinementTests.test_dense_text) ... ok
+test_excess_items (__main__.RefinementTests.test_excess_items) ... ok
+test_invalid_relation (__main__.RefinementTests.test_invalid_relation) ... ok
+test_layouts_themes (__main__.RefinementTests.test_layouts_themes) ... ok
+test_missing_output (__main__.RefinementTests.test_missing_output) ... ok
+test_missing_render_text (__main__.RefinementTests.test_missing_render_text) ... ok
+test_unknown_layout (__main__.RefinementTests.test_unknown_layout) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.353s
+
+OK
+--- /mnt/data/_v54/skills/consulting-ppt-master/scripts/test_refine_v54.py ---
+test_anchor_collision (__main__.Tests.test_anchor_collision) ... ok
+test_comparison_variants (__main__.Tests.test_comparison_variants) ... ok
+test_correct_paint_order (__main__.Tests.test_correct_paint_order) ... ok
+test_feature_variants (__main__.Tests.test_feature_variants) ... ok
+test_graph_variants (__main__.Tests.test_graph_variants) ... ok
+test_invalid_cycle (__main__.Tests.test_invalid_cycle) ... ok
+test_invalid_hierarchy (__main__.Tests.test_invalid_hierarchy) ... ok
+test_invalid_scenario (__main__.Tests.test_invalid_scenario) ... ok
+test_opaque_cover (__main__.Tests.test_opaque_cover) ... ok
+test_unknown_edge (__main__.Tests.test_unknown_edge) ... ok
+test_unknown_evidence (__main__.Tests.test_unknown_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.340s
+
+OK
+--- /mnt/data/_v54/skills/consulting-ppt-master/scripts/test_art_workorder_v54.py ---
+test_rejected_revision (__main__.TestArt.test_rejected_revision) ... ok
+test_revision_limit (__main__.TestArt.test_revision_limit) ... ok
+test_unknown_model_blocks (__main__.TestArt.test_unknown_model_blocks) ... ok
+test_wrong_hash (__main__.TestArt.test_wrong_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.054s
+
+OK

@@ -1,0 +1,13 @@
+{
+  "schema": "apex-release-v4.1",
+  "scope": {"bid_win": true, "template_lock": true, "html": true, "aspect_ratio": 1.7777777777777777, "basis": "실제 사용자 요청과 RFP 근거 입력"},
+  "slide_count": 0,
+  "artifacts": {},
+  "core_slides": [],
+  "candidates": {},
+  "bid": {"duration_seconds": null, "reserve_fraction": 0.1, "slide_seconds": [], "evaluation_total": null, "evaluation_items": [], "detail_appendix_slides": 0},
+  "template": {"sources": [], "master_policy": "exact", "protected_pictures": []},
+  "full_bleed_asset_exceptions": [],
+  "checks": {},
+  "defects": []
+}

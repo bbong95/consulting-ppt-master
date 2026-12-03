@@ -1,0 +1,46 @@
+{
+  "title": "가상 예제",
+  "evidence": [
+    {
+      "id": "E1",
+      "file": "source.txt",
+      "sha256": "<actual sha256>",
+      "locator": {
+        "kind": "line",
+        "index": 1
+      },
+      "quote": "원문에서 실제 확인한 문구"
+    }
+  ],
+  "slides": [
+    {
+      "title": "검증 가능한 제목",
+      "decision": "청중이 판단할 질문",
+      "conclusion": "근거 있는 제안 방향",
+      "layout": "formula",
+      "items": [
+        {
+          "title": "항목 A",
+          "detail": "구성요소 A"
+        },
+        {
+          "title": "항목 B",
+          "detail": "구성요소 B"
+        }
+      ],
+      "output": "합산 결과",
+      "evidence_ids": [
+        "E1"
+      ],
+      "claims": [
+        {
+          "text": "원문에서 실제 확인한 문구",
+          "status": "source_fact",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ]
+    }
+  ]
+}

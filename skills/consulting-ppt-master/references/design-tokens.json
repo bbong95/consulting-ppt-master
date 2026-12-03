@@ -1,0 +1,37 @@
+{
+  "status": "proposed fallback; existing master or explicit user settings override",
+  "palette": {
+    "CI_MAIN": "#FF0000",
+    "CI_DARK": "#4C4C4E",
+    "CI_GRAY": "#A2A4A3",
+    "CI_BLACK": "#000000",
+    "CI_TINT_LIGHT": "#F5F5F5",
+    "CI_TINT_MID": "#E5E5E5",
+    "CI_WHITE": "#FFFFFF"
+  },
+  "source_palette": [
+    "CI_MAIN",
+    "CI_DARK",
+    "CI_GRAY",
+    "CI_BLACK"
+  ],
+  "suggested_canvas": {
+    "width_in": 13.3333333333,
+    "height_in": 7.5,
+    "margin_in": 0.45,
+    "gap_in": 0.16
+  },
+  "suggested_font_pt": {
+    "title": 30,
+    "governing": 19,
+    "section": 17,
+    "shape_title": 15,
+    "body": 13,
+    "footnote": 9
+  },
+  "suggested_line_pt": {
+    "min": 0.75,
+    "max": 1.5
+  },
+  "font_policy": "Existing master or verified available user font; disclose fallback."
+}

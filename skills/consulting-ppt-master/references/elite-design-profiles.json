@@ -1,0 +1,130 @@
+{
+  "status": "제안 기본값; 승인 마스터 또는 사용자 지정 우선. 공식 KT CI 인증 아님.",
+  "palette": {
+    "red": "#FF0000",
+    "navy": "#101D35",
+    "charcoal": "#20242C",
+    "blue": "#2563EB",
+    "teal": "#0F766E",
+    "gray": "#F4F5F7",
+    "slate": "#64748B",
+    "white": "#FFFFFF",
+    "amber": "#D97706",
+    "line": "#D8DFE8",
+    "pale_blue": "#E8F0FF",
+    "pale_teal": "#E4F3F0",
+    "pale_amber": "#FFF4DD",
+    "dark_panel": "#1C304D"
+  },
+  "canvas": {
+    "width_in": 13.333333,
+    "height_in": 7.5,
+    "margin_in": 0.55,
+    "columns": 12,
+    "gutter_in": 0.16
+  },
+  "fonts": {
+    "preferred": "고객사 마스터",
+    "fallback_example": "Noto Sans CJK KR",
+    "cover": [
+      44,
+      64
+    ],
+    "title": [
+      28,
+      36
+    ],
+    "governing": [
+      20,
+      26
+    ],
+    "hero": [
+      64,
+      100
+    ],
+    "body": [
+      14,
+      18
+    ],
+    "technical": [
+      11,
+      15
+    ],
+    "footnote": [
+      9,
+      11
+    ]
+  },
+  "profiles": [
+    {
+      "id": "D01",
+      "name": "Executive Editorial",
+      "intent": "임원 판단·제안 핵심",
+      "composition": "비대칭 8:4; 대형 제목; 여백",
+      "theme": "light"
+    },
+    {
+      "id": "D02",
+      "name": "Precision Consulting",
+      "intent": "정독·검토·근거",
+      "composition": "정밀 12열; 균일 행; 얇은 구분선",
+      "theme": "light"
+    },
+    {
+      "id": "D03",
+      "name": "Mission Critical",
+      "intent": "서비스 연속성·위험",
+      "composition": "딥 네이비; 고대비; 집중 강조",
+      "theme": "dark"
+    },
+    {
+      "id": "D04",
+      "name": "Technical Blueprint",
+      "intent": "시스템 경계·기술 관계",
+      "composition": "레이어; 배선; 기능별 경계",
+      "theme": "light"
+    },
+    {
+      "id": "D05",
+      "name": "Data Intelligence",
+      "intent": "수치·비교·추세",
+      "composition": "정확한 축; 직접 라벨; KPI",
+      "theme": "light"
+    },
+    {
+      "id": "D06",
+      "name": "Isometric Infrastructure",
+      "intent": "공간·인프라 구조",
+      "composition": "편집형 면/입체; 연결 범례",
+      "theme": "light"
+    },
+    {
+      "id": "D07",
+      "name": "Strategic Narrative",
+      "intent": "사업 필요성·전환",
+      "composition": "대형 판단; 단계별 공개",
+      "theme": "light"
+    },
+    {
+      "id": "D08",
+      "name": "Bento Intelligence",
+      "intent": "종합 전략·범주",
+      "composition": "내용량에 따른 모듈; 위계 왜곡 금지",
+      "theme": "light"
+    },
+    {
+      "id": "D09",
+      "name": "Program Management",
+      "intent": "일정·위험·품질",
+      "composition": "다중 트랙; 상태·책임 분리",
+      "theme": "light"
+    },
+    {
+      "id": "D10",
+      "name": "Cinematic Keynote",
+      "intent": "표지·간지·마무리",
+      "composition": "시각 중심; 간결한 문구; 고대비",
+      "theme": "dark"
+    }
+  ]
+}

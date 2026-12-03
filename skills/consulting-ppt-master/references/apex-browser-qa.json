@@ -1,0 +1,29 @@
+{
+  "d3_version": "3.5.6",
+  "file_url": "blocked by host browser policy; tested via offline set_content",
+  "slides": 7,
+  "trend_tooltip": "09월 | 개선 98% · 기준 96%",
+  "comparison_marks": 4,
+  "composition_marks": 3,
+  "flow_links": 6,
+  "layer_focus": true,
+  "keyboard_navigation": true,
+  "motion_toggle": true,
+  "viewports_checked": [
+    [
+      1600,
+      1000
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "reduced_motion": true,
+  "page_errors": [],
+  "external_requests": []
+}

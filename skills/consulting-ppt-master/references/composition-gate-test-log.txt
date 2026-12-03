@@ -1,0 +1,8 @@
+test_contrast (test_composition_gate_v50.Tests.test_contrast) ... ok
+test_missing_review_blocks (test_composition_gate_v50.Tests.test_missing_review_blocks) ... ok
+test_window (test_composition_gate_v50.Tests.test_window) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.037s
+
+OK

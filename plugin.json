@@ -1,0 +1,82 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "consulting-ppt-master",
+  "version": "5.5.0",
+  "description": "APEX V5.5.0: 인포그래픽 필수 실행 경로, 이미지 미생성 제작 차단, 실제 이미지 삽입 검증, Pretendard 7단계 다국어 타이포그래피, 의미 중심 독립 모션 및 렌더 비평.",
+  "author": {
+    "name": "봉호 손",
+    "email": "bbong95@gmail.com"
+  },
+  "keywords": [
+    "powerpoint",
+    "pptx",
+    "ISP",
+    "consulting",
+    "storyboard",
+    "검수",
+    "장표",
+    "elite",
+    "design-diversity",
+    "visual-qa",
+    "studio",
+    "chart-design",
+    "motion-html",
+    "graphic-design",
+    "apex",
+    "d3",
+    "semantic-motion",
+    "editable-vector",
+    "bid-win",
+    "template-lock",
+    "release-blocker",
+    "gpt-image-2.5",
+    "hero-visual",
+    "image-art-direction",
+    "image-provenance",
+    "layered-infographic",
+    "interactive-scenes",
+    "layer-gate",
+    "composition-first",
+    "reference-art-direction",
+    "visual-refinement",
+    "contrast-screening",
+    "semantic-composition",
+    "universal-brief",
+    "content-visual-alignment",
+    "source-proof",
+    "editorial-composition",
+    "candidate-evidence",
+    "render-driven-art-direction",
+    "candidate-refinement",
+    "visual-review-selection",
+    "semantic-graph",
+    "image-anchors",
+    "scenario-motion",
+    "render-occlusion",
+    "asset-workorders",
+    "infographic-first",
+    "pretendard",
+    "pretendard-jp",
+    "motion-timeline",
+    "fail-closed"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Consulting PPT Master",
+        "shortDescription": "APEX V5.5 인포그래픽 필수·Pretendard·모션",
+        "longDescription": "APEX V5.5.0: 인포그래픽 필수 실행 경로, 이미지 미생성 제작 차단, 실제 이미지 삽입 검증, Pretendard 7단계 다국어 타이포그래피, 의미 중심 독립 모션 및 렌더 비평.",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "첨부 원문을 APEX PREMIUM INFOGRAPHIC으로 분석해. 실제 생성 이미지와 Pretendard 편집형 텍스트를 결합하고 의미 기반 모션 HTML까지 제작해. 필수 자산 없으면 제작을 차단해.",
+          "첨부 템플릿을 보호하면서 실제 생성 이미지 기반 PPTX와 독립 오프라인 모션 HTML을 제작해.",
+          "첨부 PPTX를 인포그래픽·Pretendard·모션 기준으로 검수해. 이미지가 없는 결과는 차단해."
+        ],
+        "developerName": "봉호 손"
+      }
+    }
+  }
+}

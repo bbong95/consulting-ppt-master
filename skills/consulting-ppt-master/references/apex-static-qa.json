@@ -1,0 +1,885 @@
+{
+  "file": "/mnt/data/APEX_V4_편집형_쇼케이스.pptx",
+  "scope": "static XML only",
+  "errors": [],
+  "observations": [],
+  "slides": [
+    {
+      "part": "ppt/slides/slide1.xml",
+      "counts": {
+        "sp": 27
+      },
+      "presets": {
+        "rect": 8,
+        "ellipse": 1
+      },
+      "explicit_font_sizes_pt": {
+        "15.0": 1,
+        "83.0": 1,
+        "73.0": 1,
+        "30.0": 1,
+        "18.0": 1,
+        "13.0": 1,
+        "12.0": 2
+      },
+      "fractional_font_sizes": [],
+      "invalid_font_sizes": [],
+      "boundary_candidates": [],
+      "unattached_connector_candidates": [],
+      "shape_text": [
+        {
+          "id": "2",
+          "name": "cover-000-text",
+          "kind": "sp",
+          "text": "APEX  /  VISUAL SYSTEMS     04"
+        },
+        {
+          "id": "3",
+          "name": "cover-001-text",
+          "kind": "sp",
+          "text": "SIGNAL"
+        },
+        {
+          "id": "4",
+          "name": "cover-002-text",
+          "kind": "sp",
+          "text": "OVER NOISE."
+        },
+        {
+          "id": "5",
+          "name": "cover-003-text",
+          "kind": "sp",
+          "text": "숫자에서 판단으로, 구조에서 설득으로"
+        },
+        {
+          "id": "6",
+          "name": "cover-004-text",
+          "kind": "sp",
+          "text": "데이터 시각화 / 공간 아키텍처 / 시맨틱 모션"
+        },
+        {
+          "id": "25",
+          "name": "cover-023-text",
+          "kind": "sp",
+          "text": "FOCUS / 01"
+        },
+        {
+          "id": "27",
+          "name": "cover-025-text",
+          "kind": "sp",
+          "text": "APEX DESIGN LAB     /     가상 데이터 및 개념 시연"
+        },
+        {
+          "id": "28",
+          "name": "cover-026-text",
+          "kind": "sp",
+          "text": "01 / 07"
+        }
+      ],
+      "picture_count": 0
+    },
+    {
+      "part": "ppt/slides/slide2.xml",
+      "counts": {
+        "sp": 66
+      },
+      "presets": {
+        "rect": 30,
+        "ellipse": 26
+      },
+      "explicit_font_sizes_pt": {
+        "14.0": 1,
+        "40.0": 1,
+        "19.0": 1,
+        "66.0": 1,
+        "24.0": 1,
+        "20.0": 2,
+        "13.0": 6,
+        "12.0": 14,
+        "18.0": 1,
+        "16.0": 1,
+        "15.0": 2
+      },
+      "fractional_font_sizes": [],
+      "invalid_font_sizes": [],
+      "boundary_candidates": [],
+      "unattached_connector_candidates": [],
+      "shape_text": [
+        {
+          "id": "2",
+          "name": "trend-000-text",
+          "kind": "sp",
+          "text": "02   /   TREND"
+        },
+        {
+          "id": "3",
+          "name": "trend-001-text",
+          "kind": "sp",
+          "text": "12월 개선 시나리오는 기준 대비 +3%p"
+        },
+        {
+          "id": "4",
+          "name": "trend-002-text",
+          "kind": "sp",
+          "text": "월별 지표 비교  /  같은 기간, 같은 단위, 동일 척도"
+        },
+        {
+          "id": "6",
+          "name": "trend-004-text",
+          "kind": "sp",
+          "text": "+3%p"
+        },
+        {
+          "id": "7",
+          "name": "trend-005-text",
+          "kind": "sp",
+          "text": "12월 비교 결과"
+        },
+        {
+          "id": "8",
+          "name": "trend-006-text",
+          "kind": "sp",
+          "text": "기준 96% → 개선 99% 가상 지표의 차이"
+        },
+        {
+          "id": "10",
+          "name": "trend-008-text",
+          "kind": "sp",
+          "text": "90%"
+        },
+        {
+          "id": "12",
+          "name": "trend-010-text",
+          "kind": "sp",
+          "text": "92%"
+        },
+        {
+          "id": "14",
+          "name": "trend-012-text",
+          "kind": "sp",
+          "text": "94%"
+        },
+        {
+          "id": "16",
+          "name": "trend-014-text",
+          "kind": "sp",
+          "text": "96%"
+        },
+        {
+          "id": "18",
+          "name": "trend-016-text",
+          "kind": "sp",
+          "text": "98%"
+        },
+        {
+          "id": "20",
+          "name": "trend-018-text",
+          "kind": "sp",
+          "text": "100%"
+        },
+        {
+          "id": "21",
+          "name": "trend-019-text",
+          "kind": "sp",
+          "text": "01"
+        },
+        {
+          "id": "22",
+          "name": "trend-020-text",
+          "kind": "sp",
+          "text": "02"
+        },
+        {
+          "id": "23",
+          "name": "trend-021-text",
+          "kind": "sp",
+          "text": "03"
+        },
+        {
+          "id": "24",
+          "name": "trend-022-text",
+          "kind": "sp",
+          "text": "04"
+        },
+        {
+          "id": "25",
+          "name": "trend-023-text",
+          "kind": "sp",
+          "text": "05"
+        },
+        {
+          "id": "26",
+          "name": "trend-024-text",
+          "kind": "sp",
+          "text": "06"
+        },
+        {
+          "id": "27",
+          "name": "trend-025-text",
+          "kind": "sp",
+          "text": "07"
+        },
+        {
+          "id": "28",
+          "name": "trend-026-text",
+          "kind": "sp",
+          "text": "08"
+        },
+        {
+          "id": "29",
+          "name": "trend-027-text",
+          "kind": "sp",
+          "text": "09"
+        },
+        {
+          "id": "30",
+          "name": "trend-028-text",
+          "kind": "sp",
+          "text": "10"
+        },
+        {
+          "id": "31",
+          "name": "trend-029-text",
+          "kind": "sp",
+          "text": "11"
+        },
+        {
+          "id": "32",
+          "name": "trend-030-text",
+          "kind": "sp",
+          "text": "12"
+        },
+        {
+          "id": "59",
+          "name": "trend-057-text",
+          "kind": "sp",
+          "text": "99%"
+        },
+        {
+          "id": "60",
+          "name": "trend-058-text",
+          "kind": "sp",
+          "text": "96%"
+        },
+        {
+          "id": "62",
+          "name": "trend-060-text",
+          "kind": "sp",
+          "text": "개선 시나리오"
+        },
+        {
+          "id": "64",
+          "name": "trend-062-text",
+          "kind": "sp",
+          "text": "기준 시나리오"
+        },
+        {
+          "id": "66",
+          "name": "trend-064-text",
+          "kind": "sp",
+          "text": "APEX DESIGN LAB     /     가상 데이터 및 개념 시연"
+        },
+        {
+          "id": "67",
+          "name": "trend-065-text",
+          "kind": "sp",
+          "text": "02 / 07"
+        }
+      ],
+      "picture_count": 0
+    },
+    {
+      "part": "ppt/slides/slide3.xml",
+      "counts": {
+        "sp": 45
+      },
+      "presets": {
+        "rect": 26,
+        "ellipse": 8
+      },
+      "explicit_font_sizes_pt": {
+        "14.0": 6,
+        "40.0": 1,
+        "19.0": 1,
+        "23.0": 4,
+        "15.0": 8,
+        "27.0": 4,
+        "12.0": 2
+      },
+      "fractional_font_sizes": [],
+      "invalid_font_sizes": [],
+      "boundary_candidates": [],
+      "unattached_connector_candidates": [],
+      "shape_text": [
+        {
+          "id": "2",
+          "name": "compare-000-text",
+          "kind": "sp",
+          "text": "03   /   COMPARISON"
+        },
+        {
+          "id": "3",
+          "name": "compare-001-text",
+          "kind": "sp",
+          "text": "서비스별 지표 변화 폭을 비교"
+        },
+        {
+          "id": "4",
+          "name": "compare-002-text",
+          "kind": "sp",
+          "text": "전후 비교  /  차이의 크기와 원래 수준을 동시에 확인"
+        },
+        {
+          "id": "7",
+          "name": "compare-005-text",
+          "kind": "sp",
+          "text": "0"
+        },
+        {
+          "id": "9",
+          "name": "compare-007-text",
+          "kind": "sp",
+          "text": "25"
+        },
+        {
+          "id": "11",
+          "name": "compare-009-text",
+          "kind": "sp",
+          "text": "50"
+        },
+        {
+          "id": "13",
+          "name": "compare-011-text",
+          "kind": "sp",
+          "text": "75"
+        },
+        {
+          "id": "15",
+          "name": "compare-013-text",
+          "kind": "sp",
+          "text": "100"
+        },
+        {
+          "id": "16",
+          "name": "compare-014-text",
+          "kind": "sp",
+          "text": "업무 서비스 C"
+        },
+        {
+          "id": "20",
+          "name": "compare-018-text",
+          "kind": "sp",
+          "text": "57"
+        },
+        {
+          "id": "21",
+          "name": "compare-019-text",
+          "kind": "sp",
+          "text": "91"
+        },
+        {
+          "id": "22",
+          "name": "compare-020-text",
+          "kind": "sp",
+          "text": "+34%p"
+        },
+        {
+          "id": "23",
+          "name": "compare-021-text",
+          "kind": "sp",
+          "text": "업무 서비스 A"
+        },
+        {
+          "id": "27",
+          "name": "compare-025-text",
+          "kind": "sp",
+          "text": "68"
+        },
+        {
+          "id": "28",
+          "name": "compare-026-text",
+          "kind": "sp",
+          "text": "96"
+        },
+        {
+          "id": "29",
+          "name": "compare-027-text",
+          "kind": "sp",
+          "text": "+28%p"
+        },
+        {
+          "id": "30",
+          "name": "compare-028-text",
+          "kind": "sp",
+          "text": "업무 서비스 D"
+        },
+        {
+          "id": "34",
+          "name": "compare-032-text",
+          "kind": "sp",
+          "text": "72"
+        },
+        {
+          "id": "35",
+          "name": "compare-033-text",
+          "kind": "sp",
+          "text": "88"
+        },
+        {
+          "id": "36",
+          "name": "compare-034-text",
+          "kind": "sp",
+          "text": "+16%p"
+        },
+        {
+          "id": "37",
+          "name": "compare-035-text",
+          "kind": "sp",
+          "text": "업무 서비스 B"
+        },
+        {
+          "id": "41",
+          "name": "compare-039-text",
+          "kind": "sp",
+          "text": "79"
+        },
+        {
+          "id": "42",
+          "name": "compare-040-text",
+          "kind": "sp",
+          "text": "94"
+        },
+        {
+          "id": "43",
+          "name": "compare-041-text",
+          "kind": "sp",
+          "text": "+15%p"
+        },
+        {
+          "id": "45",
+          "name": "compare-043-text",
+          "kind": "sp",
+          "text": "APEX DESIGN LAB     /     가상 데이터 및 개념 시연"
+        },
+        {
+          "id": "46",
+          "name": "compare-044-text",
+          "kind": "sp",
+          "text": "03 / 07"
+        }
+      ],
+      "picture_count": 0
+    },
+    {
+      "part": "ppt/slides/slide4.xml",
+      "counts": {
+        "sp": 24
+      },
+      "presets": {
+        "rect": 13,
+        "ellipse": 3
+      },
+      "explicit_font_sizes_pt": {
+        "14.0": 1,
+        "40.0": 1,
+        "19.0": 1,
+        "69.0": 1,
+        "20.0": 1,
+        "25.0": 3,
+        "36.0": 3,
+        "12.0": 2
+      },
+      "fractional_font_sizes": [],
+      "invalid_font_sizes": [],
+      "boundary_candidates": [],
+      "unattached_connector_candidates": [],
+      "shape_text": [
+        {
+          "id": "2",
+          "name": "mix-000-text",
+          "kind": "sp",
+          "text": "04   /   COMPOSITION"
+        },
+        {
+          "id": "3",
+          "name": "mix-001-text",
+          "kind": "sp",
+          "text": "운영 연속성에 가장 많은 비중을 배분"
+        },
+        {
+          "id": "4",
+          "name": "mix-002-text",
+          "kind": "sp",
+          "text": "전체 구성비  /  100%를 이루는 세 영역"
+        },
+        {
+          "id": "9",
+          "name": "mix-007-text",
+          "kind": "sp",
+          "text": "46%"
+        },
+        {
+          "id": "10",
+          "name": "mix-008-text",
+          "kind": "sp",
+          "text": "운영 연속성"
+        },
+        {
+          "id": "13",
+          "name": "mix-011-text",
+          "kind": "sp",
+          "text": "운영 연속성"
+        },
+        {
+          "id": "14",
+          "name": "mix-012-text",
+          "kind": "sp",
+          "text": "46%"
+        },
+        {
+          "id": "17",
+          "name": "mix-015-text",
+          "kind": "sp",
+          "text": "데이터 보호"
+        },
+        {
+          "id": "18",
+          "name": "mix-016-text",
+          "kind": "sp",
+          "text": "30%"
+        },
+        {
+          "id": "21",
+          "name": "mix-019-text",
+          "kind": "sp",
+          "text": "복구 검증"
+        },
+        {
+          "id": "22",
+          "name": "mix-020-text",
+          "kind": "sp",
+          "text": "24%"
+        },
+        {
+          "id": "24",
+          "name": "mix-022-text",
+          "kind": "sp",
+          "text": "APEX DESIGN LAB     /     가상 데이터 및 개념 시연"
+        },
+        {
+          "id": "25",
+          "name": "mix-023-text",
+          "kind": "sp",
+          "text": "04 / 07"
+        }
+      ],
+      "picture_count": 0
+    },
+    {
+      "part": "ppt/slides/slide5.xml",
+      "counts": {
+        "sp": 28
+      },
+      "presets": {
+        "rect": 20
+      },
+      "explicit_font_sizes_pt": {
+        "14.0": 1,
+        "40.0": 1,
+        "19.0": 3,
+        "22.0": 3,
+        "15.0": 3,
+        "27.0": 2,
+        "12.0": 2
+      },
+      "fractional_font_sizes": [],
+      "invalid_font_sizes": [],
+      "boundary_candidates": [],
+      "unattached_connector_candidates": [],
+      "shape_text": [
+        {
+          "id": "2",
+          "name": "flow-000-text",
+          "kind": "sp",
+          "text": "05   /   FLOW"
+        },
+        {
+          "id": "3",
+          "name": "flow-001-text",
+          "kind": "sp",
+          "text": "서비스별 배분이 두 센터로 수렴"
+        },
+        {
+          "id": "4",
+          "name": "flow-002-text",
+          "kind": "sp",
+          "text": "서비스 → 센터 배분 관계  /  폭은 가상 배분 단위에 비례"
+        },
+        {
+          "id": "13",
+          "name": "flow-011-text",
+          "kind": "sp",
+          "text": "서비스 A"
+        },
+        {
+          "id": "14",
+          "name": "flow-012-text",
+          "kind": "sp",
+          "text": "40 단위"
+        },
+        {
+          "id": "16",
+          "name": "flow-014-text",
+          "kind": "sp",
+          "text": "서비스 B"
+        },
+        {
+          "id": "17",
+          "name": "flow-015-text",
+          "kind": "sp",
+          "text": "35 단위"
+        },
+        {
+          "id": "19",
+          "name": "flow-017-text",
+          "kind": "sp",
+          "text": "서비스 C"
+        },
+        {
+          "id": "20",
+          "name": "flow-018-text",
+          "kind": "sp",
+          "text": "25 단위"
+        },
+        {
+          "id": "22",
+          "name": "flow-020-text",
+          "kind": "sp",
+          "text": "주센터"
+        },
+        {
+          "id": "23",
+          "name": "flow-021-text",
+          "kind": "sp",
+          "text": "55 단위"
+        },
+        {
+          "id": "25",
+          "name": "flow-023-text",
+          "kind": "sp",
+          "text": "DR센터"
+        },
+        {
+          "id": "26",
+          "name": "flow-024-text",
+          "kind": "sp",
+          "text": "45 단위"
+        },
+        {
+          "id": "28",
+          "name": "flow-026-text",
+          "kind": "sp",
+          "text": "APEX DESIGN LAB     /     가상 데이터 및 개념 시연"
+        },
+        {
+          "id": "29",
+          "name": "flow-027-text",
+          "kind": "sp",
+          "text": "05 / 07"
+        }
+      ],
+      "picture_count": 0
+    },
+    {
+      "part": "ppt/slides/slide6.xml",
+      "counts": {
+        "sp": 54
+      },
+      "presets": {
+        "rect": 32,
+        "ellipse": 3
+      },
+      "explicit_font_sizes_pt": {
+        "14.0": 1,
+        "40.0": 1,
+        "19.0": 1,
+        "23.0": 2,
+        "15.0": 7,
+        "12.0": 2
+      },
+      "fractional_font_sizes": [],
+      "invalid_font_sizes": [],
+      "boundary_candidates": [],
+      "unattached_connector_candidates": [],
+      "shape_text": [
+        {
+          "id": "2",
+          "name": "space-000-text",
+          "kind": "sp",
+          "text": "06   /   SPATIAL ARCHITECTURE"
+        },
+        {
+          "id": "3",
+          "name": "space-001-text",
+          "kind": "sp",
+          "text": "이중 센터를 하나의 운영 구조로 설명"
+        },
+        {
+          "id": "4",
+          "name": "space-002-text",
+          "kind": "sp",
+          "text": "논리 계층의 공간적 분리  /  개념 도식, 실제 구축 환경 아님"
+        },
+        {
+          "id": "6",
+          "name": "space-004-text",
+          "kind": "sp",
+          "text": "PRIMARY"
+        },
+        {
+          "id": "7",
+          "name": "space-005-rect",
+          "kind": "sp",
+          "text": "SERVICE"
+        },
+        {
+          "id": "13",
+          "name": "space-011-rect",
+          "kind": "sp",
+          "text": "COMPUTE"
+        },
+        {
+          "id": "19",
+          "name": "space-017-rect",
+          "kind": "sp",
+          "text": "DATA"
+        },
+        {
+          "id": "26",
+          "name": "space-024-text",
+          "kind": "sp",
+          "text": "RECOVERY"
+        },
+        {
+          "id": "27",
+          "name": "space-025-rect",
+          "kind": "sp",
+          "text": "SERVICE"
+        },
+        {
+          "id": "33",
+          "name": "space-031-rect",
+          "kind": "sp",
+          "text": "COMPUTE"
+        },
+        {
+          "id": "39",
+          "name": "space-037-rect",
+          "kind": "sp",
+          "text": "DATA"
+        },
+        {
+          "id": "52",
+          "name": "space-050-text",
+          "kind": "sp",
+          "text": "개념적 연계"
+        },
+        {
+          "id": "54",
+          "name": "space-052-text",
+          "kind": "sp",
+          "text": "APEX DESIGN LAB     /     가상 데이터 및 개념 시연"
+        },
+        {
+          "id": "55",
+          "name": "space-053-text",
+          "kind": "sp",
+          "text": "06 / 07"
+        }
+      ],
+      "picture_count": 0
+    },
+    {
+      "part": "ppt/slides/slide7.xml",
+      "counts": {
+        "sp": 9
+      },
+      "presets": {
+        "rect": 7
+      },
+      "explicit_font_sizes_pt": {
+        "15.0": 1,
+        "92.0": 2,
+        "34.0": 2,
+        "19.0": 1,
+        "12.0": 2
+      },
+      "fractional_font_sizes": [],
+      "invalid_font_sizes": [],
+      "boundary_candidates": [],
+      "unattached_connector_candidates": [],
+      "shape_text": [
+        {
+          "id": "2",
+          "name": "final-000-text",
+          "kind": "sp",
+          "text": "APEX  /  DESIGN PRINCIPLE     07"
+        },
+        {
+          "id": "3",
+          "name": "final-001-text",
+          "kind": "sp",
+          "text": "Make the"
+        },
+        {
+          "id": "4",
+          "name": "final-002-text",
+          "kind": "sp",
+          "text": "signal clear."
+        },
+        {
+          "id": "6",
+          "name": "final-004-text",
+          "kind": "sp",
+          "text": "핵심 메시지는 선명하게. 근거와 편집 가능성은 그대로."
+        },
+        {
+          "id": "7",
+          "name": "final-005-text",
+          "kind": "sp",
+          "text": "데이터 정확성 × 시각적 완성도 × 실행 가능한 모션"
+        },
+        {
+          "id": "9",
+          "name": "final-007-text",
+          "kind": "sp",
+          "text": "APEX DESIGN LAB     /     가상 데이터 및 개념 시연"
+        },
+        {
+          "id": "10",
+          "name": "final-008-text",
+          "kind": "sp",
+          "text": "07 / 07"
+        }
+      ],
+      "picture_count": 0
+    }
+  ],
+  "not_verified": [
+    "rendered text overflow, overlap, Korean glyphs, actual inherited font size",
+    "source fidelity, relation semantics, correct business scope",
+    "PowerPoint interactive movement/edit tests, master preservation versus source"
+  ],
+  "slide_size_emu": [
+    12192000,
+    6858000
+  ],
+  "declared_slide_count": 7,
+  "slide_xml_count": 7,
+  "summary": {
+    "fractional_explicit_font_attributes": 0,
+    "invalid_font_attributes": 0,
+    "boundary_candidates": 0,
+    "unattached_connector_candidates": 0
+  }
+}

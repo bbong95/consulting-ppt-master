@@ -1,0 +1,822 @@
+{
+  "canvas_in": [
+    13.333333,
+    7.5
+  ],
+  "font": "Noto Sans CJK KR",
+  "slides": [
+    {
+      "slide_id": "S01",
+      "title": "서비스 연속성",
+      "governing_message": "가상 제안 예시",
+      "source_refs": [
+        "DEMO-001"
+      ],
+      "source_label": "가상 시연 자료 · 실제 제안사/사업/성과 아님",
+      "elements": [
+        {
+          "id": "kicker",
+          "type": "text",
+          "geometry_in": [
+            0.8,
+            0.5,
+            9,
+            0.6
+          ],
+          "text": "MISSION CRITICAL  /  ELITE EDITION",
+          "font_pt": 16,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "line",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "geometry_in": [
+            0.77,
+            1.38,
+            8.65,
+            2.4
+          ],
+          "text": "중단 없는\n서비스를 설계하다",
+          "font_pt": 51,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "white",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "id": "red",
+          "type": "rect",
+          "geometry_in": [
+            0.94,
+            4.03,
+            1.1,
+            0.1
+          ],
+          "text": "",
+          "font_pt": 18,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "red"
+        },
+        {
+          "id": "sub",
+          "type": "text",
+          "geometry_in": [
+            0.8,
+            4.35,
+            7.6,
+            1.0
+          ],
+          "text": "클라우드 및 복구 체계 설계\n편집형 발표 디자인 시연",
+          "font_pt": 21,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "line",
+          "align": "left"
+        },
+        {
+          "id": "site1",
+          "type": "rect",
+          "geometry_in": [
+            9.25,
+            1.4,
+            3.1,
+            1.42
+          ],
+          "text": "PRIMARY\n주센터",
+          "font_pt": 20,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "dark_panel",
+          "fg": "white",
+          "stroke": "slate",
+          "bold": true
+        },
+        {
+          "id": "site2",
+          "type": "rect",
+          "geometry_in": [
+            9.25,
+            3.52,
+            3.1,
+            1.42
+          ],
+          "text": "RECOVERY\nDR센터",
+          "font_pt": 20,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "dark_panel",
+          "fg": "white",
+          "stroke": "slate",
+          "bold": true
+        },
+        {
+          "id": "caption",
+          "type": "text",
+          "geometry_in": [
+            0.8,
+            6.76,
+            11.4,
+            0.3
+          ],
+          "text": "DESIGN SHOWCASE   ·   가상 예시 / 실제 사업 수치 및 구축실적 아님",
+          "font_pt": 11,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "line",
+          "align": "left"
+        }
+      ],
+      "theme": "dark",
+      "standard_header": false,
+      "profile": "D10",
+      "pattern": "P23",
+      "connections": [
+        {
+          "from": "site1",
+          "to": "site2",
+          "direction": "none",
+          "axis": "vertical",
+          "relation": "대응",
+          "source_refs": [
+            "DEMO-001"
+          ]
+        }
+      ],
+      "transition": "fade"
+    },
+    {
+      "slide_id": "S02",
+      "title": "핵심 판단",
+      "governing_message": "업무 영향과 복구 요건을 하나의 검증 체계로 연결합니다. (제안 예시)",
+      "source_refs": [
+        "DEMO-001"
+      ],
+      "source_label": "가상 시연 자료 · 실제 제안사/사업/성과 아님",
+      "elements": [
+        {
+          "id": "hero",
+          "type": "text",
+          "geometry_in": [
+            0.7,
+            2.23,
+            7.3,
+            2.05
+          ],
+          "text": "복구 설계는\n검증 가능한 계획부터",
+          "font_pt": 36,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "navy",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "id": "desc",
+          "type": "text",
+          "geometry_in": [
+            0.72,
+            4.45,
+            7.45,
+            0.98
+          ],
+          "text": "범위 정의  /  목표모델  /  이행 검토",
+          "font_pt": 19,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "slate",
+          "align": "left"
+        },
+        {
+          "id": "a",
+          "type": "rect",
+          "geometry_in": [
+            8.5,
+            2.28,
+            3.93,
+            1.22
+          ],
+          "text": "01  업무 영향 확인",
+          "font_pt": 18,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "pale_blue",
+          "fg": "navy",
+          "bold": true
+        },
+        {
+          "id": "b",
+          "type": "rect",
+          "geometry_in": [
+            8.5,
+            3.67,
+            3.93,
+            1.22
+          ],
+          "text": "02  복구 목표 검토",
+          "font_pt": 18,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "pale_teal",
+          "fg": "navy",
+          "bold": true
+        },
+        {
+          "id": "c",
+          "type": "rect",
+          "geometry_in": [
+            8.5,
+            5.06,
+            3.93,
+            1.22
+          ],
+          "text": "03  이행 검증 설계",
+          "font_pt": 18,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "navy",
+          "fg": "white",
+          "bold": true
+        }
+      ],
+      "profile": "D01",
+      "pattern": "P03"
+    },
+    {
+      "slide_id": "S03",
+      "title": "가상 운영 규모",
+      "governing_message": "같은 기준으로 비교해야 시스템별 차이가 명확해집니다.",
+      "source_refs": [
+        "DEMO-001"
+      ],
+      "source_label": "가상 시연 자료 · 실제 제안사/사업/성과 아님",
+      "elements": [
+        {
+          "id": "metric",
+          "type": "text",
+          "geometry_in": [
+            0.75,
+            2.25,
+            4.25,
+            1.7
+          ],
+          "text": "60",
+          "font_pt": 90,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "navy",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "id": "metric_label",
+          "type": "text",
+          "geometry_in": [
+            0.85,
+            3.9,
+            4.1,
+            0.74
+          ],
+          "text": "가상 대상 건수",
+          "font_pt": 24,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "charcoal",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "id": "desc",
+          "type": "text",
+          "geometry_in": [
+            0.85,
+            4.85,
+            4.15,
+            0.95
+          ],
+          "text": "단위: 건\n가상 기준 시점 T0",
+          "font_pt": 17,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "slate",
+          "align": "left"
+        },
+        {
+          "id": "chart",
+          "type": "chart",
+          "geometry_in": [
+            5.2,
+            2.42,
+            7.1,
+            3.85
+          ],
+          "text": "",
+          "font_pt": 18,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "chart_type": "bar",
+          "categories": [
+            "유형 A",
+            "유형 B",
+            "유형 C"
+          ],
+          "series": [
+            {
+              "name": "대상 건수",
+              "values": [
+                12,
+                20,
+                28
+              ]
+            }
+          ]
+        }
+      ],
+      "profile": "D05",
+      "pattern": "P31"
+    },
+    {
+      "slide_id": "S04",
+      "title": "Dual-Site 목표구조",
+      "governing_message": "주센터와 DR센터의 역할과 연결 범위는 상세설계에서 확정합니다.",
+      "source_refs": [
+        "DEMO-001"
+      ],
+      "source_label": "가상 시연 자료 · 실제 제안사/사업/성과 아님",
+      "elements": [
+        {
+          "id": "zone1",
+          "type": "rect",
+          "geometry_in": [
+            0.95,
+            2.25,
+            5.45,
+            3.75
+          ],
+          "text": "",
+          "font_pt": 18,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "dark_panel",
+          "stroke": "slate"
+        },
+        {
+          "id": "zone2",
+          "type": "rect",
+          "geometry_in": [
+            6.92,
+            2.25,
+            5.45,
+            3.75
+          ],
+          "text": "",
+          "font_pt": 18,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "dark_panel",
+          "stroke": "slate"
+        },
+        {
+          "id": "t1",
+          "type": "text",
+          "geometry_in": [
+            1.13,
+            2.42,
+            5.08,
+            0.52
+          ],
+          "text": "주센터  /  PRIMARY",
+          "font_pt": 22,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "white",
+          "bold": true
+        },
+        {
+          "id": "t2",
+          "type": "text",
+          "geometry_in": [
+            7.1,
+            2.42,
+            5.08,
+            0.52
+          ],
+          "text": "DR센터  /  RECOVERY",
+          "font_pt": 22,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "white",
+          "bold": true
+        },
+        {
+          "id": "p0",
+          "type": "rect",
+          "geometry_in": [
+            1.28,
+            3.2,
+            4.8,
+            0.63
+          ],
+          "text": "서비스 계층",
+          "font_pt": 16,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "navy",
+          "stroke": "slate",
+          "fg": "white"
+        },
+        {
+          "id": "p1",
+          "type": "rect",
+          "geometry_in": [
+            1.28,
+            3.99,
+            4.8,
+            0.63
+          ],
+          "text": "플랫폼 계층",
+          "font_pt": 16,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "navy",
+          "stroke": "slate",
+          "fg": "white"
+        },
+        {
+          "id": "p2",
+          "type": "rect",
+          "geometry_in": [
+            1.28,
+            4.78,
+            4.8,
+            0.63
+          ],
+          "text": "데이터 계층",
+          "font_pt": 16,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "navy",
+          "stroke": "slate",
+          "fg": "white"
+        },
+        {
+          "id": "d0",
+          "type": "rect",
+          "geometry_in": [
+            7.25,
+            3.2,
+            4.8,
+            0.63
+          ],
+          "text": "서비스 계층",
+          "font_pt": 16,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "navy",
+          "stroke": "slate",
+          "fg": "white"
+        },
+        {
+          "id": "d1",
+          "type": "rect",
+          "geometry_in": [
+            7.25,
+            3.99,
+            4.8,
+            0.63
+          ],
+          "text": "플랫폼 계층",
+          "font_pt": 16,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "navy",
+          "stroke": "slate",
+          "fg": "white"
+        },
+        {
+          "id": "d2",
+          "type": "rect",
+          "geometry_in": [
+            7.25,
+            4.78,
+            4.8,
+            0.63
+          ],
+          "text": "데이터 계층",
+          "font_pt": 16,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "navy",
+          "stroke": "slate",
+          "fg": "white"
+        },
+        {
+          "id": "label",
+          "type": "text",
+          "geometry_in": [
+            3.1,
+            6.16,
+            7.1,
+            0.43
+          ],
+          "text": "센터 간 연계 및 복제 방식: 검토 대상 (개념 설계)",
+          "font_pt": 14,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "line"
+        }
+      ],
+      "theme": "dark",
+      "profile": "D03",
+      "pattern": "P23",
+      "connections": [
+        {
+          "from": "p2",
+          "to": "d2",
+          "direction": "none",
+          "relation": "대응",
+          "source_refs": [
+            "DEMO-001"
+          ]
+        }
+      ]
+    },
+    {
+      "slide_id": "S05",
+      "title": "수행 검증 체계",
+      "governing_message": "요구사항과 산출물, 검토 기록을 연결하여 판단 근거를 확보합니다.",
+      "source_refs": [
+        "DEMO-001"
+      ],
+      "source_label": "가상 시연 자료 · 실제 제안사/사업/성과 아님",
+      "elements": [
+        {
+          "id": "a",
+          "type": "rect",
+          "geometry_in": [
+            0.9,
+            2.7,
+            2.65,
+            1.12
+          ],
+          "text": "요구사항",
+          "font_pt": 20,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "pale_blue",
+          "bold": true
+        },
+        {
+          "id": "b",
+          "type": "rect",
+          "geometry_in": [
+            3.85,
+            2.7,
+            2.65,
+            1.12
+          ],
+          "text": "산출물",
+          "font_pt": 20,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "pale_teal",
+          "bold": true
+        },
+        {
+          "id": "c",
+          "type": "rect",
+          "geometry_in": [
+            6.8,
+            2.7,
+            2.65,
+            1.12
+          ],
+          "text": "검토 기록",
+          "font_pt": 20,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "pale_blue",
+          "bold": true
+        },
+        {
+          "id": "d",
+          "type": "rect",
+          "geometry_in": [
+            9.75,
+            2.7,
+            2.65,
+            1.12
+          ],
+          "text": "판단 근거",
+          "font_pt": 20,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "navy",
+          "fg": "white",
+          "bold": true
+        },
+        {
+          "id": "table",
+          "type": "table",
+          "geometry_in": [
+            0.9,
+            4.32,
+            11.5,
+            1.85
+          ],
+          "text": "",
+          "font_pt": 18,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "headers": [
+            "확인 항목",
+            "판정 기준",
+            "기록"
+          ],
+          "rows": [
+            [
+              "원문 매핑",
+              "출처 및 필수 조건",
+              "대조표"
+            ],
+            [
+              "검토 결과",
+              "미확정 및 예외 구분",
+              "검토 기록"
+            ]
+          ]
+        }
+      ],
+      "profile": "D09",
+      "pattern": "P57",
+      "connections": [
+        {
+          "from": "a",
+          "to": "b",
+          "direction": "none",
+          "relation": "대응",
+          "source_refs": [
+            "DEMO-001"
+          ]
+        },
+        {
+          "from": "b",
+          "to": "c",
+          "direction": "none",
+          "relation": "대응",
+          "source_refs": [
+            "DEMO-001"
+          ]
+        },
+        {
+          "from": "c",
+          "to": "d",
+          "direction": "none",
+          "relation": "대응",
+          "source_refs": [
+            "DEMO-001"
+          ]
+        }
+      ]
+    },
+    {
+      "slide_id": "S06",
+      "title": "최종 메시지",
+      "governing_message": "가상 제안 디자인 시연",
+      "source_refs": [
+        "DEMO-001"
+      ],
+      "source_label": "가상 시연 자료 · 실제 제안사/사업/성과 아님",
+      "elements": [
+        {
+          "id": "k",
+          "type": "text",
+          "geometry_in": [
+            0.8,
+            0.65,
+            11.8,
+            0.45
+          ],
+          "text": "DESIGN SHOWCASE  /  THE NEXT STEP",
+          "font_pt": 15,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "line",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "geometry_in": [
+            0.8,
+            1.75,
+            11.65,
+            2.4
+          ],
+          "text": "명확한 판단.\n검증 가능한 설계.",
+          "font_pt": 56,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "white",
+          "bold": true,
+          "align": "left"
+        },
+        {
+          "id": "line",
+          "type": "rect",
+          "geometry_in": [
+            0.93,
+            4.47,
+            1.2,
+            0.09
+          ],
+          "text": "",
+          "font_pt": 18,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fill": "red"
+        },
+        {
+          "id": "sub",
+          "type": "text",
+          "geometry_in": [
+            0.8,
+            4.92,
+            11.5,
+            1.0
+          ],
+          "text": "근거와 논리를 지키면서 발표의 몰입도를 높이는 디자인",
+          "font_pt": 22,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "line",
+          "align": "left"
+        },
+        {
+          "id": "foot",
+          "type": "text",
+          "geometry_in": [
+            0.8,
+            6.73,
+            11.5,
+            0.35
+          ],
+          "text": "가상 시연 자료  /  실제 사업 사실 또는 구축실적 아님",
+          "font_pt": 11,
+          "source_refs": [
+            "DEMO-001"
+          ],
+          "fg": "line",
+          "align": "left"
+        }
+      ],
+      "theme": "dark",
+      "standard_header": false,
+      "profile": "D10",
+      "pattern": "P60",
+      "transition": "fade"
+    }
+  ]
+}

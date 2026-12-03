@@ -1,0 +1,30 @@
+{
+  "slides": 18,
+  "native_office_charts": 3,
+  "embedded_workbooks": 3,
+  "other_editable_shapes_and_connectors": 612,
+  "media_images": 0,
+  "explicit_fractional_font_sizes": 0,
+  "boundary_candidates": 0,
+  "native_chart_cache_checks": [
+    "DEMO-03: workbook cached data match",
+    "DEMO-07: workbook cached data match",
+    "DEMO-10: workbook cached data match"
+  ],
+  "browser": {
+    "offline": true,
+    "slides_visited": 18,
+    "keyboard_navigation": true,
+    "motion_toggle": true,
+    "reduced_motion_context": true,
+    "mobile_width_check": true,
+    "page_errors": [],
+    "external_requests": []
+  },
+  "limitations": [
+    "Static checks are not semantic completeness or PowerPoint edit/playback tests.",
+    "Shape charts use independent editable shapes; edit the JSON and regenerate to maintain data geometry.",
+    "Native chart external callouts/legends are not automatically linked to the chart workbook.",
+    "Decorative gridlines and plotted connectors are intentionally coordinate based."
+  ]
+}

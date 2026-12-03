@@ -1,0 +1,53 @@
+{
+  "fixture": "Prior six selected V5.4 scenes, new V5.5 runtime. No new generation; actual Pretendard not installed; motion verification only.",
+  "checks": {
+    "d3_version": "3.5.6",
+    "initial_animations": 26,
+    "pause": true,
+    "seek": true,
+    "resume": true,
+    "scene_animation_counts": [
+      {
+        "slide": 1,
+        "pattern": "formula",
+        "animation_count": 26
+      },
+      {
+        "slide": 2,
+        "pattern": "comparison",
+        "animation_count": 10
+      },
+      {
+        "slide": 3,
+        "pattern": "network",
+        "animation_count": 18
+      },
+      {
+        "slide": 4,
+        "pattern": "hierarchy",
+        "animation_count": 18
+      },
+      {
+        "slide": 5,
+        "pattern": "cycle",
+        "animation_count": 26
+      },
+      {
+        "slide": 6,
+        "pattern": "feature",
+        "animation_count": 43
+      }
+    ],
+    "image_reveal": true,
+    "scenario_switch": true,
+    "scenario_active_flow": 2,
+    "motion_off": true,
+    "next_page": "4 / 6 | 총괄 책임에서 두 업무를 분담합니다",
+    "keyboard_previous": "3 / 6 | 두 처리 경로를 개념 상태별로 확인합니다",
+    "reduced_motion": true
+  },
+  "js_errors": [],
+  "external_requests": [],
+  "pretendard_render_verified": false,
+  "file_direct_open_verified": false
+}

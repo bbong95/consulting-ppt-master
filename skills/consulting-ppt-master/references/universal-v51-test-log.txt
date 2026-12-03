@@ -1,0 +1,11 @@
+test_chart_clipping (__main__.Universal.test_chart_clipping) ... ok
+test_education (__main__.Universal.test_education) ... ok
+test_finance (__main__.Universal.test_finance) ... ok
+test_generic_render (__main__.Universal.test_generic_render) ... ok
+test_health_operations (__main__.Universal.test_health_operations) ... ok
+test_invalid_source (__main__.Universal.test_invalid_source) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.073s
+
+OK

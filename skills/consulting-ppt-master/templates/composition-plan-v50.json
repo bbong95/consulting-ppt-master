@@ -1,0 +1,26 @@
+{
+  "canvas": [
+    1280,
+    542
+  ],
+  "theme": "light",
+  "art": {
+    "hero": "hero.jpg"
+  },
+  "windows": [
+    {
+      "art": "hero",
+      "x": 500,
+      "y": 30,
+      "w": 740,
+      "h": 430,
+      "fade": {
+        "left": 0.22
+      },
+      "center": [
+        0.6,
+        0.5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "ppt-consulting-precision-grid",
+  "source": "https://github.com/epoko77-ai/design-diversity/blob/main/design-packs/ppt-consulting-precision-grid/tokens.json",
+  "blob_sha": "bf2f98027282c657e678256456788ad220b99904",
+  "color": {
+    "bg": "#FFFFFF",
+    "surface": "#F4F5F7",
+    "text": "#1A1A1A",
+    "text_muted": "#6B7280",
+    "accent": [
+      "#0B5FFF"
+    ],
+    "grid": "#E5E7EB",
+    "neutral_data": "#C9CDD3"
+  }
+}

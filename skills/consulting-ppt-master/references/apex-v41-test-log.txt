@@ -1,0 +1,21 @@
+test_appendix (__main__.GateTests.test_appendix) ... ok
+test_bad_artifact (__main__.GateTests.test_bad_artifact) ... ok
+test_candidate_count (__main__.GateTests.test_candidate_count) ... ok
+test_candidate_duplicates (__main__.GateTests.test_candidate_duplicates) ... ok
+test_candidate_layout (__main__.GateTests.test_candidate_layout) ... ok
+test_distortion (__main__.GateTests.test_distortion) ... ok
+test_eval (__main__.GateTests.test_eval) ... ok
+test_external (__main__.GateTests.test_external) ... ok
+test_missing_check (__main__.GateTests.test_missing_check) ... ok
+test_no_reflow_auth (__main__.GateTests.test_no_reflow_auth) ... ok
+test_pdf_page_count (__main__.GateTests.test_pdf_page_count) ... ok
+test_positive_fixture (__main__.GateTests.test_positive_fixture) ... ok
+test_stale_hash (__main__.GateTests.test_stale_hash) ... ok
+test_time (__main__.GateTests.test_time) ... ok
+test_unclosed_defect (__main__.GateTests.test_unclosed_defect) ... ok
+test_unknown_motion (__main__.GateTests.test_unknown_motion) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.562s
+
+OK
