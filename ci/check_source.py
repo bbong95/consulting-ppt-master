@@ -78,6 +78,10 @@ def check(require_original=False):
                 for key, ref in (("engine", core / "scripts" / engine), ("input", core / src)):
                     if rec[key] != ref.relative_to(ROOT).as_posix() or rec[key + "_sha256"] != sha(ref):
                         raise ValueError(f"{key} provenance mismatch")
+                if rel == "studio-showcase.pptx":
+                    tokens = core / "references/precision-grid-color-subset.json"
+                    if rec["tokens"] != tokens.relative_to(ROOT).as_posix() or rec["tokens_sha256"] != sha(tokens):
+                        raise ValueError("studio palette provenance mismatch")
             elif size != expected_size:
                 raise ValueError(f"expected upstream size {expected_size} bytes, got {size}")
             with zipfile.ZipFile(path) as z:
