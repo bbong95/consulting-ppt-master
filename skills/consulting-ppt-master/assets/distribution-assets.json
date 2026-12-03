@@ -1,0 +1,48 @@
+{
+  "upstream": "5.5.0",
+  "original_binary_parity": "UNVERIFIED",
+  "assets": {
+    "apex/showcase.pptx": {
+      "kind": "REGENERATED_DEMO",
+      "sha256": "57d13ee77a8046e61c6cffc62e3733c8a510b33320689cab0cbcf420f0a9562c",
+      "size": 70965,
+      "slides": 7,
+      "engine": "skills/consulting-ppt-master/scripts/apex.py",
+      "engine_sha256": "9b902a70086517cb40591e98c5b8d1a95566ef16151095776b40b6e7e6ba5f91",
+      "input": "skills/consulting-ppt-master/assets/apex/demo.json",
+      "input_sha256": "eb7abf62ec8bc3570a0ba1303c1e29e138f96ac830b5a1a7974559553a05e909"
+    },
+    "elite-pattern-gallery.pptx": {
+      "kind": "REGENERATED_DEMO",
+      "sha256": "00d2c3a3617f25eda8cfe54394715eb89353768746c084fc5504628eb99d1427",
+      "size": 286408,
+      "slides": 60,
+      "engine": "skills/consulting-ppt-master/scripts/build_gallery.py",
+      "engine_sha256": "72894cbc3d3ab16a80efd8ea44d04e6430a4c936d7f7c87b5b59652ec7b39cfc",
+      "input": "skills/consulting-ppt-master/references/visual-patterns.json",
+      "input_sha256": "8ef3b08ef727f95072af5f473bb3650358d262527138e8c16f7c004899081bfe"
+    },
+    "elite-signature-demo.pptx": {
+      "kind": "REGENERATED_DEMO",
+      "sha256": "e6e44daf0634d0b915621b011f0b8794627a2454fa66330d01ba7114f291e656",
+      "size": 55758,
+      "slides": 6,
+      "engine": "skills/consulting-ppt-master/scripts/render_plan.py",
+      "engine_sha256": "1a781f9a19a40cb89d53e8abd49137b8fdbc9e67fb3982ec0649e3268bfbba39",
+      "input": "skills/consulting-ppt-master/templates/demo-render-plan.json",
+      "input_sha256": "1a3ae34dcaae262e010992b0ce166e28fa7d081543e1a4bd5a9da82a8fa9ba0e"
+    },
+    "studio-showcase.pptx": {
+      "kind": "REGENERATED_DEMO",
+      "sha256": "8f1fc2196cb2fd813bbe8ab0d439f4d63c28d6f17812ee2810f4f6aec4793bdd",
+      "size": 119926,
+      "slides": 18,
+      "engine": "skills/consulting-ppt-master/scripts/studio.py",
+      "engine_sha256": "6d0fa76fce5189b12660d67aed39b2ae88536964c85decaf7feb4f802f9debaf",
+      "input": "skills/consulting-ppt-master/templates/studio-demo.json",
+      "input_sha256": "239ebd3cb7b291fb21fbf397a77842654c579c410d8509a3a1b0e7f82abd8ad9",
+      "tokens": "skills/consulting-ppt-master/references/precision-grid-color-subset.json",
+      "tokens_sha256": "c5de67df888639ceb01bf07a78a0c44683e3f0e53a8d3f25e826b891058a5933"
+    }
+  }
+}
