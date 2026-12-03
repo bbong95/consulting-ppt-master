@@ -1,21 +1,10 @@
 # Deployment status
 
-**DRAFT — source migration, not a validated standalone release.**
+**Portable distribution candidate — not original binary parity or certified multi-LLM release.**
 
-Upstream: APEX V5.5.0 (pluginrel_6b10a565275c81918e44998ae56d368b).
-
-- Source files enumerated: 160
-- UTF-8 originals transferred in this commit: 154
-- Binary files not transferred: 6
-- Unreadable files: 0
-- Potential secret matches withheld: 0
-
-Missing original paths:
-- `skills/consulting-ppt-master/assets/apex/showcase.pptx`
-- `skills/consulting-ppt-master/assets/elite-pattern-gallery.pptx`
-- `skills/consulting-ppt-master/assets/elite-signature-demo.pptx`
-- `skills/consulting-ppt-master/assets/studio-showcase.pptx`
-- `skills/consulting-ppt-master/scripts/__pycache__/layer_gate_v43.cpython-313.pyc`
-- `skills/consulting-ppt-master/scripts/__pycache__/layered_scene_v43.cpython-313.pyc`
-
-Basic credential pattern scan only; licensing, binary assets, runtime, rendering, CI and all host integrations require further validation. Original upstream test logs are historical, not new test results.
+- Upstream APEX V5.5.0: 154/160 text source files transferred; two Python caches excluded intentionally.
+- 31 skills; 85 self-contained engine regression tests passed in [run 47130274505](https://github.com/bbong95/consulting-ppt-master/actions/runs/47130274505).
+- Node.js 24-compatible GitHub Actions; Python 3.12.
+- Four original binary showcase files remain inaccessible. Source-based rebuild generates four fictional replacement demos; `assets/distribution-assets.json` records their provenance when successful.
+- `python ci/check_source.py` verifies distribution integrity; `python ci/check_source.py --require-original` rejects regenerated demos and checks original-size parity only. Exact original hashes are unavailable.
+- Real provider image generation, official Pretendard installation, full render/browser inspection, host-specific compatibility, licensing and formal release certification remain unverified. Do not label these as passed.
