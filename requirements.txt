@@ -1,0 +1,7 @@
+# Candidate dependencies derived from upstream imports; versions not validated.
+python-pptx
+Pillow
+PyMuPDF
+fonttools
+lxml
+playwright
