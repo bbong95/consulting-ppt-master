@@ -1,7 +1,10 @@
-# Candidate dependencies derived from upstream imports; versions not validated.
+# Runtime dependencies inferred from the V5.5.0 source imports.
 python-pptx
 Pillow
 PyMuPDF
 fonttools
 lxml
 playwright
+python-docx
+defusedxml
+numpy
