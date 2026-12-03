@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/rebuild-distribution.yml'
+      - 'tools/rebuild_demo_assets.py'
   workflow_dispatch:
 permissions:
   contents: write
