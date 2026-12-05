@@ -1,0 +1,12 @@
+test_all_chart_geometries (__main__.SceneTest.test_all_chart_geometries) ... ok
+test_graph_and_chart_render (__main__.SceneTest.test_graph_and_chart_render) ... ok
+test_missing_invalid (__main__.SceneTest.test_missing_invalid) ... ok
+test_negative_pie (__main__.SceneTest.test_negative_pie) ... ok
+test_waterfall_total (__main__.SceneTest.test_waterfall_total) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.985s
+
+OK
+VISUAL QA: REVIEW_REQUIRED 0 22
+SCENE BROWSER: {"status": "CONTENT_LOAD_SCREEN_ONLY", "errors": [], "checks": {"content_load": true, "page_count": true, "search_open": true, "empty_state": true, "escape_close": true, "theme_toggle": true, "mobile_no_document_overflow": true, "keyboard_focus": true}, "pages": [{"slide": 1, "missing": [], "overflow": 0}, {"slide": 2, "missing": [], "overflow": 0}, {"slide": 3, "missing": [], "overflow": 0}, {"slide": 4, "missing": [], "overflow": 0}, {"slide": 5, "missing": [], "overflow": 0}, {"slide": 6, "missing": [], "overflow": 0}, {"slide": 7, "missing": [], "overflow": 0}, {"slide": 8, "missing": [], "overflow": 0}, {"slide": 9, "missing": [], "overflow": 0}, {"slide": 10, "missing": [], "overflow": 0}, {"slide": 11, "missing": [], "overflow": 0}, {"slide": 12, "missing": [], "overflow": 0}, {"slide": 13, "missing": [], "overflow": 0}, {"slide": 14, "missing": [], "overflow": 0}, {"slide": 15, "missing": [], "overflow": 0}, {"slide": 16, "missing": [], "overflow": 0}, {"slide": 17, "missing": [], "overflow": 0}, {"slide": 18, "missing": [], "overflow": 0}, {"slide": 19, "missing": [], "overflow": 0}, {"slide": 20, "missing": [], "overflow": 0}, {"slide": 21, "missing": [], "overflow": 0}], "external_requests": [], "js_errors": [], "html_sha256": "b78f672284fc27ac67bf2e58e704bce18e29a6d07b8564960aa2771fcc587f30", "limits": "Content loading only; file:// not verified."}

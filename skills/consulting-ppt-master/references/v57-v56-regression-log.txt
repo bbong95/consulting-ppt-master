@@ -1,0 +1,32 @@
+test_binary_hwp_blocked (__main__.Test.test_binary_hwp_blocked) ... ok
+test_brief_requires_copy_record (__main__.Test.test_brief_requires_copy_record) ... ok
+test_browser_actual_file (__main__.Test.test_browser_actual_file) ... ok
+test_browser_reject_duplicate (__main__.Test.test_browser_reject_duplicate) ... ok
+test_catalog_component_not_executed (__main__.Test.test_catalog_component_not_executed) ... ok
+test_catalog_no_network_default (__main__.Test.test_catalog_no_network_default) ... ok
+test_catalog_offline (__main__.Test.test_catalog_offline) ... ok
+test_coverage (__main__.Test.test_coverage) ... ok
+test_docx_table (__main__.Test.test_docx_table) ... ok
+test_duplicate_source (__main__.Test.test_duplicate_source) ... ok
+test_hwpx (__main__.Test.test_hwpx) ... ok
+test_invalid_slide (__main__.Test.test_invalid_slide) ... ok
+test_inventory (__main__.Test.test_inventory) ... ok
+test_middle_dot (__main__.Test.test_middle_dot) ... ok
+test_missing_source (__main__.Test.test_missing_source) ... ok
+test_modality (__main__.Test.test_modality) ... ok
+test_numbers_new (__main__.Test.test_numbers_new) ... ok
+test_numeric (__main__.Test.test_numeric) ... ok
+test_omission (__main__.Test.test_omission) ... ok
+test_other_middle_dot (__main__.Test.test_other_middle_dot) ... ok
+test_partial_remainder (__main__.Test.test_partial_remainder) ... ok
+test_path_escape (__main__.Test.test_path_escape) ... ok
+test_pdf_and_pptx (__main__.Test.test_pdf_and_pptx) ... ok
+test_protected (__main__.Test.test_protected) ... ok
+test_valid_copy (__main__.Test.test_valid_copy) ... ok
+test_xlsx_formula_hidden (__main__.Test.test_xlsx_formula_hidden) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 3.201s
+
+OK
+DIRECT FILE TEST: {"status": "BLOCKED", "errors": ["Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmp92ylqkjg/augmented.html\nCall log:\n  - navigating to \"file:///tmp/tmp92ylqkjg/augmented.html\", waiting until \"load\"\n"], "checks": {}, "pages": [], "external_requests": [], "js_errors": [], "html_sha256": "9b591392cd9c0cef9c39c47de8a806dc799def6715e68de90b355c4af5f63ae2", "limits": "Actual Chromium file:// test, not Windows Office or all accessibility/motion semantics."}

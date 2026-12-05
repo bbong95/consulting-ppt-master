@@ -1,0 +1,177 @@
+=== test_apex56.log ===
+test_binary_hwp_blocked (test_apex56.Test.test_binary_hwp_blocked) ... ok
+test_brief_requires_copy_record (test_apex56.Test.test_brief_requires_copy_record) ... ok
+test_browser_actual_file (test_apex56.Test.test_browser_actual_file) ... ok
+test_browser_reject_duplicate (test_apex56.Test.test_browser_reject_duplicate) ... ok
+test_catalog_component_not_executed (test_apex56.Test.test_catalog_component_not_executed) ... ok
+test_catalog_no_network_default (test_apex56.Test.test_catalog_no_network_default) ... ok
+test_catalog_offline (test_apex56.Test.test_catalog_offline) ... ok
+test_coverage (test_apex56.Test.test_coverage) ... ok
+test_docx_table (test_apex56.Test.test_docx_table) ... ok
+test_duplicate_source (test_apex56.Test.test_duplicate_source) ... ok
+test_hwpx (test_apex56.Test.test_hwpx) ... ok
+test_invalid_slide (test_apex56.Test.test_invalid_slide) ... ok
+test_inventory (test_apex56.Test.test_inventory) ... ok
+test_middle_dot (test_apex56.Test.test_middle_dot) ... ok
+test_missing_source (test_apex56.Test.test_missing_source) ... ok
+test_modality (test_apex56.Test.test_modality) ... ok
+test_numbers_new (test_apex56.Test.test_numbers_new) ... ok
+test_numeric (test_apex56.Test.test_numeric) ... ok
+test_omission (test_apex56.Test.test_omission) ... ok
+test_other_middle_dot (test_apex56.Test.test_other_middle_dot) ... ok
+test_partial_remainder (test_apex56.Test.test_partial_remainder) ... ok
+test_path_escape (test_apex56.Test.test_path_escape) ... ok
+test_pdf_and_pptx (test_apex56.Test.test_pdf_and_pptx) ... ok
+test_protected (test_apex56.Test.test_protected) ... ok
+test_valid_copy (test_apex56.Test.test_valid_copy) ... ok
+test_xlsx_formula_hidden (test_apex56.Test.test_xlsx_formula_hidden) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 3.876s
+
+OK
+DIRECT FILE TEST: {"status": "BLOCKED", "errors": ["Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmpted_f5yo/augmented.html\nCall log:\n  - navigating to \"file:///tmp/tmpted_f5yo/augmented.html\", waiting until \"load\"\n"], "checks": {}, "pages": [], "external_requests": [], "js_errors": [], "html_sha256": "df6b71f6681471a2aa3ab3df90bad4b901b67d3d8888e08d56cd8da842fbbd88", "limits": "Actual Chromium file:// test, not Windows Office or all accessibility/motion semantics."}
+
+=== test_apex56_scene.log ===
+test_all_chart_geometries (test_apex56_scene.SceneTest.test_all_chart_geometries) ... ok
+test_graph_and_chart_render (test_apex56_scene.SceneTest.test_graph_and_chart_render) ... ok
+test_missing_invalid (test_apex56_scene.SceneTest.test_missing_invalid) ... ok
+test_negative_pie (test_apex56_scene.SceneTest.test_negative_pie) ... ok
+test_waterfall_total (test_apex56_scene.SceneTest.test_waterfall_total) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.829s
+
+OK
+VISUAL QA: REVIEW_REQUIRED 0 2
+SCENE BROWSER: {"status": "CONTENT_LOAD_SCREEN_ONLY", "errors": [], "checks": {"content_load": true, "page_count": true, "search_open": true, "empty_state": true, "escape_close": true, "theme_toggle": true, "mobile_no_document_overflow": true, "keyboard_focus": true}, "pages": [{"slide": 1, "missing": [], "overflow": 0}, {"slide": 2, "missing": [], "overflow": 0}, {"slide": 3, "missing": [], "overflow": 0}, {"slide": 4, "missing": [], "overflow": 0}, {"slide": 5, "missing": [], "overflow": 0}, {"slide": 6, "missing": [], "overflow": 0}, {"slide": 7, "missing": [], "overflow": 0}, {"slide": 8, "missing": [], "overflow": 0}, {"slide": 9, "missing": [], "overflow": 0}, {"slide": 10, "missing": [], "overflow": 0}, {"slide": 11, "missing": [], "overflow": 0}, {"slide": 12, "missing": [], "overflow": 0}, {"slide": 13, "missing": [], "overflow": 0}, {"slide": 14, "missing": [], "overflow": 0}, {"slide": 15, "missing": [], "overflow": 0}, {"slide": 16, "missing": [], "overflow": 0}, {"slide": 17, "missing": [], "overflow": 0}, {"slide": 18, "missing": [], "overflow": 0}, {"slide": 19, "missing": [], "overflow": 0}, {"slide": 20, "missing": [], "overflow": 0}, {"slide": 21, "missing": [], "overflow": 0}], "external_requests": [], "js_errors": [], "html_sha256": "660b519fa8af2ec73a2160476b9cdcca1f8bcc5ceddeada27b303f3f9bfa874c", "limits": "Content loading only; file:// not verified."}
+
+=== test_apex57.log ===
+test_art_consent (test_apex57.Upgrade.test_art_consent) ... ok
+test_art_hash_and_model (test_apex57.Upgrade.test_art_hash_and_model) ... ok
+test_art_retry_real_subprocess_fixture (test_apex57.Upgrade.test_art_retry_real_subprocess_fixture) ... ok
+test_bound_artifact_mismatch (test_apex57.Upgrade.test_bound_artifact_mismatch) ... ok
+test_checkpoint_mutation (test_apex57.Upgrade.test_checkpoint_mutation) ... ok
+test_gate_direct_real_subprocess (test_apex57.Upgrade.test_gate_direct_real_subprocess) ... ok
+test_hwp_compressed (test_apex57.Upgrade.test_hwp_compressed) ... ok
+test_hwp_control (test_apex57.Upgrade.test_hwp_control) ... ok
+test_hwp_corrupt (test_apex57.Upgrade.test_hwp_corrupt) ... ok
+test_hwp_cycle (test_apex57.Upgrade.test_hwp_cycle) ... ok
+test_hwp_evidence_binding (test_apex57.Upgrade.test_hwp_evidence_binding) ... ok
+test_hwp_inventory (test_apex57.Upgrade.test_hwp_inventory) ... ok
+test_hwp_protected (test_apex57.Upgrade.test_hwp_protected) ... ok
+test_hwp_text (test_apex57.Upgrade.test_hwp_text) ... ok
+test_hwp_truncated_record (test_apex57.Upgrade.test_hwp_truncated_record) ... ok
+test_lucian_notes_real_browser (test_apex57.Upgrade.test_lucian_notes_real_browser) ... ok
+test_missing_baseline_fails (test_apex57.Upgrade.test_missing_baseline_fails) ... ok
+test_repair_exact_text (test_apex57.Upgrade.test_repair_exact_text) ... ok
+test_repair_protection (test_apex57.Upgrade.test_repair_protection) ... ok
+test_repair_real_render (test_apex57.Upgrade.test_repair_real_render) ... ok
+test_review_requires_every_actual_render_and_warning (test_apex57.Upgrade.test_review_requires_every_actual_render_and_warning) ... ok
+test_state_changed_source_rejected (test_apex57.Upgrade.test_state_changed_source_rejected) ... ok
+test_state_host_missing_no_advancement (test_apex57.Upgrade.test_state_host_missing_no_advancement) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 6.222s
+
+OK
+
+=== test_apex58.log ===
+test_all_sixty_pattern_compilation (test_apex58.Upgrade58.test_all_sixty_pattern_compilation) ... ok
+test_bad_footer (test_apex58.Upgrade58.test_bad_footer) ... ok
+test_hwpx_cell (test_apex58.Upgrade58.test_hwpx_cell) ... ok
+test_hwpx_external_entities (test_apex58.Upgrade58.test_hwpx_external_entities) ... ok
+test_hwpx_grid (test_apex58.Upgrade58.test_hwpx_grid) ... ok
+test_hwpx_missing_section (test_apex58.Upgrade58.test_hwpx_missing_section) ... ok
+test_hwpx_multi_section_order (test_apex58.Upgrade58.test_hwpx_multi_section_order) ... ok
+test_hwpx_paragraph (test_apex58.Upgrade58.test_hwpx_paragraph) ... ok
+test_hwpx_trace_evidence (test_apex58.Upgrade58.test_hwpx_trace_evidence) ... ok
+test_hwpx_zip_traversal (test_apex58.Upgrade58.test_hwpx_zip_traversal) ... ok
+test_pattern_missing_edge_source (test_apex58.Upgrade58.test_pattern_missing_edge_source) ... ok
+test_pattern_missing_value (test_apex58.Upgrade58.test_pattern_missing_value) ... ok
+test_pattern_raci_invalid (test_apex58.Upgrade58.test_pattern_raci_invalid) ... ok
+test_provider_consent (test_apex58.Upgrade58.test_provider_consent) ... ok
+test_provider_fixture_unknown_model (test_apex58.Upgrade58.test_provider_fixture_unknown_model) ... ok
+test_raw_deflate_footer (test_apex58.Upgrade58.test_raw_deflate_footer) ... ok
+test_vision_fixture (test_apex58.Upgrade58.test_vision_fixture) ... ok
+test_vision_reject_false_accept (test_apex58.Upgrade58.test_vision_reject_false_accept) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.036s
+
+OK
+
+=== test_apex59.log ===
+test_actual_motion_timeline (test_apex59.V59.test_actual_motion_timeline) ... ok
+test_contrast (test_apex59.V59.test_contrast) ... ok
+test_extra_hidden_object (test_apex59.V59.test_extra_hidden_object) ... ok
+test_geometry_tamper (test_apex59.V59.test_geometry_tamper) ... ok
+test_hancom_batch_parse_once (test_apex59.V59.test_hancom_batch_parse_once) ... ok
+test_html_tamper (test_apex59.V59.test_html_tamper) ... ok
+test_invalid_shared_axis (test_apex59.V59.test_invalid_shared_axis) ... ok
+test_layout_is_deterministic (test_apex59.V59.test_layout_is_deterministic) ... ok
+test_layout_reduces_crossings (test_apex59.V59.test_layout_reduces_crossings) ... ok
+test_line_bounds (test_apex59.V59.test_line_bounds) ... ok
+test_lucian_navigation (test_apex59.V59.test_lucian_navigation) ... ok
+test_native_scatter_and_graph (test_apex59.V59.test_native_scatter_and_graph) ... ok
+test_preflight_not_acceptance (test_apex59.V59.test_preflight_not_acceptance) ... ok
+test_shared_axis (test_apex59.V59.test_shared_axis) ... ok
+test_source_alias (test_apex59.V59.test_source_alias) ... ok
+test_zip_traversal (test_apex59.V59.test_zip_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.486s
+
+OK
+
+=== test_apex60.log ===
+test_actual_resume_authenticated_stage (test_apex60.Candidate.test_actual_resume_authenticated_stage) ... ok
+test_alignment_injection_blocked (test_apex60.Candidate.test_alignment_injection_blocked) ... ok
+test_authenticated_new_state (test_apex60.Candidate.test_authenticated_new_state) ... ok
+test_chart_workbook_relationship_exact (test_apex60.Candidate.test_chart_workbook_relationship_exact) ... ok
+test_checkpoint_edit_rejected (test_apex60.Candidate.test_checkpoint_edit_rejected) ... ok
+test_checkpoint_key_missing (test_apex60.Candidate.test_checkpoint_key_missing) ... ok
+test_checkpoint_moved_path (test_apex60.Candidate.test_checkpoint_moved_path) ... ok
+test_checkpoint_symlink (test_apex60.Candidate.test_checkpoint_symlink) ... ok
+test_csp_actual_browser (test_apex60.Candidate.test_csp_actual_browser) ... ok
+test_duplicate_source_ids_blocked (test_apex60.Candidate.test_duplicate_source_ids_blocked) ... ok
+test_external_relationship_rejected (test_apex60.Candidate.test_external_relationship_rejected) ... ok
+test_html_appended_script_rejected (test_apex60.Candidate.test_html_appended_script_rejected) ... ok
+test_html_runtime_tamper (test_apex60.Candidate.test_html_runtime_tamper) ... ok
+test_hwpx_symbolic_link_rejected (test_apex60.Candidate.test_hwpx_symbolic_link_rejected) ... ok
+test_key_format (test_apex60.Candidate.test_key_format) ... ok
+test_matrix_variants_have_distinct_geometry (test_apex60.Candidate.test_matrix_variants_have_distinct_geometry) ... ok
+test_native_font_mutation (test_apex60.Candidate.test_native_font_mutation) ... ok
+test_notes_mutation (test_apex60.Candidate.test_notes_mutation) ... ok
+test_provider_wrong_model_leaves_no_image (test_apex60.Candidate.test_provider_wrong_model_leaves_no_image) ... ok
+test_semantic_matrix_variants_preserve_cells (test_apex60.Candidate.test_semantic_matrix_variants_preserve_cells) ... ok
+test_signed_history_invalid (test_apex60.Candidate.test_signed_history_invalid) ... ok
+test_signed_incomplete_stage_still_rejected (test_apex60.Candidate.test_signed_incomplete_stage_still_rejected) ... ok
+test_string_source_ids_blocked (test_apex60.Candidate.test_string_source_ids_blocked) ... ok
+test_toolchain_change_rejected (test_apex60.Candidate.test_toolchain_change_rejected) ... ok
+test_vision_wrong_model_rejected (test_apex60.Candidate.test_vision_wrong_model_rejected) ... ok
+test_zip_symbolic_link_rejected (test_apex60.Candidate.test_zip_symbolic_link_rejected) ... ok
+test_zip_windows_absolute_path_rejected (test_apex60.Candidate.test_zip_windows_absolute_path_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.520s
+
+OK
+
+=== Actual separate 60-pattern rendering ===
+render {'status': 'REVIEW_ONLY', 'scene_sha256': 'c2e2e40df8aed114ac1bb598bb713aa15824f5100e226713be8190874d82b39d', 'pptx_sha256': 'fc8d4e7331208163cb8276592a71a76e2724fc4e38850fbdbd2eb6db4083a4b2', 'html_sha256': '51445c523ced8edd90d711072c4b9db881879e63a9b78a29d18ec6f85435049c', 'charts': 13, 'limits': 'New reference renderer is not premium release-approved. No automatic visual critique, no locked-template import, no model attestation, no D3 migration claim. Apply baseline G1-G10 and actual production review.'}
+PDF rendered
+browser CONTENT_LOAD_SCREEN_ONLY 0 []
+visual {'status': 'REVIEW_REQUIRED', 'critical': 0, 'warnings': 43, 'pages': 60, 'pdf_sha256': '4ac1528a19b12c9de34305bb6e97f38c6373947130935019d129239ddb10d8c8', 'limitations': 'Geometry/paint order and sampled contrast are conservative risk screens, not true alpha visibility, OCR, semantic or aesthetic certification. Every page and warning requires actual independent review.'}
+
+=== Actual HWP/HWPX anonymized counts ===
+{"format": "HWPX", "tables": 3, "cells": 96, "text_units": 70, "quote_count": 123, "verified_count": 123, "errors": 0, "unchanged": true, "parse_seconds": 0.01, "verify_seconds": 0.013}
+{"format": "HWP", "tables": 6, "cells": 988, "text_units": 963, "quote_count": 1864, "verified_count": 1864, "errors": 0, "unchanged": true, "parse_seconds": 0.07, "verify_seconds": 0.081}
+{"format": "HWPX", "tables": 6, "cells": 1067, "text_units": 1152, "quote_count": 2169, "verified_count": 2169, "errors": 0, "unchanged": true, "parse_seconds": 0.105, "verify_seconds": 0.196}
+{"format": "HWP", "tables": 65, "cells": 1542, "text_units": 2025, "quote_count": 3536, "verified_count": 3536, "errors": 0, "unchanged": true, "parse_seconds": 0.038, "verify_seconds": 0.158}
+
+=== Actual font render result ===
+LINUX_PDF_CHROMIUM_CONTENT_FONTS_PASS 0
+
+=== Final result ===
+115 local tests passed; 10 legacy modules unavailable. Combined selftest optional render interrupted by host timeout; separate render succeeded. FINAL ACCEPTANCE BLOCKED.

@@ -1,5 +1,5 @@
 ---
-description: Consulting PPT Master V5.5.0 production workflow (draft)
+description: V6.0.0-rc.1 presentation workflow
 alwaysApply: false
 ---
-Read AGENTS.md and the upstream V5.5.0 contract before undertaking slide production. Apply all gates; do not claim missing host tools were executed.
+Follow AGENTS.md and the upstream V6 contract. Host compatibility is unverified.

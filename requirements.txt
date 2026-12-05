@@ -1,4 +1,4 @@
-# Runtime dependencies inferred from the V5.5.0 source imports.
+# Candidate dependencies based on upstream imports; not a lockfile.
 python-pptx
 Pillow
 PyMuPDF
@@ -8,3 +8,5 @@ playwright
 python-docx
 defusedxml
 numpy
+openpyxl
+beautifulsoup4

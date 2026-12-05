@@ -1,0 +1,161 @@
+{
+  "version": "5.9.0",
+  "baseline": "5.8.0",
+  "status": "REVIEW_REQUIRED_NOT_V6_FINAL",
+  "regression": {
+    "previous": 72,
+    "new": 16,
+    "passed": 88,
+    "failed": 0
+  },
+  "hancom": {
+    "documents": [
+      {
+        "format": "HWPX",
+        "tables": 3,
+        "cells": 96,
+        "text_units": 70,
+        "quote_count": 123,
+        "verified_count": 123,
+        "errors": 0,
+        "unchanged": true,
+        "parse_seconds": 0.011,
+        "verify_seconds": 0.014
+      },
+      {
+        "format": "HWP",
+        "tables": 6,
+        "cells": 988,
+        "text_units": 963,
+        "quote_count": 1864,
+        "verified_count": 1864,
+        "errors": 0,
+        "unchanged": true,
+        "parse_seconds": 0.081,
+        "verify_seconds": 0.078
+      },
+      {
+        "format": "HWPX",
+        "tables": 6,
+        "cells": 1067,
+        "text_units": 1152,
+        "quote_count": 2169,
+        "verified_count": 2169,
+        "errors": 0,
+        "unchanged": true,
+        "parse_seconds": 0.174,
+        "verify_seconds": 0.216
+      },
+      {
+        "format": "HWP",
+        "tables": 65,
+        "cells": 1542,
+        "text_units": 2025,
+        "quote_count": 3536,
+        "verified_count": 3536,
+        "errors": 0,
+        "unchanged": true,
+        "parse_seconds": 0.042,
+        "verify_seconds": 0.157
+      }
+    ],
+    "total_quotes": 7692,
+    "verified_quotes": 7692,
+    "limits": "Exact source locator extraction comparison, not independent semantic or native Hancom rendering validation."
+  },
+  "pattern_render": {
+    "slides": 60,
+    "structural_pages": 60,
+    "structural_errors": 0,
+    "warnings_before": {
+      "similar_layout_or_content": 105,
+      "contrast_proxy": 9,
+      "possible_occlusion": 6
+    },
+    "warnings_after": {
+      "similar_layout_or_content": 91
+    },
+    "critical": 0,
+    "browser_errors": 0,
+    "external_requests": 0,
+    "js_errors": 0,
+    "text_overflow": 0,
+    "browser_status": "CONTENT_LOAD_SCREEN_ONLY",
+    "pdf_sha256": "c05bea475704be91d16704aa32e2c5dcaf50000e522ff4cd66500bb964c00a8e"
+  },
+  "preflight": {
+    "status": "ENVIRONMENT_SCREEN_ONLY",
+    "python": "3.13.5",
+    "os": "Linux",
+    "scripts": {
+      "premium_v55.py": null,
+      "refine_v54.py": null,
+      "select_v54.py": null,
+      "release_gate_v41.py": null,
+      "image_gate_v42.py": null,
+      "layer_gate_v43.py": null,
+      "composition_gate_v50.py": null,
+      "semantic_gate_v51.py": null,
+      "apex57_pipeline.py": "efa90702f278cf5513a84f25f2d528c1564481fcdd6074d3e7e837e3932fc5d6",
+      "apex59_scene_contract.py": "b7b7e817de22fea3c6bf54593373f589b5552bc71ccd4cc81ce9da8a4acb187b",
+      "apex58_hancom.py": "f6ce455cfd34302b6c0d34e5c38c9e5b36e09e420dd724633b45d0daf696beb9",
+      "apex58_provider.py": "49f9930a58d2cd24b40cdf69bec61ec1ff4476816a86b56f115edc1f41b0c0c9",
+      "apex58_office_animation.ps1": "d042cf58b6e912ff4030d005b120456cb5f922c10f4800cb1c2198e253aca1a1"
+    },
+    "missing_scripts": [
+      "premium_v55.py",
+      "refine_v54.py",
+      "select_v54.py",
+      "release_gate_v41.py",
+      "image_gate_v42.py",
+      "layer_gate_v43.py",
+      "composition_gate_v50.py",
+      "semantic_gate_v51.py"
+    ],
+    "dependencies": {
+      "pptx": true,
+      "fitz": true,
+      "PIL": true,
+      "defusedxml": true,
+      "fontTools": true,
+      "playwright": true,
+      "openpyxl": true,
+      "numpy": true,
+      "lxml": true
+    },
+    "local_commands": {
+      "libreoffice": true,
+      "chromium": true,
+      "powershell": false
+    },
+    "api_key_present": false,
+    "d3": {
+      "status": "UNAVAILABLE",
+      "note": "Official D3 v7 release bundle must be provided locally. Presence/hash is not integration or browser verification."
+    },
+    "requires_real_test": [
+      "provider live receipt with consent",
+      "independent visual review",
+      "G1-G10 real premium end-to-end",
+      "Windows PowerPoint real animation and fonts",
+      "physical isolated network and direct file execution"
+    ],
+    "release_eligible": false
+  },
+  "lucian": {
+    "actual_ports": [
+      "447",
+      "368",
+      "042"
+    ],
+    "042_source_blob_sha": "efb5d40e1d3935d8e5c5a15a6f67ef200f767f79",
+    "042_test": "375px content load, navigation, keyboard close, focus restoration"
+  },
+  "limitations": [
+    "Whole original archive inaccessible from local runtime; overlay based on previous actual patch sources. Baseline scripts on plugin server not locally available.",
+    "Live external API, native Office and closed network not verified.",
+    "D3 v7 actual bundle unavailable; WAAPI improved independently.",
+    "Visual similarity warnings remain; all warning thresholds unchanged.",
+    "No final approval of reference output."
+  ]
+}

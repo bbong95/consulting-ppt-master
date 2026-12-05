@@ -1,0 +1,932 @@
+{
+  "version": "6.0.0-rc.1",
+  "release_id": "pluginrel_6b1365b80a208191ad2afd781c833046",
+  "source_files": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "size_bytes": 4996
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5552
+    },
+    {
+      "path": "plugin.json",
+      "size_bytes": 3922
+    },
+    {
+      "path": "skills/apex-art-direction-studio/SKILL.md",
+      "size_bytes": 1054
+    },
+    {
+      "path": "skills/apex-art-director/SKILL.md",
+      "size_bytes": 2072
+    },
+    {
+      "path": "skills/apex-composition-director/SKILL.md",
+      "size_bytes": 936
+    },
+    {
+      "path": "skills/apex-data-motion/SKILL.md",
+      "size_bytes": 2128
+    },
+    {
+      "path": "skills/apex-editorial-refinement/SKILL.md",
+      "size_bytes": 1130
+    },
+    {
+      "path": "skills/apex-execution-core/SKILL.md",
+      "size_bytes": 9137
+    },
+    {
+      "path": "skills/apex-image-art-director/SKILL.md",
+      "size_bytes": 1304
+    },
+    {
+      "path": "skills/apex-infographic-first/SKILL.md",
+      "size_bytes": 903
+    },
+    {
+      "path": "skills/apex-korean-copywriting/SKILL.md",
+      "size_bytes": 3761
+    },
+    {
+      "path": "skills/apex-layered-infographic/SKILL.md",
+      "size_bytes": 1369
+    },
+    {
+      "path": "skills/apex-lucian-uxui/SKILL.md",
+      "size_bytes": 3550
+    },
+    {
+      "path": "skills/apex-regression-certification/SKILL.md",
+      "size_bytes": 1655
+    },
+    {
+      "path": "skills/apex-release-audit/SKILL.md",
+      "size_bytes": 2421
+    },
+    {
+      "path": "skills/apex-semantic-director/SKILL.md",
+      "size_bytes": 1235
+    },
+    {
+      "path": "skills/apex-visual-engineering/SKILL.md",
+      "size_bytes": 1065
+    },
+    {
+      "path": "skills/architecture-visualizer/SKILL.md",
+      "size_bytes": 1008
+    },
+    {
+      "path": "skills/chart-craft-director/SKILL.md",
+      "size_bytes": 743
+    },
+    {
+      "path": "skills/consulting-ppt-master/SKILL.md",
+      "size_bytes": 13134
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/D3-LICENSE.txt",
+      "size_bytes": 1426
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/bundle-three.mjs",
+      "size_bytes": 987
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/custom-plan-example.json",
+      "size_bytes": 477
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/d3.v3.min.js",
+      "size_bytes": 151143
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/demo.json",
+      "size_bytes": 1001
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/runtime.js",
+      "size_bytes": 8568
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/shell.html",
+      "size_bytes": 4450
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/showcase.html",
+      "size_bytes": 236059
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/showcase.pptx",
+      "size_bytes": 70965
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/three-optional.js",
+      "size_bytes": 1714
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/apex/webgl.js",
+      "size_bytes": 4647
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/elite-pattern-gallery.pptx",
+      "size_bytes": 286411
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/elite-signature-demo.pptx",
+      "size_bytes": 55760
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/studio-motion.html",
+      "size_bytes": 123424
+    },
+    {
+      "path": "skills/consulting-ppt-master/assets/studio-showcase.pptx",
+      "size_bytes": 119928
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-4.1-contract.md",
+      "size_bytes": 7410
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-4.2-image-contract.md",
+      "size_bytes": 3761
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-4.3-layer-contract.md",
+      "size_bytes": 4626
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-5.0-composition-contract.md",
+      "size_bytes": 2671
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-5.1-semantic-contract.md",
+      "size_bytes": 4225
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-5.2-editorial-contract.md",
+      "size_bytes": 5107
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-5.3-refinement-contract.md",
+      "size_bytes": 5629
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-5.4-visual-engineering-contract.md",
+      "size_bytes": 6692
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-5.5-infographic-first-contract.md",
+      "size_bytes": 7914
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-browser-qa.json",
+      "size_bytes": 534
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-policy.md",
+      "size_bytes": 2999
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-release-validation.md",
+      "size_bytes": 1667
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-source-register.md",
+      "size_bytes": 1983
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-static-qa.json",
+      "size_bytes": 20460
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/apex-v41-test-log.txt",
+      "size_bytes": 1125
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/chart-craft.md",
+      "size_bytes": 3307
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/composition-gate-test-log.txt",
+      "size_bytes": 327
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/design-diversity-LICENSE.txt",
+      "size_bytes": 1248
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/design-tokens.json",
+      "size_bytes": 806
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/editorial-v52-test-log.txt",
+      "size_bytes": 1826
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/elite-design-profiles.json",
+      "size_bytes": 3019
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/elite-policy.md",
+      "size_bytes": 3696
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/external-reference-register.md",
+      "size_bytes": 4830
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/image-gate-test-log.txt",
+      "size_bytes": 464
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/implementation-policy.md",
+      "size_bytes": 3368
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/layer-gate-test-log.txt",
+      "size_bytes": 92
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/layout-library.md",
+      "size_bytes": 8109
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/lucian-LICENSE.txt",
+      "size_bytes": 1066
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/lucian-v56-registry.json",
+      "size_bytes": 4436
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/master-v1.0-clean.md",
+      "size_bytes": 45681
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/motion-score.md",
+      "size_bytes": 1949
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/motion-v55-test-result.json",
+      "size_bytes": 1333
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/original-v1.0.txt",
+      "size_bytes": 64913
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/precision-grid-color-subset.json",
+      "size_bytes": 439
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/premium-v55-test-log.txt",
+      "size_bytes": 5649
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/refinement-v53-test-log.txt",
+      "size_bytes": 2492
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/release-evidence-v41-guide.md",
+      "size_bytes": 4014
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/release-validation.md",
+      "size_bytes": 1661
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/studio-policy.md",
+      "size_bytes": 5580
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/studio-qa.json",
+      "size_bytes": 1024
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/studio-release-validation.md",
+      "size_bytes": 1726
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/universal-v51-test-log.txt",
+      "size_bytes": 488
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v56-backlog.csv",
+      "size_bytes": 12303
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v56-environment.md",
+      "size_bytes": 652
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v56-integrity-test-log.txt",
+      "size_bytes": 2243
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v56-scene-test-log.txt",
+      "size_bytes": 1896
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v56-upgrade-audit.md",
+      "size_bytes": 4680
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v57-contract.md",
+      "size_bytes": 4996
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v57-test-log.txt",
+      "size_bytes": 1889
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v57-upgrade-audit.md",
+      "size_bytes": 4833
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v57-v56-regression-log.txt",
+      "size_bytes": 2243
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v57-v56-scene-regression-log.txt",
+      "size_bytes": 1896
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v58-contract.md",
+      "size_bytes": 3981
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v58-test-log.txt",
+      "size_bytes": 7490
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v58-test-summary.json",
+      "size_bytes": 2515
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v58-upgrade-audit.md",
+      "size_bytes": 4405
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v59-contract.md",
+      "size_bytes": 2827
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v59-test-log.txt",
+      "size_bytes": 8633
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v59-test-summary.json",
+      "size_bytes": 4773
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v59-upgrade-audit.md",
+      "size_bytes": 7200
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v60-rc1-contract.md",
+      "size_bytes": 4541
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v60-rc1-test-log.txt",
+      "size_bytes": 13925
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v60-rc1-test-summary.json",
+      "size_bytes": 5816
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/v60-rc1-upgrade-audit.md",
+      "size_bytes": 7036
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/visual-engineering-v54-test-log.txt",
+      "size_bytes": 3651
+    },
+    {
+      "path": "skills/consulting-ppt-master/references/visual-patterns.json",
+      "size_bytes": 20932
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/__pycache__/layer_gate_v43.cpython-313.pyc",
+      "size_bytes": 13219
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/__pycache__/layered_scene_v43.cpython-313.pyc",
+      "size_bytes": 18985
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/anchor_asset_v51.py",
+      "size_bytes": 660
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex.py",
+      "size_bytes": 19722
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56.py",
+      "size_bytes": 9197
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_browser_qa.py",
+      "size_bytes": 3451
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_charts.py",
+      "size_bytes": 14332
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_chrome.css",
+      "size_bytes": 2480
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_chrome.js",
+      "size_bytes": 2591
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_integrity.py",
+      "size_bytes": 10426
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_lucian447.html",
+      "size_bytes": 5887
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_scene.py",
+      "size_bytes": 18517
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_scene_audit.py",
+      "size_bytes": 4975
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_scene_runtime.html",
+      "size_bytes": 5029
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_uxui.py",
+      "size_bytes": 5134
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex56_visual_qa.py",
+      "size_bytes": 3882
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex57_assets.py",
+      "size_bytes": 3765
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex57_hwp.py",
+      "size_bytes": 7331
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex57_lucian368.html",
+      "size_bytes": 5272
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex57_pipeline.py",
+      "size_bytes": 10957
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex57_repair.py",
+      "size_bytes": 5475
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex57_review.py",
+      "size_bytes": 2813
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex58_fonts.py",
+      "size_bytes": 6275
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex58_hancom.py",
+      "size_bytes": 13688
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex58_office_animation.ps1",
+      "size_bytes": 3668
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex58_openai_adapter.py",
+      "size_bytes": 654
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex58_patterns.py",
+      "size_bytes": 23271
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex58_provider.py",
+      "size_bytes": 9113
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex59_layout.py",
+      "size_bytes": 3242
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex59_lucian042.html",
+      "size_bytes": 6407
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex59_preflight.py",
+      "size_bytes": 2453
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex59_scene_contract.py",
+      "size_bytes": 5894
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex60_package.py",
+      "size_bytes": 2697
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex60_selftest.py",
+      "size_bytes": 5733
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex60_state.py",
+      "size_bytes": 2873
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/apex_browser_qa.py",
+      "size_bytes": 3582
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/art_workorder_v54.py",
+      "size_bytes": 4191
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/audit_pptx.py",
+      "size_bytes": 5736
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/build_gallery.py",
+      "size_bytes": 31020
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/candidate_gate_v52.py",
+      "size_bytes": 2113
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/check_design_plan.py",
+      "size_bytes": 2363
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/compose_v50.py",
+      "size_bytes": 2761
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/composition_gate_v50.py",
+      "size_bytes": 5130
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/editorial_scene_v52.py",
+      "size_bytes": 5827
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/editorial_scene_v53.py",
+      "size_bytes": 6859
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/editorial_scene_v54.py",
+      "size_bytes": 11928
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/evidence_v52.py",
+      "size_bytes": 8551
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/image_gate_v42.py",
+      "size_bytes": 3646
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/layer_gate_v43.py",
+      "size_bytes": 4598
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/layered_runtime_v43.html",
+      "size_bytes": 10375
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/layered_runtime_v51.html",
+      "size_bytes": 10855
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/layered_runtime_v54.html",
+      "size_bytes": 11905
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/layered_runtime_v55.html",
+      "size_bytes": 15664
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/layered_scene_v43.py",
+      "size_bytes": 9157
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/layered_scene_v51.py",
+      "size_bytes": 9711
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/legacy_guard_v55.py",
+      "size_bytes": 1138
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/premium_v55.py",
+      "size_bytes": 25069
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/refine_v53.py",
+      "size_bytes": 7977
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/refine_v54.py",
+      "size_bytes": 9325
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/release_gate_v41.py",
+      "size_bytes": 12733
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/render_plan.py",
+      "size_bytes": 7448
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/select_v53.py",
+      "size_bytes": 2565
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/select_v54.py",
+      "size_bytes": 3865
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/semantic_gate_v51.py",
+      "size_bytes": 1765
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/semantic_scene_v51.py",
+      "size_bytes": 11252
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/studio.py",
+      "size_bytes": 31333
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/studio_qa.py",
+      "size_bytes": 4625
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/studio_theme.py",
+      "size_bytes": 887
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/template_snapshot_v41.py",
+      "size_bytes": 490
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_apex56.py",
+      "size_bytes": 7101
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_apex56_scene.py",
+      "size_bytes": 4859
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_apex57.py",
+      "size_bytes": 10351
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_apex58.py",
+      "size_bytes": 8865
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_apex59.py",
+      "size_bytes": 6876
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_apex60.py",
+      "size_bytes": 9676
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_art_workorder_v54.py",
+      "size_bytes": 1310
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_composition_gate_v50.py",
+      "size_bytes": 1194
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_image_gate_v42.py",
+      "size_bytes": 2123
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_layer_gate_v43.py",
+      "size_bytes": 1092
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_premium_v55.py",
+      "size_bytes": 6526
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_refine_v53.py",
+      "size_bytes": 1921
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_refine_v54.py",
+      "size_bytes": 3576
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_release_gate_v41.py",
+      "size_bytes": 4962
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_universal_v51.py",
+      "size_bytes": 2299
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/test_universal_v52.py",
+      "size_bytes": 5325
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/typography_v55.py",
+      "size_bytes": 3787
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/universal_render_v51.py",
+      "size_bytes": 3195
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/universal_render_v52.py",
+      "size_bytes": 5483
+    },
+    {
+      "path": "skills/consulting-ppt-master/scripts/visual_screen_v54.py",
+      "size_bytes": 963
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/candidate-review.csv",
+      "size_bytes": 183
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/composition-plan-v50.json",
+      "size_bytes": 311
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/composition-review-v50.json",
+      "size_bytes": 203
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/demo-render-plan.json",
+      "size_bytes": 18402
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/design-plan.csv",
+      "size_bytes": 144
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/elite-task-input.md",
+      "size_bytes": 649
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/gate-bundle-v57.example.json",
+      "size_bytes": 473
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/image-evidence-v42.json",
+      "size_bytes": 463
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/layered-scene-v43.schema.json",
+      "size_bytes": 1166
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/project-v56.example.json",
+      "size_bytes": 634
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/qa-report.md",
+      "size_bytes": 1922
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/release-evidence-v41.json",
+      "size_bytes": 591
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/scene-v56.example.json",
+      "size_bytes": 757
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/semantic-brief-v51.example.json",
+      "size_bytes": 499
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/semantic-brief-v52.example.json",
+      "size_bytes": 946
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/slide-plan.schema.json",
+      "size_bytes": 8178
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/source-mapping.csv",
+      "size_bytes": 153
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/studio-demo.json",
+      "size_bytes": 11912
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/task-input.md",
+      "size_bytes": 1042
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/trace-v56.example.json",
+      "size_bytes": 162
+    },
+    {
+      "path": "skills/consulting-ppt-master/templates/visual-qa-rubric.md",
+      "size_bytes": 1360
+    },
+    {
+      "path": "skills/creative-director/SKILL.md",
+      "size_bytes": 1231
+    },
+    {
+      "path": "skills/data-storytelling/SKILL.md",
+      "size_bytes": 1067
+    },
+    {
+      "path": "skills/design-diversity-engine/SKILL.md",
+      "size_bytes": 1154
+    },
+    {
+      "path": "skills/diagram-design/SKILL.md",
+      "size_bytes": 2785
+    },
+    {
+      "path": "skills/dual-render-studio/SKILL.md",
+      "size_bytes": 777
+    },
+    {
+      "path": "skills/motion-engine/SKILL.md",
+      "size_bytes": 966
+    },
+    {
+      "path": "skills/native-vector-engine/SKILL.md",
+      "size_bytes": 1203
+    },
+    {
+      "path": "skills/pptx-production/SKILL.md",
+      "size_bytes": 2758
+    },
+    {
+      "path": "skills/pptx-quality-audit/SKILL.md",
+      "size_bytes": 2755
+    },
+    {
+      "path": "skills/presentation-narrative/SKILL.md",
+      "size_bytes": 1031
+    },
+    {
+      "path": "skills/semantic-motion-director/SKILL.md",
+      "size_bytes": 732
+    },
+    {
+      "path": "skills/source-storyboard/SKILL.md",
+      "size_bytes": 2503
+    },
+    {
+      "path": "skills/source-style-adapter/SKILL.md",
+      "size_bytes": 924
+    },
+    {
+      "path": "skills/studio-art-direction/SKILL.md",
+      "size_bytes": 813
+    },
+    {
+      "path": "skills/studio-release-gate/SKILL.md",
+      "size_bytes": 840
+    },
+    {
+      "path": "skills/visual-pattern-engine/SKILL.md",
+      "size_bytes": 1083
+    },
+    {
+      "path": "skills/visual-qa-engine/SKILL.md",
+      "size_bytes": 1277
+    }
+  ],
+  "utf8_imported": 223,
+  "crlf_reconstructed_from_reported_length": [
+    "skills/consulting-ppt-master/references/original-v1.0.txt",
+    "skills/consulting-ppt-master/references/v56-backlog.csv"
+  ],
+  "excluded_cache_files": [
+    "skills/consulting-ppt-master/scripts/__pycache__/layer_gate_v43.cpython-313.pyc",
+    "skills/consulting-ppt-master/scripts/__pycache__/layered_scene_v43.cpython-313.pyc"
+  ],
+  "binary_policy": "Four existing V5.5 source-regenerated demo decks retained; not exact RC original binaries. Original byte parity unverified."
+}

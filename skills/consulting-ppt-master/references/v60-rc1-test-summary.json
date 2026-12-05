@@ -1,0 +1,199 @@
+{
+  "version": "6.0.0-rc.1",
+  "release_eligible": false,
+  "regression": {
+    "status": "BLOCKED_INCOMPLETE_REGRESSION",
+    "suites": [
+      {
+        "suite": "test_apex56",
+        "status": "PASS",
+        "tests_run": 26,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "75bfce0a60d5abeeb7047f08aa50e987052c2eae42fe3780bbf10b5ca4fb2090",
+        "log_sha256": "e1fd666cad228d2948f3090e1531943e4132a21febd35f285d7f1b7f35a922cf",
+        "elapsed_seconds": 4.756
+      },
+      {
+        "suite": "test_apex56_scene",
+        "status": "PASS",
+        "tests_run": 5,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "d94e2808298a056b558720189ff9fd0954deb75325f47cc77d73f265b4522d68",
+        "log_sha256": "253b9a13cbc7befb4ad1e35e6786c963c9e97b18505d34d3c4171577112d4d4a",
+        "elapsed_seconds": 7.863
+      },
+      {
+        "suite": "test_apex57",
+        "status": "PASS",
+        "tests_run": 23,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "9f2f64f51d0a46f21a0061c90d13b83156ccd7d130af2ceaa7c472ef8dea480a",
+        "log_sha256": "1a1f4e4065fc0aeac078d01255b7b0394029f1b054fad4a1643f8c938aea52af",
+        "elapsed_seconds": 7.134
+      },
+      {
+        "suite": "test_apex58",
+        "status": "PASS",
+        "tests_run": 18,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ebceef67cc5ca0a017e46a493fb9c7aa06803144bb79b72fa35b86a0f8b673ce",
+        "log_sha256": "aaa6e3cc227071fbba8b1cfa729b2de50c23b8456038ad6ef9acb114c7e17f46",
+        "elapsed_seconds": 0.735
+      },
+      {
+        "suite": "test_apex59",
+        "status": "PASS",
+        "tests_run": 16,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "57fac3dae73e0658fcda49a0179ce320b92f693b692ea6e4de3e9d57dfd78371",
+        "log_sha256": "248e141225ac88257e31239c372bf9c9e37adfc11312bf6acd7ffbe915b455be",
+        "elapsed_seconds": 3.389
+      },
+      {
+        "suite": "test_apex60",
+        "status": "PASS",
+        "tests_run": 27,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6f9bd909ac058c1d77a78b5fadb2f7c5cd16bd4c6defb7cb3d13561a662e9084",
+        "log_sha256": "2a7329e06375ae1513a1d4a4177d9b537e6c1697cbeb11b9207bf804ecd8702d",
+        "elapsed_seconds": 2.379
+      },
+      {
+        "suite": "test_art_workorder_v54",
+        "status": "NOT_AVAILABLE"
+      },
+      {
+        "suite": "test_composition_gate_v50",
+        "status": "NOT_AVAILABLE"
+      },
+      {
+        "suite": "test_image_gate_v42",
+        "status": "NOT_AVAILABLE"
+      },
+      {
+        "suite": "test_layer_gate_v43",
+        "status": "NOT_AVAILABLE"
+      },
+      {
+        "suite": "test_premium_v55",
+        "status": "NOT_AVAILABLE"
+      },
+      {
+        "suite": "test_refine_v53",
+        "status": "NOT_AVAILABLE"
+      },
+      {
+        "suite": "test_refine_v54",
+        "status": "NOT_AVAILABLE"
+      },
+      {
+        "suite": "test_release_gate_v41",
+        "status": "NOT_AVAILABLE"
+      },
+      {
+        "suite": "test_universal_v51",
+        "status": "NOT_AVAILABLE"
+      },
+      {
+        "suite": "test_universal_v52",
+        "status": "NOT_AVAILABLE"
+      }
+    ],
+    "errors": [],
+    "required_suites": 16,
+    "executed_suites": 6,
+    "passed_tests": 115,
+    "release_eligible": false,
+    "limits": "A passing negative-path test can confirm a blocker; it does not certify that the blocked capability works. Live API, native Office, file://, all visual reviews and actual G1-G10 acceptance remain independently required."
+  },
+  "reference_render": {
+    "pattern_count": 60,
+    "actual_pdf_pages": 60,
+    "structural_errors": 0,
+    "expected_text_errors": 0,
+    "browser_errors": 0,
+    "browser_content_pages": 60,
+    "js_errors": 0,
+    "external_requests": 0,
+    "html_overflow": 0,
+    "critical": 0,
+    "warnings": {
+      "similar_layout_or_content": 43
+    },
+    "artifact_hashes": {
+      "pptx": "fc8d4e7331208163cb8276592a71a76e2724fc4e38850fbdbd2eb6db4083a4b2",
+      "pdf": "4ac1528a19b12c9de34305bb6e97f38c6373947130935019d129239ddb10d8c8",
+      "html": "51445c523ced8edd90d711072c4b9db881879e63a9b78a29d18ec6f85435049c",
+      "scene": "c2e2e40df8aed114ac1bb598bb713aa15824f5100e226713be8190874d82b39d"
+    },
+    "result": "REVIEW_REQUIRED"
+  },
+  "hancom": [
+    {
+      "format": "HWPX",
+      "tables": 3,
+      "cells": 96,
+      "text_units": 70,
+      "quote_count": 123,
+      "verified_count": 123,
+      "errors": 0,
+      "unchanged": true,
+      "parse_seconds": 0.01,
+      "verify_seconds": 0.013
+    },
+    {
+      "format": "HWP",
+      "tables": 6,
+      "cells": 988,
+      "text_units": 963,
+      "quote_count": 1864,
+      "verified_count": 1864,
+      "errors": 0,
+      "unchanged": true,
+      "parse_seconds": 0.07,
+      "verify_seconds": 0.081
+    },
+    {
+      "format": "HWPX",
+      "tables": 6,
+      "cells": 1067,
+      "text_units": 1152,
+      "quote_count": 2169,
+      "verified_count": 2169,
+      "errors": 0,
+      "unchanged": true,
+      "parse_seconds": 0.105,
+      "verify_seconds": 0.196
+    },
+    {
+      "format": "HWP",
+      "tables": 65,
+      "cells": 1542,
+      "text_units": 2025,
+      "quote_count": 3536,
+      "verified_count": 3536,
+      "errors": 0,
+      "unchanged": true,
+      "parse_seconds": 0.038,
+      "verify_seconds": 0.158
+    }
+  ],
+  "font_probe": {
+    "status": "LINUX_PDF_CHROMIUM_CONTENT_FONTS_PASS",
+    "pdf_faces": 14,
+    "pdf_pass": 14,
+    "chromium_faces": 14,
+    "chromium_pass": 14,
+    "errors": 0,
+    "file_direct_open": false
+  },
+  "combined_reference_run": "INTERRUPTED_AFTER_REGRESSION; separate actual 60-slide reference run succeeded and parity rechecked",
+  "live_api": "NOT_RUN",
+  "windows_office": "NOT_RUN"
+}

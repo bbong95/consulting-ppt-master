@@ -1,0 +1,28 @@
+test_art_consent (__main__.Upgrade.test_art_consent) ... ok
+test_art_hash_and_model (__main__.Upgrade.test_art_hash_and_model) ... ok
+test_art_retry_real_subprocess_fixture (__main__.Upgrade.test_art_retry_real_subprocess_fixture) ... ok
+test_bound_artifact_mismatch (__main__.Upgrade.test_bound_artifact_mismatch) ... ok
+test_checkpoint_mutation (__main__.Upgrade.test_checkpoint_mutation) ... ok
+test_gate_direct_real_subprocess (__main__.Upgrade.test_gate_direct_real_subprocess) ... ok
+test_hwp_compressed (__main__.Upgrade.test_hwp_compressed) ... ok
+test_hwp_control (__main__.Upgrade.test_hwp_control) ... ok
+test_hwp_corrupt (__main__.Upgrade.test_hwp_corrupt) ... ok
+test_hwp_cycle (__main__.Upgrade.test_hwp_cycle) ... ok
+test_hwp_evidence_binding (__main__.Upgrade.test_hwp_evidence_binding) ... ok
+test_hwp_inventory (__main__.Upgrade.test_hwp_inventory) ... ok
+test_hwp_protected (__main__.Upgrade.test_hwp_protected) ... ok
+test_hwp_text (__main__.Upgrade.test_hwp_text) ... ok
+test_hwp_truncated_record (__main__.Upgrade.test_hwp_truncated_record) ... ok
+test_lucian_notes_real_browser (__main__.Upgrade.test_lucian_notes_real_browser) ... ok
+test_missing_baseline_fails (__main__.Upgrade.test_missing_baseline_fails) ... ok
+test_repair_exact_text (__main__.Upgrade.test_repair_exact_text) ... ok
+test_repair_protection (__main__.Upgrade.test_repair_protection) ... ok
+test_repair_real_render (__main__.Upgrade.test_repair_real_render) ... ok
+test_review_requires_every_actual_render_and_warning (__main__.Upgrade.test_review_requires_every_actual_render_and_warning) ... ok
+test_state_changed_source_rejected (__main__.Upgrade.test_state_changed_source_rejected) ... ok
+test_state_host_missing_no_advancement (__main__.Upgrade.test_state_host_missing_no_advancement) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 6.304s
+
+OK
