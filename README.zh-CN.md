@@ -1,248 +1,154 @@
-# Consulting PPT Master V6.0.0 (APEX Autonomous Studio)
+# Consulting PPT Master V6.1.0 (APEX Autonomous Studio)
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | **简体中文** | [العربية](README.ar.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
-[![Release v6.0.0](https://img.shields.io/badge/Release-v6.0.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)
-[![Skills 35](https://img.shields.io/badge/Skills-35%20Unified-1F883D)](#完整-35-项统一技能生态)
-[![Tests 586/586](https://img.shields.io/badge/Tests-586%2F586%20PASS-1F883D)](skills/consulting-ppt-master/references/v60-official-selftest.json)
-[![Acceptance 182/182](https://img.shields.io/badge/Acceptance-182%2F182%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v60-acceptance-checklist.md)
-[![Offline HTML](https://img.shields.io/badge/Offline%20HTML-D3%20v7.9.2%20%2B%20Three.js%20r187-6E40C9)](#示例-2--离线交互式-v60-html-演示文稿d3-v792--threejs-r187)
+[![Release v6.1.0](https://img.shields.io/badge/Release-v6.1.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.1.0)
+[![Skills 39](https://img.shields.io/badge/Skills-39%20Unified-1F883D)](#完整-39-项统一技能生态)
+[![Tests 697/697](https://img.shields.io/badge/Tests-697%2F697%20PASS-1F883D)](skills/consulting-ppt-master/references/v61-official-selftest.json)
+[![Acceptance 207/207](https://img.shields.io/badge/Acceptance-207%2F207%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v61-acceptance-checklist.md)
+[![Design Matrix 72 Profiles](https://img.shields.io/badge/Design%20Matrix-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#12-分类-72-设计配置矩阵)
 
-> **正式发布版 `v6.0.0`** — 面向多模型协作的演示工程框架（集成 `35` 项统一技能），专为咨询战略报告、公共部门 ISP 与云灾备（DR）方案书、锁定版企业模板、绑定原生 Excel 数据的 PowerPoint 图表以及免联网通过 `file://` 直接运行的 D3 v7.9.2 / Three.js r187 交互式 HTML 交付物打造。
+> **正式发布版 `v6.1.0`** — 集战略咨询演示、RFP 招投标方案生成与中标后项目管理（PM）交付于一体的多模型工程框架（`39` 项统一技能）。在 V6.0.0 可编辑 PPTX 与离线 `file://` HTML 工作室基础上，正式引入 **RFP-to-Proposal 15 引擎集成套件（`apex80`–`apex82`）**、**12 主题分类 / 72 项 WCAG 2.1 AA 设计配置矩阵（`apex83`）**，以及面向 **系统建设（`SI_BUILD`）、ISP/ISMP 咨询（`ISP_ISMP`）、运维保障（`MAINTENANCE_ITO`）的三轨 PM 交付物引擎（`apex84`）**。
 >
-> 📖 **完整分步使用指南**: [English User Guide](docs/USER_GUIDE.md) · [韩文完整指南 (한국어)](docs/USER_GUIDE.ko.md) — 包含 5 分钟快速入门、任务输入卡、5 个即用型提示词模板、`apex_cli.py` 全命令参考、G1–G10 门禁说明与常见问题排查。
+> 📖 **完整分步使用指南**: [English User Guide](docs/USER_GUIDE.md) | [韩文完整指南 (한국어)](docs/USER_GUIDE.ko.md) — 5 分钟快速入门、一句话 RFP 标书与 PM 交付提示词、任务输入卡、`apex_cli.py` 全 12 项命令参考、`G1`–`G10` / `B1`–`B8` / `PM1`–`PM8` 门禁及 FAQ。
+
+---
+
+## V6.1.0 核心升级亮点
+
+1. **RFP-to-Proposal 15 引擎集成套件 (`apex80`, `apex81`, `apex82`)**：
+   - **9 大领域 RFP 取证解析**：全量解析正文、表格、脚注与附件，提取 9 大结构化领域（项目概况、现状、需求、交付物、技术条件、合同条件、评分标准、编写指南、约束条件）及遗漏、冲突、歧义项。
+   - **原子化细则拆解与防复读检测**：将需求拆解为 `SUB-*` 原子条款并绑定原文坐标，强制执行 **10 项响应蓝图**，并通过 `detect_rfp_parrot` 拦截简单复读响应。
+   - **真实评分权重守卫与零虚构原则**：RFP 未注明权重时严禁编造分值（标记 `UNSPECIFIED_IN_RFP`）；7 类投标人资质/业绩/报价/人员等未验证项一律分离为 `[제안사 확인 필요]`。
+   - **13 目录 `PROPOSAL_KNOWLEDGE_BASE/` 与防泄漏扫描**：内置标准清单（`kb_manifest.json`）、时效与领域匹配复用校验（`validate_kb_reuse`）、`.gitignore` 隔离及 `scan_public_repo_leak` PII/涉密扫描。
+   - **独立红队评审 + Fail-Closed 门禁 (`G1`–`G10` + `B1`–`B8`)**：一条命令（`python apex_cli.py proposal run <rfp> --out <dir>`）生成全部 **10 大投标交付物（16 个文件）**，严格判定 `SUBMISSION_READY`、`DRAFT_PENDING_VENDOR_EVIDENCE` 或 `BLOCKED`。
+2. **12 分类 / 72 配置主题化设计矩阵 (`apex83_design_profiles.py`)**：
+   - `design-profiles-catalog.json`（`CAT-01`..`CAT-12`, `D01`..`D72`）全部 **72 / 72 通过 WCAG 2.1 AA（>= 4.5:1）** 对比度验证（`0` 失败），与 `D01`..`D10`（`elite-design-profiles.json`）保持 100% 向后兼容。
+   - 支持按页面角色多配置自动配对（`pair-for-proposal`）以及 `DESIGN.md` / `studio_theme` 导出。
+3. **三轨项目管理（PM）交付物引擎 (`apex84_pm_deliverables.py`, `project-management-deliverables`)**：
+   - 完整覆盖 **建设类项目（`SI_BUILD`）**、**ISP/ISMP 规划咨询（`ISP_ISMP`）** 与 **运维托管项目（`MAINTENANCE_ITO`）** 全生命周期交付物。
+   - 生成 **真实公式驱动 Excel 工作簿**（三轨累计验证 `365` 个实时公式：WBS/EVM SPI 与 CPI、RTM、RAID、ISP 优先级加权矩阵、6 表 ITSM 运维台账、月度 SLA 加权评分卡）、可编辑 Pretendard `pm_report_deck.pptx`、零外联 `pm_dashboard.html`，并通过 Fail-Closed `PM1`–`PM8` 门禁验证。
 
 ---
 
 ## 架构与端到端流水线
 
-Consulting PPT Master V6.0.0 将源文件取证与双向可追溯性（`apex56`、`apex74`、`apex75`）、保障 60 种版式零相似度的约束布局引擎（`apex76`）、Pretendard OOXML + Windows Office COM + Hancom 2024 校验（`apex78`）以及离线 `file://` 交互看板（`apex77`）统一纳入跨供应商 Vision Critic 与安全编排器（`apex79`）之中。
-
 ```mermaid
 flowchart LR
-    A["原始文档 (RFP / HWPX / PDF / XLSX)"] --> B["取证解析与双向溯源 (apex56 / apex74 / apex75)"]
-    B --> C["叙事结构与 7 层场景规范 (35 Skills)"]
-    C --> D["约束布局与版式多样性引擎 (apex76)"]
-    D --> E["可编辑原生 PPTX (Excel 图表绑定 & Pretendard)"]
-    D --> F["离线 HTML 运行时 (D3 v7.9.2 + Three.js r187)"]
-    E --> G["跨供应商 Vision Critic 与 G1-G10 门禁 (apex79)"]
+    A["原始文档 (RFP / HWPX / PDF / XLSX) + Proposal KB"] --> B["9 领域 RFP 取证与 SUB-* 拆解 (apex56 / apex75 / apex80 / apex81)"]
+    B --> C["叙事结构、72 设计配置与 39 项技能 (apex83)"]
+    C --> D["约束布局与 60 版式多样性引擎 (apex76)"]
+    D --> E["10 大投标交付包 (apex82: PPTX / HTML / RTM / 红队)"]
+    D --> F["三轨 PM 交付包 (apex84: SI / ISP / ITO Excel + PPTX + HTML)"]
+    E --> G["Fail-Closed 门禁: G1-G10 + B1-B8 + PM1-PM8 + Vision Critic (apex79)"]
     F --> G
     G --> H["已批准发布交付物 + CycloneDX 1.5 SBOM"]
 ```
 
 ---
 
-## 正式版 V6.0.0 认证摘要
+## 正式版 V6.1.0 认证摘要
 
 | 认证支柱 | 覆盖范围与实测结果 | 审计证据 |
 |---|---|---|
-| **Pillar A — 全量回归测试** (`apex60_selftest.py`) | **`35 / 35` 模块，`586 / 586` 用例全部 PASS**（`0` 失败，`0` 跳过） | [v60-official-selftest.json](skills/consulting-ppt-master/references/v60-official-selftest.json) |
-| **Pillar B — 60 版式视觉多样性审计** (`audit_60_pattern_diversity`) | **`PASS_ZERO_SIMILARITY`**（`60 / 60` 页，在 `threshold <= 8` 下对比 `1,770` 组，`min_distance = 11`，`0 / 60` 相似告警） | [v60-60slide-diversity.json](skills/consulting-ppt-master/references/v60-60slide-diversity.json) |
-| **Pillar C — 真机黄金 E2E 验证** (`apex79_live_e2e.py`) | **`FULL_LIVE_E2E_PASS`**、`RELEASE_APPROVED`、`secret_leak_scan = CLEAN`（`1376x768` 主机生成主视觉、5 页实时跨供应商 Vision Critic `APPROVE`、Windows PowerPoint & Excel 16.0 COM、Hancom 2024、Chrome `file://` 三视口 QA `1440x900` / `1024x768` / `390x844`、12 项 Lucian MIT UI 组件、G1–G10 门禁、CycloneDX 1.5 SBOM `30` 个组件、哈希链不可篡改审计账本） | [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) \| [v60-sbom.json](skills/consulting-ppt-master/references/v60-sbom.json) |
-| **Pillar D — 验收清单闭环** (`apex64_acceptance.py`) | **`182 / 182` 全部闭环**（`VERIFIED_SCOPE: 166`、`RESOLVED_SCREEN: 16`、`formal_release_eligible: true`、`errors: []`） | [v60-acceptance-checklist.md](skills/consulting-ppt-master/references/v60-acceptance-checklist.md) \| [v60-official-release-audit.md](skills/consulting-ppt-master/references/v60-official-release-audit.md) |
+| **Pillar A — 40 套件全量回归** (`apex60_selftest.py`) | **`40 / 40` 套件，`697 / 697` 用例全部 PASS**（`0` 失败，`0` 跳过；V6.0.0 `586` + V6.1.0 `111`：`test_apex80` 21、`test_apex81` 24、`test_apex82` 23、`test_apex83` 18、`test_apex84` 25） | [v61-official-selftest.json](skills/consulting-ppt-master/references/v61-official-selftest.json) |
+| **Pillar B — 12 分类 / 72 设计配置审计** (`apex83_design_profiles.py`) | **`12 / 12` 分类（`CAT-01`..`CAT-12`），`72 / 72` 配置（`D01`..`D72`）**，`72 / 72` WCAG 2.1 AA >= 4.5:1 PASS（`0` 对比失败，`0` 错误） | [v61-design-profiles-audit.json](skills/consulting-ppt-master/references/v61-design-profiles-audit.json) |
+| **Pillar C — 15 引擎 RFP 标书 E2E** (`apex82_proposal_deliverables_gate.py`) | **`10` 大交付物（`16` 个文件）**，可编辑 Pretendard PPTX（`01_detailed` 9 页 / 77 形状、`03_bid` 8 页 / 85 形状），零外联 HTML，红队 `CRITICAL 0 / HIGH 0`，`G1`–`G10` 与 `B1`–`B8` 全 PASS（`DRAFT_PENDING_VENDOR_EVIDENCE`，7 项 `[제안사 확인 필요]` 分离） | [v61-proposal-e2e.json](skills/consulting-ppt-master/references/v61-proposal-e2e.json) |
+| **Pillar D — 三轨 PM 交付物 E2E** (`apex84_pm_deliverables.py`) | **`all_tracks_valid: true`**，**实时 Excel 公式 `365` 个**（`0` 错误）：`SI_BUILD`（15 文件 / 115 公式）、`ISP_ISMP`（14 文件 / 119 公式）、`MAINTENANCE_ITO`（15 文件 / 131 公式），5 页 Pretendard PPTX，离线 HTML，`PM1`–`PM8` 全 PASS | [v61-pm-deliverables-e2e.json](skills/consulting-ppt-master/references/v61-pm-deliverables-e2e.json) |
+| **Pillar E — V6.0.0 基线完好保留** (`apex76` / `apex79`) | **60 页视觉多样性** `PASS_ZERO_SIMILARITY`（`min_distance = 11`，告警 `0`）+ **真机黄金 E2E** `FULL_LIVE_E2E_PASS`（`RELEASE_APPROVED`、Office COM、Hancom 2024、Chrome `file://` 三视口、CycloneDX 1.5 SBOM）+ 4 个原始示例 PPTX 完整保留 | [v60-60slide-diversity.json](skills/consulting-ppt-master/references/v60-60slide-diversity.json) \| [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) |
+| **Pillar F — 207 项验收台账闭环** (`apex64_acceptance.py`) | **`207 / 207` 全部闭环**（V6.0.0 `182` + `V61-001`..`V61-025`；`VERIFIED_SCOPE: 191`、`RESOLVED_SCREEN: 16`、`formal_release_eligible: true`、`errors: []`、Schema `v10`） | [v61-acceptance-checklist.md](skills/consulting-ppt-master/references/v61-acceptance-checklist.md) \| [v61-official-release-audit.md](skills/consulting-ppt-master/references/v61-official-release-audit.md) |
 
 ---
 
-## 详细安装指南
+<a id="12-分类-72-设计配置矩阵"></a>
 
-### 环境前置要求
+## 12 分类 / 72 项主题化设计配置矩阵
 
-- **Python**：`3.10`–`3.12`（GitHub Actions CI 在 Python `3.12` 上完成全量验证）
-- **Git**：启用 `.gitattributes` LF 换行规则的最新 Git 客户端
-- **浏览器内核**：Playwright Chromium（`python -m playwright install chromium`），用于 `1440x900`、`1024x768`、`390x844` 下的 `file://` 自动化 QA
-- **可选字体**：**Pretendard** 与 **Pretendard JP** 全部 14 个静态字重（`100, 300, 400, 500, 600, 700, 900`），可通过环境变量 `APEX_PRETENDARD_DIR` 指定目录（纯韩文文稿仅需 Pretendard 7 个字重）
-- **可选渲染与办公组件**：LibreOffice（`soffice`/`libreoffice`）用于 PDF 栅格化；Windows Microsoft PowerPoint & Excel（`pywin32` COM）+ Hancom Office 2024；OpenAI / Gemini API 密钥或 OAuth Codex CLI（`--vision-provider codex-cli`）
+[design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json)（`apex-design-profiles-v61`）全部 72 项配置均通过 WCAG 2.1 AA（>= 4.5:1）验证。
 
-### 方式 1 — Git 克隆 + 本地 CLI 安装（推荐开发者使用）
+| 分类 ID | 主题分类 | 配置范围 | 数量 | 适用场景 |
+|---|---|---|---|---|
+| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | 董事会战略报告、ISP 咨询、治理与高管主题演讲（兼容 `elite-design-profiles.json`） |
+| `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | 公共部门 RFP 投标、合规矩阵、数字政府、国防与智慧城市 |
+| `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | 云原生架构、DevOps 平台、开发者工具与分布式灾备基础设施 |
+| `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | 基础大模型、GPU 算力集群、智能体工作流与自主系统 |
+| `CAT-05` | Finance, Banking, Fintech & IR | `D29` – `D34` | 6 | 支付清算、机构银行、数字资产、跨境结算与投资者关系 IR |
+| `CAT-06` | Editorial, Publishing, Media & Research | `D35` – `D40` | 6 | 研究专著、深度简报、学术期刊与瑞士网格排版 |
+| `CAT-07` | SaaS, Product & Workspace Design | `D41` – `D46` | 6 | B2B SaaS 产品、协作工作台、遥测分析与现代命令界面 |
+| `CAT-08` | Healthcare, Bio-Pharma & Life Sciences | `D47` – `D51` | 5 | 临床试验、医药研发、医院 EMR 平台、基因组学与患者护理 |
+| `CAT-09` | Manufacturing, Mobility, Energy & Industrial | `D52` – `D57` | 6 | 汽车工程、航空航天遥测、智能工厂、清洁能源 ESG 与晶圆制造 |
+| `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | 消费平台、酒店品牌、创意代理、奢侈零售与品牌传播 |
+| `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | 实时 OLAP 看板、BI 报表、可观测性运维与可视化数据解读 |
+| `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | 高冲击力封面、暗色玻璃质感、拟物交互与主题演讲 |
 
-**Windows (PowerShell 5.1+):**
+---
 
-```powershell
-git clone https://github.com/bbong95/consulting-ppt-master.git
-Set-Location consulting-ppt-master
-
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m playwright install chromium
-
-# 可选环境变量
-# $env:APEX_PRETENDARD_DIR = "C:\Fonts\Pretendard"
-# $env:OPENAI_API_KEY = "sk-..."
-# $env:GEMINI_API_KEY = "AIza..."
-
-# 校验仓库完整性、35 项技能以及 182/182 SHA-256 验收台账
-python ci/check_source.py --require-original
-python apex_cli.py --help
-```
-
-**macOS / Linux (Bash):**
+## 快速安装与全局技能配置
 
 ```bash
 git clone https://github.com/bbong95/consulting-ppt-master.git
 cd consulting-ppt-master
-
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install --upgrade pip && python -m pip install -r requirements.txt
 python -m playwright install chromium
 
-# 可选环境变量
-# export APEX_PRETENDARD_DIR="$HOME/Fonts/Pretendard"
-# export OPENAI_API_KEY="sk-..."
-# export GEMINI_API_KEY="AIza..."
-
+# 校验仓库完整性、39 项技能、72 设计配置与 207/207 SHA-256 验收台账
 python ci/check_source.py --require-original
 python apex_cli.py --help
 ```
 
-### 方式 2 — 官方发布归档 ZIP (`v6.0.0`)
-
-1. 前往 [GitHub Releases (`v6.0.0`)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0) 下载 `consulting-ppt-master-v6.0.0-official.zip`。
-2. 解压后安装依赖并执行来源与完整性检查：
-
-```bash
-unzip consulting-ppt-master-v6.0.0-official.zip -d consulting-ppt-master
-cd consulting-ppt-master
-python -m pip install -r requirements.txt
-python -m playwright install chromium
-python ci/check_source.py --require-original
-```
-
-### 方式 3 — 统一全局多模型技能安装（`~/.agents/skills/` SSOT）
-
-只需将全部 **35 项技能**安装到唯一可信源（`~/.agents/skills/`），即可一键接入本机所有 AI 编程助手：
-
-| 宿主 / 代理平台 | 仓库内集成入口 | 全局技能目录 |
-|---|---|---|
-| **Antigravity** | `~/.agents/skills/` + 宿主 `image-generator` | `~/.agents/skills/`（直接 SSOT） |
-| **Claude Code** | [CLAUDE.md](CLAUDE.md) | `~/.claude/skills/` |
-| **OpenAI Codex / ChatGPT** | [.codex-plugin/plugin.json](.codex-plugin/plugin.json), [AGENTS.md](AGENTS.md) | `~/.codex/skills/` |
-| **Gemini CLI** | [GEMINI.md](GEMINI.md) (`gemini skills list`) | `~/.gemini/skills/` |
-| **Cursor** | [.cursor/rules/consulting-ppt-master.mdc](.cursor/rules/consulting-ppt-master.mdc) | `~/.cursor/skills/` |
-| **Windsurf** | [.windsurf/rules/consulting-ppt-master.md](.windsurf/rules/consulting-ppt-master.md) | `~/.codeium/windsurf/skills/` |
-
-**Windows (PowerShell) 全局 SSOT 安装脚本：**
-
-```powershell
-$ssot = Join-Path $HOME ".agents\skills"
-New-Item -ItemType Directory -Force -Path $ssot | Out-Null
-
-Get-ChildItem ".\skills" -Directory | ForEach-Object {
-    $dest = Join-Path $ssot $_.Name
-    if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
-    Copy-Item $_.FullName $dest -Recurse -Force
-}
-
-$targets = @(
-    (Join-Path $HOME ".claude\skills"),
-    (Join-Path $HOME ".codex\skills"),
-    (Join-Path $HOME ".gemini\skills"),
-    (Join-Path $HOME ".cursor\skills"),
-    (Join-Path $HOME ".codeium\windsurf\skills")
-)
-foreach ($t in $targets) {
-    $parent = Split-Path $t -Parent
-    New-Item -ItemType Directory -Force -Path $parent | Out-Null
-    if (-not (Test-Path $t)) {
-        New-Item -ItemType Junction -Path $t -Target $ssot | Out-Null
-    }
-}
-```
-
-**macOS / Linux (Bash) 全局 SSOT 安装脚本：**
-
-```bash
-SSOT="$HOME/.agents/skills"
-mkdir -p "$SSOT"
-cp -R skills/* "$SSOT/"
-
-for target in \
-  "$HOME/.claude/skills" \
-  "$HOME/.codex/skills" \
-  "$HOME/.gemini/skills" \
-  "$HOME/.cursor/skills" \
-  "$HOME/.codeium/windsurf/skills"; do
-  mkdir -p "$(dirname "$target")"
-  ln -sfn "$SSOT" "$target"
-done
-```
+- **官方发布 ZIP (`v6.1.0`)**：前往 [GitHub Releases (`v6.1.0`)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.1.0) 下载 `consulting-ppt-master-v6.1.0-official.zip`。
+- **统一全局多模型 SSOT**：将 `skills/` 下全部 **39 项技能** 复制至 `~/.agents/skills/`，并链接至 Claude Code（[CLAUDE.md](CLAUDE.md)）、Codex（[AGENTS.md](AGENTS.md)）、Gemini CLI（[GEMINI.md](GEMINI.md)）、Cursor 与 Windsurf（完整脚本见 [README.md](README.md)）。
 
 ---
 
-## 已验证 CLI 与实战使用示例
-
-### 示例 1 — 源码完整性、验收台账与全量回归检验
+## 已验证 CLI 与实战示例
 
 ```bash
-# 纯标准库 SHA-256 验收台账 + 35 项技能 + 演示资产溯源校验
+# 1. 一键 RFP-to-Proposal 10 大交付包（16 文件）及知识库安全审计
+python apex_cli.py proposal kb-init ./PROPOSAL_KNOWLEDGE_BASE
+python apex_cli.py proposal kb-audit ./PROPOSAL_KNOWLEDGE_BASE
+python apex_cli.py proposal run ./rfp.md --out ./out_proposal
+python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.md
+
+# 2. 12 分类 / 72 配置设计矩阵查询、配对与验证
+python apex_cli.py profiles categories
+python apex_cli.py profiles list --category CAT-02
+python apex_cli.py profiles recommend public_cloud --top-k 5
+python apex_cli.py profiles pair-for-proposal public_cloud --rfp-title "Public Cloud DR"
+python apex_cli.py profiles validate
+python apex_cli.py profiles export-design-md D11 --output DESIGN.md
+
+# 3. 三轨 PM 交付物生成与 PM1-PM8 门禁校验
+python apex_cli.py pm catalog
+python apex_cli.py pm run --type SI_BUILD --out ./out_pm_si --rfp ./rfp.md
+python apex_cli.py pm run --type ISP_ISMP --out ./out_pm_isp
+python apex_cli.py pm run --type MAINTENANCE_ITO --out ./out_pm_ito
+python apex_cli.py pm validate ./out_pm_si
+
+# 4. 源码完整性、207 项验收台账与 40 套件（697 用例）全量回归
 python ci/check_source.py --require-original
-
-# 生成 182 项验收台账完整核验报告
-python apex_cli.py accept skills/consulting-ppt-master/references/v60-acceptance-checklist.json --out .verify/acceptance.json
-
-# 运行全部 35 个回归测试套件（586 条测试）
+python apex_cli.py accept skills/consulting-ppt-master/references/v61-acceptance-checklist.json --out .verify/acceptance.json
 python apex_cli.py selftest --out .verify/selftest
 ```
 
-<a id="示例-2--离线交互式-v60-html-演示文稿d3-v792--threejs-r187"></a>
+### AI 代理一句话自然语言提示词示例
 
-### 示例 2 — 离线交互式 V6.0 HTML 演示文稿（`D3 v7.9.2 + Three.js r187`）
-
-```bash
-# 编译离线展示 HTML 并在 3 个视口下执行 file:// QA 校验
-python apex_cli.py runtime-v6 showcase --out-html .verify/deck.html --verify-dir .verify/browser_qa
-
-# 直接通过 file:// 协议验证已有独立 V6 HTML 交付物
-python apex_cli.py runtime-v6 verify .verify/deck.html --out-dir .verify/verify_report
-```
-
-### 示例 3 — 咨询文稿构建流水线 (`prepare` → `build` → `select` → `audit`)
-
-```bash
-python apex_cli.py prepare brief.json --report .verify/prepare_report.json
-python apex_cli.py build brief.json --out .verify/candidates --report .verify/build_report.json
-python apex_cli.py select brief.json .verify/candidates selection.json --out .verify/final.pptx --report .verify/select_report.json
-python apex_cli.py audit .verify/final.pptx --brief brief.json --html .verify/deck.html --report .verify/audit_report.json
-```
-
-### 示例 4 — 企业治理、CycloneDX SBOM、安全模糊测试与哈希账本
-
-```bash
-python apex_cli.py orchestrate sbom --root . --out .verify/sbom.json
-python apex_cli.py orchestrate fuzz --out .verify/fuzz.json
-python apex_cli.py orchestrate egress-check --url https://api.openai.com --offline
-python apex_cli.py orchestrate verify-ledger --ledger .verify/audit_ledger.jsonl
-```
-
-### 示例 5 — 黄金 E2E 全流程验证 (`live-e2e`)
-
-```bash
-# 零计费本地验证模式（COM / Hancom / Playwright / G1-G10）
-python apex_cli.py live-e2e --out .verify/e2e_local --local-verify-only
-
-# 使用 OAuth Codex CLI Vision Critic 的实时跨供应商 E2E 运行
-python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provider codex-cli
-```
-
-### 示例 6 — AI 代理自然语言提示词示例
-
-1. **公共云灾备（DR）/ ISP 标书一键生成**:
-   > *“请调用 `consulting-ppt-master`（`source-storyboard`、`data-storytelling`、`architecture-visualizer`、`dual-render-studio`）分析 `rfp.hwpx`、`budget.xlsx` 和 `dr-spec.pdf`，生成 25 页绑定 Excel 原生图表与 Pretendard 字体的可编辑 PPTX，以及离线 `file://` 可运行的 D3 v7.9.2 + Three.js r187 HTML 演示包，并完成 G1–G10 审计。”*
-2. **基于锁定企业模板的董事会战略报告**:
-   > *“使用锁定的 `corp-template.pptx` 与 `financials.xlsx`，通过 `apex-execution-core` 和 `design-diversity-engine` 生成 16 页 Q4 董事会汇报 PPT，确保幻灯片之间版式相似度告警为 0，并完成跨供应商 Vision Critic 复核。”*
-3. **既有 PPTX 取证审计与视觉重构**:
-   > *“使用 `pptx-quality-audit` 和 `visual-qa-engine` 诊断 `draft-deck.pptx`，通过 `apex76_layout_diversity.py` 自动修复元素重叠与文本截断，利用 `chart-craft-director` 将静态位图图表替换为可编辑原生 OOXML 图表，并导出 PDF 与 HTML 验证报告。”*
+1. **一句话生成 RFP 投标交付包**：
+   > *“请调用 `@consulting-ppt-master` 分析附带的 RFP 文件，生成完整的 10 大投标提交交付物包，并完成红队复核与 `B1`–`B8` / `G1`–`G10` 门禁验证。”*
+2. **一句话生成三轨 PM 交付物包**：
+   > *“请调用 `@project-management-deliverables` 基于附带 RFP 或项目说明，生成 `SI_BUILD`（或 `ISP_ISMP` / `MAINTENANCE_ITO`）全生命周期 PM 交付包（含实时公式 Excel、Pretendard PPTX 与离线 HTML 看板）并执行 `PM1`–`PM8` 门禁校验。”*
 
 ---
 
-## 完整 35 项统一技能生态
+<a id="完整-39-项统一技能生态"></a>
+
+## 完整 39 项统一技能生态
 
 | 类别 | 包含技能 (`skills/*/SKILL.md`) |
 |---|---|
 | **核心编排** (3) | `consulting-ppt-master`, `apex-execution-core`, `source-storyboard` |
+| **RFP 提案、知识库、72 配置与 PM (V6.1.0 新增)** (4) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables` |
 | **叙事与文案规范** (3) | `presentation-narrative`, `apex-korean-copywriting`, `source-style-adapter` |
 | **艺术指导与视觉体系** (9) | `creative-director`, `apex-art-director`, `apex-art-direction-studio`, `studio-art-direction`, `apex-composition-director`, `apex-editorial-refinement`, `design-diversity-engine`, `visual-pattern-engine`, `apex-visual-engineering` |
 | **信息图、架构图与图表** (8) | `apex-infographic-first`, `apex-layered-infographic`, `apex-image-art-director`, `architecture-visualizer`, `chart-craft-director`, `data-storytelling`, `diagram-design`, `native-vector-engine` |
@@ -251,22 +157,19 @@ python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provi
 
 ---
 
-## 核心 V6.0.0 引擎模块 (`skills/consulting-ppt-master/scripts/`)
+## 核心 V6.0.0–V6.1.0 引擎模块 (`skills/consulting-ppt-master/scripts/`)
 
 | 模块 | 核心职责 |
 |---|---|
-| `apex74_workbook_binding.py` | RC16 Excel 工作簿与图表实时绑定、Pretendard OOXML 字体注入、`chart1.xml` 一致性校验 |
-| `apex75_consulting_intel.py` | 深度咨询源文档解析（RFP / PDF / XLSX / HWP·HWPX）与 Hancom Office 2024 校验 |
-| `apex76_layout_diversity.py` | 约束求解器、元素重叠与溢出自动修复、60 页零相似度审计 |
-| `apex77_runtime_v6.py` | 独立 `file://` HTML 运行时编译器与 3 视口 Playwright QA（D3 `7.9.2`、Three.js `0.187.0`、Lucian UI） |
-| `apex78_office_typo.py` | Pretendard 14 字重排版度量引擎与 Windows PowerPoint / Excel 16.0 COM 自动化 |
-| `apex79_live_ai_orchestrator.py` | DAG 编排器、跨供应商 Vision Critic、CycloneDX 1.5 SBOM、模糊测试、出口策略校验及哈希链审计账本 |
+| `apex74`–`apex79` | Excel 图表实时绑定、深度源文档解析、60 页零相似布局引擎、离线 HTML（D3 v7.9.2 + Three.js r187）、Pretendard 14 字重 / Office COM、Vision Critic、CycloneDX 1.5 SBOM 与审计账本 |
+| `apex80_rfp_proposal_intel.py` | **V6.1.0 引擎 1–5**：9 领域 RFP 解析、原子 `SUB-*` 拆解、10 项响应蓝图、防复读检测、真实评分权重守卫、零虚构与赢标策略 |
+| `apex81_proposal_kb_builder.py` | **V6.1.0 引擎 6–10**：13 目录 `PROPOSAL_KNOWLEDGE_BASE/`、时效与领域复用校验、PII 泄漏扫描、6 大技术方案、方法论/WBS/工时计划 |
+| `apex82_proposal_deliverables_gate.py` | **V6.1.0 引擎 11–15**：10 大投标交付包（16 文件）、可编辑 PPTX、离线动效 HTML、预测 Q&A、独立红队及 `B1`–`B8` + `G1`–`G10` 门禁 |
+| `apex83_design_profiles.py` | **V6.1.0 设计总监**：12 分类 / 72 项 WCAG 2.1 AA 矩阵、多配置自动配对、`DESIGN.md` 与 `studio_theme` 导出 |
+| `apex84_pm_deliverables.py` | **V6.1.0 三轨 PM 引擎**：`SI_BUILD` / `ISP_ISMP` / `MAINTENANCE_ITO` 交付物、实时公式 Excel、Pretendard PPTX、离线 HTML 与 `PM1`–`PM8` 门禁 |
 
 ---
 
-## 故障排查与延伸文档
+## 延伸文档
 
-- **Windows 检出时 SHA-256 不匹配**：确保 `.gitattributes`（`* text=auto eol=lf`）生效，若工作区存在 CRLF，请执行 `git add --renormalize .` 恢复 LF 换行。
-- **PDF 表格解析异常**：`requirements.txt` 固定锁定 `PyMuPDF>=1.24,<2.0`，以保证矢量线段与表格提取行为稳定。
-- **Playwright 浏览器可执行文件缺失**：安装 Python 依赖后请执行 `python -m playwright install chromium`。
-- **更多文档**：[完整指南 (EN)](docs/USER_GUIDE.md) · [完整指南 (KO)](docs/USER_GUIDE.ko.md) · [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [官方 `v6.0.0` 发布页](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)
+[完整指南 (EN)](docs/USER_GUIDE.md) | [完整指南 (KO)](docs/USER_GUIDE.ko.md) | [V6.1.0 工程契约](skills/consulting-ppt-master/references/v61-contract.md) | [V6.1.0 审计报告](skills/consulting-ppt-master/references/v61-official-release-audit.md) | [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) | [AGENTS.md](AGENTS.md) | [CLAUDE.md](CLAUDE.md) | [GEMINI.md](GEMINI.md) | [官方 `v6.1.0` 发布页](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.1.0)

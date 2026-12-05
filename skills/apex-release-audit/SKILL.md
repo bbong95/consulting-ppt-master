@@ -3,6 +3,11 @@ name: apex-release-audit
 description: "APEX 결과의 실제 렌더링, 데이터 차트, 브라우저 기능 및 증적 기반 최종 배포 QA를 담당한다."
 ---
 
+## V6.1.0 제안서 레드팀 및 Bid Gates (B1~B8) 통합 검수 계약
+V6.1.0 RFP 제안서 패키지 검수 시 기존 V6.0.0 `G1`~`G10` 게이트와 함께 `../consulting-ppt-master/references/v61-contract.md` 및 `../consulting-ppt-master/scripts/apex82_proposal_deliverables_gate.py`의 `run_proposal_red_team`과 `evaluate_proposal_release_gate`를 필수로 실행한다.
+- **Bid Gates (B1~B8) 및 10대 산출물 검수**: `01_detailed_technical_proposal.pptx`~`10_proposal_quality_gate_report.json` 10대 산출물 일관성, 동어반복 0건, 가운뎃점 0건, 오프라인 HTML 외부 요청 0건, `[제안사 확인 필요]` 누락 0건, `PROPOSAL_KNOWLEDGE_BASE` 유출 0건을 확인한다.
+- **Fail-Closed 판정**: 미증빙 제안사 항목이나 미검증 게이트가 존재하면 `SUBMISSION_READY`를 금지하고 `DRAFT_PENDING_VENDOR_EVIDENCE` 또는 `BLOCKED`로만 판정한다.
+
 ## V6.0.0 공식 릴리스 계약
 `../consulting-ppt-master/references/v60-official-release-audit.md` 최우선. 공식 **V6.0.0** 릴리스(35개 모듈 586개 전수 회귀시험 통과, 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome `file://` 3뷰포트 D3 v7.9.2/Three.js r187·교차 비전 검수·G1~G10 E2E PASS, 182/182 수락 체크리스트 `formal_release_eligible: true`). 기존 원문·템플릿·Pretendard·G1~G10 보호 계약을 유지한다.
 

@@ -3,6 +3,9 @@ name: design-diversity-engine
 description: "레이아웃 반복 방지, 디자인 후보 경쟁과 전체 시각 리듬 검토에 사용한다."
 ---
 
+## V6.1.0 72프로파일 기반 덱 리듬 및 대비 검수 연계
+`../design-profile-director/SKILL.md`, `../consulting-ppt-master/scripts/apex83_design_profiles.py`, `../consulting-ppt-master/references/design-profiles-catalog.json`의 12개 주제 카테고리(`CAT-01`~`CAT-12`)와 72개 프로파일(`D01`~`D72`)을 적용해 장표 역할별 시각 다양성을 확보한다. `check_design_plan.py`의 3연속 동일 패턴 및 구도 반복 검수와 함께 `apex83_design_profiles.py validate`의 WCAG AA 명도 대비(4.5:1 이상) 및 `pair-for-proposal` 덱 리듬 규칙을 함께 점검한다.
+
 ## V6.0.0 공식 릴리스 계약
 `../consulting-ppt-master/references/v60-official-release-audit.md` 최우선. 공식 **V6.0.0** 릴리스(35개 모듈 586개 전수 회귀시험 통과, 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome `file://` 3뷰포트 D3 v7.9.2/Three.js r187·교차 비전 검수·G1~G10 E2E PASS, 182/182 수락 체크리스트 `formal_release_eligible: true`). 기존 원문·템플릿·Pretendard·G1~G10 보호 계약을 유지한다.
 

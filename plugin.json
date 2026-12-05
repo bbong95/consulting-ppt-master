@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "consulting-ppt-master",
-  "version": "6.0.0",
-  "description": "APEX V6.0.0 Official Release: 35개 모듈 586개 전수 회귀시험 통과, 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome file:// 3뷰포트(D3 v7.9.2 + Three.js r187)·교차 비전 검수 E2E PASS 및 182/182 수락 기준 완료. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
+  "version": "6.1.0",
+  "description": "APEX V6.1.0 Official Release: 39개 스킬, 40개 모듈 697개 전수 회귀시험 통과, 15엔진 RFP-to-Proposal(10대 산출물, 13폴더 지식베이스, 레드팀, B1~B8 및 G1~G10 게이트), 12카테고리 72종 WCAG AA 디자인 프로파일, 3트랙 사업관리(구축/ISP/유지보수) 산출물 엔진(PM1~PM8), 60종 레이아웃 유사도 경고 0건 및 207/207 수락 기준 완료. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
   "author": {
     "name": "봉호 손",
     "email": "bbong95@gmail.com"
@@ -84,22 +84,31 @@
     "full-regression-recovery",
     "cross-gate-integrity",
     "semantic-layout",
-    "render-bound-review"
+    "render-bound-review",
+    "rfp-to-proposal",
+    "proposal-knowledge-base",
+    "72-design-profiles",
+    "12-topic-categories",
+    "bid-compliance",
+    "red-team",
+    "project-management-deliverables",
+    "si-isp-maintenance",
+    "evm-sla"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Consulting PPT Master",
-        "shortDescription": "APEX V6.0.0 공식 릴리스: 586개 회귀·60종 0경고·실환경 E2E 완료",
-        "longDescription": "APEX V6.0.0 Official Release: 35개 모듈 586개 회귀시험(0 실패/0 건너뜀), 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome file:// 3뷰포트(D3 v7.9.2 + Three.js r187 + Lucian 12종)·교차 비전 검수·G1~G10 PASS 및 182/182 수락 완료. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
+        "shortDescription": "APEX V6.1.0: 39스킬, 15엔진 RFP제안, 72디자인, 3트랙 PM, 697회귀 PASS",
+        "longDescription": "APEX V6.1.0 Official Release: 39개 스킬 생태계, 40개 모듈 697개 전수 회귀시험(0 실패/0 건너뜀), RFP-to-Proposal 15엔진 10대 산출물(편집형 PPTX, 오프라인 모션 HTML, RTM/평가표, 레드팀, B1~B8 및 G1~G10 게이트), 12개 주제 카테고리 72종 WCAG 2.1 AA 디자인 프로파일, 3트랙 PM 산출물(구축 SI_BUILD, ISP_ISMP, 유지보수 MAINTENANCE_ITO 실수식 엑셀 365개, PPTX, HTML, PM1~PM8), 60종 0경고 및 207/207 수락 완료. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
         "category": "Productivity",
         "capabilities": [
           "Interactive"
         ],
         "defaultPrompt": [
-          "APEX V6.0.0: 첨부 원문(RFP/Excel/HWP/HWPX/PDF)을 분석하여 실제 인포그래픽과 편집형 PPTX 및 오프라인 HTML(D3 v7.9.2 + Three.js r187)을 제작해. 전체 장표 수에 임의 상한을 설정하지 말고 사용자 지정 수량과 원문을 그대로 보존해. 실제 호스트/교차 공급자 이미지·비전 검수와 G1~G10 게이트를 적용해.",
-          "고객 템플릿이 잠긴 경우 승인된 기존 텍스트 run만 수정하고 나머지 패키지 바이트를 보호해. 기존 원문, Pretendard, G1~G10 및 독립 검수 조건 유지.",
-          "V6.0.0의 35개 모듈 586개 시험, 60종 0경고, 182/182 수락 기준 및 실환경 E2E 증적을 기준으로 검증 결과를 보고해."
+          "APEX V6.1.0: 첨부 RFP를 15개 제안 엔진으로 전수 분석하여 상세 기술제안서(PPTX/MD), 입찰발표 PPTX, 오프라인 모션 HTML, 발표 스크립트, RTM, 평가표, 제안사 확인필요 증빙목록, 예상 Q&A, 레드팀 및 G1~G10/B1~B8 게이트 보고서 10대 산출물을 일괄 생성해.",
+          "APEX V6.1.0: 사업유형(SI_BUILD 구축사업, ISP_ISMP 컨설팅, MAINTENANCE_ITO 유지보수)에 맞는 전 생애주기 PM 산출물 패키지(EVM/RTM/RAID/SLA 실수식 엑셀, 경영진 보고 PPTX, 오프라인 HTML 대시보드)를 생성하고 PM1~PM8 게이트로 검증해.",
+          "APEX V6.1.0: 12개 주제 카테고리 72종 WCAG AA 디자인 프로파일에서 프로젝트 도메인에 최적화된 멀티 프로파일 페어링을 추천하고, 고객 템플릿 잠금 시 승인된 run만 수정하며 Pretendard, 무제한 슬라이드 및 207/207 수락 기준을 준수해."
         ],
         "developerName": "봉호 손"
       }

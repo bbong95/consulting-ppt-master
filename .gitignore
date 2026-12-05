@@ -11,5 +11,6 @@ internal-selected/
 .tmp*/
 .verify*/
 dist/
+PROPOSAL_KNOWLEDGE_BASE/
 *.ttf
 *.otf

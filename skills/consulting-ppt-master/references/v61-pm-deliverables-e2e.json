@@ -1,0 +1,634 @@
+{
+  "schema": "apex-v61-pm-deliverables-e2e-v1",
+  "version": "6.1.0",
+  "tracks_verified": [
+    "SI_BUILD",
+    "ISP_ISMP",
+    "MAINTENANCE_ITO"
+  ],
+  "all_tracks_valid": true,
+  "tracks": {
+    "SI_BUILD": {
+      "project_name": "공공 클라우드 DR 전환 구축사업",
+      "cli_run_returncode": 0,
+      "cli_validate_returncode": 0,
+      "file_count": 15,
+      "files": [
+        {
+          "file": "01_project_management_plan.md",
+          "size_bytes": 1691,
+          "sha256": "f193e4f67c760a0e1d3f49a1383e82b7e407ab012ef9f984542b6e3fa4cf2d79"
+        },
+        {
+          "file": "02_wbs_master_schedule.xlsx",
+          "size_bytes": 10366,
+          "sha256": "bedd3fb6d944e2dca4229ff387992f45f8a1de22e2bab7d9375e65a80d71545a"
+        },
+        {
+          "file": "03_requirements_traceability_matrix.xlsx",
+          "size_bytes": 7035,
+          "sha256": "82779a49ae0172be3da1c6a9dd7fa3322eeb3bfcf94a44b4747ffc415f38ef84"
+        },
+        {
+          "file": "04_weekly_monthly_progress_report.md",
+          "size_bytes": 2058,
+          "sha256": "ce2d95169c2319c15c828a6d7ff6033ee6bd6c588618c1f1cf330afdc2752160"
+        },
+        {
+          "file": "05_raid_risk_issue_register.xlsx",
+          "size_bytes": 7358,
+          "sha256": "b9734a0f7fe3844cbae9f40521e30664afd4f52f1b29ed914c34b43a5a7413b7"
+        },
+        {
+          "file": "06_change_configuration_register.md",
+          "size_bytes": 752,
+          "sha256": "046887ce0fd14257e2fcf8b1dd75aae94c24b7be09a41d89dfebf0edbccae717"
+        },
+        {
+          "file": "07_qa_audit_checklist.md",
+          "size_bytes": 1252,
+          "sha256": "3e61d7f9976dd1457c9e286572b3e302d9ac614eb382dce88a1d3d372d3e5b09"
+        },
+        {
+          "file": "08_test_plan_results_defects.md",
+          "size_bytes": 1267,
+          "sha256": "5acada721ad9742f260876f06686b9caa60c66cf0f751992ffed03d0d7fc346b"
+        },
+        {
+          "file": "09_security_management_checklist.md",
+          "size_bytes": 814,
+          "sha256": "b167d309b1e59aec832f39cca1cb6655987c9950095b0fcc9162cb5188a5a645"
+        },
+        {
+          "file": "10_training_handover_warranty_plan.md",
+          "size_bytes": 742,
+          "sha256": "5f398bfe438f912af21470ff49f98bda638a5feafbeb9e3ab5ad123c9993454f"
+        },
+        {
+          "file": "pm_dashboard.html",
+          "size_bytes": 18067,
+          "sha256": "2a552b3ffa317a50ef07d8aa2461021e43937647a38fb8aee13f124fa71c77e2"
+        },
+        {
+          "file": "pm_package_manifest.json",
+          "size_bytes": 16740,
+          "sha256": "2c5fb002c5c7d8a3d4ac5c39646ec818638cf905da6e3220e8d94da6eeebd6ed"
+        },
+        {
+          "file": "pm_quality_gate_report.json",
+          "size_bytes": 2115,
+          "sha256": "af68406f9a1e23b7322527e2fb72d980d9dbf78dce8972fb80a2a9ef0ffaede6"
+        },
+        {
+          "file": "pm_quality_gate_report.md",
+          "size_bytes": 834,
+          "sha256": "c3ee06e91ea03068518f121fa059196149ccfd5dc680de09a20051a9c941e338"
+        },
+        {
+          "file": "pm_report_deck.pptx",
+          "size_bytes": 55019,
+          "sha256": "bb32045d94720a550a8509b58de64a2638fb126a38068bb62793c5d7cd5c3ebf"
+        }
+      ],
+      "xlsx_formulas": {
+        "02_wbs_master_schedule.xlsx": {
+          "sheets": [
+            "WBS_Schedule",
+            "EVM_Summary",
+            "Critical_Path"
+          ],
+          "formula_count": 94
+        },
+        "03_requirements_traceability_matrix.xlsx": {
+          "sheets": [
+            "RTM",
+            "RTM_Summary"
+          ],
+          "formula_count": 9
+        },
+        "05_raid_risk_issue_register.xlsx": {
+          "sheets": [
+            "RAID_Register",
+            "RAID_Summary"
+          ],
+          "formula_count": 12
+        }
+      },
+      "total_excel_formulas": 115,
+      "pptx_slides": 5,
+      "offline_html_external_refs": [],
+      "gate_result": {
+        "schema": "apex-pm-quality-gate-v1",
+        "project_type": "SI_BUILD",
+        "phase": "ALL",
+        "evaluated_at": "2026-12-05T21:06:28.593883+00:00",
+        "overall_status": "DRAFT_PENDING_VENDOR_CONFIRMATION",
+        "vendor_confirm_pending_count": 3,
+        "failed_or_unverified_gates": [],
+        "gates": {
+          "PM1": {
+            "status": "PASS",
+            "detail": "SI_BUILD (ALL) 산출물 완결성 확인"
+          },
+          "PM2": {
+            "status": "PASS",
+            "detail": "WBS DAG 비순환 및 주공정 7개 확인"
+          },
+          "PM3": {
+            "status": "PASS",
+            "detail": "엑셀 3종 실수식(115개) 및 오류 0건 확인"
+          },
+          "PM4": {
+            "status": "PASS",
+            "detail": "RAID 4건 완화/검증 연결 및 CR 2건 추적 확인"
+          },
+          "PM5": {
+            "status": "PASS",
+            "detail": "RFP/SLA 양방향 추적성 확인"
+          },
+          "PM6": {
+            "status": "PASS",
+            "detail": "Zero-Fabrication 준수 (미확인 3건 [제안사 확인 필요] 분리)"
+          },
+          "PM7": {
+            "status": "PASS",
+            "detail": "가운뎃점 0건 및 UTF-8 무BOM, LF 개행 준수"
+          },
+          "PM8": {
+            "status": "PASS",
+            "detail": "편집형 PPTX(Pretendard), XLSX, 오프라인 HTML(외부링크 0건) 검증 완료"
+          }
+        },
+        "xlsx_audit": [
+          {
+            "file": "02_wbs_master_schedule.xlsx",
+            "sheets": [
+              "WBS_Schedule",
+              "EVM_Summary",
+              "Critical_Path"
+            ],
+            "formula_count": 94,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          },
+          {
+            "file": "03_requirements_traceability_matrix.xlsx",
+            "sheets": [
+              "RTM",
+              "RTM_Summary"
+            ],
+            "formula_count": 9,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          },
+          {
+            "file": "05_raid_risk_issue_register.xlsx",
+            "sheets": [
+              "RAID_Register",
+              "RAID_Summary"
+            ],
+            "formula_count": 12,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          }
+        ],
+        "pptx_audit": {
+          "exists": true,
+          "valid": true,
+          "slide_count": 5,
+          "shape_count": 60,
+          "has_pretendard": true,
+          "dots": []
+        }
+      }
+    },
+    "ISP_ISMP": {
+      "project_name": "차세대 디지털플랫폼 ISP 마스터플랜 수립",
+      "cli_run_returncode": 0,
+      "cli_validate_returncode": 0,
+      "file_count": 14,
+      "files": [
+        {
+          "file": "01_isp_project_management_plan.md",
+          "size_bytes": 1306,
+          "sha256": "f31bd7bf96f80c377524cbed7bba0ea1151e7f30a44fd489804581dccb2250fd"
+        },
+        {
+          "file": "02_isp_wbs_schedule.xlsx",
+          "size_bytes": 9940,
+          "sha256": "77f503830dcdafaef9172cef964d0ffc32f976fc847dd3c0b2b366cffb301b85"
+        },
+        {
+          "file": "03_asis_interview_workshop_register.xlsx",
+          "size_bytes": 8001,
+          "sha256": "2fcefda2ba2c164a7a20e4c7c9d6f0d789eb2b570cff8c37097a87a2f5862b59"
+        },
+        {
+          "file": "04_ba_aa_da_ta_gap_analysis.md",
+          "size_bytes": 1411,
+          "sha256": "3b08c297a55ccea336db4cdf8aa493f351700af1b01094a29c1dbbf0c8770133"
+        },
+        {
+          "file": "05_initiative_portfolio_priority_matrix.xlsx",
+          "size_bytes": 8471,
+          "sha256": "1fbeb36ee5bf22358f3369e4e55f24cfb352e9cdff10db640f4057de43f25273"
+        },
+        {
+          "file": "06_investment_tco_roi_next_rfp.md",
+          "size_bytes": 1441,
+          "sha256": "71507ac9b5068b415bae4e480a1873a381b08830cb5aaae03a3bcb2692beb719"
+        },
+        {
+          "file": "07_isp_weekly_monthly_report.md",
+          "size_bytes": 1337,
+          "sha256": "4ac4db9482dcdd4a9b6a259415cc46e560777531b108be0b6bc30c79736c0630"
+        },
+        {
+          "file": "08_isp_raid_qa_checklist.md",
+          "size_bytes": 1434,
+          "sha256": "34c68f999938db67a2184ed9f839948d13fbe2ffc67af86a016973f5b6bd5b3a"
+        },
+        {
+          "file": "08_isp_raid_qa_checklist.xlsx",
+          "size_bytes": 8402,
+          "sha256": "ddea126d4f90e9f644ce0c986c9062961d5f619e7223b11096a41d19ceeafd71"
+        },
+        {
+          "file": "pm_dashboard.html",
+          "size_bytes": 16913,
+          "sha256": "e262c298300c8eed7123b085c76e3c3c4a2d0ff2d5e08a2f4608be0bd4a2e7cd"
+        },
+        {
+          "file": "pm_package_manifest.json",
+          "size_bytes": 14219,
+          "sha256": "a97b998d1e4f05ce1f9a33648048f54f9a1b79585cb5f8c811ae1191b65a5b06"
+        },
+        {
+          "file": "pm_quality_gate_report.json",
+          "size_bytes": 2452,
+          "sha256": "7c12de6076bfbbe53b852374e67e03e29e34bc7a8f12256199da0d3d4d3cb2e1"
+        },
+        {
+          "file": "pm_quality_gate_report.md",
+          "size_bytes": 834,
+          "sha256": "a33209c91c5e2754d5e9cd428b36cfedefbadc9f68af9b22b3446b0e9b2356ae"
+        },
+        {
+          "file": "pm_report_deck.pptx",
+          "size_bytes": 54714,
+          "sha256": "1b51b922e3b86254d3d78546f2186b481e60d1c6953e08fb7874beaa981888fb"
+        }
+      ],
+      "xlsx_formulas": {
+        "02_isp_wbs_schedule.xlsx": {
+          "sheets": [
+            "WBS_Schedule",
+            "EVM_Summary",
+            "Critical_Path"
+          ],
+          "formula_count": 78
+        },
+        "03_asis_interview_workshop_register.xlsx": {
+          "sheets": [
+            "Interview_Workshop",
+            "Data_Collection",
+            "Survey_Summary"
+          ],
+          "formula_count": 15
+        },
+        "05_initiative_portfolio_priority_matrix.xlsx": {
+          "sheets": [
+            "Weights",
+            "Initiative_Matrix",
+            "Portfolio_Summary"
+          ],
+          "formula_count": 15
+        },
+        "08_isp_raid_qa_checklist.xlsx": {
+          "sheets": [
+            "RAID_Register",
+            "RAID_Summary",
+            "QA_Checklist"
+          ],
+          "formula_count": 11
+        }
+      },
+      "total_excel_formulas": 119,
+      "pptx_slides": 5,
+      "offline_html_external_refs": [],
+      "gate_result": {
+        "schema": "apex-pm-quality-gate-v1",
+        "project_type": "ISP_ISMP",
+        "phase": "ALL",
+        "evaluated_at": "2026-12-05T21:06:33.282890+00:00",
+        "overall_status": "DRAFT_PENDING_VENDOR_CONFIRMATION",
+        "vendor_confirm_pending_count": 3,
+        "failed_or_unverified_gates": [],
+        "gates": {
+          "PM1": {
+            "status": "PASS",
+            "detail": "ISP_ISMP (ALL) 산출물 완결성 확인"
+          },
+          "PM2": {
+            "status": "PASS",
+            "detail": "WBS DAG 비순환 및 주공정 7개 확인"
+          },
+          "PM3": {
+            "status": "PASS",
+            "detail": "엑셀 4종 실수식(119개) 및 오류 0건 확인"
+          },
+          "PM4": {
+            "status": "PASS",
+            "detail": "RAID 3건 완화/검증 연결 및 CR 1건 추적 확인"
+          },
+          "PM5": {
+            "status": "PASS",
+            "detail": "RFP/SLA 양방향 추적성 확인"
+          },
+          "PM6": {
+            "status": "PASS",
+            "detail": "Zero-Fabrication 준수 (미확인 3건 [제안사 확인 필요] 분리)"
+          },
+          "PM7": {
+            "status": "PASS",
+            "detail": "가운뎃점 0건 및 UTF-8 무BOM, LF 개행 준수"
+          },
+          "PM8": {
+            "status": "PASS",
+            "detail": "편집형 PPTX(Pretendard), XLSX, 오프라인 HTML(외부링크 0건) 검증 완료"
+          }
+        },
+        "xlsx_audit": [
+          {
+            "file": "02_isp_wbs_schedule.xlsx",
+            "sheets": [
+              "WBS_Schedule",
+              "EVM_Summary",
+              "Critical_Path"
+            ],
+            "formula_count": 78,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          },
+          {
+            "file": "03_asis_interview_workshop_register.xlsx",
+            "sheets": [
+              "Interview_Workshop",
+              "Data_Collection",
+              "Survey_Summary"
+            ],
+            "formula_count": 15,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          },
+          {
+            "file": "05_initiative_portfolio_priority_matrix.xlsx",
+            "sheets": [
+              "Weights",
+              "Initiative_Matrix",
+              "Portfolio_Summary"
+            ],
+            "formula_count": 15,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          },
+          {
+            "file": "08_isp_raid_qa_checklist.xlsx",
+            "sheets": [
+              "RAID_Register",
+              "RAID_Summary",
+              "QA_Checklist"
+            ],
+            "formula_count": 11,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          }
+        ],
+        "pptx_audit": {
+          "exists": true,
+          "valid": true,
+          "slide_count": 5,
+          "shape_count": 58,
+          "has_pretendard": true,
+          "dots": []
+        }
+      }
+    },
+    "MAINTENANCE_ITO": {
+      "project_name": "통합정보시스템 연간 유지관리 및 운영사업",
+      "cli_run_returncode": 0,
+      "cli_validate_returncode": 0,
+      "file_count": 15,
+      "files": [
+        {
+          "file": "01_ito_operations_plan.md",
+          "size_bytes": 1517,
+          "sha256": "bb6a65fb40b16c671153e1b76a6f31a0b2924b5183152cbce33edb2ad54f2da0"
+        },
+        {
+          "file": "02_sla_definition_monthly_eval.md",
+          "size_bytes": 1456,
+          "sha256": "35435707db1741eaaca960bd1007088b9c2ae78792585412f5cb80a686352fac"
+        },
+        {
+          "file": "02_sla_definition_monthly_eval.xlsx",
+          "size_bytes": 7659,
+          "sha256": "6edbc4d69a9ce5508236597edc9624019a5263d8dc1dc4eda91b9be9f614c369"
+        },
+        {
+          "file": "03_itsm_operations_register.xlsx",
+          "size_bytes": 10989,
+          "sha256": "05591fdb268815b23f48af50fec3178bc0219cfc3e4db73619536c7a947fa09e"
+        },
+        {
+          "file": "04_preventive_maintenance_checklist.md",
+          "size_bytes": 775,
+          "sha256": "f6d879e58fcd63000069e196b2f43435c5b319b9d0fc0e5e4dd457100b87faea"
+        },
+        {
+          "file": "05_incident_escalation_drill_report.md",
+          "size_bytes": 1774,
+          "sha256": "a7aab87b92c1853aef3c9062e9c527fdfb349605f52185966437706171e52050"
+        },
+        {
+          "file": "06_periodic_operations_report.md",
+          "size_bytes": 1816,
+          "sha256": "c1ad9b0b321783da1147f3de18ef865424ea52e26babd46fb972ef43757361cb"
+        },
+        {
+          "file": "07_security_backup_checklist.md",
+          "size_bytes": 666,
+          "sha256": "b7e4b49e3c4fafe14aa0fda23327c9e6df32070874d0fcb327242dc88ba51b76"
+        },
+        {
+          "file": "08_transition_handover_certificate.md",
+          "size_bytes": 712,
+          "sha256": "3a4c716ae736c5cf6451c60e0454d5afbe68a450f42ee7cf2a5e10b15457b799"
+        },
+        {
+          "file": "09_ito_raid_wbs_schedule.xlsx",
+          "size_bytes": 12400,
+          "sha256": "6980e9e9f26ca9a9822e0a563ad2c5a2ade4035af7f8babdcef0d1cdcfa36c0b"
+        },
+        {
+          "file": "pm_dashboard.html",
+          "size_bytes": 19835,
+          "sha256": "2c28553a8e9226f5518bad0116512569b45da32282c788b077974e76f6515c75"
+        },
+        {
+          "file": "pm_package_manifest.json",
+          "size_bytes": 17986,
+          "sha256": "fe19a16cb9a86eb46c5b0752e963fff8c73926081674fa47c8e212faf35dd28a"
+        },
+        {
+          "file": "pm_quality_gate_report.json",
+          "size_bytes": 2284,
+          "sha256": "8b1255ee108035d3e37504761c188ce686af5d15f0c1d9648fbad2222c7cd8c7"
+        },
+        {
+          "file": "pm_quality_gate_report.md",
+          "size_bytes": 848,
+          "sha256": "e93c62c1b7965dbe7ea28931377b1ba5d8011fbf7d8fac6a82dcd0ab03f93b21"
+        },
+        {
+          "file": "pm_report_deck.pptx",
+          "size_bytes": 54748,
+          "sha256": "d772c458b3e2efd144cc66f7c5161e0538b1182239ed8f3328e24d3040f0931d"
+        }
+      ],
+      "xlsx_formulas": {
+        "02_sla_definition_monthly_eval.xlsx": {
+          "sheets": [
+            "SLA_Monthly_Eval",
+            "SLA_Trend_12M"
+          ],
+          "formula_count": 39
+        },
+        "03_itsm_operations_register.xlsx": {
+          "sheets": [
+            "SR_Requests",
+            "Incident_RCA",
+            "Problem_Mgmt",
+            "Change_CAB",
+            "CMDB_Assets",
+            "ITSM_Dashboard"
+          ],
+          "formula_count": 12
+        },
+        "09_ito_raid_wbs_schedule.xlsx": {
+          "sheets": [
+            "WBS_Schedule",
+            "EVM_Summary",
+            "Critical_Path",
+            "RAID_Register",
+            "RAID_Summary"
+          ],
+          "formula_count": 80
+        }
+      },
+      "total_excel_formulas": 131,
+      "pptx_slides": 5,
+      "offline_html_external_refs": [],
+      "gate_result": {
+        "schema": "apex-pm-quality-gate-v1",
+        "project_type": "MAINTENANCE_ITO",
+        "phase": "ALL",
+        "evaluated_at": "2026-12-05T21:06:37.416847+00:00",
+        "overall_status": "DRAFT_PENDING_VENDOR_CONFIRMATION",
+        "vendor_confirm_pending_count": 4,
+        "failed_or_unverified_gates": [],
+        "gates": {
+          "PM1": {
+            "status": "PASS",
+            "detail": "MAINTENANCE_ITO (ALL) 산출물 완결성 확인"
+          },
+          "PM2": {
+            "status": "PASS",
+            "detail": "WBS DAG 비순환 및 주공정 5개 확인"
+          },
+          "PM3": {
+            "status": "PASS",
+            "detail": "엑셀 3종 실수식(131개) 및 오류 0건 확인"
+          },
+          "PM4": {
+            "status": "PASS",
+            "detail": "RAID 3건 완화/검증 연결 및 CR 2건 추적 확인"
+          },
+          "PM5": {
+            "status": "PASS",
+            "detail": "RFP/SLA 양방향 추적성 확인"
+          },
+          "PM6": {
+            "status": "PASS",
+            "detail": "Zero-Fabrication 준수 (미확인 4건 [제안사 확인 필요] 분리)"
+          },
+          "PM7": {
+            "status": "PASS",
+            "detail": "가운뎃점 0건 및 UTF-8 무BOM, LF 개행 준수"
+          },
+          "PM8": {
+            "status": "PASS",
+            "detail": "편집형 PPTX(Pretendard), XLSX, 오프라인 HTML(외부링크 0건) 검증 완료"
+          }
+        },
+        "xlsx_audit": [
+          {
+            "file": "02_sla_definition_monthly_eval.xlsx",
+            "sheets": [
+              "SLA_Monthly_Eval",
+              "SLA_Trend_12M"
+            ],
+            "formula_count": 39,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          },
+          {
+            "file": "03_itsm_operations_register.xlsx",
+            "sheets": [
+              "SR_Requests",
+              "Incident_RCA",
+              "Problem_Mgmt",
+              "Change_CAB",
+              "CMDB_Assets",
+              "ITSM_Dashboard"
+            ],
+            "formula_count": 12,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          },
+          {
+            "file": "09_ito_raid_wbs_schedule.xlsx",
+            "sheets": [
+              "WBS_Schedule",
+              "EVM_Summary",
+              "Critical_Path",
+              "RAID_Register",
+              "RAID_Summary"
+            ],
+            "formula_count": 80,
+            "error_cells": [],
+            "bad_formulas": [],
+            "dots": []
+          }
+        ],
+        "pptx_audit": {
+          "exists": true,
+          "valid": true,
+          "slide_count": 5,
+          "shape_count": 56,
+          "has_pretendard": true,
+          "dots": []
+        }
+      }
+    }
+  }
+}

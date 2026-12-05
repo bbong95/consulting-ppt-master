@@ -1,0 +1,287 @@
+{
+  "schema": "apex-v61-proposal-e2e-v1",
+  "version": "6.1.0",
+  "fixture": "rfp_cloud_dr_isp_fixture.md",
+  "fixture_sha256": "599fe1624e9793a0b3d84a6f6e6c8ef7bca2e9a6ebc2d6e193c31b7b8e4169c6",
+  "cli_run_returncode": 0,
+  "cli_gate_returncode": 0,
+  "deliverable_file_count": 16,
+  "deliverable_files": [
+    {
+      "file": "01_detailed_technical_proposal.md",
+      "size_bytes": 22182,
+      "sha256": "f73983812734c69b1926fe1190c72e2767a1541743b713a0e444bf975a584a73"
+    },
+    {
+      "file": "01_detailed_technical_proposal.pptx",
+      "size_bytes": 65684,
+      "sha256": "b1866ba2a4c4be8ad527b2cec73457eeec8bf8d6e83730414a0163c40e3920ff"
+    },
+    {
+      "file": "02_executive_summary.md",
+      "size_bytes": 1222,
+      "sha256": "909443f765865a93d7ceb0bd8bff1babd7f14c374d7c3fa80adb8b5fdade602e"
+    },
+    {
+      "file": "03_bid_presentation.pptx",
+      "size_bytes": 65354,
+      "sha256": "c057b5e595068bb9ee1e0df769b8ab9bc05ba7014be7dd32d5e90d996f60ab32"
+    },
+    {
+      "file": "04_offline_motion_deck.html",
+      "size_bytes": 45917,
+      "sha256": "1b5e0310b989915471be779c6004c5ce1900349e1fe34cb79db19ef79726b2d5"
+    },
+    {
+      "file": "05_presenter_script.md",
+      "size_bytes": 2382,
+      "sha256": "cd486d48a50bed624a778e5d80a5bc289780171330645a5a43ab1c7b50f0d599"
+    },
+    {
+      "file": "06_requirement_traceability_matrix.csv",
+      "size_bytes": 13904,
+      "sha256": "1c773c95ac82c8a579c3aa477b38c07e26313e88c4d24e31fc8c97fd9aabf1a9"
+    },
+    {
+      "file": "06_requirement_traceability_matrix.json",
+      "size_bytes": 24721,
+      "sha256": "a4a5d9e1beb271860eff838ede6e9b61f4342e2a75de7d44da0655ed079d7fb1"
+    },
+    {
+      "file": "07_evaluation_mapping_table.csv",
+      "size_bytes": 2498,
+      "sha256": "2f801bb1dc3c253f463b89f2de96208865a2a90bc9ca1aafcdfcc4fd0770d0e8"
+    },
+    {
+      "file": "07_evaluation_mapping_table.json",
+      "size_bytes": 4211,
+      "sha256": "e40626d71f0c5ff34109bfa28e74c02db14f09a9627dfecf3e0372eefb0b9127"
+    },
+    {
+      "file": "08_vendor_required_evidence.json",
+      "size_bytes": 3768,
+      "sha256": "bbbada45fa27b2c7b9d48b3bf597fef6eb65e27a2966a6cc7886463133e1b0eb"
+    },
+    {
+      "file": "08_vendor_required_evidence.md",
+      "size_bytes": 1795,
+      "sha256": "9a09fb346b054cadaa9001a13bfc1547eb581b66ebb8c73a2a4d1130a5d522ad"
+    },
+    {
+      "file": "09_evaluator_predicted_qa.json",
+      "size_bytes": 8178,
+      "sha256": "e06c5394acf081d6dcd30e27c663ebcb634de48ecf31deecef662bc301534701"
+    },
+    {
+      "file": "09_evaluator_predicted_qa.md",
+      "size_bytes": 6193,
+      "sha256": "9a1b473e3ab50adc49d4d3f8a22d4fca50b7da2d18ca59ddd03a4386435fc8fa"
+    },
+    {
+      "file": "10_proposal_quality_gate_report.json",
+      "size_bytes": 5292,
+      "sha256": "7c90b478e51617c352a279bac260a5ccae844056a66e052b5290b7c876617ce2"
+    },
+    {
+      "file": "10_proposal_quality_gate_report.md",
+      "size_bytes": 1382,
+      "sha256": "c2e9bdaeee53a5697e0c72bdd833afcd5c14e199e9616b9b38636ab2f721ea24"
+    }
+  ],
+  "pptx_verification": {
+    "01_detailed_technical_proposal.pptx": {
+      "exists": true,
+      "slides": 9,
+      "total_shapes": 77
+    },
+    "03_bid_presentation.pptx": {
+      "exists": true,
+      "slides": 8,
+      "total_shapes": 85
+    }
+  },
+  "offline_html_external_refs": [],
+  "run_status": "DRAFT_PENDING_VENDOR_EVIDENCE",
+  "gate_decision": "DRAFT_PENDING_VENDOR_EVIDENCE",
+  "gate_result": {
+    "schema": "apex-proposal-release-gate-v1",
+    "generated_at": "2026-12-05T21:06:23.283517+00:00",
+    "overall_status": "DRAFT_PENDING_VENDOR_EVIDENCE",
+    "demo_mode": false,
+    "vendor_evidence_pending_count": 7,
+    "failed_or_unverified_gates": [],
+    "missing_deliverables": [],
+    "disk_middle_dot_files": [],
+    "gates_g1_g10": {
+      "G1": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "양방향 요구사항 추적 100%"
+      },
+      "G2": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "산출물 가운뎃점 0건 및 텍스트 무결성 통과"
+      },
+      "G3": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "평가항목 매핑 및 실배점 무결성 통과"
+      },
+      "G4": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "비용/수치 및 예산 범위 정합성 확인"
+      },
+      "G5": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "PPTX OOXML Pretendard 폰트 바인딩 확인"
+      },
+      "G6": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "네이티브 편집형 PPTX 구조 확인"
+      },
+      "G7": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "외부 공식자료 출처 분리 확인"
+      },
+      "G8": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "오프라인 모션 HTML 0-외부링크 및 내비게이션 통과"
+      },
+      "G9": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "독립 레드팀 검토 CRITICAL 0건"
+      },
+      "G10": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "보안/민감 KB 유출 0건"
+      }
+    },
+    "bid_gates_b1_b8": {
+      "B1": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "9대 영역 RFP 전수 분석 완료"
+      },
+      "B2": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "전 요구사항 10항목 상세 대응 완료"
+      },
+      "B3": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "평가항목 배점 임의 생성 차단 확인"
+      },
+      "B4": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "목차 우선순위 및 무제한 슬라이드 아키텍처 준수"
+      },
+      "B5": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "한국어 컨설팅 카피라이팅 및 가운뎃점 0건"
+      },
+      "B6": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "Zero-Fabrication [제안사 확인 필요] 분리 준수"
+      },
+      "B7": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "다중 디자인 프로파일 페어링 적용"
+      },
+      "B8": {
+        "status": "PASS",
+        "passed": true,
+        "detail": "필수 산출물 9종(게이트 보고서 제외) 생성 완료"
+      }
+    },
+    "deliverables": {
+      "01_detailed_technical_proposal.pptx": {
+        "exists": true,
+        "sha256": "b1866ba2a4c4be8ad527b2cec73457eeec8bf8d6e83730414a0163c40e3920ff",
+        "bytes": 65684
+      },
+      "01_detailed_technical_proposal.md": {
+        "exists": true,
+        "sha256": "f73983812734c69b1926fe1190c72e2767a1541743b713a0e444bf975a584a73",
+        "bytes": 22182
+      },
+      "02_executive_summary.md": {
+        "exists": true,
+        "sha256": "909443f765865a93d7ceb0bd8bff1babd7f14c374d7c3fa80adb8b5fdade602e",
+        "bytes": 1222
+      },
+      "03_bid_presentation.pptx": {
+        "exists": true,
+        "sha256": "c057b5e595068bb9ee1e0df769b8ab9bc05ba7014be7dd32d5e90d996f60ab32",
+        "bytes": 65354
+      },
+      "04_offline_motion_deck.html": {
+        "exists": true,
+        "sha256": "1b5e0310b989915471be779c6004c5ce1900349e1fe34cb79db19ef79726b2d5",
+        "bytes": 45917
+      },
+      "05_presenter_script.md": {
+        "exists": true,
+        "sha256": "cd486d48a50bed624a778e5d80a5bc289780171330645a5a43ab1c7b50f0d599",
+        "bytes": 2382
+      },
+      "06_requirement_traceability_matrix.csv": {
+        "exists": true,
+        "sha256": "1c773c95ac82c8a579c3aa477b38c07e26313e88c4d24e31fc8c97fd9aabf1a9",
+        "bytes": 13904
+      },
+      "06_requirement_traceability_matrix.json": {
+        "exists": true,
+        "sha256": "a4a5d9e1beb271860eff838ede6e9b61f4342e2a75de7d44da0655ed079d7fb1",
+        "bytes": 24721
+      },
+      "07_evaluation_mapping_table.csv": {
+        "exists": true,
+        "sha256": "2f801bb1dc3c253f463b89f2de96208865a2a90bc9ca1aafcdfcc4fd0770d0e8",
+        "bytes": 2498
+      },
+      "07_evaluation_mapping_table.json": {
+        "exists": true,
+        "sha256": "e40626d71f0c5ff34109bfa28e74c02db14f09a9627dfecf3e0372eefb0b9127",
+        "bytes": 4211
+      },
+      "08_vendor_required_evidence.md": {
+        "exists": true,
+        "sha256": "9a09fb346b054cadaa9001a13bfc1547eb581b66ebb8c73a2a4d1130a5d522ad",
+        "bytes": 1795
+      },
+      "08_vendor_required_evidence.json": {
+        "exists": true,
+        "sha256": "bbbada45fa27b2c7b9d48b3bf597fef6eb65e27a2966a6cc7886463133e1b0eb",
+        "bytes": 3768
+      },
+      "09_evaluator_predicted_qa.md": {
+        "exists": true,
+        "sha256": "9a1b473e3ab50adc49d4d3f8a22d4fca50b7da2d18ca59ddd03a4386435fc8fa",
+        "bytes": 6193
+      },
+      "09_evaluator_predicted_qa.json": {
+        "exists": true,
+        "sha256": "e06c5394acf081d6dcd30e27c663ebcb634de48ecf31deecef662bc301534701",
+        "bytes": 8178
+      }
+    },
+    "red_team_summary": {
+      "status": "PASS",
+      "critical_count": 0,
+      "high_count": 0
+    }
+  }
+}

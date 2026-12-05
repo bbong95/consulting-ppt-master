@@ -1,4 +1,4 @@
-"""Validate V6.0.0 source syntax, 35-skill inventory, 182-item acceptance register, and demo PPTX provenance."""
+"""Validate V6.1.0 source syntax, 39-skill inventory, 207-item acceptance register, 12-category/72-profile catalog, and demo PPTX provenance."""
 import ast
 import argparse
 import collections
@@ -53,6 +53,7 @@ REQUIRED_REGISTER_IDS = (
     | {f"RC10-{i:03}" for i in range(1, 4)}
     | {f"RC11-{i:03}" for i in range(1, 5)}
     | {f"RC12-{i:03}" for i in range(1, 5)}
+    | {f"V61-{i:03}" for i in range(1, 26)}
 )
 
 
@@ -60,13 +61,36 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def validate_design_catalog_stdlib(cat_path: Path) -> tuple[list[str], int, int]:
+    """Pure-stdlib validation of the 12-category / 72-profile design catalog."""
+    errors = []
+    if not cat_path.is_file():
+        return [f"missing design catalog: {cat_path}"], 0, 0
+    data = json.loads(cat_path.read_text(encoding="utf-8"))
+    if data.get("schema") != "apex-design-profiles-v61":
+        errors.append(f"unexpected design catalog schema: {data.get('schema')}")
+    if data.get("version") != "6.1.0":
+        errors.append(f"unexpected design catalog version: {data.get('version')}")
+    cats = data.get("categories", [])
+    profs = data.get("profiles", [])
+    expected_cats = {f"CAT-{i:02}" for i in range(1, 13)}
+    actual_cats = {c.get("id") for c in cats if isinstance(c, dict)}
+    if len(cats) != 12 or actual_cats != expected_cats:
+        errors.append(f"design catalog categories mismatch: expected 12 (CAT-01..CAT-12), got {len(cats)}")
+    expected_profs = {f"D{i:02}" for i in range(1, 73)}
+    actual_profs = {p.get("id") for p in profs if isinstance(p, dict)}
+    if len(profs) != 72 or actual_profs != expected_profs:
+        errors.append(f"design catalog profiles mismatch: expected 72 (D01..D72), got {len(profs)}")
+    return errors, len(cats), len(profs)
+
+
 def validate_register_stdlib(reg_path: Path) -> tuple[list[str], int]:
-    """Pure-stdlib validation of the 182-item V6.0.0 acceptance register & SHA-256 bindings."""
+    """Pure-stdlib validation of the 207-item V6.1.0 acceptance register & SHA-256 bindings."""
     reg = json.loads(reg_path.read_text(encoding="utf-8"))
     errors = []
-    if reg.get("schema") != "apex-v6-acceptance-register-v9":
+    if reg.get("schema") != "apex-v6-acceptance-register-v10":
         errors.append(f"unexpected checklist schema: {reg.get('schema')}")
-    if reg.get("version") != "6.0.0":
+    if reg.get("version") != "6.1.0":
         errors.append(f"unexpected checklist version: {reg.get('version')}")
     rows = reg.get("items", [])
     ids = [r.get("id") for r in rows]
@@ -81,7 +105,7 @@ def validate_register_stdlib(reg_path: Path) -> tuple[list[str], int]:
         k = r.get("id", "?")
         st = r.get("state")
         if st not in ("VERIFIED_SCOPE", "RESOLVED_SCREEN"):
-            errors.append(f"{k}: unresolved or invalid state for V6.0.0 release: {st}")
+            errors.append(f"{k}: unresolved or invalid state for V6.1.0 release: {st}")
         for field in ("requirement", "scope", "acceptance", "remaining", "observed"):
             if not isinstance(r.get(field), str) or not r[field].strip():
                 errors.append(f"{k}: missing {field}")
@@ -125,15 +149,15 @@ def check(require_original: bool = False) -> int:
     for mf in (ROOT / "plugin.json", ROOT / ".codex-plugin/plugin.json"):
         try:
             ver = json.loads(mf.read_text(encoding="utf-8")).get("version")
-            if ver != "6.0.0":
-                errors.append(f"{mf.relative_to(ROOT)}: expected version 6.0.0, got {ver}")
+            if ver != "6.1.0":
+                errors.append(f"{mf.relative_to(ROOT)}: expected version 6.1.0, got {ver}")
         except Exception as exc:
             errors.append(f"{mf.relative_to(ROOT)}: {exc}")
 
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
     count = len(skill_files)
-    if count != 35:
-        errors.append(f"Expected 35 skills; found {count}")
+    if count != 39:
+        errors.append(f"Expected 39 skills; found {count}")
     for sf in skill_files:
         raw = sf.read_bytes()
         if raw.startswith(b"\xef\xbb\xbf"):
@@ -148,7 +172,7 @@ def check(require_original: bool = False) -> int:
     if manifest.exists():
         try:
             data = json.loads(manifest.read_text(encoding="utf-8"))
-            if data.get("upstream") != "6.0.0":
+            if data.get("upstream") not in ("6.0.0", "6.1.0"):
                 raise ValueError(f"invalid distribution upstream version: {data.get('upstream')}")
             records = data["assets"]
             if set(records) != set(EXPECTED):
@@ -192,15 +216,20 @@ def check(require_original: bool = False) -> int:
         except (OSError, ValueError, zipfile.BadZipFile, RuntimeError, KeyError, TypeError, ET.ParseError) as exc:
             errors.append(f"{path.relative_to(ROOT)}: {exc}")
 
-    reg_path = REFERENCES / "v60-acceptance-checklist.json"
+    cat_errs, cat_count, prof_count = validate_design_catalog_stdlib(REFERENCES / "design-profiles-catalog.json")
+    errors.extend(cat_errs)
+    if not cat_errs:
+        print(f"Design profile catalog V6.1.0: {cat_count} categories, {prof_count} profiles verified.", flush=True)
+
+    reg_path = REFERENCES / "v61-acceptance-checklist.json"
     reg_errs, item_count = validate_register_stdlib(reg_path)
     errors.extend(reg_errs)
     if not reg_errs:
-        print(f"Acceptance register V6.0.0: {item_count}/182 resolved, stdlib SHA-256 check passed.", flush=True)
+        print(f"Acceptance register V6.1.0: {item_count}/207 resolved, stdlib SHA-256 check passed.", flush=True)
 
     for err in errors:
         print(f"ERROR: {err}", file=sys.stderr, flush=True)
-    print(f"Static check V6.0.0: {count} skills; {len(errors)} issue(s).", flush=True)
+    print(f"Static check V6.1.0: {count} skills; {len(errors)} issue(s).", flush=True)
     return 2 if errors else 0
 
 

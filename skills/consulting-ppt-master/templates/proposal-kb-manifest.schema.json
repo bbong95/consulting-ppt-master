@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APEX V6.1.0 PROPOSAL_KNOWLEDGE_BASE Manifest Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "created_at",
+    "kb_name",
+    "privacy_classification",
+    "public_github_allowed",
+    "folder_count",
+    "folders",
+    "security_rules"
+  ],
+  "properties": {
+    "schema": {
+      "const": "apex-proposal-kb-manifest-v1"
+    },
+    "version": {
+      "const": "6.1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 10
+    },
+    "kb_name": {
+      "const": "PROPOSAL_KNOWLEDGE_BASE"
+    },
+    "privacy_classification": {
+      "const": "CONFIDENTIAL_INTERNAL_ONLY"
+    },
+    "public_github_allowed": {
+      "const": false
+    },
+    "folder_count": {
+      "const": 13
+    },
+    "folders": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "name",
+          "title",
+          "privacy",
+          "public_repo_allowed",
+          "expiry_days",
+          "reuse_policy",
+          "required_metadata",
+          "description"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^(0[1-9]|1[0-3])$"
+          },
+          "name": {
+            "enum": [
+              "01_회사현황",
+              "02_수행실적",
+              "03_전문인력",
+              "04_기술역량",
+              "05_수행방법론",
+              "06_사업관리",
+              "07_표준아키텍처",
+              "08_표준제안문구",
+              "09_가격및산정기준",
+              "10_인증및증빙",
+              "11_디자인템플릿",
+              "12_과거제안서",
+              "13_평가및수주분석"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "privacy": {
+            "enum": [
+              "CONFIDENTIAL_VENDOR",
+              "RESTRICTED_PII",
+              "INTERNAL_REUSABLE",
+              "CONFIDENTIAL_PRICING",
+              "CONFIDENTIAL_STRATEGY"
+            ]
+          },
+          "public_repo_allowed": {
+            "const": false
+          },
+          "expiry_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reuse_policy": {
+            "enum": [
+              "VERIFY_BEFORE_REUSE",
+              "DOMAIN_AND_DATE_VERIFY",
+              "AVAILABILITY_AND_DATE_VERIFY",
+              "DOMAIN_ADAPT_REQUIRED",
+              "NO_BLIND_COPY",
+              "STRICT_FRESHNESS_REQUIRED",
+              "STRICT_EXPIRY_REQUIRED",
+              "STYLE_ONLY",
+              "CONTEXT_VERIFY"
+            ]
+          },
+          "required_metadata": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "security_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "block_public_commit",
+        "pii_scan_required",
+        "reuse_validation_required",
+        "unverified_fact_tag"
+      ],
+      "properties": {
+        "block_public_commit": {
+          "const": true
+        },
+        "pii_scan_required": {
+          "const": true
+        },
+        "reuse_validation_required": {
+          "const": true
+        },
+        "unverified_fact_tag": {
+          "const": "[제안사 확인 필요]"
+        }
+      }
+    }
+  }
+}

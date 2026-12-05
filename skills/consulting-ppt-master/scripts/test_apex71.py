@@ -73,9 +73,12 @@ class LockedText(unittest.TestCase):
 
 class CurrentRegister(unittest.TestCase):
     def test_current_register_all_ids(self):
-        from apex64_acceptance import REQUIRED_RC12, CURRENT_VERSION, CURRENT_SCHEMA,validate
-        r={'version':CURRENT_VERSION,'schema':CURRENT_SCHEMA,'items':[dict(id=x,state='PARTIAL',scope='scope',requirement='r',acceptance='a',observed='o',remaining='r',evidence=[]) for x in sorted(REQUIRED_RC12)]}
-        self.assertFalse(validate(r,Path('.'),CURRENT_VERSION)['errors']);r['items'].pop();self.assertTrue(validate(r,Path('.'),CURRENT_VERSION)['errors'])
+        from apex64_acceptance import REQUIRED_RC12, REQUIRED_V61, CURRENT_VERSION, CURRENT_SCHEMA, validate
+        v60_ver, v60_schema = '6.0.0', 'apex-v6-acceptance-register-v9'
+        r={'version':v60_ver,'schema':v60_schema,'items':[dict(id=x,state='PARTIAL',scope='scope',requirement='r',acceptance='a',observed='o',remaining='r',evidence=[]) for x in sorted(REQUIRED_RC12)]}
+        self.assertFalse(validate(r,Path('.'),v60_ver)['errors']);r['items'].pop();self.assertTrue(validate(r,Path('.'),v60_ver)['errors'])
+        r61={'version':CURRENT_VERSION,'schema':CURRENT_SCHEMA,'items':[dict(id=x,state='PARTIAL',scope='scope',requirement='r',acceptance='a',observed='o',remaining='r',evidence=[]) for x in sorted(REQUIRED_V61)]}
+        self.assertFalse(validate(r61,Path('.'),CURRENT_VERSION)['errors']);r61['items'].pop();self.assertTrue(validate(r61,Path('.'),CURRENT_VERSION)['errors'])
 class DependencyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

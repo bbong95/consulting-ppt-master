@@ -1,7 +1,14 @@
 ---
 name: consulting-ppt-master
-description: 컨설팅, ISP, 공공 IT, 전략, 금융 IT, 데이터 거버넌스 장표 분석과 편집형 PPTX 및 오프라인 HTML 제작. APEX V6.0.0 공식 182/182 수락 완료, 실제 PDF 픽셀 재현과 원문 버전 비교, 전체 회귀 및 패키지 무결성, 한국어 전문 카피라이팅, 이미지와 원문 보호, Lucian UI/UX 적용 및 실제 검수.
+description: 컨설팅, ISP, 공공 IT, 전략, 금융 IT, 데이터 거버넌스 장표 분석과 편집형 PPTX 및 오프라인 HTML 제작. APEX V6.1.0 15대 RFP 제안 통합 엔진(apex80~apex83), 12카테고리 72디자인 프로파일, 13폴더 제안 지식베이스 및 10대 입찰 산출물 패키지 지원. APEX V6.0.0 공식 182/182 수락 완료, 실제 PDF 픽셀 재현과 원문 버전 비교, 전체 회귀 및 패키지 무결성, 한국어 전문 카피라이팅, 이미지와 원문 보호, Lucian UI/UX 적용 및 실제 검수.
 ---
+
+## V6.1.0 RFP-to-Proposal 통합 실행 계약
+`references/v61-contract.md` 및 `templates/rfp-master-prompt-v61.md`를 V6.1.0 RFP 제안 및 사업관리 산출물 작업의 최우선 계약으로 적용한다(기존 V6.0.0 182/182 및 G1~G10, 원문, 템플릿, Pretendard 보호 계약 전체 유지; V6.1.0 총 39개 스킬, 40개 시험 스위트, 207개 수락 ID `V61-001`~`V61-025`).
+- **1문장 RFP 실행 UX**: `@consulting-ppt-master 첨부한 RFP를 분석하여 입찰 제출용 제안서를 작성해.` 요청 시 `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`를 연동하여 15대 통합 엔진(`apex80_rfp_proposal_intel.py`, `apex81_proposal_kb_builder.py`, `apex82_proposal_deliverables_gate.py`, `apex83_design_profiles.py`)으로 10대 산출물(`01_detailed_technical_proposal.pptx`~`10_proposal_quality_gate_report.json`)을 생성한다.
+- **3트랙 사업관리 산출물 (`project-management-deliverables`)**: 수주 후 착수 및 수행 단계의 PM 산출물은 `../project-management-deliverables/SKILL.md`, `templates/pm-deliverables-master-prompt-v61.md`, `templates/pm-deliverables-catalog.json` 및 `scripts/apex84_pm_deliverables.py`로 연계하여 `SI_BUILD`, `ISP_ISMP`, `MAINTENANCE_ITO` 3대 사업 유형의 Excel 수식 워크북(`.xlsx`), 마크다운/JSON, 편집형 PPTX(`pm_report_deck.pptx`), 오프라인 HTML 대시보드(`pm_dashboard.html`)를 생성하고 `PM1`~`PM8` 게이트로 검증한다.
+- **무창작 및 지식베이스 보안**: 미확인 제안사 실적, 인력, 인증, 솔루션, 견적, 협력사, 법적 확약은 창작을 금지하고 `[제안사 확인 필요]`로 분리한다. `PROPOSAL_KNOWLEDGE_BASE/` 13폴더 자산은 `.gitignore`와 `scan_public_repo_leak`으로 공개 저장소 유출을 차단한다.
+- **멀티 프로파일 및 Fail-Closed 게이트**: 12개 주제 카테고리(`CAT-01`~`CAT-12`) 및 72개 디자인 프로파일(`D01`~`D72`)과 Bid Gates `B1`~`B8`, PM Gates `PM1`~`PM8`, Cross-Gates `G1`~`G10`을 통과하지 못한 항목은 `SUBMISSION_READY`로 판정하지 않고 `DRAFT_PENDING_VENDOR_EVIDENCE` 또는 `BLOCKED`로 보고한다.
 
 ## V6.0.0 공식 릴리스 계약
 `references/v60-official-release-audit.md` 최우선. 공식 **V6.0.0** 릴리스(35개 모듈 586개 전수 회귀시험 통과, 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome `file://` 3뷰포트 D3 v7.9.2/Three.js r187·교차 비전 검수·G1~G10 E2E PASS, 182/182 수락 체크리스트 `formal_release_eligible: true`). `apex74`~`apex79` 통합 실행 경로와 고객 템플릿·원문·Pretendard·G1~G10 보호 계약을 기본 적용한다.

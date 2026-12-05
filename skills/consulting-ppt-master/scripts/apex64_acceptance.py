@@ -16,19 +16,20 @@ REQUIRED_RC9=REQUIRED_RC8|{f'RC9-{i:03}' for i in range(1,4)}
 REQUIRED_RC10=REQUIRED_RC9|{f'RC10-{i:03}' for i in range(1,4)}
 REQUIRED_RC11=REQUIRED_RC10|{f'RC11-{i:03}' for i in range(1,5)}
 REQUIRED_RC12=REQUIRED_RC11|{f'RC12-{i:03}' for i in range(1,5)}
-CURRENT_VERSION='6.0.0'
-CURRENT_SCHEMA='apex-v6-acceptance-register-v9'
+REQUIRED_V61=REQUIRED_RC12|{f'V61-{i:03}' for i in range(1,26)}
+CURRENT_VERSION='6.1.0'
+CURRENT_SCHEMA='apex-v6-acceptance-register-v10'
 
 def validate(register,root,expected_version=None):
     errors=[];rows=register.get('items',[]);ids=[r.get('id') for r in rows];counts=collections.Counter(ids)
     schema=register.get('schema');version=register.get('version')
-    schema_map={'apex-v6-acceptance-register-v1':REQUIRED,'apex-v6-acceptance-register-v2':REQUIRED_CURRENT,'apex-v6-acceptance-register-v3':REQUIRED_RC7,'apex-v6-acceptance-register-v4':REQUIRED_RC8,'apex-v6-acceptance-register-v5':REQUIRED_RC9,'apex-v6-acceptance-register-v6':REQUIRED_RC10,'apex-v6-acceptance-register-v7':REQUIRED_RC11,'apex-v6-acceptance-register-v8':REQUIRED_RC12,CURRENT_SCHEMA:REQUIRED_RC12}
-    versions={'6.0.0-rc.5':'apex-v6-acceptance-register-v1','6.0.0-rc.6':'apex-v6-acceptance-register-v2','6.0.0-rc.7':'apex-v6-acceptance-register-v3','6.0.0-rc.8':'apex-v6-acceptance-register-v4','6.0.0-rc.9':'apex-v6-acceptance-register-v5','6.0.0-rc.10':'apex-v6-acceptance-register-v6','6.0.0-rc.11':'apex-v6-acceptance-register-v7','6.0.0-rc.12':'apex-v6-acceptance-register-v8','6.0.0-rc.13':'apex-v6-acceptance-register-v8','6.0.0-rc.14':'apex-v6-acceptance-register-v8','6.0.0-rc.15':'apex-v6-acceptance-register-v8',CURRENT_VERSION:CURRENT_SCHEMA}
+    schema_map={'apex-v6-acceptance-register-v1':REQUIRED,'apex-v6-acceptance-register-v2':REQUIRED_CURRENT,'apex-v6-acceptance-register-v3':REQUIRED_RC7,'apex-v6-acceptance-register-v4':REQUIRED_RC8,'apex-v6-acceptance-register-v5':REQUIRED_RC9,'apex-v6-acceptance-register-v6':REQUIRED_RC10,'apex-v6-acceptance-register-v7':REQUIRED_RC11,'apex-v6-acceptance-register-v8':REQUIRED_RC12,'apex-v6-acceptance-register-v9':REQUIRED_RC12,CURRENT_SCHEMA:REQUIRED_V61}
+    versions={'6.0.0-rc.5':'apex-v6-acceptance-register-v1','6.0.0-rc.6':'apex-v6-acceptance-register-v2','6.0.0-rc.7':'apex-v6-acceptance-register-v3','6.0.0-rc.8':'apex-v6-acceptance-register-v4','6.0.0-rc.9':'apex-v6-acceptance-register-v5','6.0.0-rc.10':'apex-v6-acceptance-register-v6','6.0.0-rc.11':'apex-v6-acceptance-register-v7','6.0.0-rc.12':'apex-v6-acceptance-register-v8','6.0.0-rc.13':'apex-v6-acceptance-register-v8','6.0.0-rc.14':'apex-v6-acceptance-register-v8','6.0.0-rc.15':'apex-v6-acceptance-register-v8','6.0.0':'apex-v6-acceptance-register-v9',CURRENT_VERSION:CURRENT_SCHEMA}
     if schema not in schema_map:errors.append('invalid register schema')
     if version is not None and versions.get(version)!=schema:errors.append('version/schema mismatch or unknown version')
     if schema!= 'apex-v6-acceptance-register-v1' and version is None:errors.append('version required')
     if expected_version is not None and version!=expected_version:errors.append('register not bound to requested release version')
-    required=schema_map.get(schema,REQUIRED_RC12)
+    required=schema_map.get(schema,REQUIRED_V61)
     if required-set(ids):errors.append('missing required IDs: '+str(sorted(required-set(ids))))
     if any(v!=1 for v in counts.values()):errors.append('duplicate requirement IDs')
     for r in rows:

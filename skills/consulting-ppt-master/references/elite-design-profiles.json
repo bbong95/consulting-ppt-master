@@ -1,4 +1,6 @@
 {
+  "schema": "apex-design-profiles-v61",
+  "version": "6.1.0",
   "status": "제안 기본값; 승인 마스터 또는 사용자 지정 우선. 공식 KT CI 인증 아님.",
   "palette": {
     "red": "#FF0000",
@@ -55,76 +57,5285 @@
       11
     ]
   },
+  "categories": [
+    {
+      "id": "CAT-01",
+      "name": "Core Consulting & Executive Strategy",
+      "name_ko": "핵심 컨설팅 및 임원 전략",
+      "description": "Boardroom proposals, ISP consulting, governance, and executive keynote decks.",
+      "profile_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10"
+      ]
+    },
+    {
+      "id": "CAT-02",
+      "name": "Public Sector, Gov-Tech & RFP Bidding",
+      "name_ko": "공공 부문 거브테크 및 RFP 입찰",
+      "description": "Public RFP bidding, compliance matrices, digital government, defense, and smart cities.",
+      "profile_ids": [
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ]
+    },
+    {
+      "id": "CAT-03",
+      "name": "Enterprise Cloud, DevTools & Infrastructure",
+      "name_ko": "엔터프라이즈 클라우드 및 개발 인프라",
+      "description": "Cloud-native architecture, DevOps platforms, developer tooling, and distributed infrastructure.",
+      "profile_ids": [
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22"
+      ]
+    },
+    {
+      "id": "CAT-04",
+      "name": "AI, Deep-Tech & Cybernetic Systems",
+      "name_ko": "인공지능 딥테크 및 사이버네틱스",
+      "description": "Foundation models, GPU compute clusters, agentic AI workflows, and autonomous systems.",
+      "profile_ids": [
+        "D23",
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D28"
+      ]
+    },
+    {
+      "id": "CAT-05",
+      "name": "Finance, Banking, Fintech & IR",
+      "name_ko": "금융 은행 핀테크 및 투자자 IR",
+      "description": "Payments, institutional banking, digital assets, cross-border settlement, and investor relations.",
+      "profile_ids": [
+        "D29",
+        "D30",
+        "D31",
+        "D32",
+        "D33",
+        "D34"
+      ]
+    },
+    {
+      "id": "CAT-06",
+      "name": "Editorial, Publishing, Media & Research",
+      "name_ko": "에디토리얼 출판 미디어 및 연구",
+      "description": "Research monographs, investigative briefs, academic journals, and Swiss typographic grids.",
+      "profile_ids": [
+        "D35",
+        "D36",
+        "D37",
+        "D38",
+        "D39",
+        "D40"
+      ]
+    },
+    {
+      "id": "CAT-07",
+      "name": "SaaS, Product & Workspace Design",
+      "name_ko": "SaaS 프로덕트 및 워크스페이스",
+      "description": "B2B SaaS products, collaborative workspaces, telemetry analytics, and modern command interfaces.",
+      "profile_ids": [
+        "D41",
+        "D42",
+        "D43",
+        "D44",
+        "D45",
+        "D46"
+      ]
+    },
+    {
+      "id": "CAT-08",
+      "name": "Healthcare, Bio-Pharma & Life Sciences",
+      "name_ko": "헬스케어 바이오 제약 및 생명과학",
+      "description": "Clinical trials, pharmaceutical R&D, hospital EMR platforms, genomics, and patient care.",
+      "profile_ids": [
+        "D47",
+        "D48",
+        "D49",
+        "D50",
+        "D51"
+      ]
+    },
+    {
+      "id": "CAT-09",
+      "name": "Manufacturing, Mobility, Energy & Industrial",
+      "name_ko": "제조 모빌리티 에너지 및 산업",
+      "description": "Automotive engineering, aerospace telemetry, smart factories, clean energy ESG, and semiconductor fabs.",
+      "profile_ids": [
+        "D52",
+        "D53",
+        "D54",
+        "D55",
+        "D56",
+        "D57"
+      ]
+    },
+    {
+      "id": "CAT-10",
+      "name": "Commerce, Retail, Brand & Agency",
+      "name_ko": "커머스 리테일 브랜드 및 에이전시",
+      "description": "Consumer platforms, hospitality brands, creative agencies, luxury retail, and media storytelling.",
+      "profile_ids": [
+        "D58",
+        "D59",
+        "D60",
+        "D61",
+        "D62"
+      ]
+    },
+    {
+      "id": "CAT-11",
+      "name": "Data Visualization, BI & Executive Dashboards",
+      "name_ko": "데이터 시각화 BI 및 임원 대시보드",
+      "description": "Real-time OLAP dashboards, BI reporting, observability operations, and visual explainers.",
+      "profile_ids": [
+        "D63",
+        "D64",
+        "D65",
+        "D66",
+        "D67"
+      ]
+    },
+    {
+      "id": "CAT-12",
+      "name": "Atmospheric, Tactile & Signature Art Direction",
+      "name_ko": "아트 디렉션 시그니처 및 감성 연출",
+      "description": "High-impact signature covers, atmospheric dark glass, tactile skeuomorphic controls, and keynotes.",
+      "profile_ids": [
+        "D68",
+        "D69",
+        "D70",
+        "D71",
+        "D72"
+      ]
+    }
+  ],
   "profiles": [
     {
       "id": "D01",
       "name": "Executive Editorial",
+      "name_ko": "임원 보고 에디토리얼",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "light",
       "intent": "임원 판단·제안 핵심",
       "composition": "비대칭 8:4; 대형 제목; 여백",
-      "theme": "light"
+      "target_domains": [
+        "consulting",
+        "executive",
+        "strategy",
+        "isp",
+        "컨설팅",
+        "임원보고",
+        "경영전략",
+        "제안요약"
+      ],
+      "recommended_slide_roles": [
+        "executive_summary",
+        "strategy",
+        "decision"
+      ],
+      "proposal_sections": [
+        "제안요약",
+        "추진전략",
+        "사업이해"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F5F7",
+        "ink": "#101D35",
+        "muted": "#475569",
+        "line": "#D8DFE8",
+        "accent": "#2563EB",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 22,
+        "body_pt": 15,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid hairline",
+        "chart_style": "mckinsey",
+        "dos": [
+          "비대칭 8:4 화면 분할로 핵심 판단을 좌측에 배치",
+          "넉넉한 여백과 명확한 거버닝 메시지 유지"
+        ],
+        "donts": [
+          "동일 크기의 카드 남발로 핵심 위계 훼손 금지",
+          "근거 없는 장식용 아이콘 배치 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D01",
+        "flint-theme:mckinsey",
+        "editorial-tech"
+      ]
     },
     {
       "id": "D02",
       "name": "Precision Consulting",
+      "name_ko": "정밀 컨설팅 분석",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "light",
       "intent": "정독·검토·근거",
       "composition": "정밀 12열; 균일 행; 얇은 구분선",
-      "theme": "light"
+      "target_domains": [
+        "consulting",
+        "audit",
+        "analysis",
+        "compliance",
+        "정밀분석",
+        "평가대응",
+        "근거정리",
+        "요구사항"
+      ],
+      "recommended_slide_roles": [
+        "comparison",
+        "table_matrix",
+        "compliance"
+      ],
+      "proposal_sections": [
+        "요구사항대응",
+        "현황분석",
+        "비교검토"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F5F7",
+        "ink": "#20242C",
+        "muted": "#4B5563",
+        "line": "#D8DFE8",
+        "accent": "#101D35",
+        "accent_secondary": "#2563EB",
+        "highlight": "#0F766E"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "semibold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid hairline",
+        "chart_style": "economist",
+        "dos": [
+          "12열 그리드 기준선과 균일한 행 높이로 가독성 확보",
+          "원문 출처와 요구사항 ID를 얇은 구분선 아래 명시"
+        ],
+        "donts": [
+          "두꺼운 그림자와 과도한 둥근 모서리 남용 금지",
+          "셀 내부 텍스트 줄바꿈 초과 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D02",
+        "flint-theme:economist",
+        "framed-grid-layout"
+      ]
     },
     {
       "id": "D03",
       "name": "Mission Critical",
+      "name_ko": "미션 크리티컬 고가용성",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "dark",
       "intent": "서비스 연속성·위험",
       "composition": "딥 네이비; 고대비; 집중 강조",
-      "theme": "dark"
+      "target_domains": [
+        "continuity",
+        "disaster_recovery",
+        "security",
+        "mission_critical",
+        "재해복구",
+        "보안",
+        "고가용성",
+        "위험관리"
+      ],
+      "recommended_slide_roles": [
+        "risk_mitigation",
+        "security",
+        "dr_topology"
+      ],
+      "proposal_sections": [
+        "품질보안",
+        "위험관리",
+        "장애대응"
+      ],
+      "palette": {
+        "bg": "#101D35",
+        "surface": "#1C304D",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#334E73",
+        "accent": "#38BDF8",
+        "accent_secondary": "#2DD4BF",
+        "highlight": "#F59E0B"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid slate",
+        "chart_style": "powerbi",
+        "dos": [
+          "딥 네이비 배경 위에 고대비 핵심 지표와 위험 경보 분리",
+          "주센터와 재해복구 영역 경계를 명확한 대비로 구분"
+        ],
+        "donts": [
+          "배경과 유사한 어두운 텍스트 사용 금지",
+          "경고 색상 남발로 핵심 위험 신호 희석 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D03",
+        "flint-theme:powerbi",
+        "dark-blue-contrasting-clean"
+      ]
     },
     {
       "id": "D04",
       "name": "Technical Blueprint",
+      "name_ko": "기술 아키텍처 청사진",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "light",
       "intent": "시스템 경계·기술 관계",
       "composition": "레이어; 배선; 기능별 경계",
-      "theme": "light"
+      "target_domains": [
+        "architecture",
+        "system",
+        "integration",
+        "platform",
+        "아키텍처",
+        "시스템구성",
+        "연계구조",
+        "플랫폼"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "system_diagram",
+        "integration"
+      ],
+      "proposal_sections": [
+        "목표아키텍처",
+        "기술적용방안",
+        "시스템연계"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F1F5F9",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#2563EB",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 13,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid technical",
+        "chart_style": "swiss",
+        "dos": [
+          "계층과 기능 경계를 직교 배선과 일관된 포트 정렬로 표현",
+          "편집 가능한 네이티브 도형과 연결선으로 구성"
+        ],
+        "donts": [
+          "장식용 대각선 연결선 및 교차 배선 남용 금지",
+          "전체 아키텍처를 단일 비트맵 이미지로 대체 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D04",
+        "flint-theme:swiss",
+        "light-mode-paper-technical"
+      ]
     },
     {
       "id": "D05",
       "name": "Data Intelligence",
+      "name_ko": "데이터 인텔리전스",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "light",
       "intent": "수치·비교·추세",
       "composition": "정확한 축; 직접 라벨; KPI",
-      "theme": "light"
+      "target_domains": [
+        "data",
+        "kpi",
+        "analytics",
+        "metrics",
+        "roi",
+        "성과지표",
+        "정량분석",
+        "비용효과"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "benchmark",
+        "roi_cost"
+      ],
+      "proposal_sections": [
+        "투자효과",
+        "성과지표",
+        "비용분석"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F5F7",
+        "ink": "#111827",
+        "muted": "#4B5563",
+        "line": "#D1D5DB",
+        "accent": "#2563EB",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid axis",
+        "chart_style": "datawrapper",
+        "dos": [
+          "차트 계열에 직접 데이터 라벨을 붙여 범례 시선 이동 최소화",
+          "모든 막대형 축은 0 기준선과 단위 표기를 준수"
+        ],
+        "donts": [
+          "3D 원근 차트 및 이중축 왜곡 그래프 사용 금지",
+          "단위와 기준 시점 없는 수치 단독 표기 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D05",
+        "flint-theme:datawrapper",
+        "modern-minimalist"
+      ]
     },
     {
       "id": "D06",
       "name": "Isometric Infrastructure",
+      "name_ko": "입체 인프라 구성",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "light",
       "intent": "공간·인프라 구조",
       "composition": "편집형 면/입체; 연결 범례",
-      "theme": "light"
+      "target_domains": [
+        "infrastructure",
+        "network",
+        "datacenter",
+        "hardware",
+        "인프라",
+        "네트워크",
+        "클라우드인프라",
+        "물리구성"
+      ],
+      "recommended_slide_roles": [
+        "infrastructure",
+        "topology",
+        "deployment"
+      ],
+      "proposal_sections": [
+        "인프라구성",
+        "망분리구조",
+        "배치계획"
+      ],
+      "palette": {
+        "bg": "#F8FAFC",
+        "surface": "#EEF2F7",
+        "ink": "#101D35",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#1D4ED8",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid slate",
+        "chart_style": "material",
+        "dos": [
+          "물리 및 논리 존을 편집형 입체 블록과 명시적 범례로 구성",
+          "영역 간 트래픽 흐름 방향을 단방향 또는 양방향 화살표로 표기"
+        ],
+        "donts": [
+          "실제 장비 수량과 무관한 과장된 3D 렌더링 금지",
+          "범례 없는 색상 구분 사용 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D06",
+        "flint-theme:material",
+        "technical-wireframe-info-layout"
+      ]
     },
     {
       "id": "D07",
       "name": "Strategic Narrative",
+      "name_ko": "전략적 변화 서사",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "light",
       "intent": "사업 필요성·전환",
       "composition": "대형 판단; 단계별 공개",
-      "theme": "light"
+      "target_domains": [
+        "transformation",
+        "vision",
+        "narrative",
+        "change",
+        "디지털전환",
+        "사업배경",
+        "추진배경",
+        "비전"
+      ],
+      "recommended_slide_roles": [
+        "strategy",
+        "vision",
+        "as_is_to_be"
+      ],
+      "proposal_sections": [
+        "사업이해",
+        "추진배경",
+        "기대효과"
+      ],
+      "palette": {
+        "bg": "#FAF9F6",
+        "surface": "#F1EFEA",
+        "ink": "#18181B",
+        "muted": "#52525B",
+        "line": "#D6D3CD",
+        "accent": "#1D4ED8",
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 32,
+        "governing_pt": 22,
+        "body_pt": 15,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.025em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid warm-line",
+        "chart_style": "nyt",
+        "dos": [
+          "슬라이드 상단에 대형 판단 문장을 두고 3단계 서사로 전개",
+          "현행 문제와 목표 전환 방향을 좌우 대비로 직관화"
+        ],
+        "donts": [
+          "한 장표에 4개 이상의 이질적 메시지 혼합 금지",
+          "추상적 수식어 위주의 선언적 문구 나열 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D07",
+        "flint-theme:nyt",
+        "clean-minimal-beige-light-mode"
+      ]
     },
     {
       "id": "D08",
       "name": "Bento Intelligence",
+      "name_ko": "벤토 종합 전략",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "light",
       "intent": "종합 전략·범주",
       "composition": "내용량에 따른 모듈; 위계 왜곡 금지",
-      "theme": "light"
+      "target_domains": [
+        "portfolio",
+        "ecosystem",
+        "summary",
+        "framework",
+        "종합전략",
+        "체계도",
+        "프레임워크",
+        "서비스모듈"
+      ],
+      "recommended_slide_roles": [
+        "overview",
+        "capability_grid",
+        "executive_summary"
+      ],
+      "proposal_sections": [
+        "추진체계",
+        "서비스구성",
+        "제안특장점"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F3F4F6",
+        "ink": "#111827",
+        "muted": "#4B5563",
+        "line": "#E5E7EB",
+        "accent": "#2563EB",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid neutral",
+        "chart_style": "apple",
+        "dos": [
+          "정보 비중과 우선순위에 비례하여 벤토 모듈 면적을 차등 배분",
+          "모듈 간 일정한 간격과 정렬선 유지"
+        ],
+        "donts": [
+          "내용이 빈 칸을 채우기 위한 의미 없는 장식 박스 금지",
+          "중요도가 다른 항목을 동일 크기로 기계적 분할 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D08",
+        "flint-theme:apple",
+        "nested-container-clean-agency"
+      ]
     },
     {
       "id": "D09",
       "name": "Program Management",
+      "name_ko": "사업 및 공정 관리",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "light",
       "intent": "일정·위험·품질",
       "composition": "다중 트랙; 상태·책임 분리",
-      "theme": "light"
+      "target_domains": [
+        "pmo",
+        "schedule",
+        "governance",
+        "wbs",
+        "raci",
+        "일정관리",
+        "수행조직",
+        "품질관리"
+      ],
+      "recommended_slide_roles": [
+        "roadmap",
+        "gantt",
+        "governance"
+      ],
+      "proposal_sections": [
+        "일정관리",
+        "수행관리",
+        "조직구성"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F6F9",
+        "ink": "#101D35",
+        "muted": "#475569",
+        "line": "#D8DFE8",
+        "accent": "#2563EB",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 13,
+        "caption_pt": 10,
+        "heading_weight": "semibold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid grid",
+        "chart_style": "powerbi-light",
+        "dos": [
+          "추진 트랙과 마일스톤 게이트 그리고 RACI 책임을 분리 배치",
+          "주간 단위 또는 월 단위 시간축을 상단에 고정"
+        ],
+        "donts": [
+          "책임 주체 없는 일정 막대 배치 금지",
+          "검증 게이트와 산출물 연계 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D09",
+        "flint-theme:powerbi-light",
+        "split-layout-technical"
+      ]
     },
     {
       "id": "D10",
       "name": "Cinematic Keynote",
+      "name_ko": "시네마틱 키노트",
+      "category_id": "CAT-01",
+      "category_name": "Core Consulting & Executive Strategy",
+      "category_name_ko": "핵심 컨설팅 및 임원 전략",
+      "theme": "dark",
       "intent": "표지·간지·마무리",
       "composition": "시각 중심; 간결한 문구; 고대비",
-      "theme": "dark"
+      "target_domains": [
+        "keynote",
+        "cover",
+        "divider",
+        "closing",
+        "표지",
+        "간지",
+        "마무리",
+        "오프닝"
+      ],
+      "recommended_slide_roles": [
+        "cover",
+        "divider",
+        "closing"
+      ],
+      "proposal_sections": [
+        "표지",
+        "장별간지",
+        "결언"
+      ],
+      "palette": {
+        "bg": "#101D35",
+        "surface": "#1C304D",
+        "ink": "#FFFFFF",
+        "muted": "#CBD5E1",
+        "line": "#334155",
+        "accent": "#38BDF8",
+        "accent_secondary": "#F59E0B",
+        "highlight": "#EF4444"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 44,
+        "governing_pt": 24,
+        "body_pt": 16,
+        "caption_pt": 11,
+        "heading_weight": "bold",
+        "tracking": "-0.03em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "none",
+        "chart_style": "bbc",
+        "dos": [
+          "표지와 간지는 제목과 핵심 부제 2줄 이내로 압축",
+          "배경 대비 고대비 타이포그래피로 발표 몰입감 극대화"
+        ],
+        "donts": [
+          "표지나 간지에 본문 표와 상세 요구사항 텍스트 삽입 금지",
+          "다중 차트 동시 배치 금지"
+        ]
+      },
+      "source_lineage": [
+        "elite-design-profiles.json#D10",
+        "flint-theme:bbc",
+        "ocean-depths"
+      ]
+    },
+    {
+      "id": "D11",
+      "name": "Sovereign Gov Standard",
+      "name_ko": "전자정부 표준 제안",
+      "category_id": "CAT-02",
+      "category_name": "Public Sector, Gov-Tech & RFP Bidding",
+      "category_name_ko": "공공 부문 거브테크 및 RFP 입찰",
+      "theme": "light",
+      "intent": "공공기관 입찰 신뢰성과 평가위원 가독성 극대화",
+      "composition": "표준 12열 그리드; 상단 거버닝 바; 좌우 균형 근거 카드",
+      "target_domains": [
+        "govtech",
+        "public_sector",
+        "rfp",
+        "egov",
+        "공공사업",
+        "전자정부",
+        "국가기관",
+        "입찰제안"
+      ],
+      "recommended_slide_roles": [
+        "executive_summary",
+        "strategy",
+        "compliance"
+      ],
+      "proposal_sections": [
+        "사업이해",
+        "추진전략",
+        "제안요약"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F6FA",
+        "ink": "#0F2342",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#0F4C81",
+        "accent_secondary": "#0F766E",
+        "highlight": "#C2410C"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid gov-blue",
+        "chart_style": "economist",
+        "dos": [
+          "공공 발주처 평가항목 번호와 대응 핵심을 상단에 명확히 고정",
+          "신뢰감 있는 딥 블루와 정갈한 웜 그레이 표면 조합 유지"
+        ],
+        "donts": [
+          "과도한 네온 컬러나 유희적 폰트 사용 금지",
+          "평가 기준과 무관한 마케팅 과장 문구 삽입 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:ibm",
+        "theme-factory:ocean-depths",
+        "flint-theme:economist"
+      ]
+    },
+    {
+      "id": "D12",
+      "name": "Public Compliance Matrix",
+      "name_ko": "공공 법규 및 컴플라이언스",
+      "category_id": "CAT-02",
+      "category_name": "Public Sector, Gov-Tech & RFP Bidding",
+      "category_name_ko": "공공 부문 거브테크 및 RFP 입찰",
+      "theme": "light",
+      "intent": "요구사항 추적성과 보안 규정 준수의 무결성 검증",
+      "composition": "정밀 매트릭스 테이블; 상태 배지 열; 하단 근거 주석",
+      "target_domains": [
+        "compliance",
+        "regulation",
+        "audit",
+        "privacy",
+        "개인정보보호",
+        "보안성검토",
+        "요구사항추적",
+        "법규준수"
+      ],
+      "recommended_slide_roles": [
+        "compliance",
+        "table_matrix",
+        "audit"
+      ],
+      "proposal_sections": [
+        "요구사항대응",
+        "품질보안",
+        "추적매트릭스"
+      ],
+      "palette": {
+        "bg": "#F7F7F4",
+        "surface": "#FFFFFF",
+        "ink": "#18181B",
+        "muted": "#52525B",
+        "line": "#D4D4D8",
+        "accent": "#1E3A8A",
+        "accent_secondary": "#047857",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 26,
+        "governing_pt": 19,
+        "body_pt": 13,
+        "caption_pt": 10,
+        "heading_weight": "semibold",
+        "tracking": "-0.01em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid crisp-rule",
+        "chart_style": "swiss",
+        "dos": [
+          "REQ-ID와 세부 조건 그리고 산출물 위치를 1:1 열 구조로 정렬",
+          "확인됨과 제안사 확인 필요 상태를 시각 배지로 엄격히 분리"
+        ],
+        "donts": [
+          "확인되지 않은 인증이나 실적을 완료로 표기 금지",
+          "다단 병합 셀 남발로 추적성 훼손 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:framed-grid-layout",
+        "skill:light-mode-paper-technical",
+        "flint-theme:swiss"
+      ]
+    },
+    {
+      "id": "D13",
+      "name": "Digital Platform Gov",
+      "name_ko": "디지털 플랫폼 정부",
+      "category_id": "CAT-02",
+      "category_name": "Public Sector, Gov-Tech & RFP Bidding",
+      "category_name_ko": "공공 부문 거브테크 및 RFP 입찰",
+      "theme": "light",
+      "intent": "국민 중심 공공 서비스 혁신과 클라우드 네이티브 연계",
+      "composition": "개방형 상단 배너; 3열 서비스 카드; 하단 데이터 허브",
+      "target_domains": [
+        "digital_gov",
+        "citizen_service",
+        "cloud_gov",
+        "공공클라우드",
+        "디지털플랫폼정부",
+        "대민서비스",
+        "행정혁신"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "service_journey",
+        "overview"
+      ],
+      "proposal_sections": [
+        "목표아키텍처",
+        "서비스혁신",
+        "대민포털"
+      ],
+      "palette": {
+        "bg": "#F8FBFF",
+        "surface": "#EDF4FC",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#BFDBFE",
+        "accent": "#1D4ED8",
+        "accent_secondary": "#0284C7",
+        "highlight": "#0F766E"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid sky-border",
+        "chart_style": "datawrapper",
+        "dos": [
+          "대민 접점 채널과 기관 간 데이터 연계 허브를 상하 계층으로 구분",
+          "투명하고 개방적인 블루 톤으로 정책 전환 메시지 강조"
+        ],
+        "donts": [
+          "복잡한 레거시 망도를 단일 그림으로 혼재 금지",
+          "접근성 대비 기준 미달의 연한 하늘색 텍스트 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:blue-cloudy-clean-modern",
+        "theme-factory:arctic-frost",
+        "flint-theme:datawrapper"
+      ]
+    },
+    {
+      "id": "D14",
+      "name": "Defense & National Security",
+      "name_ko": "국방 및 국가안보 체계",
+      "category_id": "CAT-02",
+      "category_name": "Public Sector, Gov-Tech & RFP Bidding",
+      "category_name_ko": "공공 부문 거브테크 및 RFP 입찰",
+      "theme": "dark",
+      "intent": "국방 지휘통제와 보안 관제의 무중단 작전 신뢰성 전달",
+      "composition": "다크 커맨드 프레임; 고대비 상태 패널; 경계 분리 다이어그램",
+      "target_domains": [
+        "defense",
+        "security_ops",
+        "command",
+        "cyber_defense",
+        "국방",
+        "방위사업",
+        "사이버안보",
+        "지휘통제"
+      ],
+      "recommended_slide_roles": [
+        "cover",
+        "security",
+        "architecture"
+      ],
+      "proposal_sections": [
+        "보안관제",
+        "지휘통제",
+        "표지"
+      ],
+      "palette": {
+        "bg": "#0A1320",
+        "surface": "#132238",
+        "ink": "#F1F5F9",
+        "muted": "#CBD5E1",
+        "line": "#2B4162",
+        "accent": "#38BDF8",
+        "accent_secondary": "#10B981",
+        "highlight": "#F59E0B"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid steel-blue",
+        "chart_style": "powerbi",
+        "dos": [
+          "작전 망분리 경계와 이중화 절체 경로를 고대비 선으로 명시",
+          "보안 등급 및 통제 항목을 모노스페이스 식별자로 고정"
+        ],
+        "donts": [
+          "저대비 회색 텍스트와 장식성 블러 과다 사용 금지",
+          "실제 보안 기준 외 임의 수치 생성 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:ocean-depths",
+        "skill:dark-blue-contrasting-clean",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D15",
+      "name": "Smart City & Urban Infra",
+      "name_ko": "스마트시티 및 도시 인프라",
+      "category_id": "CAT-02",
+      "category_name": "Public Sector, Gov-Tech & RFP Bidding",
+      "category_name_ko": "공공 부문 거브테크 및 RFP 입찰",
+      "theme": "light",
+      "intent": "도시 관제와 교통 환경 인프라의 공간 통합 아키텍처",
+      "composition": "모듈형 지도/구역 프레임; 4열 도메인 카드; IoT 연계 흐름",
+      "target_domains": [
+        "smart_city",
+        "urban",
+        "iot",
+        "gis",
+        "스마트시티",
+        "도시관제",
+        "지자체",
+        "교통인프라"
+      ],
+      "recommended_slide_roles": [
+        "infrastructure",
+        "overview",
+        "roadmap"
+      ],
+      "proposal_sections": [
+        "도시관제",
+        "인프라구성",
+        "단계별이행"
+      ],
+      "palette": {
+        "bg": "#F8FAFC",
+        "surface": "#EFF6FF",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#0284C7",
+        "accent_secondary": "#0F766E",
+        "highlight": "#EA580C"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid slate",
+        "chart_style": "material",
+        "dos": [
+          "도시 현장 센서와 통합 플랫폼 그리고 관제센터를 3단 흐름으로 배치",
+          "교통 환경 안전 도메인별 색상 코딩을 일관 유지"
+        ],
+        "donts": [
+          "지도 배경 위에 가독성 떨어지는 작은 글씨 중첩 금지",
+          "도메인별 무질서한 다색 팔레트 사용 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:arctic-frost",
+        "skill:image-first-grid-layout",
+        "flint-theme:material"
+      ]
+    },
+    {
+      "id": "D16",
+      "name": "Public Procurement Eval",
+      "name_ko": "공공 조달 평가 최적화",
+      "category_id": "CAT-02",
+      "category_name": "Public Sector, Gov-Tech & RFP Bidding",
+      "category_name_ko": "공공 부문 거브테크 및 RFP 입찰",
+      "theme": "light",
+      "intent": "제안평가 배점표 기준의 즉각적인 증거와 정량 점수 매핑",
+      "composition": "상단 배점 요약 띠; 평가항목별 근거 박스; 하단 추적 참조",
+      "target_domains": [
+        "procurement",
+        "evaluation",
+        "scorecard",
+        "bid_eval",
+        "기술평가",
+        "배점대응",
+        "조달청",
+        "정량평가"
+      ],
+      "recommended_slide_roles": [
+        "comparison",
+        "executive_summary",
+        "compliance"
+      ],
+      "proposal_sections": [
+        "평가항목대응",
+        "제안요약",
+        "수행역량"
+      ],
+      "palette": {
+        "bg": "#FAF9F5",
+        "surface": "#FFFFFF",
+        "ink": "#1E293B",
+        "muted": "#475569",
+        "line": "#D6D3D1",
+        "accent": "#1D4ED8",
+        "accent_secondary": "#047857",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid paper-rule",
+        "chart_style": "bbc",
+        "dos": [
+          "평가위원의 핵심 질문에 대한 결론과 증적 위치를 첫 화면에 배치",
+          "정량 실적과 정성 차별점을 분리하여 검증 가능하게 제시"
+        ],
+        "donts": [
+          "배점 비중과 무관한 배경 설명에 지면 과다 할애 금지",
+          "미확인 실적을 확정 실적으로 기재 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:light-mode-paper-technical",
+        "flint-theme:bbc",
+        "elite-design-profiles.json#D02"
+      ]
+    },
+    {
+      "id": "D17",
+      "name": "Carbon Cloud Enterprise",
+      "name_ko": "엔터프라이즈 클라우드 그리드",
+      "category_id": "CAT-03",
+      "category_name": "Enterprise Cloud, DevTools & Infrastructure",
+      "category_name_ko": "엔터프라이즈 클라우드 및 개발 인프라",
+      "theme": "light",
+      "intent": "대규모 엔터프라이즈 클라우드 전환과 표준 운영 체계",
+      "composition": "직교 12열 IBM 카본 그리드; 코발트 강조 바; 계층 다이어그램",
+      "target_domains": [
+        "cloud",
+        "enterprise_it",
+        "migration",
+        "kubernetes",
+        "클라우드전환",
+        "엔터프라이즈",
+        "MSA",
+        "표준아키텍처"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "strategy",
+        "comparison"
+      ],
+      "proposal_sections": [
+        "목표아키텍처",
+        "클라우드전환",
+        "표준화방안"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F4F4",
+        "ink": "#161616",
+        "muted": "#525252",
+        "line": "#E0E0E0",
+        "accent": "#0F62FE",
+        "accent_secondary": "#007D79",
+        "highlight": "#DA1E28"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "IBM Plex Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid carbon-gray",
+        "chart_style": "swiss",
+        "dos": [
+          "엄격한 직각 모듈과 코발트 블루 포인트로 엔터프라이즈 신뢰성 구축",
+          "컴퓨트 네트워크 스토리지 계층을 명확한 경계로 구분"
+        ],
+        "donts": [
+          "둥근 감성 카드나 파스텔 그라데이션 남용 금지",
+          "인프라 구성 요소 간 프로토콜 표기 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:ibm",
+        "flint-theme:swiss",
+        "skill:framed-grid-layout"
+      ]
+    },
+    {
+      "id": "D18",
+      "name": "Linear Dark Precision",
+      "name_ko": "리니어 다크 정밀 시스템",
+      "category_id": "CAT-03",
+      "category_name": "Enterprise Cloud, DevTools & Infrastructure",
+      "category_name_ko": "엔터프라이즈 클라우드 및 개발 인프라",
+      "theme": "dark",
+      "intent": "현대적 개발자 플랫폼과 초고속 워크플로우 정밀 표현",
+      "composition": "다크 보더 그라데이션 셸; 정교한 헤어라인; 인디고 포인트",
+      "target_domains": [
+        "devtools",
+        "engineering",
+        "workflow",
+        "cicd",
+        "개발플랫폼",
+        "데브옵스",
+        "자동화",
+        "워크플로우"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "cover",
+        "product_workflow"
+      ],
+      "proposal_sections": [
+        "기술적용방안",
+        "자동화체계",
+        "표지"
+      ],
+      "palette": {
+        "bg": "#08090A",
+        "surface": "#13151A",
+        "ink": "#F7F8F8",
+        "muted": "#9CA3AF",
+        "line": "#262932",
+        "accent": "#5E6AD2",
+        "accent_secondary": "#7170FF",
+        "highlight": "#22C55E"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "semibold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "layered-glass",
+        "border_style": "gradient-border",
+        "chart_style": "powerbi",
+        "dos": [
+          "딥 블랙 캔버스에 미세한 경계선으로 개발 파이프라인 단계 분리",
+          "모노스페이스 라벨로 API와 이벤트 상태를 정밀하게 표기"
+        ],
+        "donts": [
+          "눈부신 원색 배경과 과도한 드롭 섀도우 금지",
+          "긴 산문형 문단으로 기술 흐름 설명 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:linear.app",
+        "skill:framed-tech-dark-border-gradient",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D19",
+      "name": "Supabase Emerald Stack",
+      "name_ko": "수파베이스 에메랄드 스택",
+      "category_id": "CAT-03",
+      "category_name": "Enterprise Cloud, DevTools & Infrastructure",
+      "category_name_ko": "엔터프라이즈 클라우드 및 개발 인프라",
+      "theme": "dark",
+      "intent": "오픈소스 백엔드 데이터베이스와 실시간 API 플랫폼 구성",
+      "composition": "매트 다크 서피스; 에메랄드 신호선; 3단 데이터 파이프",
+      "target_domains": [
+        "database",
+        "postgres",
+        "backend",
+        "api",
+        "데이터베이스",
+        "오픈소스",
+        "백엔드",
+        "실시간API"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "data_flow",
+        "security"
+      ],
+      "proposal_sections": [
+        "데이터아키텍처",
+        "플랫폼구성",
+        "보안정책"
+      ],
+      "palette": {
+        "bg": "#0F0F0F",
+        "surface": "#171A1C",
+        "ink": "#FAFAFA",
+        "muted": "#A1A1AA",
+        "line": "#27272A",
+        "accent": "#3ECF8E",
+        "accent_secondary": "#10B981",
+        "highlight": "#F59E0B"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid zinc",
+        "chart_style": "nature",
+        "dos": [
+          "에메랄드 신호선으로 인증 DB 스토리지 엣지 함수 연계를 직관화",
+          "스키마 정책과 RLS 보안 규칙을 코드 블록 스타일로 정돈"
+        ],
+        "donts": [
+          "에메랄드 배경 위에 밝은 글씨로 대비 저하 금지",
+          "데이터 흐름 방향성 없는 무방향 선 연결 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:supabase",
+        "skill:tech-green-dark-mode-modern",
+        "flint-theme:nature"
+      ]
+    },
+    {
+      "id": "D20",
+      "name": "Vercel Monolith Edge",
+      "name_ko": "버셀 모노리스 엣지",
+      "category_id": "CAT-03",
+      "category_name": "Enterprise Cloud, DevTools & Infrastructure",
+      "category_name_ko": "엔터프라이즈 클라우드 및 개발 인프라",
+      "theme": "light",
+      "intent": "클라우드 엣지 배포와 프론트엔드 아키텍처의 초명료 구성",
+      "composition": "흑백 모노리스 스플릿; 단색 헤어라인; 전광석화 포인트",
+      "target_domains": [
+        "frontend",
+        "edge",
+        "serverless",
+        "web_platform",
+        "웹플랫폼",
+        "서버리스",
+        "엣지컴퓨팅",
+        "성능최적화"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "comparison",
+        "strategy"
+      ],
+      "proposal_sections": [
+        "성능최적화",
+        "목표아키텍처",
+        "기술비교"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F5F5F5",
+        "ink": "#111111",
+        "muted": "#525252",
+        "line": "#E5E5E5",
+        "accent": "#0A72EF",
+        "accent_secondary": "#171717",
+        "highlight": "#DE1D8D"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "Geist Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.025em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid mono-hairline",
+        "chart_style": "nyt",
+        "dos": [
+          "고대비 흑백 기본 구조 위에 핵심 성능 수치만 컬러 포인트 부여",
+          "좌우 분할 레이아웃으로 기존 대비 개선 전후를 명쾌히 비교"
+        ],
+        "donts": [
+          "배경 패턴이나 과다한 색상 장식으로 미니멀리즘 훼손 금지",
+          "정량 지연시간 지표 없이 추상적 고속 표현 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:vercel",
+        "skill:split-layout-technical",
+        "flint-theme:nyt"
+      ]
+    },
+    {
+      "id": "D21",
+      "name": "HashiCorp Infra Mesh",
+      "name_ko": "하시코프 멀티클라우드 메시",
+      "category_id": "CAT-03",
+      "category_name": "Enterprise Cloud, DevTools & Infrastructure",
+      "category_name_ko": "엔터프라이즈 클라우드 및 개발 인프라",
+      "theme": "dark",
+      "intent": "멀티클라우드 IaC 자동화와 제로트러스트 서비스 메시",
+      "composition": "어두운 슬레이트 그리드; 시안 및 퍼플 워크플로우 연결선",
+      "target_domains": [
+        "multicloud",
+        "iac",
+        "terraform",
+        "zerotrust",
+        "멀티클라우드",
+        "인프라자동화",
+        "제로트러스트",
+        "네트워크보안"
+      ],
+      "recommended_slide_roles": [
+        "infrastructure",
+        "security",
+        "architecture"
+      ],
+      "proposal_sections": [
+        "클라우드보안",
+        "인프라자동화",
+        "네트워크구조"
+      ],
+      "palette": {
+        "bg": "#15181E",
+        "surface": "#1D2129",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#2F3542",
+        "accent": "#14C6CB",
+        "accent_secondary": "#8B5CF6",
+        "highlight": "#FFCF25"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 13,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid graphite",
+        "chart_style": "material",
+        "dos": [
+          "프로비저닝 보안 네트워킹 런타임 4단계 파이프라인을 색상별로 매핑",
+          "클라우드 공급자 간 공통 제어 평면을 중앙 상단에 고정"
+        ],
+        "donts": [
+          "단일 벤더 종속 그림으로 멀티클라우드 특성 훼손 금지",
+          "인증 시크릿 흐름과 데이터 흐름 선 혼용 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:hashicorp",
+        "awesome-design-md:mongodb",
+        "flint-theme:material"
+      ]
+    },
+    {
+      "id": "D22",
+      "name": "Mintlify Docs Architecture",
+      "name_ko": "민트리파이 기술 문서 체계",
+      "category_id": "CAT-03",
+      "category_name": "Enterprise Cloud, DevTools & Infrastructure",
+      "category_name_ko": "엔터프라이즈 클라우드 및 개발 인프라",
+      "theme": "light",
+      "intent": "API 명세 표준화와 개발자 포털 설계의 명료한 문서 구조",
+      "composition": "깨끗한 화이트 3단 구조; 민트 강조 바; API 콜아웃",
+      "target_domains": [
+        "api_portal",
+        "documentation",
+        "sdk",
+        "developer_exp",
+        "API표준",
+        "개발자포털",
+        "인터페이스설계",
+        "표준명세"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "table_matrix",
+        "governance"
+      ],
+      "proposal_sections": [
+        "표준화방안",
+        "인터페이스명세",
+        "품질관리"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4FBF8",
+        "ink": "#0D0D0D",
+        "muted": "#4B5563",
+        "line": "#D1FAE5",
+        "accent": "#0FA76E",
+        "accent_secondary": "#0D9488",
+        "highlight": "#C37D0D"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "semibold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid mint-tint",
+        "chart_style": "datawrapper",
+        "dos": [
+          "입력 스키마 처리 규칙 응답 포맷을 단계별 콜아웃으로 명확히 구조화",
+          "연한 민트 배경 서피스로 핵심 인터페이스 규격 강조"
+        ],
+        "donts": [
+          "가독성 저해하는 8pt 이하 미세 코드 폰트 금지",
+          "요청 응답 예시 없는 추상 API 설명 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:mintlify",
+        "awesome-design-md:resend",
+        "flint-theme:datawrapper"
+      ]
+    },
+    {
+      "id": "D23",
+      "name": "Claude Warm Intelligence",
+      "name_ko": "클로드 웜 인텔리전스",
+      "category_id": "CAT-04",
+      "category_name": "AI, Deep-Tech & Cybernetic Systems",
+      "category_name_ko": "인공지능 딥테크 및 사이버네틱스",
+      "theme": "light",
+      "intent": "안전하고 신뢰할 수 있는 생성형 AI 도입과 에이전트 협업",
+      "composition": "따뜻한 오트밀 페이퍼; 테라코타 포인트; 명확한 추론 흐름",
+      "target_domains": [
+        "ai",
+        "llm",
+        "generative_ai",
+        "agentic",
+        "생성형AI",
+        "인공지능",
+        "거대언어모델",
+        "AI거버넌스"
+      ],
+      "recommended_slide_roles": [
+        "strategy",
+        "executive_summary",
+        "architecture"
+      ],
+      "proposal_sections": [
+        "AI도입전략",
+        "거버넌스",
+        "사업이해"
+      ],
+      "palette": {
+        "bg": "#F5F4ED",
+        "surface": "#ECEAE0",
+        "ink": "#1F1E1B",
+        "muted": "#52504A",
+        "line": "#D6D3C7",
+        "accent": "#B84A27",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid warm-sand",
+        "chart_style": "nyt",
+        "dos": [
+          "인간 검토 루프와 AI 가드레일 경계를 따뜻한 중성 톤으로 명확히 구분",
+          "근거 검증과 환각 방지 체계를 3단계 프로세스로 시각화"
+        ],
+        "donts": [
+          "공허한 SF 네온 이미지로 실무 AI 거버넌스 대체 금지",
+          "검증 없는 자동화 100% 보장 문구 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:claude",
+        "skill:clean-minimal-beige-light-mode",
+        "flint-theme:nyt"
+      ]
+    },
+    {
+      "id": "D24",
+      "name": "NVIDIA CUDA Compute",
+      "name_ko": "엔비디아 GPU 연산 가속",
+      "category_id": "CAT-04",
+      "category_name": "AI, Deep-Tech & Cybernetic Systems",
+      "category_name_ko": "인공지능 딥테크 및 사이버네틱스",
+      "theme": "dark",
+      "intent": "대규모 AI 학습 클러스터와 GPU 가속 컴퓨팅 성능 증명",
+      "composition": "딥 블랙 캔버스; 시그니처 라임 그린 포인트; 병렬 연산 그리드",
+      "target_domains": [
+        "gpu",
+        "hpc",
+        "ai_infra",
+        "training_cluster",
+        "GPU클러스터",
+        "AI인프라",
+        "고성능컴퓨팅",
+        "병렬연산"
+      ],
+      "recommended_slide_roles": [
+        "infrastructure",
+        "data_kpi",
+        "cover"
+      ],
+      "proposal_sections": [
+        "AI인프라",
+        "성능검증",
+        "표지"
+      ],
+      "palette": {
+        "bg": "#000000",
+        "surface": "#121417",
+        "ink": "#FFFFFF",
+        "muted": "#B8C2CC",
+        "line": "#2A2F36",
+        "accent": "#76B900",
+        "accent_secondary": "#A3E635",
+        "highlight": "#F59E0B"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid charcoal",
+        "chart_style": "powerbi",
+        "dos": [
+          "노드 간 고속 인터커넥트와 병렬 처리 성능을 정량 벤치마크와 함께 제시",
+          "라임 그린으로 가속 구간과 병목 해소 지점만 선택적 강조"
+        ],
+        "donts": [
+          "전력 냉각 네트워크 제약 없는 무한 확장 가정 금지",
+          "어두운 배경 위 어두운 회색 수치 표기 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:nvidia",
+        "skill:bright-green-tech-system-webgl",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D25",
+      "name": "Deep Blue Laser AI",
+      "name_ko": "딥 블루 레이저 AI",
+      "category_id": "CAT-04",
+      "category_name": "AI, Deep-Tech & Cybernetic Systems",
+      "category_name_ko": "인공지능 딥테크 및 사이버네틱스",
+      "theme": "dark",
+      "intent": "차세대 인공지능 플랫폼의 정밀 레이저 글래스 시각 연출",
+      "composition": "프로스티드 다크 글래스; 코발트 레이저 라인; 2열 인텔리전스 패널",
+      "target_domains": [
+        "ai_platform",
+        "rag",
+        "mlops",
+        "deep_tech",
+        "AI플랫폼",
+        "RAG",
+        "MLOps",
+        "지식검색"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "divider",
+        "ai_pipeline"
+      ],
+      "proposal_sections": [
+        "AI아키텍처",
+        "RAG설계",
+        "장별간지"
+      ],
+      "palette": {
+        "bg": "#07111F",
+        "surface": "#0F1E33",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#253D5E",
+        "accent": "#3B82F6",
+        "accent_secondary": "#38BDF8",
+        "highlight": "#2DD4BF"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "layered-glass",
+        "border_style": "gradient-border",
+        "chart_style": "powerbi",
+        "dos": [
+          "데이터 수집 임베딩 벡터검색 추론 단계를 발광 코발트 축으로 연결",
+          "반투명 패널 내부에는 흰색 계열 고대비 텍스트만 배치"
+        ],
+        "donts": [
+          "글래스 배경 투명도 과다로 본문 판독성 저하 금지",
+          "모델 버전과 평가 지표 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:blue-laser-clean-glass-layout",
+        "awesome-design-md:x.ai",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D26",
+      "name": "Cohere Enterprise LLM",
+      "name_ko": "코히어 엔터프라이즈 LLM",
+      "category_id": "CAT-04",
+      "category_name": "AI, Deep-Tech & Cybernetic Systems",
+      "category_name_ko": "인공지능 딥테크 및 사이버네틱스",
+      "theme": "light",
+      "intent": "기업 내부 데이터 보안과 도메인 특화 언어모델 통합 설계",
+      "composition": "깨끗한 슬레이트 캔버스; 코발트 블루와 에메랄드 경계; 모듈형 구조",
+      "target_domains": [
+        "enterprise_ai",
+        "nlp",
+        "search",
+        "private_llm",
+        "기업용AI",
+        "구축형LLM",
+        "의미검색",
+        "보안AI"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "security",
+        "strategy"
+      ],
+      "proposal_sections": [
+        "구축형AI",
+        "보안통제",
+        "추진전략"
+      ],
+      "palette": {
+        "bg": "#F8FAFC",
+        "surface": "#FFFFFF",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#1863DC",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid slate",
+        "chart_style": "nature",
+        "dos": [
+          "사내망 폐쇄환경과 모델 서빙 계층 간 보안 경계를 명확히 도식화",
+          "파인튜닝과 검색증강 비용 구조를 정량 비교표로 제시"
+        ],
+        "donts": [
+          "공개 API와 폐쇄망 구축 모델을 혼동시키는 표기 금지",
+          "근거 없는 정확도 99% 단정 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:cohere",
+        "skill:editorial-tech",
+        "flint-theme:nature"
+      ]
+    },
+    {
+      "id": "D27",
+      "name": "Mistral Amber Frontier",
+      "name_ko": "미스트랄 앰버 프론티어",
+      "category_id": "CAT-04",
+      "category_name": "AI, Deep-Tech & Cybernetic Systems",
+      "category_name_ko": "인공지능 딥테크 및 사이버네틱스",
+      "theme": "light",
+      "intent": "경량 고성능 AI 모델과 엣지 추론 파이프라인의 민첩한 전개",
+      "composition": "크림 앰버 바탕; 직관적 오렌지 포인트; 계단형 추론 플로우",
+      "target_domains": [
+        "edge_ai",
+        "slm",
+        "inference",
+        "automation",
+        "경량모델",
+        "온디바이스AI",
+        "추론최적화",
+        "에이전트"
+      ],
+      "recommended_slide_roles": [
+        "strategy",
+        "comparison",
+        "data_kpi"
+      ],
+      "proposal_sections": [
+        "기술비교",
+        "성능최적화",
+        "추진전략"
+      ],
+      "palette": {
+        "bg": "#FFFAEB",
+        "surface": "#FFFFFF",
+        "ink": "#1C1917",
+        "muted": "#57534E",
+        "line": "#E7E0CC",
+        "accent": "#C2410C",
+        "accent_secondary": "#B45309",
+        "highlight": "#0F766E"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid amber-sand",
+        "chart_style": "economist",
+        "dos": [
+          "모델 크기 대비 지연시간과 토큰 비용 효율을 산점도 및 막대 차트로 증명",
+          "오렌지 앰버 포인트로 핵심 의사결정 분기점을 강조"
+        ],
+        "donts": [
+          "밝은 노란색 배경 위에 흰색 텍스트 배치 금지",
+          "지연시간 측정 환경 조건 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:mistral.ai",
+        "skill:orange-clean-paper-saas",
+        "flint-theme:economist"
+      ]
+    },
+    {
+      "id": "D28",
+      "name": "Cybernetic Wireframe",
+      "name_ko": "사이버네틱 와이어프레임",
+      "category_id": "CAT-04",
+      "category_name": "AI, Deep-Tech & Cybernetic Systems",
+      "category_name_ko": "인공지능 딥테크 및 사이버네틱스",
+      "theme": "dark",
+      "intent": "분해 조립형 진단 아키텍처와 디더 레이저 기술 정밀도",
+      "composition": "모노크롬 와이어프레임; 브래킷 주석; 정밀 스카이 블루 라인",
+      "target_domains": [
+        "diagnostics",
+        "robotics",
+        "autonomous",
+        "simulation",
+        "디지털트윈",
+        "자율제어",
+        "진단체계",
+        "로보틱스"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "infrastructure",
+        "diagnostics"
+      ],
+      "proposal_sections": [
+        "시스템진단",
+        "디지털트윈",
+        "목표아키텍처"
+      ],
+      "palette": {
+        "bg": "#0B0D12",
+        "surface": "#131720",
+        "ink": "#F1F5F9",
+        "muted": "#CBD5E1",
+        "line": "#2A3342",
+        "accent": "#38BDF8",
+        "accent_secondary": "#818CF8",
+        "highlight": "#2DD4BF"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 26,
+        "governing_pt": 19,
+        "body_pt": 13,
+        "caption_pt": 10,
+        "heading_weight": "semibold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "bracketed-corner",
+        "chart_style": "swiss",
+        "dos": [
+          "컴포넌트 분해 구조와 진단 포인트를 짧은 지시선 라벨로 연결",
+          "희소한 정보 라벨과 넉넉한 다크 공간으로 정밀도 부각"
+        ],
+        "donts": [
+          "장식성 점선과 겹치는 라벨 박스 배치 금지",
+          "과밀한 3D 메쉬 배경으로 텍스트 가독성 저하 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:technical-wireframe-info-layout",
+        "skill:dither-laser-dark-mode",
+        "flint-theme:swiss"
+      ]
+    },
+    {
+      "id": "D29",
+      "name": "Stripe Meridian Fintech",
+      "name_ko": "스트라이프 메리디안 핀테크",
+      "category_id": "CAT-05",
+      "category_name": "Finance, Banking, Fintech & IR",
+      "category_name_ko": "금융 은행 핀테크 및 투자자 IR",
+      "theme": "light",
+      "intent": "결제 정산 아키텍처와 금융 API 플랫폼의 정교한 신뢰 설계",
+      "composition": "크리스프 화이트; 딥 인디고 네이비; 바이올렛-블루 정밀 포인트",
+      "target_domains": [
+        "fintech",
+        "payment",
+        "banking_api",
+        "settlement",
+        "핀테크",
+        "결제시스템",
+        "여신수신",
+        "금융API"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "executive_summary",
+        "strategy"
+      ],
+      "proposal_sections": [
+        "금융아키텍처",
+        "결제흐름",
+        "제안요약"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F6F9FC",
+        "ink": "#061B31",
+        "muted": "#425466",
+        "line": "#E3E8EE",
+        "accent": "#533AFD",
+        "accent_secondary": "#0A72EF",
+        "highlight": "#0F766E"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid cool-gray",
+        "chart_style": "mckinsey",
+        "dos": [
+          "승인 매입 정산 대사 단계를 단방향 상태 전이와 원장 검증으로 도식화",
+          "금융 사고 예방과 감사 추적 로그 구조를 명시적으로 분리"
+        ],
+        "donts": [
+          "화려한 네온 그라데이션으로 금융 신뢰성 희석 금지",
+          "정산 오차 허용 범위와 롤백 절차 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:stripe",
+        "flint-theme:mckinsey",
+        "elite-design-profiles.json#D01"
+      ]
+    },
+    {
+      "id": "D30",
+      "name": "Institutional Private Bank",
+      "name_ko": "기관 프라이빗 뱅킹",
+      "category_id": "CAT-05",
+      "category_name": "Finance, Banking, Fintech & IR",
+      "category_name_ko": "금융 은행 핀테크 및 투자자 IR",
+      "theme": "light",
+      "intent": "전통 금융기관 자산운용 및 리스크 거버넌스의 권위 있는 표현",
+      "composition": "따뜻한 아이보리 캔버스; 딥 포레스트 잉크; 에디토리얼 세리프 감성",
+      "target_domains": [
+        "banking",
+        "asset_management",
+        "wealth",
+        "risk_governance",
+        "은행",
+        "자산관리",
+        "리스크관리",
+        "보험"
+      ],
+      "recommended_slide_roles": [
+        "executive_summary",
+        "governance",
+        "data_kpi"
+      ],
+      "proposal_sections": [
+        "경영전략",
+        "리스크거버넌스",
+        "재무성과"
+      ],
+      "palette": {
+        "bg": "#FAF9F6",
+        "surface": "#F2F0EA",
+        "ink": "#163300",
+        "muted": "#4A5D3F",
+        "line": "#D9D6CC",
+        "accent": "#1B4332",
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid stone-rule",
+        "chart_style": "economist",
+        "dos": [
+          "수익률 위험 한도 자본비율 지표를 보수적이고 엄격한 표와 추세선으로 구성",
+          "장기 신뢰를 상징하는 포레스트 그린과 아이보리 여백 유지"
+        ],
+        "donts": [
+          "투기성 과장 그래프와 비현실적 수익률 곡선 금지",
+          "원금 손실 위험 또는 규제 한도 주석 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:forest-canopy",
+        "awesome-design-md:wise",
+        "flint-theme:economist"
+      ]
+    },
+    {
+      "id": "D31",
+      "name": "Coinbase Institutional",
+      "name_ko": "코인베이스 디지털 자산",
+      "category_id": "CAT-05",
+      "category_name": "Finance, Banking, Fintech & IR",
+      "category_name_ko": "금융 은행 핀테크 및 투자자 IR",
+      "theme": "light",
+      "intent": "디지털 자산 수탁과 블록체인 금융 인프라의 명쾌한 제도권 설명",
+      "composition": "순백 바탕; 로열 블루 포인트; 고명료도 원장 표",
+      "target_domains": [
+        "digital_assets",
+        "blockchain",
+        "custody",
+        "sto",
+        "토큰증권",
+        "블록체인",
+        "수탁",
+        "디지털자산"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "architecture",
+        "compliance"
+      ],
+      "proposal_sections": [
+        "투자분석",
+        "플랫폼구조",
+        "규제준수"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#EEF0F3",
+        "ink": "#0A0B0D",
+        "muted": "#4B5563",
+        "line": "#D8DEE6",
+        "accent": "#0052FF",
+        "accent_secondary": "#1E40AF",
+        "highlight": "#047857"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid cool-border",
+        "chart_style": "datawrapper",
+        "dos": [
+          "키 관리 콜드월렛 승인 다중서명 절차를 직관적인 단계별 흐름으로 제시",
+          "트랜잭션 처리량과 정합성 검증 결과를 객관적 수치로 표기"
+        ],
+        "donts": [
+          "암호화폐 투기성 이미지와 가격 급등 그래픽 사용 금지",
+          "금융당국 규제 및 컴플라이언스 통제 생략 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:coinbase",
+        "flint-theme:datawrapper",
+        "elite-design-profiles.json#D05"
+      ]
+    },
+    {
+      "id": "D32",
+      "name": "Revolut Global Capital",
+      "name_ko": "레볼루트 글로벌 자본시장",
+      "category_id": "CAT-05",
+      "category_name": "Finance, Banking, Fintech & IR",
+      "category_name_ko": "금융 은행 핀테크 및 투자자 IR",
+      "theme": "dark",
+      "intent": "글로벌 외환과 실시간 금융 슈퍼앱의 속도감 있는 다크 분석",
+      "composition": "차콜 블랙 캔버스; 인디고 바이올렛 및 민트 에메랄드 지표",
+      "target_domains": [
+        "neobank",
+        "fx",
+        "trading",
+        "global_finance",
+        "인터넷은행",
+        "외환거래",
+        "모바일금융",
+        "글로벌결제"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "product_workflow",
+        "cover"
+      ],
+      "proposal_sections": [
+        "글로벌금융",
+        "핵심지표",
+        "표지"
+      ],
+      "palette": {
+        "bg": "#101114",
+        "surface": "#191C1F",
+        "ink": "#FFFFFF",
+        "muted": "#B8C0CC",
+        "line": "#2C3038",
+        "accent": "#6366F1",
+        "accent_secondary": "#10B981",
+        "highlight": "#F59E0B"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid dark-slate",
+        "chart_style": "powerbi",
+        "dos": [
+          "실시간 환전 유동성과 다통화 정산 구조를 직관적 KPI 타일로 구성",
+          "어두운 배경에서 상승 하락 및 경고 신호를 명확히 분리"
+        ],
+        "donts": [
+          "수수료와 환율 스프레드 기준 시점 누락 금지",
+          "고채도 네온 컬러의 장시간 본문 텍스트 사용 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:revolut",
+        "awesome-design-md:kraken",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D33",
+      "name": "Wise Borderless Ledger",
+      "name_ko": "와이즈 크로스보더 정산",
+      "category_id": "CAT-05",
+      "category_name": "Finance, Banking, Fintech & IR",
+      "category_name_ko": "금융 은행 핀테크 및 투자자 IR",
+      "theme": "light",
+      "intent": "투명한 수수료 구조와 국가 간 실시간 송금 비용 비교",
+      "composition": "클린 민트 화이트; 딥 포레스트 잉크; 투명 수수료 비교표",
+      "target_domains": [
+        "remittance",
+        "crossborder",
+        "treasury",
+        "cost_transparency",
+        "해외송금",
+        "자금관리",
+        "수수료비교",
+        "정산투명성"
+      ],
+      "recommended_slide_roles": [
+        "comparison",
+        "roi_cost",
+        "data_kpi"
+      ],
+      "proposal_sections": [
+        "비용분석",
+        "투자효과",
+        "대안비교"
+      ],
+      "palette": {
+        "bg": "#F7FAF3",
+        "surface": "#EAF4E0",
+        "ink": "#163300",
+        "muted": "#3F5929",
+        "line": "#C5D9B2",
+        "accent": "#054D28",
+        "accent_secondary": "#15803D",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid sage-line",
+        "chart_style": "bbc",
+        "dos": [
+          "기존 방식 대비 절감 비용과 처리 시간 단축을 덤벨 차트와 워터폴로 시각화",
+          "모든 비용 항목의 숨겨진 가정과 산출 근거를 하단에 명시"
+        ],
+        "donts": [
+          "형광 라임 배경 위에 밝은 녹색 글씨 배치 금지",
+          "비교 기준 통화 및 시점 불일치 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:wise",
+        "flint-theme:bbc",
+        "theme-factory:forest-canopy"
+      ]
+    },
+    {
+      "id": "D34",
+      "name": "Executive IR & Valuation",
+      "name_ko": "상장사 IR 및 기업가치 평가",
+      "category_id": "CAT-05",
+      "category_name": "Finance, Banking, Fintech & IR",
+      "category_name_ko": "금융 은행 핀테크 및 투자자 IR",
+      "theme": "dark",
+      "intent": "투자자 대상 기업가치 성장 스토리와 재무 건전성 핵심 보고",
+      "composition": "딥 네이비 보드룸; 순백 타이포; 골드 앰버 핵심 가치 강조",
+      "target_domains": [
+        "investor_relations",
+        "ipo",
+        "ma",
+        "valuation",
+        "기업공개",
+        "투자유치",
+        "인수합병",
+        "IR발표"
+      ],
+      "recommended_slide_roles": [
+        "cover",
+        "executive_summary",
+        "roi_cost"
+      ],
+      "proposal_sections": [
+        "투자요약",
+        "재무전망",
+        "표지"
+      ],
+      "palette": {
+        "bg": "#0D1B2A",
+        "surface": "#1B263B",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#334155",
+        "accent": "#38BDF8",
+        "accent_secondary": "#F59E0B",
+        "highlight": "#10B981"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 34,
+        "governing_pt": 22,
+        "body_pt": 15,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.025em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid navy-steel",
+        "chart_style": "mckinsey",
+        "dos": [
+          "매출 성장률과 수익성 개선 추이를 단일 거버닝 메시지와 대형 KPI로 강조",
+          "실적 확정치와 향후 추정치를 점선 및 범례로 엄격히 구분"
+        ],
+        "donts": [
+          "과거 실적과 미래 전망을 동일 실선으로 혼동 표기 금지",
+          "근거 자료 없는 시장 점유율 추정치 삽입 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:ocean-depths",
+        "skill:dark-blue-contrasting-clean",
+        "flint-theme:mckinsey"
+      ]
+    },
+    {
+      "id": "D35",
+      "name": "Archival Serif Monograph",
+      "name_ko": "아카이벌 세리프 모노그래프",
+      "category_id": "CAT-06",
+      "category_name": "Editorial, Publishing, Media & Research",
+      "category_name_ko": "에디토리얼 출판 미디어 및 연구",
+      "theme": "light",
+      "intent": "정책 연구 보고서와 학술 백서의 깊이 있는 문헌 중심 조판",
+      "composition": "에이징 페이퍼 바탕; 인덱스 여백 주석; 딥 보태니컬 강조",
+      "target_domains": [
+        "research",
+        "whitepaper",
+        "policy",
+        "publication",
+        "연구용역",
+        "정책연구",
+        "백서",
+        "보고서"
+      ],
+      "recommended_slide_roles": [
+        "strategy",
+        "literature_review",
+        "executive_summary"
+      ],
+      "proposal_sections": [
+        "현황조사",
+        "정책제언",
+        "문헌분석"
+      ],
+      "palette": {
+        "bg": "#F5F3ED",
+        "surface": "#EAE6DC",
+        "ink": "#26221E",
+        "muted": "#575049",
+        "line": "#D4CEC1",
+        "accent": "#2D5A3C",
+        "accent_secondary": "#8C3B2B",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Noto Serif KR",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid archival-rule",
+        "chart_style": "nyt",
+        "dos": [
+          "우측 여백 칼럼에 원문 각주와 참고문헌 인덱스를 정갈하게 정렬",
+          "인용문과 분석 결론을 세리프 제목과 산세리프 본문으로 층위 분리"
+        ],
+        "donts": [
+          "과도한 원색 도형 박스로 아카이브 문체 훼손 금지",
+          "인용 출처 페이지 번호 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:book-serif-index",
+        "theme-factory:botanical-garden",
+        "flint-theme:nyt"
+      ]
+    },
+    {
+      "id": "D36",
+      "name": "Economist Brief Sheet",
+      "name_ko": "이코노미스트 브리프 시트",
+      "category_id": "CAT-06",
+      "category_name": "Editorial, Publishing, Media & Research",
+      "category_name_ko": "에디토리얼 출판 미디어 및 연구",
+      "theme": "light",
+      "intent": "거시경제 동향과 산업 분석을 압축 전달하는 시사 주간지 스타일",
+      "composition": "미색 오프화이트; 상단 크림슨 리드선; 3열 고밀도 브리핑",
+      "target_domains": [
+        "macroeconomics",
+        "market_research",
+        "industry_analysis",
+        "시장분석",
+        "산업동향",
+        "거시경제",
+        "벤치마킹"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "comparison",
+        "executive_summary"
+      ],
+      "proposal_sections": [
+        "시장환경분석",
+        "동향비교",
+        "제안요약"
+      ],
+      "palette": {
+        "bg": "#FBFBF9",
+        "surface": "#F2F1EC",
+        "ink": "#141414",
+        "muted": "#4A4A48",
+        "line": "#D6D5CE",
+        "accent": "#B91C1C",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#0F766E"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid newsprint",
+        "chart_style": "economist",
+        "dos": [
+          "상단 붉은 기준선으로 시선을 고정하고 직설적 결론 헤드라인 배치",
+          "차트 단위와 시계열 출처를 그래프 좌상단 부제에 통합 표기"
+        ],
+        "donts": [
+          "의미 없는 둥근 배지와 장식 일러스트 삽입 금지",
+          "주관적 감정 형용사로 객관적 분석 톤 훼손 금지"
+        ]
+      },
+      "source_lineage": [
+        "flint-theme:economist",
+        "skill:editorial-tech",
+        "elite-design-profiles.json#D01"
+      ]
+    },
+    {
+      "id": "D37",
+      "name": "Nature Scientific Journal",
+      "name_ko": "네이처 학술 연구 저널",
+      "category_id": "CAT-06",
+      "category_name": "Editorial, Publishing, Media & Research",
+      "category_name_ko": "에디토리얼 출판 미디어 및 연구",
+      "theme": "light",
+      "intent": "과학 기술 연구 성과와 실증 실험 데이터의 엄밀한 검증 보고",
+      "composition": "순백 학술지 캔버스; 딥 네이비 및 티얼 데이터 팔레트; 오차막대 준수",
+      "target_domains": [
+        "science",
+        "rd",
+        "academic",
+        "experiment",
+        "국가R&D",
+        "연구개발",
+        "실험결과",
+        "과학기술"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "methodology",
+        "comparison"
+      ],
+      "proposal_sections": [
+        "연구방법론",
+        "실험검증",
+        "정량성과"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F3F7FA",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#0F4C81",
+        "accent_secondary": "#0D9488",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 26,
+        "governing_pt": 19,
+        "body_pt": 13,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.01em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid crisp-gray",
+        "chart_style": "nature",
+        "dos": [
+          "실험군 대조군 표본 수와 신뢰구간을 차트 및 표 주석에 정확히 병기",
+          "가설 방법론 결과 한계 4단 구조를 일관된 컬럼으로 정돈"
+        ],
+        "donts": [
+          "표본 크기 없는 백분율 변화 강조 금지",
+          "시각적 과장을 위한 Y축 절단 왜곡 금지"
+        ]
+      },
+      "source_lineage": [
+        "flint-theme:nature",
+        "theme-factory:arctic-frost",
+        "elite-design-profiles.json#D05"
+      ]
+    },
+    {
+      "id": "D38",
+      "name": "ElevenLabs Sonic Editorial",
+      "name_ko": "일레븐랩스 사운드 에디토리얼",
+      "category_id": "CAT-06",
+      "category_name": "Editorial, Publishing, Media & Research",
+      "category_name_ko": "에디토리얼 출판 미디어 및 연구",
+      "theme": "light",
+      "intent": "음성 미디어 및 AI 크리에이티브 플랫폼의 정제된 모노톤 조판",
+      "composition": "따뜻한 스톤 그레이; 순흑 타이포; 고절제 모노 포인트",
+      "target_domains": [
+        "media",
+        "audio",
+        "creative_ai",
+        "publishing",
+        "음성AI",
+        "미디어플랫폼",
+        "콘텐츠",
+        "출판"
+      ],
+      "recommended_slide_roles": [
+        "strategy",
+        "product_workflow",
+        "overview"
+      ],
+      "proposal_sections": [
+        "서비스구성",
+        "사용자경험",
+        "기술적용방안"
+      ],
+      "palette": {
+        "bg": "#F5F2EF",
+        "surface": "#FFFFFF",
+        "ink": "#111111",
+        "muted": "#4E4E4E",
+        "line": "#DDD8D2",
+        "accent": "#111111",
+        "accent_secondary": "#2563EB",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.025em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid warm-stone",
+        "chart_style": "bbc",
+        "dos": [
+          "단색의 절제된 타이포그래피 위계로 미디어 파형과 처리 흐름을 부각",
+          "넉넉한 카드 내부 패딩과 일관된 선 굵기 유지"
+        ],
+        "donts": [
+          "다채로운 무지개 색상의 음파 그래픽 남발 금지",
+          "좁은 간격에 장문 설명 밀집 배치 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:elevenlabs",
+        "skill:minimalist-ui",
+        "flint-theme:bbc"
+      ]
+    },
+    {
+      "id": "D39",
+      "name": "Swiss Typographic Grid",
+      "name_ko": "스위스 타이포그래피 그리드",
+      "category_id": "CAT-06",
+      "category_name": "Editorial, Publishing, Media & Research",
+      "category_name_ko": "에디토리얼 출판 미디어 및 연구",
+      "theme": "light",
+      "intent": "국제 타이포그래피 양식에 기반한 엄격한 수직 수평 정보 구조",
+      "composition": "순백 바탕; 굵은 수평 규칙선; 01 02 03 대형 인덱스 넘버",
+      "target_domains": [
+        "design_system",
+        "architecture_doc",
+        "framework",
+        "typography",
+        "디자인시스템",
+        "표준가이드",
+        "체계수립",
+        "정보구조"
+      ],
+      "recommended_slide_roles": [
+        "overview",
+        "roadmap",
+        "table_matrix"
+      ],
+      "proposal_sections": [
+        "표준체계",
+        "추진단계",
+        "목차"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F4F2",
+        "ink": "#111111",
+        "muted": "#525252",
+        "line": "#D4D4D4",
+        "accent": "#DC2626",
+        "accent_secondary": "#111111",
+        "highlight": "#2563EB"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 32,
+        "governing_pt": 22,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.025em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid ink-rule",
+        "chart_style": "swiss",
+        "dos": [
+          "01 02 03 번호 지표와 엄격한 좌측 정렬 그리드로 논리 순서를 강제",
+          "장식 요소를 제거하고 글꼴 크기 대비만으로 위계 형성"
+        ],
+        "donts": [
+          "가운데 정렬과 좌측 정렬의 무원칙 혼용 금지",
+          "불필요한 곡선 프레임과 그림자 효과 금지"
+        ]
+      },
+      "source_lineage": [
+        "flint-theme:swiss",
+        "skill:agency-grid-layout-minimal",
+        "skill:minimalist-ui"
+      ]
+    },
+    {
+      "id": "D40",
+      "name": "De Stijl Constructivist",
+      "name_ko": "데 스틸 기하학 구성",
+      "category_id": "CAT-06",
+      "category_name": "Editorial, Publishing, Media & Research",
+      "category_name_ko": "에디토리얼 출판 미디어 및 연구",
+      "theme": "light",
+      "intent": "원색 기하학 분할을 통한 강력한 구조적 대비와 범주 분리",
+      "composition": "오프화이트 캔버스; 원색 블루 레드 옐로 블록 분할; 굵은 다크 라인",
+      "target_domains": [
+        "concept",
+        "creative_strategy",
+        "workshop",
+        "taxonomy",
+        "개념설계",
+        "분류체계",
+        "전략워크숍",
+        "혁신과제"
+      ],
+      "recommended_slide_roles": [
+        "overview",
+        "comparison",
+        "divider"
+      ],
+      "proposal_sections": [
+        "과제분류",
+        "핵심원칙",
+        "장별간지"
+      ],
+      "palette": {
+        "bg": "#FAFAFA",
+        "surface": "#F0F0EC",
+        "ink": "#111111",
+        "muted": "#444444",
+        "line": "#1F2937",
+        "accent": "#1D4ED8",
+        "accent_secondary": "#DC2626",
+        "highlight": "#CA8A04"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "solid-2px",
+        "chart_style": "de-stijl",
+        "dos": [
+          "직교 구획 안에 핵심 개념 영역을 배치하여 범주 경계를 명확히 분리",
+          "원색 블록은 면적 비율을 절제하여 시선 분산 방지"
+        ],
+        "donts": [
+          "노란색 면 위에 흰색 글씨 배치로 대비 붕괴 금지",
+          "표와 밀집 데이터 슬라이드에 원색 블록 남발 금지"
+        ]
+      },
+      "source_lineage": [
+        "flint-theme:de-stijl",
+        "skill:framed-grid-layout",
+        "elite-design-profiles.json#D08"
+      ]
+    },
+    {
+      "id": "D41",
+      "name": "Notion Modular Workspace",
+      "name_ko": "노션 모듈형 워크스페이스",
+      "category_id": "CAT-07",
+      "category_name": "SaaS, Product & Workspace Design",
+      "category_name_ko": "SaaS 프로덕트 및 워크스페이스",
+      "theme": "light",
+      "intent": "지식 관리와 협업 업무 플랫폼의 직관적 문서 블록 설계",
+      "composition": "깨끗한 화이트; 웜 스톤 카드; 코발트 액션 포인트",
+      "target_domains": [
+        "saas",
+        "collaboration",
+        "knowledge_base",
+        "workspace",
+        "협업툴",
+        "지식관리",
+        "그룹웨어",
+        "업무포털"
+      ],
+      "recommended_slide_roles": [
+        "product_workflow",
+        "overview",
+        "executive_summary"
+      ],
+      "proposal_sections": [
+        "업무포털",
+        "협업기능",
+        "사용자경험"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F6F5F4",
+        "ink": "#31302E",
+        "muted": "#595551",
+        "line": "#E3E1DD",
+        "accent": "#0075DE",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "semibold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid warm-border",
+        "chart_style": "apple",
+        "dos": [
+          "문서 블록 데이터베이스 뷰 그리고 협업 권한을 단순한 카드 구조로 제시",
+          "따뜻한 회색 서피스로 눈의 피로를 낮추고 가독성 확보"
+        ],
+        "donts": [
+          "기능 화면 스크린샷을 설명 없이 나열 금지",
+          "역할별 접근 권한 차이 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:notion",
+        "skill:minimalist-ui",
+        "flint-theme:apple"
+      ]
+    },
+    {
+      "id": "D42",
+      "name": "PostHog Product Analytics",
+      "name_ko": "포스트호그 프로덕트 분석",
+      "category_id": "CAT-07",
+      "category_name": "SaaS, Product & Workspace Design",
+      "category_name_ko": "SaaS 프로덕트 및 워크스페이스",
+      "theme": "light",
+      "intent": "사용자 행동 퍼널과 A/B 테스트 및 프로덕트 지표의 명쾌한 분석",
+      "composition": "따뜻한 크림 캔버스; 시그니처 오렌지 포인트; 퍼널 차트 중심",
+      "target_domains": [
+        "product_analytics",
+        "funnel",
+        "ab_test",
+        "telemetry",
+        "사용자분석",
+        "퍼널분석",
+        "로그수집",
+        "프로덕트지표"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "comparison",
+        "product_workflow"
+      ],
+      "proposal_sections": [
+        "성과측정",
+        "사용자분석",
+        "데이터활용"
+      ],
+      "palette": {
+        "bg": "#FDFDF8",
+        "surface": "#EEEFE9",
+        "ink": "#1E1F23",
+        "muted": "#4D4F46",
+        "line": "#D6D8CE",
+        "accent": "#D94600",
+        "accent_secondary": "#0F766E",
+        "highlight": "#1D4ED8"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid olive-tint",
+        "chart_style": "datawrapper",
+        "dos": [
+          "전환 퍼널 이탈 지점과 개선 실험 결과를 단일 지표 축 위에 배치",
+          "오렌지 강조색은 핵심 병목 또는 전환 개선 수치에만 적용"
+        ],
+        "donts": [
+          "가상 예시 데이터와 실제 측정 데이터를 혼동 표기 금지",
+          "표본 기간 없는 전환율 비교 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:posthog",
+        "skill:orange-clean-paper-saas",
+        "flint-theme:datawrapper"
+      ]
+    },
+    {
+      "id": "D43",
+      "name": "Figma Collaborative Canvas",
+      "name_ko": "피그마 협업 캔버스",
+      "category_id": "CAT-07",
+      "category_name": "SaaS, Product & Workspace Design",
+      "category_name_ko": "SaaS 프로덕트 및 워크스페이스",
+      "theme": "light",
+      "intent": "디자인 시스템과 프로토타이핑 협업 프로세스의 구조화",
+      "composition": "중첩 컨테이너 셸; 밝은 캔버스; 선명한 블루 선택 프레임",
+      "target_domains": [
+        "uiux",
+        "design_ops",
+        "prototyping",
+        "product_design",
+        "UIUX",
+        "디자인시스템",
+        "화면설계",
+        "프로토타입"
+      ],
+      "recommended_slide_roles": [
+        "overview",
+        "product_workflow",
+        "as_is_to_be"
+      ],
+      "proposal_sections": [
+        "UIUX설계",
+        "화면구성",
+        "디자인표준"
+      ],
+      "palette": {
+        "bg": "#F8F8FA",
+        "surface": "#FFFFFF",
+        "ink": "#111111",
+        "muted": "#52525B",
+        "line": "#E2E4E9",
+        "accent": "#0D6EFD",
+        "accent_secondary": "#7C3AED",
+        "highlight": "#0F766E"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid canvas-grid",
+        "chart_style": "material",
+        "dos": [
+          "컴포넌트 토큰 화면 플로우를 중첩 프레임으로 연결하여 재사용성 증명",
+          "접근성 명도 대비와 반응형 규격을 프레임 주석으로 명시"
+        ],
+        "donts": [
+          "색상 토큰 정의 없는 장식형 화면 시안 나열 금지",
+          "사용성 검증 기준 생략 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:figma",
+        "skill:nested-container-clean-agency",
+        "flint-theme:material"
+      ]
+    },
+    {
+      "id": "D44",
+      "name": "Raycast Command Palette",
+      "name_ko": "레이캐스트 커맨드 다크",
+      "category_id": "CAT-07",
+      "category_name": "SaaS, Product & Workspace Design",
+      "category_name_ko": "SaaS 프로덕트 및 워크스페이스",
+      "theme": "dark",
+      "intent": "운영자 생산성 도구와 단축키 중심 통합 콘솔 인터페이스 설계",
+      "composition": "딥 옵시디언 글래스; 코랄 레드 및 스카이 블루 액센트; 커맨드 카드",
+      "target_domains": [
+        "productivity",
+        "operator_console",
+        "admin_portal",
+        "cli_ui",
+        "운영포털",
+        "관리자콘솔",
+        "업무효율",
+        "자동화도구"
+      ],
+      "recommended_slide_roles": [
+        "product_workflow",
+        "governance",
+        "cover"
+      ],
+      "proposal_sections": [
+        "운영관리포털",
+        "업무자동화",
+        "관리체계"
+      ],
+      "palette": {
+        "bg": "#07080A",
+        "surface": "#14161B",
+        "ink": "#FFFFFF",
+        "muted": "#A1A7B3",
+        "line": "#272B33",
+        "accent": "#E11D48",
+        "accent_secondary": "#38BDF8",
+        "highlight": "#10B981"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "layered-glass",
+        "border_style": "gradient-border",
+        "chart_style": "powerbi",
+        "dos": [
+          "운영자 단일 콘솔에서 검색 실행 모니터링으로 이어지는 단축 동선 제시",
+          "상태 배지와 명령 단축키를 모노스페이스 캡슐로 통일"
+        ],
+        "donts": [
+          "다크 글래스 패널 위에 저대비 회색 라벨 배치 금지",
+          "권한 통제 없는 일괄 실행 개념 표현 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:raycast",
+        "skill:dark-glass-clean-layout",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D45",
+      "name": "Intercom Warm Support",
+      "name_ko": "인터컴 고객 경험 SaaS",
+      "category_id": "CAT-07",
+      "category_name": "SaaS, Product & Workspace Design",
+      "category_name_ko": "SaaS 프로덕트 및 워크스페이스",
+      "theme": "light",
+      "intent": "고객 상담 자동화와 옴니채널 서비스 데스크의 친화적 설계",
+      "composition": "따뜻한 오프화이트; 선명한 블랙 잉크; 번트 오렌지 포인트",
+      "target_domains": [
+        "crm",
+        "customer_service",
+        "helpdesk",
+        "omnichannel",
+        "고객상담",
+        "민원응대",
+        "CRM",
+        "서비스데스크"
+      ],
+      "recommended_slide_roles": [
+        "service_journey",
+        "strategy",
+        "as_is_to_be"
+      ],
+      "proposal_sections": [
+        "고객경험",
+        "상담자동화",
+        "서비스개선"
+      ],
+      "palette": {
+        "bg": "#FAF9F6",
+        "surface": "#FFFFFF",
+        "ink": "#111111",
+        "muted": "#57534E",
+        "line": "#DEDBD6",
+        "accent": "#C2410C",
+        "accent_secondary": "#0F766E",
+        "highlight": "#1D4ED8"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid warm-gray",
+        "chart_style": "apple",
+        "dos": [
+          "고객 문의 인입부터 AI 분류 상담사 에스컬레이션까지 종단 여정 도식화",
+          "평균 응답시간과 해결률 목표를 명확한 전후 대비로 배치"
+        ],
+        "donts": [
+          "상담 실패 시 인간 상담원 전환 경로 누락 금지",
+          "개인정보 마스킹 절차 생략 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:intercom",
+        "awesome-design-md:clay",
+        "flint-theme:apple"
+      ]
+    },
+    {
+      "id": "D46",
+      "name": "Webflow Visual Builder",
+      "name_ko": "웹플로우 비주얼 빌더",
+      "category_id": "CAT-07",
+      "category_name": "SaaS, Product & Workspace Design",
+      "category_name_ko": "SaaS 프로덕트 및 워크스페이스",
+      "theme": "dark",
+      "intent": "노코드 로우코드 웹 빌더와 컴포넌트 배포 파이프라인 구조",
+      "composition": "딥 다크 캔버스; 일렉트릭 블루 및 바이올렛 툴바 포인트",
+      "target_domains": [
+        "lowcode",
+        "nocode",
+        "cms",
+        "web_builder",
+        "로우코드",
+        "노코드",
+        "콘텐츠관리",
+        "포털구축"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "product_workflow",
+        "overview"
+      ],
+      "proposal_sections": [
+        "포털아키텍처",
+        "빌더기능",
+        "운영편의성"
+      ],
+      "palette": {
+        "bg": "#080808",
+        "surface": "#14151A",
+        "ink": "#FAFAFA",
+        "muted": "#B4B8C2",
+        "line": "#2A2D36",
+        "accent": "#3B82F6",
+        "accent_secondary": "#8B5CF6",
+        "highlight": "#10B981"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid dark-border",
+        "chart_style": "powerbi",
+        "dos": [
+          "비주얼 편집 계층과 정적 CDN 배포 및 CMS 데이터 계층을 3단으로 분리",
+          "비개발자 운영 시나리오와 개발자 확장 시나리오를 나란히 비교"
+        ],
+        "donts": [
+          "노코드 만능주의로 성능 보안 제약 누락 금지",
+          "고채도 보라색 배경 위 얇은 글씨 배치 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:webflow",
+        "skill:framed-tech-dark-border-gradient",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D47",
+      "name": "Clinical Trial Precision",
+      "name_ko": "임상시험 정밀 프로토콜",
+      "category_id": "CAT-08",
+      "category_name": "Healthcare, Bio-Pharma & Life Sciences",
+      "category_name_ko": "헬스케어 바이오 제약 및 생명과학",
+      "theme": "light",
+      "intent": "임상시험 데이터 무결성과 규제 승인 프로토콜의 엄격한 시각화",
+      "composition": "아크틱 크리스프 화이트; 딥 네이비 잉크; 스틸 블루 임상 단계 바",
+      "target_domains": [
+        "clinical_trial",
+        "pharma",
+        "fda_mfds",
+        "healthcare",
+        "임상시험",
+        "제약",
+        "식약처",
+        "의약품"
+      ],
+      "recommended_slide_roles": [
+        "roadmap",
+        "compliance",
+        "data_kpi"
+      ],
+      "proposal_sections": [
+        "임상설계",
+        "규제대응",
+        "품질검증"
+      ],
+      "palette": {
+        "bg": "#FAFAFA",
+        "surface": "#EDF4FA",
+        "ink": "#102A43",
+        "muted": "#486581",
+        "line": "#CBD5E1",
+        "accent": "#1D4ED8",
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid ice-border",
+        "chart_style": "nature",
+        "dos": [
+          "임상 1상부터 3상까지 평가변수와 통계 검정 게이트를 타임라인에 고정",
+          "CDISC 표준과 전자증례기록 데이터 검증 흐름을 명확히 분리"
+        ],
+        "donts": [
+          "의학적 효능을 과장하는 감정적 문구 금지",
+          "이상반응 보고 체계 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:arctic-frost",
+        "flint-theme:nature",
+        "elite-design-profiles.json#D02"
+      ]
+    },
+    {
+      "id": "D48",
+      "name": "Bio-Pharma Molecular Lab",
+      "name_ko": "바이오 제약 분자 연구",
+      "category_id": "CAT-08",
+      "category_name": "Healthcare, Bio-Pharma & Life Sciences",
+      "category_name_ko": "헬스케어 바이오 제약 및 생명과학",
+      "theme": "light",
+      "intent": "신약 후보물질 탐색과 바이오 공정 연구 파이프라인의 청결한 표현",
+      "composition": "소프트 민트 화이트; 딥 티얼 잉크; 에메랄드 실험 지표",
+      "target_domains": [
+        "biopharma",
+        "biotech",
+        "drug_discovery",
+        "lab",
+        "바이오",
+        "신약개발",
+        "생명과학",
+        "연구소"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "strategy",
+        "data_kpi"
+      ],
+      "proposal_sections": [
+        "연구파이프라인",
+        "플랫폼구성",
+        "기술적용방안"
+      ],
+      "palette": {
+        "bg": "#F4FBF9",
+        "surface": "#FFFFFF",
+        "ink": "#0F3D3E",
+        "muted": "#3B6263",
+        "line": "#CBE7E0",
+        "accent": "#0D9488",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid teal-tint",
+        "chart_style": "nature",
+        "dos": [
+          "타겟 발굴부터 전임상 공정개발 단계별 전환율과 성공 기준을 시각화",
+          "실험실 자동화 장비와 분석 데이터 레이크 연계를 명확히 표기"
+        ],
+        "donts": [
+          "비과학적 장식 분자 일러스트 남용 금지",
+          "검증되지 않은 효능 수치 표기 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:arctic-frost",
+        "flint-theme:nature",
+        "awesome-design-md:mintlify"
+      ]
+    },
+    {
+      "id": "D49",
+      "name": "Digital Health & EMR",
+      "name_ko": "디지털 헬스케어 및 병원 EMR",
+      "category_id": "CAT-08",
+      "category_name": "Healthcare, Bio-Pharma & Life Sciences",
+      "category_name_ko": "헬스케어 바이오 제약 및 생명과학",
+      "theme": "light",
+      "intent": "병원 전자의무기록과 의료 데이터 표준 연계의 안전성 확보",
+      "composition": "고명료도 클리니컬 화이트; 슬레이트 네이비; 스카이 블루 연계선",
+      "target_domains": [
+        "emr",
+        "his",
+        "hospital",
+        "digital_health",
+        "의료정보",
+        "병원시스템",
+        "HL7_FHIR",
+        "헬스케어"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "security",
+        "data_kpi"
+      ],
+      "proposal_sections": [
+        "의료정보시스템",
+        "표준연계",
+        "개인정보보호"
+      ],
+      "palette": {
+        "bg": "#F8FAFC",
+        "surface": "#FFFFFF",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#0284C7",
+        "accent_secondary": "#0F766E",
+        "highlight": "#DC2626"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid medical-slate",
+        "chart_style": "powerbi-light",
+        "dos": [
+          "HL7 FHIR 표준 인터페이스와 민감 의료정보 암호화 경계를 분리 배치",
+          "의료진 업무 흐름 단축 시간과 오입력 방지 통제를 수치화"
+        ],
+        "donts": [
+          "환자 실명이나 식별 가능한 가상 의료기록 노출 금지",
+          "장애 시 비상 진료 연속성 대책 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "flint-theme:powerbi-light",
+        "skill:blue-cloudy-clean-modern",
+        "elite-design-profiles.json#D04"
+      ]
+    },
+    {
+      "id": "D50",
+      "name": "Genomic Deep Sequencing",
+      "name_ko": "유전체 빅데이터 분석",
+      "category_id": "CAT-08",
+      "category_name": "Healthcare, Bio-Pharma & Life Sciences",
+      "category_name_ko": "헬스케어 바이오 제약 및 생명과학",
+      "theme": "dark",
+      "intent": "대용량 유전체 시퀀싱 파이프라인과 정밀의료 분석 콘솔",
+      "composition": "다크 바이오 랩 캔버스; 시안 및 민트 형광 데이터 포인트",
+      "target_domains": [
+        "genomics",
+        "bioinformatics",
+        "precision_medicine",
+        "ngs",
+        "유전체",
+        "정밀의료",
+        "바이오데이터",
+        "시퀀싱"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "architecture",
+        "infrastructure"
+      ],
+      "proposal_sections": [
+        "데이터파이프라인",
+        "인프라구성",
+        "분석성능"
+      ],
+      "palette": {
+        "bg": "#09141A",
+        "surface": "#11222C",
+        "ink": "#F0FDFA",
+        "muted": "#B2D8D8",
+        "line": "#234252",
+        "accent": "#38BDF8",
+        "accent_secondary": "#2DD4BF",
+        "highlight": "#F59E0B"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid deep-teal",
+        "chart_style": "powerbi",
+        "dos": [
+          "시퀀싱 원시 데이터 정제 변이 검출 임상 해석 4단 파이프라인을 정밀 연결",
+          "고용량 스토리지 I/O와 연산 노드 스케일링 지표를 정량 제시"
+        ],
+        "donts": [
+          "어두운 청록 배경 위에 채도 높은 초록 글씨 배치 금지",
+          "데이터 거버넌스 및 IRB 승인 절차 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:tech-green-dark-mode-modern",
+        "flint-theme:powerbi",
+        "theme-factory:ocean-depths"
+      ]
+    },
+    {
+      "id": "D51",
+      "name": "Wellness & Patient Care",
+      "name_ko": "환자 중심 케어 및 웰니스",
+      "category_id": "CAT-08",
+      "category_name": "Healthcare, Bio-Pharma & Life Sciences",
+      "category_name_ko": "헬스케어 바이오 제약 및 생명과학",
+      "theme": "light",
+      "intent": "만성질환 관리와 환자 복약 순응도를 높이는 따뜻한 디지털 케어",
+      "composition": "따뜻한 크림 아이보리; 포레스트 그린 잉크; 테라코타 케어 포인트",
+      "target_domains": [
+        "wellness",
+        "patient_care",
+        "telemedicine",
+        "senior_care",
+        "원격진료",
+        "건강관리",
+        "돌봄서비스",
+        "웰니스"
+      ],
+      "recommended_slide_roles": [
+        "service_journey",
+        "overview",
+        "strategy"
+      ],
+      "proposal_sections": [
+        "환자여정",
+        "서비스구성",
+        "기대효과"
+      ],
+      "palette": {
+        "bg": "#FAF7F2",
+        "surface": "#F1ECE3",
+        "ink": "#233B22",
+        "muted": "#4E5F4C",
+        "line": "#D6CFC2",
+        "accent": "#2D6A4F",
+        "accent_secondary": "#B7472A",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 15,
+        "caption_pt": 10,
+        "heading_weight": "semibold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid soft-sand",
+        "chart_style": "bbc",
+        "dos": [
+          "고령자와 환자 접근성을 고려한 큼직한 본문 서체와 명확한 대비 유지",
+          "비대면 모니터링 이상 징후 발생 시 의료진 알림 연결선 명시"
+        ],
+        "donts": [
+          "작은 글씨와 저대비 파스텔 텍스트 사용 금지",
+          "응급 상황 대응 프로토콜 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:botanical-garden",
+        "theme-factory:desert-rose",
+        "flint-theme:bbc"
+      ]
+    },
+    {
+      "id": "D52",
+      "name": "Automotive Precision",
+      "name_ko": "자동차 엔지니어링 정밀",
+      "category_id": "CAT-09",
+      "category_name": "Manufacturing, Mobility, Energy & Industrial",
+      "category_name_ko": "제조 모빌리티 에너지 및 산업",
+      "theme": "light",
+      "intent": "소프트웨어 중심 자동차 SDV와 모빌리티 엔지니어링의 정밀 구조",
+      "composition": "순백 캔버스; 메탈 차콜 잉크; 바이에른 블루 정밀 라인",
+      "target_domains": [
+        "automotive",
+        "sdv",
+        "ev",
+        "mobility_eng",
+        "자동차",
+        "SDV",
+        "전장시스템",
+        "모빌리티"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "comparison",
+        "strategy"
+      ],
+      "proposal_sections": [
+        "차량아키텍처",
+        "기술적용방안",
+        "성능비교"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F5F7",
+        "ink": "#171A20",
+        "muted": "#4A4E57",
+        "line": "#D1D5DB",
+        "accent": "#1C69D4",
+        "accent_secondary": "#0653B6",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid steel-gray",
+        "chart_style": "swiss",
+        "dos": [
+          "차량 내부 제어기 OTA 클라우드 백엔드를 수직 계층과 버스 배선으로 분리",
+          "기능안전 ISO 26262 및 사이버보안 게이트를 별도 트랙으로 명시"
+        ],
+        "donts": [
+          "차량 홍보 사진으로 기술 아키텍처 설명 대체 금지",
+          "안전 등급 기준 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:bmw",
+        "awesome-design-md:tesla",
+        "flint-theme:swiss"
+      ]
+    },
+    {
+      "id": "D53",
+      "name": "Aerospace & SpaceX Telemetry",
+      "name_ko": "항공우주 텔레메트리",
+      "category_id": "CAT-09",
+      "category_name": "Manufacturing, Mobility, Energy & Industrial",
+      "category_name_ko": "제조 모빌리티 에너지 및 산업",
+      "theme": "dark",
+      "intent": "위성 관제 항공우주 및 고신뢰 실시간 원격 계측 시스템",
+      "composition": "심우주 블랙; 순백 텔레메트리 수치; 원형 계측 다이얼",
+      "target_domains": [
+        "aerospace",
+        "satellite",
+        "telemetry",
+        "defense_air",
+        "항공우주",
+        "위성관제",
+        "드론",
+        "텔레메트리"
+      ],
+      "recommended_slide_roles": [
+        "cover",
+        "infrastructure",
+        "data_kpi"
+      ],
+      "proposal_sections": [
+        "관제시스템",
+        "실시간계측",
+        "표지"
+      ],
+      "palette": {
+        "bg": "#05070B",
+        "surface": "#10141D",
+        "ink": "#F0F0FA",
+        "muted": "#B4BED2",
+        "line": "#273042",
+        "accent": "#38BDF8",
+        "accent_secondary": "#60A5FA",
+        "highlight": "#F59E0B"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid instrument-line",
+        "chart_style": "powerbi",
+        "dos": [
+          "실시간 링크 예산 지연시간 궤도 상태 지표를 계기판 스타일 정렬로 배치",
+          "다중 이중화 통신 경로와 장애 자동 절체 임계값을 명확히 표기"
+        ],
+        "donts": [
+          "어두운 배경 위 희미한 회색 계측 라벨 사용 금지",
+          "실제 측정되지 않은 링크 품질 단정 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:spacex",
+        "skill:glass-dark-mode-clock",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D54",
+      "name": "Smart Factory Brutalist",
+      "name_ko": "스마트 팩토리 인더스트리얼",
+      "category_id": "CAT-09",
+      "category_name": "Manufacturing, Mobility, Energy & Industrial",
+      "category_name_ko": "제조 모빌리티 에너지 및 산업",
+      "theme": "light",
+      "intent": "제조 현장 MES 설비 예지보전과 공정 통제의 직관적 강건함",
+      "composition": "스톤 그레이 바탕; 순흑 굵은 프레임; 시그널 레드 경보 포인트",
+      "target_domains": [
+        "manufacturing",
+        "smart_factory",
+        "mes",
+        "ot_security",
+        "스마트팩토리",
+        "제조실행",
+        "설비보전",
+        "공정자동화"
+      ],
+      "recommended_slide_roles": [
+        "architecture",
+        "governance",
+        "roadmap"
+      ],
+      "proposal_sections": [
+        "공정자동화",
+        "OT보안",
+        "추진일정"
+      ],
+      "palette": {
+        "bg": "#F4F4F0",
+        "surface": "#EAE8E3",
+        "ink": "#111111",
+        "muted": "#444440",
+        "line": "#1F2937",
+        "accent": "#C81414",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "solid-2px",
+        "chart_style": "swiss",
+        "dos": [
+          "현장 PLC 설비 계층과 MES ERP 상위 계층의 DMZ 보안 경계를 굵은 선으로 구분",
+          "가동률 불량률 MTBF 핵심 제조 KPI를 즉각 식별 가능하게 배치"
+        ],
+        "donts": [
+          "현장 작업성과 무관한 부드러운 장식성 UI 사용 금지",
+          "OT 네트워크 망분리 예외 규정 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:industrial-brutalist-ui",
+        "flint-theme:swiss",
+        "elite-design-profiles.json#D04"
+      ]
+    },
+    {
+      "id": "D55",
+      "name": "Clean Energy & ESG Grid",
+      "name_ko": "그린 에너지 및 탄소중립 ESG",
+      "category_id": "CAT-09",
+      "category_name": "Manufacturing, Mobility, Energy & Industrial",
+      "category_name_ko": "제조 모빌리티 에너지 및 산업",
+      "theme": "light",
+      "intent": "신재생 에너지 가상발전소와 탄소배출 관리 및 ESG 성과 보고",
+      "composition": "내추럴 아이보리; 딥 포레스트 잉크; 그린 에너지 포인트",
+      "target_domains": [
+        "energy",
+        "esg",
+        "sustainability",
+        "smart_grid",
+        "신재생에너지",
+        "탄소중립",
+        "ESG",
+        "전력망"
+      ],
+      "recommended_slide_roles": [
+        "strategy",
+        "data_kpi",
+        "executive_summary"
+      ],
+      "proposal_sections": [
+        "ESG전략",
+        "탄소감축",
+        "전력수급"
+      ],
+      "palette": {
+        "bg": "#FAF9F6",
+        "surface": "#EFF5EE",
+        "ink": "#1B3B2B",
+        "muted": "#466353",
+        "line": "#C7D8CD",
+        "accent": "#15803D",
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid sage-border",
+        "chart_style": "nature",
+        "dos": [
+          "Scope 1 2 3 배출량 감축 경로와 발전원별 비중을 누적 차트로 명확히 표기",
+          "전력 수급 예측 오차와 ESS 충방전 제어 로직을 함께 설명"
+        ],
+        "donts": [
+          "근거 없는 그린워싱 슬로건 배치 금지",
+          "탄소 산정 기준연도와 배출계수 출처 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:forest-canopy",
+        "flint-theme:nature",
+        "awesome-design-md:wise"
+      ]
+    },
+    {
+      "id": "D56",
+      "name": "Mobility & Fleet Dispatch",
+      "name_ko": "모빌리티 관제 및 물류",
+      "category_id": "CAT-09",
+      "category_name": "Manufacturing, Mobility, Energy & Industrial",
+      "category_name_ko": "제조 모빌리티 에너지 및 산업",
+      "theme": "dark",
+      "intent": "자율주행 배차 최적화와 실시간 물류 풀필먼트 관제 체계",
+      "composition": "어반 다크 아스팔트; 순백 정보 텍스트; 시그널 블루 경로선",
+      "target_domains": [
+        "logistics",
+        "fleet",
+        "mobility",
+        "supply_chain",
+        "물류관제",
+        "배차최적화",
+        "공급망",
+        "모빌리티플랫폼"
+      ],
+      "recommended_slide_roles": [
+        "infrastructure",
+        "data_kpi",
+        "product_workflow"
+      ],
+      "proposal_sections": [
+        "물류최적화",
+        "실시간관제",
+        "시스템구성"
+      ],
+      "palette": {
+        "bg": "#111317",
+        "surface": "#1C2026",
+        "ink": "#F5F5F7",
+        "muted": "#B8C0CC",
+        "line": "#323844",
+        "accent": "#3B82F6",
+        "accent_secondary": "#10B981",
+        "highlight": "#EF4444"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid slate",
+        "chart_style": "powerbi",
+        "dos": [
+          "주문 접수 배차 경로 최적화 배송 완료 단계를 실시간 이벤트 흐름으로 표현",
+          "차량 회전율과 정시 도착률 변화를 전후 비교 지표로 제시"
+        ],
+        "donts": [
+          "복잡한 도로 지도 배경 위에 작은 경로 텍스트 중첩 금지",
+          "피크타임 부하 분산 전략 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:uber",
+        "awesome-design-md:ferrari",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D57",
+      "name": "Semiconductor Fab Cleanroom",
+      "name_ko": "반도체 팹 클린룸 공정",
+      "category_id": "CAT-09",
+      "category_name": "Manufacturing, Mobility, Energy & Industrial",
+      "category_name_ko": "제조 모빌리티 에너지 및 산업",
+      "theme": "light",
+      "intent": "반도체 수율 분석과 초정밀 공정 제어 및 설비 데이터 통합",
+      "composition": "울트라 크린 화이트; 딥 네이비 잉크; 정밀 코발트 계측 포인트",
+      "target_domains": [
+        "semiconductor",
+        "fab",
+        "yield",
+        "wafer",
+        "반도체",
+        "수율분석",
+        "파운드리",
+        "장비제어"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "architecture",
+        "table_matrix"
+      ],
+      "proposal_sections": [
+        "수율분석",
+        "공정데이터",
+        "목표아키텍처"
+      ],
+      "palette": {
+        "bg": "#F7FAFF",
+        "surface": "#FFFFFF",
+        "ink": "#0F1E3D",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#0044CC",
+        "accent_secondary": "#0284C7",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 13,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid cleanroom-line",
+        "chart_style": "datawrapper",
+        "dos": [
+          "웨이퍼 결함 검출부터 FDC 설비 이상탐지까지 밀리초 단위 흐름을 정확히 연결",
+          "불량 유형별 파레토 차트와 수율 개선 기여도를 직접 라벨링"
+        ],
+        "donts": [
+          "공정 보안 기밀이 포함된 실제 수치 예시 모방 금지",
+          "데이터 샘플링 주기 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:arctic-frost",
+        "theme-factory:tech-innovation",
+        "flint-theme:datawrapper"
+      ]
+    },
+    {
+      "id": "D58",
+      "name": "Airbnb Hospitality Coral",
+      "name_ko": "에어비앤비 호스피탈리티",
+      "category_id": "CAT-10",
+      "category_name": "Commerce, Retail, Brand & Agency",
+      "category_name_ko": "커머스 리테일 브랜드 및 에이전시",
+      "theme": "light",
+      "intent": "소비자 경험 중심 커머스 플랫폼과 예약 전환 여정의 감성적 설계",
+      "composition": "순백 바탕; 웜 차콜 잉크; 딥 코랄 브랜드 포인트",
+      "target_domains": [
+        "commerce",
+        "hospitality",
+        "travel",
+        "marketplace",
+        "커머스",
+        "플랫폼",
+        "여행숙박",
+        "O2O"
+      ],
+      "recommended_slide_roles": [
+        "service_journey",
+        "overview",
+        "strategy"
+      ],
+      "proposal_sections": [
+        "고객여정",
+        "플랫폼전략",
+        "서비스구성"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F7F7F7",
+        "ink": "#222222",
+        "muted": "#595959",
+        "line": "#DDDDDD",
+        "accent": "#C81E4A",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid soft-gray",
+        "chart_style": "bbc",
+        "dos": [
+          "탐색 예약 결제 이용 후기까지 고객 접점별 전환 개선 포인트를 배치",
+          "풍부한 여백과 따뜻한 코랄 포인트로 사용자 친화적 인상 전달"
+        ],
+        "donts": [
+          "과도한 할인 배지와 조잡한 팝업 스타일 도형 금지",
+          "결제 취소 및 CS 예외 흐름 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:airbnb",
+        "flint-theme:bbc",
+        "skill:nested-container-clean-agency"
+      ]
+    },
+    {
+      "id": "D59",
+      "name": "Agency Minimal Grid",
+      "name_ko": "에이전시 미니멀 그리드",
+      "category_id": "CAT-10",
+      "category_name": "Commerce, Retail, Brand & Agency",
+      "category_name_ko": "커머스 리테일 브랜드 및 에이전시",
+      "theme": "light",
+      "intent": "브랜드 전략과 디지털 크리에이티브 제안의 세련된 에디토리얼 그리드",
+      "composition": "스톤 페이퍼 바탕; 순흑 대형 타이포; 01 02 인덱스 유틸리티 라벨",
+      "target_domains": [
+        "agency",
+        "branding",
+        "creative",
+        "campaign",
+        "브랜드전략",
+        "에이전시",
+        "마케팅",
+        "디지털경험"
+      ],
+      "recommended_slide_roles": [
+        "executive_summary",
+        "strategy",
+        "cover"
+      ],
+      "proposal_sections": [
+        "브랜드전략",
+        "제안핵심",
+        "추진방향"
+      ],
+      "palette": {
+        "bg": "#F7F7F4",
+        "surface": "#EFEFE9",
+        "ink": "#141414",
+        "muted": "#52524E",
+        "line": "#D4D4CC",
+        "accent": "#B45309",
+        "accent_secondary": "#1E3A8A",
+        "highlight": "#0F766E"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 32,
+        "governing_pt": 22,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.025em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid editorial-line",
+        "chart_style": "nyt",
+        "dos": [
+          "대형 타이포그래피와 정갈한 대문자 유틸리티 라벨로 브랜드 품격 구축",
+          "비대칭 여백으로 시선의 완급을 조절하여 핵심 메시지 집중"
+        ],
+        "donts": [
+          "유치한 클립아트 아이콘 남발 금지",
+          "가독성 해치는 얇은 100 웨이트 폰트 본문 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:agency-grid-layout-minimal",
+        "skill:nested-container-clean-agency",
+        "flint-theme:nyt"
+      ]
+    },
+    {
+      "id": "D60",
+      "name": "Luxury Editorial Serif",
+      "name_ko": "럭셔리 브랜드 에디토리얼",
+      "category_id": "CAT-10",
+      "category_name": "Commerce, Retail, Brand & Agency",
+      "category_name_ko": "커머스 리테일 브랜드 및 에이전시",
+      "theme": "light",
+      "intent": "프리미엄 리테일과 VIP 고객 경험 전략의 품격 있는 전개",
+      "composition": "실크 아이보리; 딥 버건디 잉크; 더스티 로즈 포인트",
+      "target_domains": [
+        "luxury",
+        "fashion",
+        "vip_retail",
+        "beauty",
+        "럭셔리",
+        "백화점",
+        "뷰티",
+        "프리미엄리테일"
+      ],
+      "recommended_slide_roles": [
+        "strategy",
+        "service_journey",
+        "divider"
+      ],
+      "proposal_sections": [
+        "VIP전략",
+        "브랜드경험",
+        "추진배경"
+      ],
+      "palette": {
+        "bg": "#FAF6F2",
+        "surface": "#F2EAE2",
+        "ink": "#3B1D2C",
+        "muted": "#664354",
+        "line": "#DECFC4",
+        "accent": "#8C3B4A",
+        "accent_secondary": "#6D4C41",
+        "highlight": "#B45309"
+      },
+      "typography": {
+        "heading_font": "Noto Serif KR",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "semibold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid champagne-rule",
+        "chart_style": "economist",
+        "dos": [
+          "세리프 헤드라인과 정제된 버건디 팔레트로 프리미엄 브랜드 톤 유지",
+          "고객 세그먼트별 LTV 향상 전략을 우아한 비교표로 제시"
+        ],
+        "donts": [
+          "원색 블루와 네온 그린 등 이질적 IT 색채 혼용 금지",
+          "빽빽한 표 밀도로 여백의 품격 훼손 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:desert-rose",
+        "theme-factory:golden-hour",
+        "flint-theme:economist"
+      ]
+    },
+    {
+      "id": "D61",
+      "name": "Retail Pop Campaign",
+      "name_ko": "리테일 프로모션 캠페인",
+      "category_id": "CAT-10",
+      "category_name": "Commerce, Retail, Brand & Agency",
+      "category_name_ko": "커머스 리테일 브랜드 및 에이전시",
+      "theme": "light",
+      "intent": "이커머스 프로모션과 옴니채널 리테일 매출 증대 전략의 생동감 있는 표현",
+      "composition": "웜 화이트 캔버스; 번트 오렌지 포인트; 직관적 매출 차트",
+      "target_domains": [
+        "retail",
+        "ecommerce",
+        "promotion",
+        "omnichannel_retail",
+        "이커머스",
+        "유통",
+        "프로모션",
+        "리테일"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "strategy",
+        "comparison"
+      ],
+      "proposal_sections": [
+        "매출성장",
+        "마케팅전략",
+        "채널연계"
+      ],
+      "palette": {
+        "bg": "#FFFDF9",
+        "surface": "#FFF3E6",
+        "ink": "#1F2937",
+        "muted": "#525866",
+        "line": "#F3D9C0",
+        "accent": "#C2410C",
+        "accent_secondary": "#0F766E",
+        "highlight": "#1D4ED8"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid warm-peach",
+        "chart_style": "pop",
+        "dos": [
+          "온라인 자사몰과 오프라인 매장 재고 연동 효과를 명확한 전후 차트로 제시",
+          "프로모션 트래픽 폭증 대비 오토스케일링 방안을 함께 포함"
+        ],
+        "donts": [
+          "노란색 배경 위 주황색 텍스트 등 저대비 조합 금지",
+          "실현 불가능한 매출 배수 단정 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:sunset-boulevard",
+        "flint-theme:pop",
+        "awesome-design-md:posthog"
+      ]
+    },
+    {
+      "id": "D62",
+      "name": "Spotify Sonic Brand",
+      "name_ko": "스포티파이 미디어 브랜드",
+      "category_id": "CAT-10",
+      "category_name": "Commerce, Retail, Brand & Agency",
+      "category_name_ko": "커머스 리테일 브랜드 및 에이전시",
+      "theme": "dark",
+      "intent": "구독형 미디어 플랫폼과 개인화 추천 엔진의 역동적 다크 프레젠테이션",
+      "composition": "딥 블랙 캔버스; 스포티파이 그린 포인트; 다크 카드 3열",
+      "target_domains": [
+        "streaming",
+        "subscription",
+        "personalization",
+        "media_brand",
+        "구독서비스",
+        "추천엔진",
+        "스트리밍",
+        "엔터테인먼트"
+      ],
+      "recommended_slide_roles": [
+        "cover",
+        "product_workflow",
+        "data_kpi"
+      ],
+      "proposal_sections": [
+        "개인화추천",
+        "구독모델",
+        "표지"
+      ],
+      "palette": {
+        "bg": "#121212",
+        "surface": "#1E1E1E",
+        "ink": "#FFFFFF",
+        "muted": "#B3B3B3",
+        "line": "#2E2E2E",
+        "accent": "#1DB954",
+        "accent_secondary": "#38BDF8",
+        "highlight": "#F59E0B"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid charcoal",
+        "chart_style": "apple",
+        "dos": [
+          "개인화 추천 알고리즘 흐름과 리텐션 향상 지표를 다크 카드 위에 정돈",
+          "강렬한 그린 포인트는 핵심 CTA와 대표 지표에만 제한 사용"
+        ],
+        "donts": [
+          "어두운 카드 위 초록색 장문 본문 배치 금지",
+          "추천 정확도 평가 기준 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:spotify",
+        "flint-theme:apple",
+        "skill:tech-green-dark-mode-modern"
+      ]
+    },
+    {
+      "id": "D63",
+      "name": "ClickHouse Realtime OLAP",
+      "name_ko": "클릭하우스 실시간 분석",
+      "category_id": "CAT-11",
+      "category_name": "Data Visualization, BI & Executive Dashboards",
+      "category_name_ko": "데이터 시각화 BI 및 임원 대시보드",
+      "theme": "dark",
+      "intent": "초대용량 실시간 OLAP 쿼리와 빅데이터 분석 플랫폼 성능 시각화",
+      "composition": "딥 블랙 캔버스; 고명료 화이트; 옐로우 앰버 실시간 신호",
+      "target_domains": [
+        "olap",
+        "bigdata",
+        "realtime_analytics",
+        "data_warehouse",
+        "빅데이터",
+        "데이터웨어하우스",
+        "실시간분석",
+        "데이터레이크"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "architecture",
+        "benchmark"
+      ],
+      "proposal_sections": [
+        "데이터플랫폼",
+        "성능벤치마크",
+        "실시간분석"
+      ],
+      "palette": {
+        "bg": "#0A0B0D",
+        "surface": "#16181D",
+        "ink": "#FAFAFA",
+        "muted": "#B4BCC8",
+        "line": "#2B2F3A",
+        "accent": "#FACC15",
+        "accent_secondary": "#22C55E",
+        "highlight": "#38BDF8"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid dark-grid",
+        "chart_style": "powerbi",
+        "dos": [
+          "초당 수백만 건 적재 및 서브초 조회 성능을 로그 스케일 또는 직접 비교로 증명",
+          "어두운 배경 위에 노란색 강조를 차트 피크와 바에만 적용"
+        ],
+        "donts": [
+          "노란색 면 위에 흰색 텍스트 사용 금지",
+          "하드웨어 스펙과 데이터셋 크기 없는 벤치마크 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:clickhouse",
+        "flint-theme:powerbi",
+        "elite-design-profiles.json#D05"
+      ]
+    },
+    {
+      "id": "D64",
+      "name": "PowerBI Executive Light",
+      "name_ko": "파워BI 임원 리포팅 라이트",
+      "category_id": "CAT-11",
+      "category_name": "Data Visualization, BI & Executive Dashboards",
+      "category_name_ko": "데이터 시각화 BI 및 임원 대시보드",
+      "theme": "light",
+      "intent": "경영진 의사결정을 위한 표준 BI 대시보드와 KPI 드릴다운 체계",
+      "composition": "클린 슬레이트 화이트; 스틸 블루 주요 축; 4열 KPI 카드",
+      "target_domains": [
+        "bi",
+        "executive_dashboard",
+        "reporting",
+        "kpi_system",
+        "경영정보",
+        "BI대시보드",
+        "리포팅",
+        "시각화포털"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "overview",
+        "executive_summary"
+      ],
+      "proposal_sections": [
+        "경영대시보드",
+        "지표체계",
+        "데이터시각화"
+      ],
+      "palette": {
+        "bg": "#F8FAFC",
+        "surface": "#FFFFFF",
+        "ink": "#1E293B",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#0284C7",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "1px solid neutral-slate",
+        "chart_style": "powerbi-light",
+        "dos": [
+          "상단 핵심 KPI 요약 행과 하단 상세 차트 2열을 명확한 시선 순서로 배치",
+          "전년 대비 목표 대비 기준선을 모든 추세 차트에 포함"
+        ],
+        "donts": [
+          "한 화면에 6개 이상의 이질적 차트 과밀 배치 금지",
+          "게이지 차트 남발로 공간 낭비 금지"
+        ]
+      },
+      "source_lineage": [
+        "flint-theme:powerbi-light",
+        "theme-factory:modern-minimalist",
+        "elite-design-profiles.json#D05"
+      ]
+    },
+    {
+      "id": "D65",
+      "name": "Datawrapper Newsroom",
+      "name_ko": "데이터래퍼 정밀 차트",
+      "category_id": "CAT-11",
+      "category_name": "Data Visualization, BI & Executive Dashboards",
+      "category_name_ko": "데이터 시각화 BI 및 임원 대시보드",
+      "theme": "light",
+      "intent": "직접 라벨링과 오해 없는 축 설계로 통계 사실을 가장 투명하게 전달",
+      "composition": "순백 바탕; 차콜 잉크; 티얼 및 블루 색각이상 안전 팔레트",
+      "target_domains": [
+        "statistics",
+        "public_data",
+        "survey",
+        "data_journalism",
+        "통계시각화",
+        "공공데이터",
+        "설문분석",
+        "데이터포털"
+      ],
+      "recommended_slide_roles": [
+        "data_kpi",
+        "comparison",
+        "benchmark"
+      ],
+      "proposal_sections": [
+        "통계분석",
+        "정량근거",
+        "비교분석"
+      ],
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F3F4F6",
+        "ink": "#1F2937",
+        "muted": "#4B5563",
+        "line": "#D1D5DB",
+        "accent": "#0F766E",
+        "accent_secondary": "#2563EB",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.015em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid axis-line",
+        "chart_style": "datawrapper",
+        "dos": [
+          "색맹 안전 색상을 기본 적용하고 모든 계열에 직접 라벨링 부여",
+          "데이터 출처 산식 기준일을 차트 푸터에 정확히 명시"
+        ],
+        "donts": [
+          "범례만 보고 색을 찾아가게 만드는 원거리 범례 금지",
+          "원그래프에 6개 이상 조각 분할 금지"
+        ]
+      },
+      "source_lineage": [
+        "flint-theme:datawrapper",
+        "elite-design-profiles.json#D05",
+        "theme-factory:modern-minimalist"
+      ]
+    },
+    {
+      "id": "D66",
+      "name": "Sentry Observability Ops",
+      "name_ko": "센트리 관측 및 장애 대응",
+      "category_id": "CAT-11",
+      "category_name": "Data Visualization, BI & Executive Dashboards",
+      "category_name_ko": "데이터 시각화 BI 및 임원 대시보드",
+      "theme": "dark",
+      "intent": "통합 APM 로그 트레이싱과 실시간 SLA 장애 대응 관제 화면 설계",
+      "composition": "딥 퍼플 블랙; 순백 텔레메트리; 라임 그린 정상 및 코랄 장애 신호",
+      "target_domains": [
+        "observability",
+        "apm",
+        "monitoring",
+        "sre",
+        "모니터링",
+        "관제",
+        "APM",
+        "장애대응"
+      ],
+      "recommended_slide_roles": [
+        "security",
+        "data_kpi",
+        "infrastructure"
+      ],
+      "proposal_sections": [
+        "통합관제",
+        "품질관리",
+        "장애대응"
+      ],
+      "palette": {
+        "bg": "#150F23",
+        "surface": "#1F1633",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#362D59",
+        "accent": "#C2EF4E",
+        "accent_secondary": "#8B5CF6",
+        "highlight": "#F43F5E"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 13,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "1px solid violet-slate",
+        "chart_style": "powerbi",
+        "dos": [
+          "오류율 응답시간 포화도 SLA 임계값을 단일 관제 흐름으로 정렬",
+          "경보 발령부터 근본 원인 추적까지 소요 시간 단축 효과를 수치화"
+        ],
+        "donts": [
+          "밝은 라임색 위에 흰색 글씨 배치 금지",
+          "장애 대응 RACI와 에스컬레이션 기준 누락 금지"
+        ]
+      },
+      "source_lineage": [
+        "awesome-design-md:sentry",
+        "flint-theme:powerbi",
+        "skill:funky-purple-container-tech"
+      ]
+    },
+    {
+      "id": "D67",
+      "name": "Cartoon Explainer Deck",
+      "name_ko": "인포그래픽 일러스트 설명",
+      "category_id": "CAT-11",
+      "category_name": "Data Visualization, BI & Executive Dashboards",
+      "category_name_ko": "데이터 시각화 BI 및 임원 대시보드",
+      "theme": "light",
+      "intent": "복잡한 개념과 대국민 교육 정책을 쉽고 직관적인 스토리 인포그래픽으로 전달",
+      "composition": "웜 페이퍼 화이트; 선명한 다크 아웃라인; 비비드 크림슨 및 틸 포인트",
+      "target_domains": [
+        "infographic",
+        "education",
+        "onboarding",
+        "explainer",
+        "교육",
+        "대국민홍보",
+        "인포그래픽",
+        "개념설명"
+      ],
+      "recommended_slide_roles": [
+        "service_journey",
+        "overview",
+        "strategy"
+      ],
+      "proposal_sections": [
+        "사업소개",
+        "교육안내",
+        "기대효과"
+      ],
+      "palette": {
+        "bg": "#FFFDF7",
+        "surface": "#F3EFE6",
+        "ink": "#1E293B",
+        "muted": "#475569",
+        "line": "#CBD5E1",
+        "accent": "#E11D48",
+        "accent_secondary": "#0F766E",
+        "highlight": "#D97706"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 28,
+        "governing_pt": 20,
+        "body_pt": 15,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "subtle-shadow",
+        "border_style": "solid-2px",
+        "chart_style": "cartoon",
+        "dos": [
+          "3개에서 5개 핵심 모듈과 짧은 라벨로 비전문가도 즉시 이해 가능하게 구성",
+          "시각적 은유와 실제 업무 절차를 명확한 화살표로 연결"
+        ],
+        "donts": [
+          "장문 설명을 인포그래픽 상자 안에 구겨 넣기 금지",
+          "공식 입찰 기술 상세서 장표에 과도한 만화체 사용 금지"
+        ]
+      },
+      "source_lineage": [
+        "flint-theme:cartoon",
+        "freestylefly-gpt-image-2-style-library:infographic-engine",
+        "theme-factory:sunset-boulevard"
+      ]
+    },
+    {
+      "id": "D68",
+      "name": "Mesh Gradient Aurora",
+      "name_ko": "메시 그라디언트 오로라",
+      "category_id": "CAT-12",
+      "category_name": "Atmospheric, Tactile & Signature Art Direction",
+      "category_name_ko": "아트 디렉션 시그니처 및 감성 연출",
+      "theme": "dark",
+      "intent": "차세대 디지털 비전 발표의 서막을 여는 시네마틱 오로라 키노트",
+      "composition": "딥 나이트 네이비; 코발트 오로라 글로우; 순백 시그니처 타이틀",
+      "target_domains": [
+        "keynote",
+        "vision_cover",
+        "launch",
+        "digital_flagship",
+        "비전선포",
+        "키노트",
+        "표지",
+        "대표장표"
+      ],
+      "recommended_slide_roles": [
+        "cover",
+        "divider",
+        "closing"
+      ],
+      "proposal_sections": [
+        "표지",
+        "비전선언",
+        "결언"
+      ],
+      "palette": {
+        "bg": "#030712",
+        "surface": "#0B162C",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#243B5C",
+        "accent": "#60A5FA",
+        "accent_secondary": "#38BDF8",
+        "highlight": "#2DD4BF"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 42,
+        "governing_pt": 24,
+        "body_pt": 16,
+        "caption_pt": 11,
+        "heading_weight": "bold",
+        "tracking": "-0.03em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "layered-glass",
+        "border_style": "gradient-border",
+        "chart_style": "powerbi",
+        "dos": [
+          "표지와 챕터 간지에서 브랜드 비전을 압축한 1문장 거버닝 타이틀 배치",
+          "딥 네이비 오로라 깊이로 본문 라이트 슬라이드와 리듬감 있는 대조 형성"
+        ],
+        "donts": [
+          "상세 표와 빽빽한 요구사항 매트릭스를 이 테마에 배치 금지",
+          "과도한 오로라 밝기로 흰색 제목 대비 훼손 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:mesh-gradient-dark-blue-clean",
+        "skill:atmosphere-background",
+        "flint-theme:powerbi"
+      ]
+    },
+    {
+      "id": "D69",
+      "name": "Frosted Glass Clockwork",
+      "name_ko": "프로스티드 글래스 인스트루먼트",
+      "category_id": "CAT-12",
+      "category_name": "Atmospheric, Tactile & Signature Art Direction",
+      "category_name_ko": "아트 디렉션 시그니처 및 감성 연출",
+      "theme": "dark",
+      "intent": "정밀 계측과 타임라인 거버넌스를 상징하는 프로스티드 글래스 연출",
+      "composition": "딥 네이비 슬레이트; 반투명 글래스 셸; 스카이 블루 계기선",
+      "target_domains": [
+        "timeline_keynote",
+        "governance_cover",
+        "precision_tech",
+        "마일스톤",
+        "거버넌스",
+        "정밀계측",
+        "간지"
+      ],
+      "recommended_slide_roles": [
+        "divider",
+        "roadmap",
+        "cover"
+      ],
+      "proposal_sections": [
+        "장별간지",
+        "로드맵",
+        "표지"
+      ],
+      "palette": {
+        "bg": "#0B1120",
+        "surface": "#162238",
+        "ink": "#E2E8F0",
+        "muted": "#CBD5E1",
+        "line": "#2D3F5E",
+        "accent": "#38BDF8",
+        "accent_secondary": "#818CF8",
+        "highlight": "#2DD4BF"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 34,
+        "governing_pt": 22,
+        "body_pt": 15,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "layered-glass",
+        "border_style": "1px solid frosted-rim",
+        "chart_style": "apple",
+        "dos": [
+          "원형 눈금선과 정밀 계기 프레임으로 단계별 이행 게이트와 타이밍을 상징",
+          "반투명 패널 위 텍스트는 항상 충분한 불투명도와 명도 대비 확보"
+        ],
+        "donts": [
+          "복잡한 2단 이상 상세 테이블 삽입 금지",
+          "장식용 원형 다이얼이 텍스트 영역 침범 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:glass-dark-mode-clock",
+        "skill:dark-glass-clean-layout",
+        "flint-theme:apple"
+      ]
+    },
+    {
+      "id": "D70",
+      "name": "Tactile Skeuomorphic Pro",
+      "name_ko": "택타일 스큐어모픽 프로",
+      "category_id": "CAT-12",
+      "category_name": "Atmospheric, Tactile & Signature Art Direction",
+      "category_name_ko": "아트 디렉션 시그니처 및 감성 연출",
+      "theme": "dark",
+      "intent": "하드웨어 컨트롤과 미션 스위칭의 입체적 신뢰감을 부여하는 다크 패널",
+      "composition": "몰디드 차콜; 인셋 다크 패널; 앰버 시그널 스위치 포인트",
+      "target_domains": [
+        "hardware",
+        "control_room",
+        "embedded",
+        "executive_switch",
+        "임베디드",
+        "통제실",
+        "하드웨어",
+        "전환결정"
+      ],
+      "recommended_slide_roles": [
+        "cover",
+        "decision",
+        "infrastructure"
+      ],
+      "proposal_sections": [
+        "의사결정",
+        "통제아키텍처",
+        "간지"
+      ],
+      "palette": {
+        "bg": "#141619",
+        "surface": "#1F2329",
+        "ink": "#F3F4F6",
+        "muted": "#CBD5E1",
+        "line": "#374151",
+        "accent": "#F59E0B",
+        "accent_secondary": "#38BDF8",
+        "highlight": "#10B981"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 30,
+        "governing_pt": 21,
+        "body_pt": 14,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "tactile-inset",
+        "border_style": "1px solid molded-bevel",
+        "chart_style": "material",
+        "dos": [
+          "핵심 통제 스위치와 상태 표시기를 촉각적 인셋 패널로 명확히 분리",
+          "앰버 시그널로 전환 임계점과 핵심 의사결정 분기를 강조"
+        ],
+        "donts": [
+          "지나친 3D 베벨과 구시대적 광택 그라데이션 남용 금지",
+          "본문 전체를 스큐어모픽 버튼으로 도배 금지"
+        ]
+      },
+      "source_lineage": [
+        "skill:high-contrast-skeuomorphic-clean",
+        "flint-theme:material",
+        "elite-design-profiles.json#D03"
+      ]
+    },
+    {
+      "id": "D71",
+      "name": "Midnight Galaxy Keynote",
+      "name_ko": "미드나잇 갤럭시 키노트",
+      "category_id": "CAT-12",
+      "category_name": "Atmospheric, Tactile & Signature Art Direction",
+      "category_name_ko": "아트 디렉션 시그니처 및 감성 연출",
+      "theme": "dark",
+      "intent": "미래 비전과 차세대 AI 혁신 과제를 강조하는 프리미엄 딥 퍼플 키노트",
+      "composition": "딥 인디고 퍼플; 라벤더 화이트 잉크; 코스믹 바이올렛 포인트",
+      "target_domains": [
+        "future_vision",
+        "innovation",
+        "entertainment",
+        "ai_keynote",
+        "미래비전",
+        "혁신전략",
+        "키노트",
+        "차세대플랫폼"
+      ],
+      "recommended_slide_roles": [
+        "cover",
+        "divider",
+        "closing"
+      ],
+      "proposal_sections": [
+        "표지",
+        "미래비전",
+        "결언"
+      ],
+      "palette": {
+        "bg": "#1B132B",
+        "surface": "#2A1F42",
+        "ink": "#F5F3FF",
+        "muted": "#D8CCF0",
+        "line": "#45346B",
+        "accent": "#C084FC",
+        "accent_secondary": "#60A5FA",
+        "highlight": "#F59E0B"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 38,
+        "governing_pt": 24,
+        "body_pt": 15,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.025em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "high-contrast-card",
+        "border_style": "gradient-border",
+        "chart_style": "bbc",
+        "dos": [
+          "표지 및 비전 선포 장표에서 딥 퍼플과 고대비 라벤더 화이트로 몰입감 극대화",
+          "핵심 숫자나 슬로건 하나만 대형으로 부각"
+        ],
+        "donts": [
+          "보수적 공공 규제 감사 표에 딥 퍼플 사용 금지",
+          "낮은 대비의 진보라 텍스트 배치 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:midnight-galaxy",
+        "skill:funky-purple-container-tech",
+        "flint-theme:bbc"
+      ]
+    },
+    {
+      "id": "D72",
+      "name": "Golden Hour Artisan",
+      "name_ko": "골든 아워 아티산",
+      "category_id": "CAT-12",
+      "category_name": "Atmospheric, Tactile & Signature Art Direction",
+      "category_name_ko": "아트 디렉션 시그니처 및 감성 연출",
+      "theme": "light",
+      "intent": "장인정신과 인간 중심 서비스 철학을 담은 따뜻한 골든 아워 라이트 에디션",
+      "composition": "웜 크림 베이지; 에스프레소 브라운 잉크; 머스타드 골드 및 테라코타",
+      "target_domains": [
+        "hospitality",
+        "culture",
+        "artisan",
+        "closing_story",
+        "문화관광",
+        "서비스철학",
+        "마무리",
+        "인간중심"
+      ],
+      "recommended_slide_roles": [
+        "closing",
+        "service_journey",
+        "executive_summary"
+      ],
+      "proposal_sections": [
+        "결언",
+        "추진철학",
+        "고객가치"
+      ],
+      "palette": {
+        "bg": "#FAF5ED",
+        "surface": "#F0E7D8",
+        "ink": "#2C221E",
+        "muted": "#5C4B43",
+        "line": "#D8CBB8",
+        "accent": "#B45309",
+        "accent_secondary": "#9A3412",
+        "highlight": "#2D6A4F"
+      },
+      "typography": {
+        "heading_font": "Pretendard",
+        "body_font": "Pretendard",
+        "mono_font": "JetBrains Mono",
+        "title_pt": 32,
+        "governing_pt": 22,
+        "body_pt": 15,
+        "caption_pt": 10,
+        "heading_weight": "bold",
+        "tracking": "-0.02em"
+      },
+      "visual_grammar": {
+        "grid_columns": 12,
+        "elevation": "flat-hairline",
+        "border_style": "1px solid warm-linen",
+        "chart_style": "economist",
+        "dos": [
+          "제안서 말미의 결언 및 실행 의지 장표에서 인간적이고 따뜻한 신뢰감 전달",
+          "짙은 에스프레소 브라운 잉크로 베이지 바탕에서도 높은 가독성 보장"
+        ],
+        "donts": [
+          "밝은 머스타드 골드 위에 흰색 텍스트 사용 금지",
+          "기술 보안 아키텍처 상세 장표에 사용 금지"
+        ]
+      },
+      "source_lineage": [
+        "theme-factory:golden-hour",
+        "skill:clean-minimal-beige-light-mode",
+        "flint-theme:economist"
+      ]
     }
   ]
 }
