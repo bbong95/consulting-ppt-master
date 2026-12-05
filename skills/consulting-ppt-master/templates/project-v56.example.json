@@ -1,0 +1,10 @@
+{
+  "schema": "apex-project-v56",
+  "sources": ["source.txt"],
+  "brief": "premium-v55-brief.json",
+  "trace": "trace-v56.json",
+  "copy": [
+    {"slide": 1, "field": "title", "before": "원문 의미를 담은 초안", "after": "원문 의미를 담은 초안", "protected": [], "derived_numbers": false, "semantic_review": "실제 원문 및 서법 검토 기록 필요", "review_status": "PENDING"},
+    {"slide": 1, "field": "conclusion", "before": "초안 결론", "after": "초안 결론", "protected": [], "derived_numbers": false, "semantic_review": "실제 독립 검수 전 승인 금지", "review_status": "PENDING"}
+  ]
+}

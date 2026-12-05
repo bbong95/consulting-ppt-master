@@ -1,3 +1,2 @@
-# Gemini CLI integration (draft)
-
-Read and follow `AGENTS.md` and the upstream skill/contract in full. Use the local shell and actual available image-generation tool; if unavailable, report BLOCKED. This is a project instruction adapter, not verified native extension packaging.
+# Gemini CLI adapter (unverified)
+Follow AGENTS.md and the actual upstream skills. Use only available host tools, no fake generated imagery or model confirmation. Do not claim final acceptance.

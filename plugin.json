@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "consulting-ppt-master",
-  "version": "5.5.0",
-  "description": "APEX V5.5.0: 인포그래픽 필수 실행 경로, 이미지 미생성 제작 차단, 실제 이미지 삽입 검증, Pretendard 7단계 다국어 타이포그래피, 의미 중심 독립 모션 및 렌더 비평.",
+  "version": "6.0.0-rc.1",
+  "description": "APEX V6.0.0 RC1 Integrity and Regression Certification: 인증 체크포인트, PPTX/HTML 전체 패키지 대조, 7개 의미 기반 구도 개선, 16개 시험 모듈 필수 검증. HWP/HWPX, 기존 한국어 카피 및 프리미엄 보호 계약 유지. 최종 실무 수락 및 배포는 미검증 상태. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
   "author": {
     "name": "봉호 손",
     "email": "bbong95@gmail.com"
@@ -58,22 +58,42 @@
     "pretendard",
     "pretendard-jp",
     "motion-timeline",
-    "fail-closed"
+    "fail-closed",
+    "source-inventory",
+    "korean-copywriting",
+    "humanize-korean",
+    "lucian-uxui",
+    "scene-graph",
+    "offline-browser-qa",
+    "native-chart",
+    "traceability",
+    "hwp5",
+    "controlled-execution",
+    "visual-review-binding",
+    "text-fit-repair",
+    "host-art-adapter",
+    "structural-parity",
+    "constraint-layout",
+    "semantic-reveal",
+    "hancom-batch-verification",
+    "regression-certification",
+    "checkpoint-authentication",
+    "package-integrity"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Consulting PPT Master",
-        "shortDescription": "APEX V5.5 인포그래픽 필수·Pretendard·모션",
-        "longDescription": "APEX V5.5.0: 인포그래픽 필수 실행 경로, 이미지 미생성 제작 차단, 실제 이미지 삽입 검증, Pretendard 7단계 다국어 타이포그래피, 의미 중심 독립 모션 및 렌더 비평.",
+        "shortDescription": "APEX V6.0 RC1 실제 회귀 및 산출물 무결성",
+        "longDescription": "APEX V6.0.0 RC1 Integrity and Regression Certification: 인증 체크포인트, PPTX/HTML 전체 패키지 대조, 7개 의미 기반 구도 개선, 16개 시험 모듈 필수 검증. HWP/HWPX, 기존 한국어 카피 및 프리미엄 보호 계약 유지. 최종 실무 수락 및 배포는 미검증 상태. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
         "category": "Productivity",
         "capabilities": [
           "Interactive"
         ],
         "defaultPrompt": [
-          "첨부 원문을 APEX PREMIUM INFOGRAPHIC으로 분석해. 실제 생성 이미지와 Pretendard 편집형 텍스트를 결합하고 의미 기반 모션 HTML까지 제작해. 필수 자산 없으면 제작을 차단해.",
-          "첨부 템플릿을 보호하면서 실제 생성 이미지 기반 PPTX와 독립 오프라인 모션 HTML을 제작해.",
-          "첨부 PPTX를 인포그래픽·Pretendard·모션 기준으로 검수해. 이미지가 없는 결과는 차단해."
+          "APEX V6.0 RC1 실행 기반으로 첨부 원문을 분석하고, V5.5 필수 인포그래픽 제작 계약을 유지해. Im Not AI 한국어 윤문 및 Community Humanizer의 적합한 원칙을 적용하고 가운뎃점 없는 전문 카피를 작성해. 실제 이미지와 편집형 텍스트 및 Lucian UI/UX를 통합하고 실제 검수 결과를 보고해.",
+          "첨부 템플릿을 보호하면서 원문 추적성, 편집형 인포그래픽, 검증 가능한 모션 HTML을 제작해. 미검증을 최종 완료로 표시하지 마.",
+          "V6.0 RC1의 실제 전체 회귀 및 기존 G1~G10 실행 증적을 검증해. 누락된 시험, 미확인 환경, 원문, 한국어, 시각 품질, 편집성, PPTX와 HTML의 전체 무결성 및 미해결 결함을 구분하고 최종 수락 여부를 보고해."
         ],
         "developerName": "봉호 손"
       }

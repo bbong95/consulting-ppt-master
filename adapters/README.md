@@ -1,13 +1,2 @@
-# Host integrations (draft)
-
-| Host | Integration entry | Status |
-|---|---|---|
-| Codex | Original .codex-plugin/plugin.json and AGENTS.md | Original metadata copied; installation not tested |
-| Claude Code | CLAUDE.md | Instruction adapter; not tested |
-| Gemini CLI | GEMINI.md | Instruction adapter; not tested |
-| Cursor | .cursor/rules/consulting-ppt-master.mdc | Proposed project rule; not tested |
-| Windsurf | .windsurf/rules/consulting-ppt-master.md | Proposed project rule; not tested |
-| OpenCode | AGENTS.md | Proposed instruction adapter; not tested |
-| Local agent | apex_cli.py + AGENTS.md | CLI forwarding only; no bundled LLM or image API |
-
-No host-specific image API, credentials, or automatic tool integration are included. Use actual host tools and the upstream evidence contract. A host without required capabilities must stop.
+# Multi-host candidate
+Codex uses upstream plugin manifest; Claude Code and Gemini CLI use their project instructions; Cursor and Windsurf use project rules; OpenCode or local agents use AGENTS.md and Python CLI. None of these integrations is independently certified for V6. Actual image provider credentials and native Office are external prerequisites. Do not equate the adapter files with tested installation.

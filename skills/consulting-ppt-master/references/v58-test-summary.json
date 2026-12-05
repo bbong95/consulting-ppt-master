@@ -1,0 +1,96 @@
+{
+  "pattern_render": {
+    "status": "REVIEW_ONLY",
+    "slides": 60,
+    "pdf_pages": 60,
+    "structural_errors": 0,
+    "browser_checks": {
+      "content_load": true,
+      "page_count": true,
+      "search_open": true,
+      "empty_state": true,
+      "escape_close": true,
+      "theme_toggle": true,
+      "mobile_no_document_overflow": true,
+      "keyboard_focus": true
+    },
+    "browser_errors": 0,
+    "external_requests": 0,
+    "js_errors": 0,
+    "text_overflow": 0,
+    "critical": 0,
+    "warnings": {
+      "contrast_proxy": 9,
+      "possible_occlusion": 6,
+      "similar_layout_or_content": 105
+    }
+  },
+  "hancom": {
+    "status": "STRUCTURAL_EXTRACTION_PASS",
+    "documents": [
+      {
+        "format": "HWPX",
+        "tables": 3,
+        "cells": 96,
+        "merged_cells": 25,
+        "text_units": 70,
+        "review_units": 106,
+        "all_grids_complete": true,
+        "original_unchanged": true,
+        "locator_unique": true,
+        "inventory_blockers": 0
+      },
+      {
+        "format": "HWP",
+        "tables": 6,
+        "cells": 988,
+        "merged_cells": 135,
+        "text_units": 963,
+        "review_units": 2061,
+        "all_grids_complete": true,
+        "original_unchanged": true,
+        "locator_unique": true,
+        "inventory_blockers": 0
+      },
+      {
+        "format": "HWPX",
+        "tables": 6,
+        "cells": 1067,
+        "merged_cells": 178,
+        "text_units": 1152,
+        "review_units": 1208,
+        "all_grids_complete": true,
+        "original_unchanged": true,
+        "locator_unique": true,
+        "inventory_blockers": 0
+      },
+      {
+        "format": "HWP",
+        "tables": 65,
+        "cells": 1542,
+        "merged_cells": 878,
+        "text_units": 2025,
+        "review_units": 2233,
+        "all_grids_complete": true,
+        "original_unchanged": true,
+        "locator_unique": true,
+        "inventory_blockers": 0
+      }
+    ],
+    "limits": "Local anonymous aggregate. No source content included. Not native Hancom rendering or exhaustive visual/semantic validation."
+  },
+  "fonts": {
+    "status": "LINUX_PDF_CHROMIUM_CONTENT_FONTS_PASS",
+    "pdf_pass": 14,
+    "browser_pass": 14,
+    "file_direct_open": false,
+    "errors": 0
+  },
+  "unit_regression": {
+    "new": 18,
+    "previous": 54,
+    "passed": 72,
+    "failed": 0,
+    "note": "Old malformed HWPX fixture changed to assert rejection and verify valid package. First run exposed old insecure expectation; final rerun all passed."
+  }
+}

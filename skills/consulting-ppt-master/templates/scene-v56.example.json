@@ -1,0 +1,8 @@
+{
+  "schema":"apex-scene-v1","canvas":[1280,720],"font":"Pretendard","assets":{},
+  "slides":[{"id":"S001","message":"가상 데이터 비교","source_ids":["SRC-EXAMPLE"],"notes":"가상 예제이며 실제 사업 자료가 아님","elements":[
+    {"id":"bg","type":"rect","layer":"master","box":[0,0,1280,720],"fill":"#F1F5F7"},
+    {"id":"title","type":"text","layer":"information","box":[40,20,1200,70],"text":"가상 데이터 비교","size":32,"bold":true,"source_ids":["SRC-EXAMPLE"]},
+    {"id":"chart","type":"chart","layer":"semantic","box":[60,115,1160,565],"editability":"native","chart":{"type":"bar","unit":"건","source_ids":["SRC-EXAMPLE"],"categories":["예시 A","예시 B"],"series":[{"name":"가상 수치","values":[30,50]}]}}
+  ]}]
+}

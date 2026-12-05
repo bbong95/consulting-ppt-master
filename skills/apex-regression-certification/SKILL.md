@@ -1,0 +1,7 @@
+---
+name: apex-regression-certification
+description: Consulting PPT Master의 실제 업그레이드 및 제작 결과를 전수 회귀검사하고 누락된 실행 시험, 산출물 변조, 미해결 시각 경고와 외부 환경 차단을 식별한다. 전수 검수, 최종 수락, 릴리스 점검, 오류 없는 제작 요구에 적용한다.
+---
+# APEX Regression Certification
+
+Read `../consulting-ppt-master/references/v60-rc1-contract.md` first. Actual verification, not self-reported completion. Execute `../consulting-ppt-master/scripts/apex60_selftest.py --out NEW_DIR` on the real complete package. All discovered and required test modules must be run; no missing, failed or skipped suite is accepted. Read actual logs and distinguish synthetic and negative-path checks from live success. Use `--reference-render` to additionally build and render the 60-pattern synthetic library, or `--reference-only` to run that reference test separately. It remains REVIEW_ONLY; any timeout, source mismatch, unreviewed visual flag, unsupported feature or environment blocker is reported explicitly. Run actual premium G1–G10 on the exact final files with real generated assets, actual font and native Office/offline execution as applicable, and independent specialist review. Never infer approval from test counts, a provided PASS string, filenames or mere source presence. Keep existing master/template and original source protection, Korean professional copy and no-middle-dot policy. No external transmission, billing or key creation without explicit operator consent. The release candidate does not assert that arbitrary documents are error-free.

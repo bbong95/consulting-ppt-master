@@ -3,10 +3,8 @@ __pycache__/
 .venv/
 .env
 .env.*
-!.env.example
-output/
-work/
-internal-candidates/
-internal-selected/
 *.ttf
 *.otf
+output/
+work/
+qa-v60/
