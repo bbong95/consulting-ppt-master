@@ -9,6 +9,8 @@
 [![Offline HTML](https://img.shields.io/badge/Offline%20HTML-D3%20v7.9.2%20%2B%20Three.js%20r187-6E40C9)](#예시-2--오프라인-인터랙티브-v60-html-덱-d3-v792--threejs-r187)
 
 > **공식 정식 릴리즈 `v6.0.0`** — 전략 컨설팅 보고서, 공공기관 ISP 및 클라우드 DR 제안서, 클라이언트 잠금 템플릿, Excel 실데이터 연동 네이티브 차트 PPTX, 그리고 네트워크 없이 `file://`로 즉시 실행되는 D3 v7.9.2 / Three.js r187 인터랙티브 HTML 결과물을 생성·검증하는 멀티 LLM 프레젠테이션 엔지니어링 프레임워크(`35`개 통합 스킬)입니다.
+>
+> 📖 **친절한 완전 상세 사용 가이드**: [한국어 상세 사용 가이드](docs/USER_GUIDE.ko.md) · [English User Guide](docs/USER_GUIDE.md) — 5분 빠른 시작, 작업 입력 카드, 복붙 프롬프트 5선, `apex_cli.py` 전체 명령어, G1–G10 게이트 및 FAQ 수록.
 
 ---
 
@@ -269,4 +271,4 @@ python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provi
 - **Windows 체크아웃 시 SHA-256 불일치 발생**: `.gitattributes` (`* text=auto eol=lf`)가 적용된 상태에서 `git add --renormalize .`로 LF 줄바꿈을 유지하세요.
 - **PDF 벡터 표 추출 오류**: `requirements.txt`는 일관된 표/드로잉 추출을 위해 `PyMuPDF>=1.24,<2.0` 버전을 고정합니다.
 - **Playwright 실행 파일 누락**: Python 패키지 설치 후 반드시 `python -m playwright install chromium`을 실행하세요.
-- **참고 문서**: [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [공식 `v6.0.0` 릴리즈](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)
+- **참고 문서**: [상세 사용 가이드 (KO)](docs/USER_GUIDE.ko.md) · [User Guide (EN)](docs/USER_GUIDE.md) · [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [공식 `v6.0.0` 릴리즈](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)

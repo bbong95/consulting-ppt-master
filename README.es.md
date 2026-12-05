@@ -9,6 +9,8 @@
 [![Offline HTML](https://img.shields.io/badge/Offline%20HTML-D3%20v7.9.2%20%2B%20Three.js%20r187-6E40C9)](#ejemplo-2--presentación-html-interactiva-sin-conexión-d3-v792--threejs-r187)
 
 > **Lanzamiento oficial `v6.0.0`** — Framework multi-LLM de ingeniería de presentaciones (`35` habilidades unificadas) para presentaciones de consultoría estratégica, propuestas del sector público ISP / Cloud DR, plantillas corporativas bloqueadas, gráficos nativos de PowerPoint vinculados a Excel y entregables HTML interactivos D3 v7.9.2 / Three.js r187 ejecutables sin red mediante `file://`.
+>
+> 📖 **Guías completas paso a paso**: [English User Guide](docs/USER_GUIDE.md) · [Guía detallada en coreano (한국어)](docs/USER_GUIDE.ko.md) — inicio rápido en 5 minutos, tarjeta de tarea, 5 recetas de prompts listas para copiar, referencia completa de `apex_cli.py`, puertas G1–G10 y preguntas frecuentes.
 
 ---
 
@@ -259,4 +261,4 @@ python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provi
 - **Diferencias SHA-256 al clonar en Windows**: asegúrese de mantener `.gitattributes` (`* text=auto eol=lf`) activo y ejecute `git add --renormalize .` si hubiera conversiones locales CRLF.
 - **Inconsistencias al extraer tablas de PDF**: `requirements.txt` fija `PyMuPDF>=1.24,<2.0` para preservar una extracción determinista de vectores y tablas.
 - **Falta el navegador de Playwright**: ejecute `python -m playwright install chromium` después de instalar las dependencias Python.
-- **Documentación**: [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [Lanzamiento oficial `v6.0.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)
+- **Documentación**: [Guía de uso (EN)](docs/USER_GUIDE.md) · [Guía de uso (KO)](docs/USER_GUIDE.ko.md) · [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [Lanzamiento oficial `v6.0.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)

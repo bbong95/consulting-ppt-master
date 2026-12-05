@@ -9,6 +9,8 @@
 [![Offline HTML](https://img.shields.io/badge/Offline%20HTML-D3%20v7.9.2%20%2B%20Three.js%20r187-6E40C9)](#示例-2--离线交互式-v60-html-演示文稿d3-v792--threejs-r187)
 
 > **正式发布版 `v6.0.0`** — 面向多模型协作的演示工程框架（集成 `35` 项统一技能），专为咨询战略报告、公共部门 ISP 与云灾备（DR）方案书、锁定版企业模板、绑定原生 Excel 数据的 PowerPoint 图表以及免联网通过 `file://` 直接运行的 D3 v7.9.2 / Three.js r187 交互式 HTML 交付物打造。
+>
+> 📖 **完整分步使用指南**: [English User Guide](docs/USER_GUIDE.md) · [韩文完整指南 (한국어)](docs/USER_GUIDE.ko.md) — 包含 5 分钟快速入门、任务输入卡、5 个即用型提示词模板、`apex_cli.py` 全命令参考、G1–G10 门禁说明与常见问题排查。
 
 ---
 
@@ -267,4 +269,4 @@ python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provi
 - **Windows 检出时 SHA-256 不匹配**：确保 `.gitattributes`（`* text=auto eol=lf`）生效，若工作区存在 CRLF，请执行 `git add --renormalize .` 恢复 LF 换行。
 - **PDF 表格解析异常**：`requirements.txt` 固定锁定 `PyMuPDF>=1.24,<2.0`，以保证矢量线段与表格提取行为稳定。
 - **Playwright 浏览器可执行文件缺失**：安装 Python 依赖后请执行 `python -m playwright install chromium`。
-- **更多文档**：[docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [官方 `v6.0.0` 发布页](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)
+- **更多文档**：[完整指南 (EN)](docs/USER_GUIDE.md) · [完整指南 (KO)](docs/USER_GUIDE.ko.md) · [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [官方 `v6.0.0` 发布页](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)

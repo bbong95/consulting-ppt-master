@@ -9,6 +9,8 @@
 [![Offline HTML](https://img.shields.io/badge/Offline%20HTML-D3%20v7.9.2%20%2B%20Three.js%20r187-6E40C9)](#example-2--offline-interactive-v60-html-deck)
 
 > **Official Release `v6.0.0`** — Multi-LLM presentation engineering framework (`35` unified skills) for consulting strategy decks, public-sector ISP & cloud-DR proposals, locked corporate templates, native Excel-bound PowerPoint charts, and zero-network `file://` interactive D3 v7.9.2 / Three.js r187 HTML deliverables.
+>
+> 📖 **Step-by-Step User Guides**: [English User Guide](docs/USER_GUIDE.md) · [한국어 상세 사용 가이드](docs/USER_GUIDE.ko.md) — 5-minute quickstart, Task Input Card, 5 copy-paste prompt recipes, full `apex_cli.py` reference, G1–G10 gates & FAQ.
 
 ---
 
@@ -269,4 +271,4 @@ python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provi
 - **SHA-256 mismatch on Windows checkouts**: Ensure `.gitattributes` (`* text=auto eol=lf`) is active and run `git add --renormalize .` if local CRLF conversions occurred.
 - **PDF table parsing regression**: `requirements.txt` pins `PyMuPDF>=1.24,<2.0` to preserve deterministic vector drawing/table extraction.
 - **Playwright executable missing**: Run `python -m playwright install chromium` after installing Python packages.
-- **Documentation**: [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [Official `v6.0.0` Release](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)
+- **Documentation**: [User Guide (EN)](docs/USER_GUIDE.md) · [상세 사용 가이드 (KO)](docs/USER_GUIDE.ko.md) · [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [Official `v6.0.0` Release](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)

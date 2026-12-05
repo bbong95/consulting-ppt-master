@@ -9,6 +9,8 @@
 [![Offline HTML](https://img.shields.io/badge/Offline%20HTML-D3%20v7.9.2%20%2B%20Three.js%20r187-6E40C9)](#例2--オフライン対話型-v60-html-デッキd3-v792--threejs-r187)
 
 > **正式リリース `v6.0.0`** — コンサルティング戦略資料、公共分野 ISP・クラウド DR 提案書、ロック済み企業テンプレート、Excel 実データ連動ネイティブ PowerPoint チャート、およびネットワーク不要で `file://` から即座に動作する D3 v7.9.2 / Three.js r187 インタラクティブ HTML 成果物を生成・検証するマルチ LLM プレゼンテーション・エンジニアリング・フレームワーク（`35` 統合スキル）です。
+>
+> 📖 **詳細ユーザーガイド（ステップバイステップ解説）**: [English User Guide](docs/USER_GUIDE.md) · [韓国語詳細ガイド (한국어)](docs/USER_GUIDE.ko.md) — 5分クイックスタート、タスク入力カード、実践プロンプト5選、`apex_cli.py` 全コマンド解説、G1–G10 ゲート、FAQ 収録。
 
 ---
 
@@ -267,4 +269,4 @@ python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provi
 - **Windows チェックアウト時の SHA-256 不一致**: `.gitattributes`（`* text=auto eol=lf`）を有効にした状態で `git add --renormalize .` を実行し、LF 改行を維持してください。
 - **PDF ベクター表抽出の不整合**: `requirements.txt` では確定的な図形・表抽出を維持するため `PyMuPDF>=1.24,<2.0` を固定しています。
 - **Playwright 実行ファイル不足**: Python パッケージ導入後、必ず `python -m playwright install chromium` を実行してください。
-- **ドキュメント一覧**: [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [公式リリース `v6.0.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)
+- **ドキュメント一覧**: [User Guide (EN)](docs/USER_GUIDE.md) · [詳細ガイド (KO)](docs/USER_GUIDE.ko.md) · [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [公式リリース `v6.0.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)

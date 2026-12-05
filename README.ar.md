@@ -11,6 +11,8 @@
 [![Offline HTML](https://img.shields.io/badge/Offline%20HTML-D3%20v7.9.2%20%2B%20Three.js%20r187-6E40C9)](#مثال-2--عرض-html-تفاعلي-يعمل-دون-إنترنت-d3-v792--threejs-r187)
 
 > **الإصدار الرسمي `v6.0.0`** — إطار عمل هندسي متعدد النماذج اللغوية (`35` مهارة موحدة) لإنتاج عروض الاستشارات الاستراتيجية، ومقترحات القطاع العام وخطط التعافي السحابي من الكوارث (`ISP / Cloud DR`)، والقوالب المؤسسية المقفلة، ورسوم PowerPoint البيانية المرتبطة ببيانات Excel الحقيقية، ومخرجات HTML التفاعلية التي تعمل عبر `file://` دون اتصال بالإنترنت باستخدام D3 v7.9.2 وThree.js r187.
+>
+> 📖 **دليل الاستخدام الشامل خطوة بخطوة**: [الدليل الإنجليزي (English User Guide)](docs/USER_GUIDE.md) · [الدليل الكوري المفصل (한국어)](docs/USER_GUIDE.ko.md) — البداية السريعة في 5 دقائق، بطاقة إدخال المهام، 5 نماذج أوامر جاهزة للنسخ، مرجع `apex_cli.py` الكامل، بوابات G1–G10 والأسئلة الشائعة.
 
 ---
 
@@ -304,6 +306,6 @@ python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provi
 - **اختلاف SHA-256 عند السحب على Windows**: تأكد من تفعيل `.gitattributes` (`* text=auto eol=lf`) وشغّل `git add --renormalize .` للحفاظ على نهايات الأسطر LF.
 - **تباين استخراج الجداول من PDF**: يثبت الملف `requirements.txt` الحزمة عند `PyMuPDF>=1.24,<2.0` للحفاظ على استخراج متجهات الجداول بدقة ثابتة.
 - **نقص متصفح Playwright**: بعد تثبيت حزم Python نفّذ دائمًا `python -m playwright install chromium`.
-- **الوثائق والمراجع**: [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [الإصدار الرسمي `v6.0.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)
+- **الوثائق والمراجع**: [دليل الاستخدام (EN)](docs/USER_GUIDE.md) · [دليل الاستخدام (KO)](docs/USER_GUIDE.ko.md) · [docs/INSTALL.md](docs/INSTALL.md) · [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) · [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [adapters/README.md](adapters/README.md) · [الإصدار الرسمي `v6.0.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.0.0)
 
 </div>
