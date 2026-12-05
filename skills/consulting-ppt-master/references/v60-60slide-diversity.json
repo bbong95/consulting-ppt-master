@@ -1,0 +1,123 @@
+{
+  "status": "PASS_ZERO_SIMILARITY",
+  "pattern_count": 60,
+  "actual_render_pages": 60,
+  "pairs_checked": 1770,
+  "threshold": 8,
+  "min_distance": 11,
+  "closest_pairs": [
+    {
+      "distance": 11,
+      "slides": [
+        24,
+        27
+      ]
+    },
+    {
+      "distance": 12,
+      "slides": [
+        8,
+        30
+      ]
+    },
+    {
+      "distance": 13,
+      "slides": [
+        16,
+        42
+      ]
+    },
+    {
+      "distance": 13,
+      "slides": [
+        47,
+        50
+      ]
+    },
+    {
+      "distance": 14,
+      "slides": [
+        2,
+        26
+      ]
+    },
+    {
+      "distance": 15,
+      "slides": [
+        10,
+        47
+      ]
+    },
+    {
+      "distance": 15,
+      "slides": [
+        43,
+        54
+      ]
+    },
+    {
+      "distance": 15,
+      "slides": [
+        58,
+        59
+      ]
+    },
+    {
+      "distance": 17,
+      "slides": [
+        14,
+        27
+      ]
+    },
+    {
+      "distance": 18,
+      "slides": [
+        14,
+        24
+      ]
+    },
+    {
+      "distance": 19,
+      "slides": [
+        17,
+        33
+      ]
+    },
+    {
+      "distance": 20,
+      "slides": [
+        12,
+        30
+      ]
+    },
+    {
+      "distance": 20,
+      "slides": [
+        19,
+        20
+      ]
+    },
+    {
+      "distance": 21,
+      "slides": [
+        7,
+        54
+      ]
+    },
+    {
+      "distance": 21,
+      "slides": [
+        27,
+        52
+      ]
+    }
+  ],
+  "similarity_warnings": 0,
+  "similarity_warning_details": [],
+  "other_warnings": [],
+  "critical": [],
+  "text_errors": [],
+  "render_status": "REVIEW_ONLY",
+  "pdf_sha256": "c141566be84b688048ffecfb316a9a6270d0b83da5f6fa93803f4ac68ebf3d2c",
+  "pptx_sha256": "e0814bad3961d8632cb43f33dc04d7bf28538fa8dcc9ccff9dd48a89644c5994"
+}

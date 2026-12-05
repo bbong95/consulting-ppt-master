@@ -26,7 +26,7 @@ class PremiumTests(unittest.TestCase):
     def test_no_deck_written_on_missing_image(self):
         bp=self.root/'brief.json';bp.write_text(json.dumps(self.b));out=self.root/'out';r=build(bp,out);self.assertEqual(r['status'],'WAITING_FOR_ACTUAL_IMAGE_GENERATION');self.assertFalse(out.exists())
     def test_workorder_generated(self):
-        bp=self.root/'brief.json';bp.write_text(json.dumps(self.b));r=prepare(bp,self.root/'report.json');self.assertEqual(len(r['host_image_orders']),1);self.assertEqual(r['host_image_orders'][0]['requested_model'],MODEL)
+        bp=self.root/'brief.json';bp.write_text(json.dumps(self.b));r=prepare(bp,self.root/'report.json');self.assertEqual(len(r['host_image_orders']),1);self.assertIsNone(r['host_image_orders'][0]['requested_model']);self.assertEqual(r['host_image_orders'][0]['status'],'ROUTING_REQUIRED')
     def test_missing_visual_plan(self):
         del self.spec['visual'];self.assertEqual(preflight(self.b,self.root)['status'],'BLOCKED_PLAN')
     def test_mandatory_role_native_bypass(self):

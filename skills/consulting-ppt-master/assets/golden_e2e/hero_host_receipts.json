@@ -1,0 +1,36 @@
+{
+  "schema": "apex-host-receipts-v1",
+  "provider": "google-antigravity-host",
+  "receipts": [
+    {
+      "schema": "apex-host-art-v1",
+      "asset_id": "hero_cloud_dr",
+      "provider": "google-antigravity-host",
+      "tool": "antigravity-image-generator",
+      "requested_model": "host-native-image-generator",
+      "confirmed_model": "antigravity-host-image-generator",
+      "model_confirmation_basis": "Antigravity host generate_image subagent execution receipt",
+      "generation_id": "host-img-906118c0-d787-43c5-aca7-83dc43c0ffac",
+      "image": "hero_cloud_dr.png",
+      "image_sha256": "2434864575f9ac21371573ae2847b21003de68ee27889f435397df667552fb18",
+      "width": 1376,
+      "height": 768,
+      "prompt": "16:9 editorial architectural isometric visualization of multi-region Cloud DR active-active data centers with clean dark matte left 48% text safe-zone, zero text/watermarks."
+    },
+    {
+      "schema": "apex-host-art-v1",
+      "asset_id": "hero_gov_ai_ops",
+      "provider": "google-antigravity-host",
+      "tool": "antigravity-image-generator",
+      "requested_model": "host-native-image-generator",
+      "confirmed_model": "antigravity-host-image-generator",
+      "model_confirmation_basis": "Antigravity host generate_image subagent execution receipt",
+      "generation_id": "host-img-e97f0ca1-5518-4b2d-ba7e-e9cd27c61fbc",
+      "image": "hero_gov_ai_ops.png",
+      "image_sha256": "17412e8f0adfa71a40462faf7268c4da89b888239b159ac21dd7ac0e7623c557",
+      "width": 1376,
+      "height": 768,
+      "prompt": "16:9 minimalist editorial illustration of enterprise AI governance & security trust zones with clean bright ice-blue left 52% text safe-zone, zero text/watermarks."
+    }
+  ]
+}

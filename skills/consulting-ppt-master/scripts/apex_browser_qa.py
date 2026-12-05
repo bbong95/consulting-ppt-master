@@ -2,7 +2,8 @@
 import argparse,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-p=argparse.ArgumentParser();p.add_argument('html',type=Path);p.add_argument('--out',type=Path,required=True);p.add_argument('--chromium',default='/usr/bin/chromium');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+from apex_platform import find_chromium
+p=argparse.ArgumentParser();p.add_argument('html',type=Path);p.add_argument('--out',type=Path,required=True);p.add_argument('--chromium',default=find_chromium());a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 errors=[];external=[];results={}
 with sync_playwright() as sp:
  b=sp.chromium.launch(executable_path=a.chromium,headless=True,args=['--no-sandbox','--disable-gpu']);ctx=b.new_context(viewport={'width':1600,'height':1000},offline=True);page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:external.append(r.url) if not r.url.startswith(('file:','data:','blob:')) else None);page.set_content(a.html.read_text(encoding='utf8'),wait_until='load');page.wait_for_timeout(1700);results['d3_version']=page.evaluate('window.apexDiagnostics.d3');results['file_url']='blocked by host browser policy; tested via offline set_content';results['slides']=page.locator('.scene').count();assert results['slides']==7

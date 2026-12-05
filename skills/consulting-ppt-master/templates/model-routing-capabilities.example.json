@@ -1,0 +1,102 @@
+{
+  "schema": "apex-host-capabilities-v1",
+  "as_of": "2026-12-05",
+  "models": [
+    {
+      "provider": "openai",
+      "model": "gpt-image-2.6-sunburst",
+      "role": "image_generation",
+      "tool": "openai.images",
+      "quality_rank": 100,
+      "speed_rank": 50,
+      "available": false,
+      "stable": true,
+      "availability_basis": "REFERENCE ONLY: host must verify current official model and actual authorized tool access; not yet available.",
+      "official_doc": "https://developers.openai.com/api/docs/models"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2.6-flare",
+      "role": "image_generation",
+      "tool": "openai.images",
+      "quality_rank": 90,
+      "speed_rank": 100,
+      "available": false,
+      "stable": true,
+      "availability_basis": "REFERENCE ONLY: host must verify current official model and actual authorized tool access; not yet available.",
+      "official_doc": "https://developers.openai.com/api/docs/models"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-image-2.5-sunburst",
+      "role": "image_generation",
+      "tool": "openai.images",
+      "quality_rank": 80,
+      "speed_rank": 55,
+      "available": false,
+      "stable": true,
+      "availability_basis": "REFERENCE ONLY: host must verify current official model and actual authorized tool access; not yet available.",
+      "official_doc": "https://developers.openai.com/api/docs/models"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6.2-astra",
+      "role": "vision_review",
+      "tool": "openai.responses",
+      "quality_rank": 100,
+      "speed_rank": 50,
+      "available": false,
+      "stable": true,
+      "availability_basis": "REFERENCE ONLY: host must verify current official model and actual authorized tool access; not yet available.",
+      "official_doc": "https://developers.openai.com/api/docs/models"
+    },
+    {
+      "provider": "google",
+      "model": "gemini-3-pro-image",
+      "role": "image_generation",
+      "tool": "google.generateContent",
+      "quality_rank": 100,
+      "speed_rank": 50,
+      "available": false,
+      "stable": true,
+      "availability_basis": "REFERENCE ONLY: host must verify current official model and actual authorized tool access; not yet available.",
+      "official_doc": "https://ai.google.dev/gemini-api/docs/models"
+    },
+    {
+      "provider": "google",
+      "model": "gemini-3.1-flash-image",
+      "role": "image_generation",
+      "tool": "google.generateContent",
+      "quality_rank": 90,
+      "speed_rank": 100,
+      "available": false,
+      "stable": true,
+      "availability_basis": "REFERENCE ONLY: host must verify current official model and actual authorized tool access; not yet available.",
+      "official_doc": "https://ai.google.dev/gemini-api/docs/models"
+    },
+    {
+      "provider": "google",
+      "model": "gemini-3.6-flash",
+      "role": "vision_review",
+      "tool": "google.generateContent",
+      "quality_rank": 95,
+      "speed_rank": 90,
+      "available": false,
+      "stable": true,
+      "availability_basis": "REFERENCE ONLY: host must verify current official model and actual authorized tool access; not yet available.",
+      "official_doc": "https://ai.google.dev/gemini-api/docs/models"
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "role": "vision_review",
+      "tool": "anthropic.messages",
+      "quality_rank": 100,
+      "speed_rank": 50,
+      "available": false,
+      "stable": true,
+      "availability_basis": "REFERENCE ONLY: host must verify current official model and actual authorized tool access; not yet available.",
+      "official_doc": "https://platform.claude.com/docs/en/models/overview"
+    }
+  ]
+}

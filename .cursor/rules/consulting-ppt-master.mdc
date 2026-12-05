@@ -1,5 +1,5 @@
 ---
-description: Consulting PPT Master V5.5.0 production workflow (draft)
+description: Consulting PPT Master V6.0.0 official production workflow
 alwaysApply: false
 ---
-Read AGENTS.md and the upstream V5.5.0 contract before undertaking slide production. Apply all gates; do not claim missing host tools were executed.
+Read AGENTS.md, skills/consulting-ppt-master/SKILL.md, and skills/consulting-ppt-master/references/v60-official-release-audit.md before undertaking slide production. Enforce G1-G10 gates, template locking, Pretendard typography, D3 v7.9.2/Three.js r187 runtime checks, and independent cross-provider Vision Critic verification.

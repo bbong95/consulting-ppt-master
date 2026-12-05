@@ -2,6 +2,10 @@
 name: source-storyboard
 description: "원문·회의록·RFP·보고서·기존 PPT의 사실 분석, 추적성 매핑, 컨설팅 장표 스토리보드 및 거버닝 메시지 작성이 필요할 때 사용한다."
 ---
+
+## V6.0.0 공식 릴리스 계약
+`../consulting-ppt-master/references/v60-official-release-audit.md` 최우선. 공식 **V6.0.0** 릴리스(35개 모듈 586개 전수 회귀시험 통과, 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome `file://` 3뷰포트 D3 v7.9.2/Three.js r187·교차 비전 검수·G1~G10 E2E PASS, 182/182 수락 체크리스트 `formal_release_eligible: true`). 기존 원문·템플릿·Pretendard·G1~G10 보호 계약을 유지한다.
+
 # 원문 분석 및 스토리보드
 먼저 `../consulting-ppt-master/references/master-v1.0-clean.md` PART 0, 2, 6, 9, 11, 12, 14 및 `../consulting-ppt-master/references/implementation-policy.md`를 읽는다.
 

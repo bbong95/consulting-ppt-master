@@ -1,0 +1,484 @@
+{
+  "version": "6.0.0-rc.10",
+  "formal_release_eligible": false,
+  "regression": {
+    "status": "REGRESSION_SUITE_PASS_ONLY",
+    "required_suites": 25,
+    "executed_suites": 25,
+    "passed_tests": 369,
+    "suites": [
+      {
+        "suite": "test_apex56",
+        "status": "PASS",
+        "tests_run": 26,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "75bfce0a60d5abeeb7047f08aa50e987052c2eae42fe3780bbf10b5ca4fb2090",
+        "log_sha256": "b3e75d9a830811a55bc1c408ec9b4570820d8e2a383dff55939095531285594c",
+        "elapsed_seconds": 5.841
+      },
+      {
+        "suite": "test_apex56_scene",
+        "status": "PASS",
+        "tests_run": 5,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "d94e2808298a056b558720189ff9fd0954deb75325f47cc77d73f265b4522d68",
+        "log_sha256": "c2d22381034f12adf3bd49605764bd41556f00638a2a3cfe8cf4e04ea7431097",
+        "elapsed_seconds": 13.207
+      },
+      {
+        "suite": "test_apex57",
+        "status": "PASS",
+        "tests_run": 23,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "9f2f64f51d0a46f21a0061c90d13b83156ccd7d130af2ceaa7c472ef8dea480a",
+        "log_sha256": "f1eb49d26710b526b7f2a53d8d494628c8b2f96c51a0d4720b6cd99ccfe78bae",
+        "elapsed_seconds": 10.09
+      },
+      {
+        "suite": "test_apex58",
+        "status": "PASS",
+        "tests_run": 18,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ebceef67cc5ca0a017e46a493fb9c7aa06803144bb79b72fa35b86a0f8b673ce",
+        "log_sha256": "c7d4701fee55202b45f1a75d0197faf2fcbab9cdf0668a49bcda8977ca97834b",
+        "elapsed_seconds": 1.133
+      },
+      {
+        "suite": "test_apex59",
+        "status": "PASS",
+        "tests_run": 16,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "57fac3dae73e0658fcda49a0179ce320b92f693b692ea6e4de3e9d57dfd78371",
+        "log_sha256": "cf7b4e9a7ee6f9d5b62d73f0b4460fabca75150c7a14cf7ed5268c1557b6cdca",
+        "elapsed_seconds": 5.319
+      },
+      {
+        "suite": "test_apex60",
+        "status": "PASS",
+        "tests_run": 27,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6f9bd909ac058c1d77a78b5fadb2f7c5cd16bd4c6defb7cb3d13561a662e9084",
+        "log_sha256": "78f64a60f8f2a1b31488346f89e2e77a28170c29e69f1b4dc60949948fff349c",
+        "elapsed_seconds": 3.604
+      },
+      {
+        "suite": "test_apex61",
+        "status": "PASS",
+        "tests_run": 15,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "b467cad9a1b7fe47a8426e8eacf53cdf87476d26f547b59dc9d797c63dadaa75",
+        "log_sha256": "b42f9246c4ec14db1345425bbed4fb6942f9928c079542c4ddbb21f3ac1f87ca",
+        "elapsed_seconds": 1.378
+      },
+      {
+        "suite": "test_apex62",
+        "status": "PASS",
+        "tests_run": 20,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "896a6e4c377b4b2443e86594890b4381d23bec0ac1a311dcafe569720b5e0381",
+        "log_sha256": "6ee298fba48f3206757a8a1918047b97c523aceeb2ee6d47622efd716ef57116",
+        "elapsed_seconds": 2.52
+      },
+      {
+        "suite": "test_apex63",
+        "status": "PASS",
+        "tests_run": 20,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "a17690c4117d8cd246a4c2be3cbc2ea8f9561ebb132b8c728686a595fb8bfc16",
+        "log_sha256": "5d6d79a3ff621c0dbbed197c6cedd88e787165eef749c384f373f28c25ebb32b",
+        "elapsed_seconds": 20.146
+      },
+      {
+        "suite": "test_apex64",
+        "status": "PASS",
+        "tests_run": 19,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "73efff8d56d51f6e27848a3dfc2b2e246c62cbfb552553118651ad082d606351",
+        "log_sha256": "6204e77d2b4981f8239e90f8d0d59537dfe2655646b339b97eb3a5f6d7e2e95e",
+        "elapsed_seconds": 1.504
+      },
+      {
+        "suite": "test_apex65",
+        "status": "PASS",
+        "tests_run": 28,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "8910cd4cd41ef43f348e6b40046565eb5e67e7fc3ee78542ce873e90f6eed94f",
+        "log_sha256": "b8de7d838aa721a04eae37a244186948fb9bf1a35f57003486e54510c2e5fdc8",
+        "elapsed_seconds": 14.217,
+        "retry": true
+      },
+      {
+        "suite": "test_apex66",
+        "status": "PASS",
+        "tests_run": 12,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "edeb3682775279d33c9009067f22b9806b549009c81d494096d19af282683c92",
+        "log_sha256": "90cdd357d3baa6407d06c8e0f04e23f089046c4ca8c10c8ffc09a4d8cab86e02",
+        "elapsed_seconds": 24.764,
+        "retry": true
+      },
+      {
+        "suite": "test_apex67",
+        "status": "PASS",
+        "tests_run": 24,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "8ee0e3bd31f81c1266fc9687de1f4e8d1ffcedbe1edb48675c31e9a64cee3540",
+        "log_sha256": "be8c80eb6ab8082e96e76f1999720baea9a3580c98f15fae5aa801c4dd5fc8eb",
+        "elapsed_seconds": 0.829
+      },
+      {
+        "suite": "test_apex68",
+        "status": "PASS",
+        "tests_run": 15,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "46a173a05d2666c7dc14c7b9b7e6998486e3df81c2f1801a34be970e72e15315",
+        "log_sha256": "f2a3f5a50f2495ec6a4703217b17189ea41da95ba18dc21bf93eabf9a898db43",
+        "elapsed_seconds": 0.903
+      },
+      {
+        "suite": "test_apex69",
+        "status": "PASS",
+        "tests_run": 13,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "327e0264ddf60ca0cb59a394993f7085b9b7749e97e4c7a8305085a0d25398e7",
+        "log_sha256": "9c6e3e04e1547151c6d43e7297a60b4e73f0fc16c6178a80bd81dfab1c1cb270",
+        "elapsed_seconds": 2.651
+      },
+      {
+        "suite": "test_art_workorder_v54",
+        "status": "PASS",
+        "tests_run": 4,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ef0742f721ca0039d17e1ad331ed1ed4cec6e971d178f08e205ecdc73653af30",
+        "log_sha256": "53bc7fd1d663f04d44e28198c041c990dc942bb753f5c97f2d28864bdaec4fdf",
+        "elapsed_seconds": 0.888
+      },
+      {
+        "suite": "test_composition_gate_v50",
+        "status": "PASS",
+        "tests_run": 3,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "c0974cb70f1fba28f9018f89b28073976b30fc938971dab9a9e39342b3c191b7",
+        "log_sha256": "b394b0385d95f000b31cf8f2436a2d2f29e494f5dfe1160cbf934fa5c310d39a",
+        "elapsed_seconds": 0.79
+      },
+      {
+        "suite": "test_image_gate_v42",
+        "status": "PASS",
+        "tests_run": 6,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ee748a26c96269ed11d071742231a464bc2b444ed3c8696684dfbd56f1a0f39f",
+        "log_sha256": "aec2d9aa6b0e1faeb9e0dceaaea8e2482e6a9d9da92f295be4ed1694954648d9",
+        "elapsed_seconds": 1.155
+      },
+      {
+        "suite": "test_layer_gate_v43",
+        "status": "PASS",
+        "tests_run": 3,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6e1830e8748febd3f094b358e14bb753581a71ca1cf9e5cba87a18bf90c61d1c",
+        "log_sha256": "9685bd952ecaff90f2d471cb8e96f50630ec66caa3b78b9f4a776afd2b1bbcfe",
+        "elapsed_seconds": 2.337
+      },
+      {
+        "suite": "test_premium_v55",
+        "status": "PASS",
+        "tests_run": 17,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "97ae0f4a0bfb6fc9f3ff3bb145cb1f3f35eb97fe5d097a1af249f3fbfa7b586a",
+        "log_sha256": "4df2d7adc17d0ae52087183af71d418838787b402afe3043bdd277bd454e3ae0",
+        "elapsed_seconds": 2.103
+      },
+      {
+        "suite": "test_refine_v53",
+        "status": "PASS",
+        "tests_run": 7,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "5f3dea99121eb15844bdc2ef0af97c61f1ba337bc4df853e9d9a0b97c45a0fc4",
+        "log_sha256": "8be76ea230a0cd50406c71a0f385ad96dcc0c3e360fe5f66aa8ad8c75d0be361",
+        "elapsed_seconds": 1.296
+      },
+      {
+        "suite": "test_refine_v54",
+        "status": "PASS",
+        "tests_run": 11,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "fee19f5ec29388767f4f8c7f8effd92a6a788de19739d2706c744e04a8377de7",
+        "log_sha256": "3dca3a80f7fba6d7e95b2cdaf71b5b0ae3be1f832eb6b2891e2b126c2ffedced",
+        "elapsed_seconds": 1.144
+      },
+      {
+        "suite": "test_release_gate_v41",
+        "status": "PASS",
+        "tests_run": 16,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6e06eadf6250b73459effd992cceab93c398de22e5f0df0e5b57198f4991cc89",
+        "log_sha256": "1bf5d41a3a3fe7dddf09d0b21d77b953e4a0af322826fa6e93beb485a49b1e82",
+        "elapsed_seconds": 1.429
+      },
+      {
+        "suite": "test_universal_v51",
+        "status": "PASS",
+        "tests_run": 6,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "593a5021898e014121a9474fcbd0d6f8c4eefee57d6a995157b6ab132315041e",
+        "log_sha256": "2708bfad5a4084578c8608d7371c89f67cd4e5d17fbc13026ca5492084b24a63",
+        "elapsed_seconds": 0.915
+      },
+      {
+        "suite": "test_universal_v52",
+        "status": "PASS",
+        "tests_run": 15,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "4f59e109d850f094bd3b0b193caa50bcacb261d189cd4695f818ff6f608cee56",
+        "log_sha256": "6aaf749f45da437dfb8bdb7c36010fa13d59e7f9a196ff48aef0de8c27371668",
+        "elapsed_seconds": 0.982
+      }
+    ],
+    "initial_failed_suites": 2,
+    "retries": [
+      {
+        "suite": "test_apex65",
+        "initial": {
+          "suite": "test_apex65",
+          "status": "FAIL_OR_INCOMPLETE",
+          "tests_run": 25,
+          "skipped": 0,
+          "returncode": 1,
+          "script_sha256": "8910cd4cd41ef43f348e6b40046565eb5e67e7fc3ee78542ce873e90f6eed94f",
+          "log_sha256": "a19223627b8bca85d677c73df3d9dfdf96010dbcfd08da35f633d785d36ab57c",
+          "elapsed_seconds": 8.061
+        },
+        "reason": "Required APEX_PRETENDARD_DIR was not supplied; setup failed before premium cases.",
+        "retry_log_sha256": "b8de7d838aa721a04eae37a244186948fb9bf1a35f57003486e54510c2e5fdc8",
+        "retry_tests": 28,
+        "retry_environment": "Operator-supplied installed Pretendard font directory; no font files in package."
+      },
+      {
+        "suite": "test_apex66",
+        "initial": {
+          "suite": "test_apex66",
+          "status": "FAIL_OR_INCOMPLETE",
+          "tests_run": 3,
+          "skipped": 0,
+          "returncode": 1,
+          "script_sha256": "edeb3682775279d33c9009067f22b9806b549009c81d494096d19af282683c92",
+          "log_sha256": "38813103f19dfe85c32d398411bcca45df2c503a3997ecfc8550b18e563b2c1b",
+          "elapsed_seconds": 1.122
+        },
+        "reason": "Required APEX_PRETENDARD_DIR was not supplied; setup failed before premium cases.",
+        "retry_log_sha256": "90cdd357d3baa6407d06c8e0f04e23f089046c4ca8c10c8ffc09a4d8cab86e02",
+        "retry_tests": 12,
+        "retry_environment": "Operator-supplied installed Pretendard font directory; no font files in package."
+      }
+    ],
+    "method": "Same unchanged runtime/test source tree, prior run 23 passing modules plus two individually rerun with required font directory. Full rerun attempt interrupted by tool timeout; not one uninterrupted run.",
+    "release_eligible": false
+  },
+  "reference_render": {
+    "status": "REVIEW_REQUIRED",
+    "pattern_count": 60,
+    "actual_render_pages": 60,
+    "structure_errors": 0,
+    "text_errors": 0,
+    "browser_content_errors": 0,
+    "browser_file_status": "BLOCKED",
+    "external_requests": 0,
+    "js_errors": 0,
+    "critical_render_risks": 0,
+    "font_mismatches": [],
+    "warnings": {
+      "similar_layout_or_content": 7
+    },
+    "errors": [],
+    "release_eligible": false,
+    "limits": "Synthetic input library only, not all real documents or independent visual acceptance."
+  },
+  "browser": {
+    "viewports": 3,
+    "page_checks": 180,
+    "text_object_count": 1803,
+    "unreachable_controls": 0,
+    "motion_report": {
+      "scope": "reference",
+      "checks": {
+        "reduced_motion_no_animations": true,
+        "reduced_motion_toggle_respected": true,
+        "actual_animation_created": true,
+        "seek_paused_at_half": true,
+        "resume_runs": true,
+        "replay_created": true,
+        "reduced_motion_change_cancels": true,
+        "keyboard_focus": true,
+        "keyboard_next": true,
+        "keyboard_prev": true
+      }
+    },
+    "checks": {
+      "content_load": true,
+      "page_count": true,
+      "search_open": true,
+      "empty_state": true,
+      "escape_close": true,
+      "theme_toggle": true,
+      "viewport_390x844": true,
+      "viewport_844x390": true,
+      "motion_reduced_motion_no_animations": true,
+      "motion_reduced_motion_toggle_respected": true,
+      "motion_actual_animation_created": true,
+      "motion_seek_paused_at_half": true,
+      "motion_resume_runs": true,
+      "motion_replay_created": true,
+      "motion_reduced_motion_change_cancels": true,
+      "motion_keyboard_focus": true,
+      "motion_keyboard_next": true,
+      "motion_keyboard_prev": true,
+      "mobile_no_document_overflow": true,
+      "keyboard_focus": true
+    },
+    "direct_file_status": "BLOCKED"
+  },
+  "premium_fixture": {
+    "status": "PREMIUM_MULTI_SLIDE_STRUCTURE_PASS_ONLY",
+    "fixture_only": true,
+    "candidate_pages": 9,
+    "selected_pages": [
+      1,
+      6,
+      8
+    ],
+    "selected_slide_count": 3,
+    "object_counts": [
+      31,
+      25,
+      31
+    ],
+    "editable_text_counts": [
+      13,
+      13,
+      13
+    ],
+    "art_windows": [
+      1,
+      1,
+      1
+    ],
+    "model_unverified_slides": [
+      1,
+      2,
+      3
+    ],
+    "browser_status": "CONTENT_LOAD_SCREEN_ONLY",
+    "browser_errors": [],
+    "external_requests": [],
+    "release_eligible": false
+  },
+  "premium_browser": {
+    "status": "CONTENT_LOAD_SCREEN_ONLY",
+    "errors": [],
+    "motion_report": {
+      "scope": "premium",
+      "checks": {
+        "reduced_motion_no_animations": true,
+        "reduced_motion_toggle_respected": true,
+        "actual_animation_created": true,
+        "seek_paused_at_half": true,
+        "resume_runs": true,
+        "replay_created": true,
+        "reduced_motion_change_cancels": true,
+        "keyboard_focus": true,
+        "keyboard_next": true,
+        "keyboard_prev": true
+      }
+    }
+  },
+  "remaining_similarity_pairs": [
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        4,
+        44
+      ],
+      "perceptual_distance": 3
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        13,
+        14
+      ],
+      "perceptual_distance": 8
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        15,
+        30
+      ],
+      "perceptual_distance": 4
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        45,
+        46
+      ],
+      "perceptual_distance": 1
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        45,
+        48
+      ],
+      "perceptual_distance": 1
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        46,
+        48
+      ],
+      "perceptual_distance": 2
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        47,
+        54
+      ],
+      "perceptual_distance": 7
+    }
+  ],
+  "limitations": [
+    "Synthetic reference and premium fixtures only.",
+    "Direct file execution blocked; physical offline/native Windows Office/Hancom not validated.",
+    "Actual image model and independent vision/semantic review not validated.",
+    "D3 and Three.js upgrades, general repair and remaining checklist entries not complete."
+  ]
+}

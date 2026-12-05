@@ -11,8 +11,15 @@ PALETTE=[BLUE,TEAL,GREEN,'526EAD',ORANGE]
 # Text fitting estimates: never split within Korean words solely to fit; increase box/shorten
 # source-grounded copy rather than conceal overflow. Browser and actual Office render remain required.
 def fit_text(text,w,h,pt,bold=False,minimum=12,font_dir=None,role=None,lang=None):
-    font_dir=font_dir or os.environ.get('APEX_FONT_DIR','/usr/share/fonts/truetype/nanum')
-    path=Path(font_dir)/('NanumBarunGothicBold.ttf' if bold else 'NanumBarunGothic.ttf')
+    explicit_dir=font_dir or os.environ.get('APEX_FONT_DIR')
+    base_dir=explicit_dir or '/usr/share/fonts/truetype/nanum'
+    path=Path(base_dir)/('NanumBarunGothicBold.ttf' if bold else 'NanumBarunGothic.ttf')
+    if not path.exists() and not explicit_dir:
+        win_fonts=Path(os.environ.get('WINDIR',r'C:\Windows'))/'Fonts'
+        cands=('NanumBarunGothicBold.ttf','Pretendard-Bold.otf','NanumSquareB.ttf','NanumGothicBold.ttf','malgunbd.ttf') if bold else ('NanumBarunGothic.ttf','Pretendard-Regular.otf','NanumSquareR.ttf','NanumGothic.ttf','malgun.ttf')
+        for fn in cands:
+            if (win_fonts/fn).is_file():
+                path=win_fonts/fn;break
     if os.environ.get('APEX_PREMIUM_FONT'):
         from typography_v55 import face
         path=Path(face(text,pt,bold,role,lang)['path'])

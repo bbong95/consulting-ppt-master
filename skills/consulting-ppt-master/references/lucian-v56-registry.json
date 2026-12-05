@@ -1,0 +1,183 @@
+{
+  "source": "https://github.com/Seokwoooo/lucian-uxui-prompt/blob/main/api/v1/index.json",
+  "source_blob_sha": "ab18421023710935988f7b481e1f6c9cb51e89f5",
+  "version": "5cf2f84413",
+  "catalog_blob_sha": "ddb8aa92c62e9a6ec473b8fbc9a96e17272c1e6a",
+  "count": 480,
+  "categories": [
+    {
+      "slug": "buttons",
+      "count": 18,
+      "applicability": "presenter actions"
+    },
+    {
+      "slug": "toggles-pickers",
+      "count": 19,
+      "applicability": "theme and motion controls"
+    },
+    {
+      "slug": "inputs-search",
+      "count": 20,
+      "applicability": "slide search and filtering"
+    },
+    {
+      "slug": "menus-tabs",
+      "count": 16,
+      "applicability": "sections and scenario tabs"
+    },
+    {
+      "slug": "cards-content",
+      "count": 17,
+      "applicability": "selective summary"
+    },
+    {
+      "slug": "sign-in-sign-up",
+      "count": 17,
+      "applicability": "only actual authenticated application, never offline deck"
+    },
+    {
+      "slug": "alerts-feedback",
+      "count": 14,
+      "applicability": "status and validation"
+    },
+    {
+      "slug": "loading-progress",
+      "count": 14,
+      "applicability": "actual progress only"
+    },
+    {
+      "slug": "empty-error-states",
+      "count": 7,
+      "applicability": "missing input and recovery"
+    },
+    {
+      "slug": "widgets-charts",
+      "count": 8,
+      "applicability": "actual data visuals"
+    },
+    {
+      "slug": "layout-schedule-design",
+      "count": 25,
+      "applicability": "architecture, schedule and planning"
+    },
+    {
+      "slug": "document-data-editing",
+      "count": 25,
+      "applicability": "authoring and review"
+    },
+    {
+      "slug": "analytics-data",
+      "count": 25,
+      "applicability": "data dashboards"
+    },
+    {
+      "slug": "workflow-systems",
+      "count": 25,
+      "applicability": "process and workflows"
+    },
+    {
+      "slug": "sections-content",
+      "count": 24,
+      "applicability": "story structure"
+    },
+    {
+      "slug": "data-motion",
+      "count": 18,
+      "applicability": "data-driven transitions"
+    },
+    {
+      "slug": "commerce-pricing",
+      "count": 24,
+      "applicability": "only commercial subject matter"
+    },
+    {
+      "slug": "text-motion",
+      "count": 18,
+      "applicability": "key message and metric emphasis"
+    },
+    {
+      "slug": "social-proof",
+      "count": 10,
+      "applicability": "only evidence-based case studies"
+    },
+    {
+      "slug": "navigation",
+      "count": 23,
+      "applicability": "slide navigation, search, progress"
+    },
+    {
+      "slug": "forms-input",
+      "count": 23,
+      "applicability": "scenario input only"
+    },
+    {
+      "slug": "hero-backgrounds",
+      "count": 20,
+      "applicability": "opening, section transitions"
+    },
+    {
+      "slug": "app-screens",
+      "count": 20,
+      "applicability": "product demonstrations"
+    },
+    {
+      "slug": "scroll-motion",
+      "count": 17,
+      "applicability": "reading view only"
+    },
+    {
+      "slug": "cursor-hover",
+      "count": 8,
+      "applicability": "optional details, never essential"
+    },
+    {
+      "slug": "site-builder-tools",
+      "count": 16,
+      "applicability": "authoring UI only"
+    },
+    {
+      "slug": "promos-rewards",
+      "count": 9,
+      "applicability": "only relevant commercial subject matter"
+    }
+  ],
+  "actual_port": [
+    {
+      "id": "447",
+      "source_blob_sha": "778bfe6877cc6c70308bf68dee9432d19b6a015a",
+      "file": "scripts/apex56_lucian447.html",
+      "status": "SOURCE_BASED_ADAPTATION_TESTED_CONTENT_LOAD",
+      "url": "https://lucianlabs.dev/uxui-prompt/#447"
+    },
+    {
+      "id": "368",
+      "source_blob_sha": "accd7140f4f6a855480260f4ebfef2b0284da3a8",
+      "file": "scripts/apex57_lucian368.html",
+      "status": "SOURCE_BASED_ADAPTATION_TESTED_CONTENT_LOAD_375PX",
+      "url": "https://lucianlabs.dev/uxui-prompt/#368"
+    },
+    {
+      "id": "042",
+      "source_blob_sha": "efb5d40e1d3935d8e5c5a15a6f67ef200f767f79",
+      "file": "scripts/apex59_lucian042.html",
+      "status": "SOURCE_BASED_ADAPTATION_TESTED_CONTENT_LOAD_375PX",
+      "url": "https://lucianlabs.dev/uxui-prompt/#042"
+    },
+    {
+      "id": "095",
+      "source_blob_sha": "78ce4a9d75d5616b97a18480e654bc4c85969220",
+      "file": "scripts/apex62_lucian_data.html",
+      "status": "SOURCE_BASED_ACTUAL_CHART_DATA_ADAPTATION_TESTED_CONTENT_LOAD_390PX",
+      "url": "https://lucianlabs.dev/uxui-prompt/#095"
+    },
+    {
+      "id": "170",
+      "source_blob_sha": "5190c5c5e664519bdeb4ac3c9eb3c68118f36255",
+      "file": "scripts/apex62_lucian_data.html",
+      "status": "SOURCE_BASED_ACTUAL_TASK_RANGE_ADAPTATION_TESTED_CONTENT_LOAD_390PX",
+      "url": "https://lucianlabs.dev/uxui-prompt/#170"
+    }
+  ],
+  "source_read_only": [],
+  "not_claimed": "All 480 elements are not installed or tested. Five source-based adaptations; actual data and slide navigation are not approval or completion status."
+}

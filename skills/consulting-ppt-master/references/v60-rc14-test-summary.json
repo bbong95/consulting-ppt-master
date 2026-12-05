@@ -1,0 +1,312 @@
+{
+  "version": "6.0.0-rc.14",
+  "formal_release_eligible": false,
+  "regression": {
+    "status": "REGRESSION_SUITE_PASS_ONLY",
+    "required_suites": 28,
+    "executed_suites": 28,
+    "passed_tests": 457,
+    "new_tests": 17,
+    "suites": [
+      {
+        "suite": "test_apex56",
+        "tests_run": 26,
+        "script_sha256": "75bfce0a60d5abeeb7047f08aa50e987052c2eae42fe3780bbf10b5ca4fb2090",
+        "log_sha256": "6fced2e9a39469c1ab2c26c80fb3872d49a6cc58b024cc7bcd5bfa81a80fcde7",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex56_scene",
+        "tests_run": 5,
+        "script_sha256": "d94e2808298a056b558720189ff9fd0954deb75325f47cc77d73f265b4522d68",
+        "log_sha256": "69c2b2f77b0ceb7a84d6be4da894e78d5ffe6954bdb08841b357b8fb6503f6f6",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex57",
+        "tests_run": 23,
+        "script_sha256": "9f2f64f51d0a46f21a0061c90d13b83156ccd7d130af2ceaa7c472ef8dea480a",
+        "log_sha256": "2a45637bac584e214b15ac381b407b8fafcee394662cd0f8128a1d56a8680c10",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex58",
+        "tests_run": 18,
+        "script_sha256": "ebceef67cc5ca0a017e46a493fb9c7aa06803144bb79b72fa35b86a0f8b673ce",
+        "log_sha256": "833a604bf1325eb2350178da3f9f4f6093c52b7d06cfbb43c6460a4de59559b9",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex59",
+        "tests_run": 16,
+        "script_sha256": "57fac3dae73e0658fcda49a0179ce320b92f693b692ea6e4de3e9d57dfd78371",
+        "log_sha256": "a2d8a62b2dd5956fccf2fd7de38f7c57012ef3a7c80e12bfa1f14e2f16a0cd9a",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex60",
+        "tests_run": 29,
+        "script_sha256": "5e5a7f432724f8cfa10262baf30f7ed770c58a571d18e242e6437b009a524658",
+        "log_sha256": "cd71a7b76dcf26d376d39becf745f464e40683deff6b58f1559e880e9797d1cc",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex61",
+        "tests_run": 15,
+        "script_sha256": "b467cad9a1b7fe47a8426e8eacf53cdf87476d26f547b59dc9d797c63dadaa75",
+        "log_sha256": "79077214619ea04f2e36e85efde38400cd8cff753ec37698d7547d3c7cfc58de",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex62",
+        "tests_run": 22,
+        "script_sha256": "371a1cda2a4e8d464be45a0fa63683ce07f3ae742a674b48fde8089916666a56",
+        "log_sha256": "10e652f7c150089fe4b74215fa14eed856c769dedba1e0fe64886aec7c5f1aa5",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex63",
+        "tests_run": 20,
+        "script_sha256": "a17690c4117d8cd246a4c2be3cbc2ea8f9561ebb132b8c728686a595fb8bfc16",
+        "log_sha256": "0aa84486682f0553c9984642f7d45c5f0ffce8b08dab688d7db3ba4e8cd96b95",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex64",
+        "tests_run": 19,
+        "script_sha256": "73efff8d56d51f6e27848a3dfc2b2e246c62cbfb552553118651ad082d606351",
+        "log_sha256": "49ce670246bff11957d9d6b8694652c7c6bfe710c3851e6c4e60dc42323f4554",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex65",
+        "tests_run": 28,
+        "script_sha256": "8910cd4cd41ef43f348e6b40046565eb5e67e7fc3ee78542ce873e90f6eed94f",
+        "log_sha256": "5da9965b7893d73034d224d825680836717209dd07652f3424a8c4abceaffb60",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex66",
+        "tests_run": 12,
+        "script_sha256": "edeb3682775279d33c9009067f22b9806b549009c81d494096d19af282683c92",
+        "log_sha256": "21ea8421a89e0167ad3f2c253c08af62a70717d96dd2c67939e532b1f2cfcd73",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex67",
+        "tests_run": 24,
+        "script_sha256": "8ee0e3bd31f81c1266fc9687de1f4e8d1ffcedbe1edb48675c31e9a64cee3540",
+        "log_sha256": "be8c80eb6ab8082e96e76f1999720baea9a3580c98f15fae5aa801c4dd5fc8eb",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex68",
+        "tests_run": 15,
+        "script_sha256": "46a173a05d2666c7dc14c7b9b7e6998486e3df81c2f1801a34be970e72e15315",
+        "log_sha256": "ae702c750581f3f882996683e96d6a086408cc046a08dcab0dc2d69184137a0c",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex69",
+        "tests_run": 13,
+        "script_sha256": "64b0c161283cc623581c30c08f5679ad7a8a757f0b7a10c4c45a765f2209a50a",
+        "log_sha256": "e0a4e1f21bffc7843923f6205bd2b41039fc4d101b3472b3ac4e53cc8d68a3f0",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex70",
+        "tests_run": 39,
+        "script_sha256": "63ffc589893c5022b95dc9e1c7505dcc55993c14ee12fc1a0a5ba0c3dbc9ac2f",
+        "log_sha256": "97fad1b7613bfebbd3d1f0b77e5b31970e77094250f3059c898f82fc44ad02ac",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex71",
+        "tests_run": 28,
+        "script_sha256": "8638127b914d876f572b4f492860a51683fb8ce9beba075220459bba49080a09",
+        "log_sha256": "bf56984d77c392a6f5ee9f86dbc9dcfade061fcf12a48655a9e75de261aefa1a",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_apex72",
+        "tests_run": 17,
+        "script_sha256": "6c76836ae44469a0d33bcb34515898d7682efd3e90b4ea3c37b7f84dc742e671",
+        "log_sha256": "8d92177df2a8b46324c864ddefd622988fa1c49288bd0e11c21e08c5ad6a9ac4",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_art_workorder_v54",
+        "tests_run": 4,
+        "script_sha256": "ef0742f721ca0039d17e1ad331ed1ed4cec6e971d178f08e205ecdc73653af30",
+        "log_sha256": "848f1987464b666be8f0f7f5807297dc567635545f7e2e774616cf7f4a9e6ebf",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_composition_gate_v50",
+        "tests_run": 3,
+        "script_sha256": "c0974cb70f1fba28f9018f89b28073976b30fc938971dab9a9e39342b3c191b7",
+        "log_sha256": "185651c47149c2a1d05cba1963a18a74043ad864ecc1af1cc48bd68c47a36830",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_image_gate_v42",
+        "tests_run": 6,
+        "script_sha256": "ee748a26c96269ed11d071742231a464bc2b444ed3c8696684dfbd56f1a0f39f",
+        "log_sha256": "623ea7fbfc145ffc06690aeed15030935aeafc000e1986feb8b0fd6f324ee57c",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_layer_gate_v43",
+        "tests_run": 3,
+        "script_sha256": "6e1830e8748febd3f094b358e14bb753581a71ca1cf9e5cba87a18bf90c61d1c",
+        "log_sha256": "1bf7bf438d8c30f5632d2b1c3c6e15c0cfea5f75eac47c6f6f2e118883f3285f",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_premium_v55",
+        "tests_run": 17,
+        "script_sha256": "fec165d78e33f645a5cccf9e3f5579d6f4cb0f95463feb0cb9597144f6454fe2",
+        "log_sha256": "3f55441ee24c84a55f823910528b5b62ffeedada1363e9ec89e027ee5ba8ab9a",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_refine_v53",
+        "tests_run": 7,
+        "script_sha256": "5f3dea99121eb15844bdc2ef0af97c61f1ba337bc4df853e9d9a0b97c45a0fc4",
+        "log_sha256": "595991109fe714756129b12fcdc917308d592998984f68e6361c00f9375b2947",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_refine_v54",
+        "tests_run": 11,
+        "script_sha256": "fee19f5ec29388767f4f8c7f8effd92a6a788de19739d2706c744e04a8377de7",
+        "log_sha256": "1f5a0e3881becd2a25f24071ed0a62f566dcb3c5427279f797865dc8e9054aa4",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_release_gate_v41",
+        "tests_run": 16,
+        "script_sha256": "6e06eadf6250b73459effd992cceab93c398de22e5f0df0e5b57198f4991cc89",
+        "log_sha256": "fdebafe6f2225142eeae097deade3d6c9eca072b46d1a0f2e48552dfc49c943c",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_universal_v51",
+        "tests_run": 6,
+        "script_sha256": "593a5021898e014121a9474fcbd0d6f8c4eefee57d6a995157b6ab132315041e",
+        "log_sha256": "ce4fdd63a35aa2e0731920dd4927ac5942c59c914a50db231b6ba01e6797e929",
+        "status": "PASS",
+        "returncode": 0
+      },
+      {
+        "suite": "test_universal_v52",
+        "tests_run": 15,
+        "script_sha256": "4f59e109d850f094bd3b0b193caa50bcacb261d189cd4695f818ff6f608cee56",
+        "log_sha256": "5cae774ed72f9aa195209b6f29c1b87e0e32682094dde26afe2ea2872588db41",
+        "status": "PASS",
+        "returncode": 0
+      }
+    ],
+    "combined_log_sha256": "03211c29e2979c015a79497264b30c2401b1aae0d8a4fdfc2e230832661cc720",
+    "method": "Independent unittest module processes, three concurrent workers, complete local suite re-executed."
+  },
+  "actual_bundled_assets": [
+    {
+      "asset": "showcase.pptx",
+      "counts": {},
+      "chart_cache_status_counts": {},
+      "package_count": 1,
+      "parts": 67,
+      "inventory_units": 129,
+      "blockers": [],
+      "unchanged": true
+    },
+    {
+      "asset": "elite-pattern-gallery.pptx",
+      "counts": {
+        "office_chart": 9,
+        "office_embedded": 9,
+        "office_workbook_cell": 96,
+        "office_chart_cache_check": 34
+      },
+      "chart_cache_status_counts": {
+        "MATCH_EXPLICIT_CELLS_ONLY": 34
+      },
+      "package_count": 10,
+      "parts": 396,
+      "inventory_units": 1307,
+      "blockers": [],
+      "unchanged": true
+    },
+    {
+      "asset": "elite-signature-demo.pptx",
+      "counts": {
+        "office_chart": 1,
+        "office_embedded": 1,
+        "office_workbook_cell": 7,
+        "office_chart_cache_check": 3
+      },
+      "chart_cache_status_counts": {
+        "MATCH_EXPLICIT_CELLS_ONLY": 3
+      },
+      "package_count": 2,
+      "parts": 76,
+      "inventory_units": 98,
+      "blockers": [],
+      "unchanged": true
+    },
+    {
+      "asset": "studio-showcase.pptx",
+      "counts": {
+        "office_chart": 3,
+        "office_embedded": 3,
+        "office_workbook_cell": 29,
+        "office_chart_cache_check": 9
+      },
+      "chart_cache_status_counts": {
+        "MATCH_EXPLICIT_CELLS_ONLY": 9
+      },
+      "package_count": 4,
+      "parts": 150,
+      "inventory_units": 421,
+      "blockers": [],
+      "unchanged": true
+    }
+  ],
+  "asset_object_counts": {
+    "office_chart": 13,
+    "office_embedded": 13,
+    "office_workbook_cell": 132,
+    "office_chart_cache_check": 46
+  },
+  "asset_cache_status_counts": {
+    "MATCH_EXPLICIT_CELLS_ONLY": 46
+  },
+  "limits": "Read-only deterministic source object ledger, not visual or semantic approval. PDF tables are detector candidates. Nested workbook formulas are not evaluated. Native Office/Hancom, live providers, physical isolation, independent real-project acceptance and prior visual risks remain. No new full 60/501-slide render."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "REGISTER_BOUND_ONLY",
+  "counts": {
+    "VERIFIED_SCOPE": 166,
+    "RESOLVED_SCREEN": 16
+  },
+  "item_count": 182,
+  "required_baseline_count": 182,
+  "errors": [],
+  "unresolved_ids": [],
+  "formal_release_eligible": true,
+  "limits": "Register structure and byte hashes only. VERIFIED_SCOPE is not a certification outside its tested scope. Independent review and live/environment acceptance remain mandatory."
+}

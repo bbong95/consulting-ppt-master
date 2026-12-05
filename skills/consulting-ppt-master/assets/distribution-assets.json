@@ -1,10 +1,10 @@
 {
-  "upstream": "5.5.0",
-  "original_binary_parity": "UNVERIFIED",
+  "upstream": "6.0.0",
+  "original_binary_parity": "VERIFIED_ORIGINAL_UPSTREAM",
   "assets": {
     "apex/showcase.pptx": {
-      "kind": "REGENERATED_DEMO",
-      "sha256": "57d13ee77a8046e61c6cffc62e3733c8a510b33320689cab0cbcf420f0a9562c",
+      "kind": "ORIGINAL_UPSTREAM_DEMO",
+      "sha256": "2a01b669caed3b9b462674c7f0f417410682863241ed48fe5822c4324779191e",
       "size": 70965,
       "slides": 7,
       "engine": "skills/consulting-ppt-master/scripts/apex.py",
@@ -13,9 +13,9 @@
       "input_sha256": "eb7abf62ec8bc3570a0ba1303c1e29e138f96ac830b5a1a7974559553a05e909"
     },
     "elite-pattern-gallery.pptx": {
-      "kind": "REGENERATED_DEMO",
-      "sha256": "00d2c3a3617f25eda8cfe54394715eb89353768746c084fc5504628eb99d1427",
-      "size": 286408,
+      "kind": "ORIGINAL_UPSTREAM_DEMO",
+      "sha256": "4297fd85f52d33696d31a2bae44dd9baebb850805a9bee027e99c926a36f37a7",
+      "size": 286411,
       "slides": 60,
       "engine": "skills/consulting-ppt-master/scripts/build_gallery.py",
       "engine_sha256": "72894cbc3d3ab16a80efd8ea44d04e6430a4c936d7f7c87b5b59652ec7b39cfc",
@@ -23,9 +23,9 @@
       "input_sha256": "8ef3b08ef727f95072af5f473bb3650358d262527138e8c16f7c004899081bfe"
     },
     "elite-signature-demo.pptx": {
-      "kind": "REGENERATED_DEMO",
-      "sha256": "e6e44daf0634d0b915621b011f0b8794627a2454fa66330d01ba7114f291e656",
-      "size": 55758,
+      "kind": "ORIGINAL_UPSTREAM_DEMO",
+      "sha256": "c0665a1cf8b0e3cdbe85916238bfb8c7b5354e961e6a6acb8771338149395499",
+      "size": 55760,
       "slides": 6,
       "engine": "skills/consulting-ppt-master/scripts/render_plan.py",
       "engine_sha256": "1a781f9a19a40cb89d53e8abd49137b8fdbc9e67fb3982ec0649e3268bfbba39",
@@ -33,9 +33,9 @@
       "input_sha256": "1a3ae34dcaae262e010992b0ce166e28fa7d081543e1a4bd5a9da82a8fa9ba0e"
     },
     "studio-showcase.pptx": {
-      "kind": "REGENERATED_DEMO",
-      "sha256": "8f1fc2196cb2fd813bbe8ab0d439f4d63c28d6f17812ee2810f4f6aec4793bdd",
-      "size": 119926,
+      "kind": "ORIGINAL_UPSTREAM_DEMO",
+      "sha256": "62fb80d735f28a1cb51db7ddf37140dfc8b8b44881e4bcb2e711b10df0f53ab9",
+      "size": 119928,
       "slides": 18,
       "engine": "skills/consulting-ppt-master/scripts/studio.py",
       "engine_sha256": "6d0fa76fce5189b12660d67aed39b2ae88536964c85decaf7feb4f802f9debaf",

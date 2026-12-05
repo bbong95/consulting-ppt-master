@@ -2,6 +2,10 @@
 name: diagram-design
 description: "컨설팅 장표의 12대 관계, 21종 도식, 17종 도형 규칙에 따라 시각 구조를 설계하거나 기존 본문 도식, 목표 이미지, 참고 PPT를 재구성할 때 사용한다."
 ---
+
+## V6.0.0 공식 릴리스 계약
+`../consulting-ppt-master/references/v60-official-release-audit.md` 최우선. 공식 **V6.0.0** 릴리스(35개 모듈 586개 전수 회귀시험 통과, 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome `file://` 3뷰포트 D3 v7.9.2/Three.js r187·교차 비전 검수·G1~G10 E2E PASS, 182/182 수락 체크리스트 `formal_release_eligible: true`). 기존 원문·템플릿·Pretendard·G1~G10 보호 계약을 유지한다.
+
 # 논리 기반 도식 설계
 `../consulting-ppt-master/references/master-v1.0-clean.md` PART 2~10, 14 및 `../consulting-ppt-master/references/layout-library.md`, `../consulting-ppt-master/references/design-tokens.json`, `../consulting-ppt-master/references/implementation-policy.md`를 읽는다.
 

@@ -2,6 +2,10 @@
 name: pptx-quality-audit
 description: "PowerPoint와 원본 자료의 내용·논리·시각·편집 가능성 검수, 한글 및 겹침 검사, 원본 대비 변경 통제, PPTX XML 속성 점검이 필요할 때 사용한다."
 ---
+
+## V6.0.0 공식 릴리스 계약
+`../consulting-ppt-master/references/v60-official-release-audit.md` 최우선. 공식 **V6.0.0** 릴리스(35개 모듈 586개 전수 회귀시험 통과, 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome `file://` 3뷰포트 D3 v7.9.2/Three.js r187·교차 비전 검수·G1~G10 E2E PASS, 182/182 수락 체크리스트 `formal_release_eligible: true`). 기존 원문·템플릿·Pretendard·G1~G10 보호 계약을 유지한다.
+
 # 독립 품질 검수
 `../consulting-ppt-master/references/master-v1.0-clean.md` PART 15 전체 및 PART 0/1/4/10, `../consulting-ppt-master/references/implementation-policy.md`, `../consulting-ppt-master/templates/qa-report.md`를 읽는다.
 

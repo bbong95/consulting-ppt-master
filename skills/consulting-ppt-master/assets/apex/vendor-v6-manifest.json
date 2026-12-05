@@ -1,0 +1,20 @@
+{
+  "d3.v7.min.js": {
+    "bytes": 280622,
+    "sha256": "912111098ea99503a6f4967361d2bbdc9dbf58cf9c678c8e27e5b02d1a07f0c1"
+  },
+  "D3-v7-LICENSE.txt": {
+    "bytes": 731,
+    "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3"
+  },
+  "three.min.js": {
+    "bytes": 749424,
+    "sha256": "f80739b8804b46dfb6c5ae9d29aeb14a1ad4ac405c4185c3ebafee2d0d39d448"
+  },
+  "THREE-LICENSE.txt": {
+    "bytes": 1081,
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "d3_version": "7.9.2",
+  "three_version": "0.187.0"
+}

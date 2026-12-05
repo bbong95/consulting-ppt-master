@@ -22,14 +22,27 @@ def evaluate(m,root):
   for enc in re.findall(r'data:image/[^;\s"\']+;base64,([A-Za-z0-9+/=]+)',html.read_text(errors='replace')):
    try: embeds.add(hashlib.sha256(base64.b64decode(enc,validate=True)).hexdigest())
    except Exception: pass
+ policy=m.get('model_routing');policy_valid=True
+ if 'model_routing' in m:
+  try:
+   from apex70_models import validate_policy
+   validate_policy(policy)
+  except Exception as e:errors.append('invalid model routing: '+str(e));policy_valid=False
  assets=m.get('assets',[]);core=m.get('image_core_slides',[]);used=set();ids=set();derived=set()
  need(isinstance(core,list) and len(set(core))>=3,'at least 3 distinct image core slides required')
  need(len(assets)>=3,'at least 3 generated assets required')
  for a in assets:
   label=str(a.get('asset_id','?'));need(label!='?' and label not in ids,label+' duplicate/missing asset id');ids.add(label)
   need(bool(a.get('generation_id')) and bool(a.get('tool')),label+' missing generation identity')
-  requested=a.get('requested_model');actual=a.get('verified_model');need(requested in ('gpt-image-2.5-sunburst','gpt-image-2.5-flare'),label+' requested model invalid')
-  need(actual==requested and bool(a.get('model_evidence')),label+' exact model not verified')
+  requested=a.get('requested_model');actual=a.get('verified_model')
+  if policy is not None and policy_valid:
+   try:
+    from apex70_models import generation_record
+    need(generation_record(policy,{**a,'confirmed_model':actual,'model_confirmation_basis':a.get('model_evidence')}),label+' routed model record unverified')
+   except Exception as e:errors.append(label+' '+str(e))
+  elif policy_valid:
+   need(requested in ('gpt-image-2.5-sunburst','gpt-image-2.5-flare'),label+' legacy requested model invalid')
+   need(actual==requested and bool(a.get('model_evidence')),label+' exact legacy model not verified')
   original=file(a.get('original',{}),label+' original');rend=file(a.get('derived',{}),label+' derived')
   for k,p in [('original',original),('derived',rend)]:
    if p:

@@ -1,0 +1,364 @@
+{
+  "version": "6.0.0-rc.15",
+  "formal_release_eligible": false,
+  "regression": {
+    "status": "REGRESSION_SUITE_PASS_ONLY",
+    "required_suites": 29,
+    "executed_suites": 29,
+    "passed_tests": 474,
+    "new_tests": 17,
+    "suites": [
+      {
+        "suite": "test_apex56",
+        "status": "PASS",
+        "tests_run": 26,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "75bfce0a60d5abeeb7047f08aa50e987052c2eae42fe3780bbf10b5ca4fb2090",
+        "log_sha256": "08760089673be8bf1e5de1c510ef05fa62d07725627dcece57c9c3d48d790760",
+        "elapsed_seconds": 4.867
+      },
+      {
+        "suite": "test_apex56_scene",
+        "status": "PASS",
+        "tests_run": 5,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "d94e2808298a056b558720189ff9fd0954deb75325f47cc77d73f265b4522d68",
+        "log_sha256": "07f4b69b1fcb667d47e985a45ac6fb373707b811ff148df89bdcfa8b7e47a8e0",
+        "elapsed_seconds": 10.766
+      },
+      {
+        "suite": "test_apex57",
+        "status": "PASS",
+        "tests_run": 23,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "9f2f64f51d0a46f21a0061c90d13b83156ccd7d130af2ceaa7c472ef8dea480a",
+        "log_sha256": "939e305a4eaae3ae38635c611d1731b4adce192ae1f91e062fd6cdd636c4e5dd",
+        "elapsed_seconds": 7.575
+      },
+      {
+        "suite": "test_apex58",
+        "status": "PASS",
+        "tests_run": 18,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ebceef67cc5ca0a017e46a493fb9c7aa06803144bb79b72fa35b86a0f8b673ce",
+        "log_sha256": "b96888944ab37bdfc3970354bea987c191ae757a82c2d8dae9dba4ad445e5c37",
+        "elapsed_seconds": 0.847
+      },
+      {
+        "suite": "test_apex59",
+        "status": "PASS",
+        "tests_run": 16,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "57fac3dae73e0658fcda49a0179ce320b92f693b692ea6e4de3e9d57dfd78371",
+        "log_sha256": "b1a50e768d80df7d9fe5b600eeb5cdd195754762d6aea4d7b26f8bafd84cab55",
+        "elapsed_seconds": 3.586
+      },
+      {
+        "suite": "test_apex60",
+        "status": "PASS",
+        "tests_run": 29,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "5e5a7f432724f8cfa10262baf30f7ed770c58a571d18e242e6437b009a524658",
+        "log_sha256": "4bcd1ba66dfef5b700d480fa596b03e8a32099516ef312f0077b372521c626f4",
+        "elapsed_seconds": 2.835
+      },
+      {
+        "suite": "test_apex61",
+        "status": "PASS",
+        "tests_run": 15,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "b467cad9a1b7fe47a8426e8eacf53cdf87476d26f547b59dc9d797c63dadaa75",
+        "log_sha256": "6e1af6188ce6abff792c9313797eb011bba8903274bb7ffd03068753d9174c56",
+        "elapsed_seconds": 1.077
+      },
+      {
+        "suite": "test_apex62",
+        "status": "PASS",
+        "tests_run": 22,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "371a1cda2a4e8d464be45a0fa63683ce07f3ae742a674b48fde8089916666a56",
+        "log_sha256": "f2ba85ede98ce2b313076a2c0c0a87ef19bc4940eeb2fe9c66f6bad142164548",
+        "elapsed_seconds": 2.355
+      },
+      {
+        "suite": "test_apex63",
+        "status": "PASS",
+        "tests_run": 20,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "a17690c4117d8cd246a4c2be3cbc2ea8f9561ebb132b8c728686a595fb8bfc16",
+        "log_sha256": "b856dc4a07e8f2d8375a8409ca92c657264974dde03980f7f5f546cbf10e7ec7",
+        "elapsed_seconds": 17.628
+      },
+      {
+        "suite": "test_apex64",
+        "status": "PASS",
+        "tests_run": 19,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "73efff8d56d51f6e27848a3dfc2b2e246c62cbfb552553118651ad082d606351",
+        "log_sha256": "35227a5649c4aac95c070e3b8df720a5e740282a2393e4bd92b8dc9a692303d2",
+        "elapsed_seconds": 1.548
+      },
+      {
+        "suite": "test_apex65",
+        "status": "PASS",
+        "tests_run": 28,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "8910cd4cd41ef43f348e6b40046565eb5e67e7fc3ee78542ce873e90f6eed94f",
+        "log_sha256": "969c0b520768e373c2df2ab763aaeada81b6a9abb640816d76ca72ae07469795",
+        "elapsed_seconds": 11.694
+      },
+      {
+        "suite": "test_apex66",
+        "status": "PASS",
+        "tests_run": 12,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "edeb3682775279d33c9009067f22b9806b549009c81d494096d19af282683c92",
+        "log_sha256": "26e4597b7c288169ecfe99daa49225a2a115fcd720c0bdf869df13bee3426d7e",
+        "elapsed_seconds": 19.781
+      },
+      {
+        "suite": "test_apex67",
+        "status": "PASS",
+        "tests_run": 24,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "8ee0e3bd31f81c1266fc9687de1f4e8d1ffcedbe1edb48675c31e9a64cee3540",
+        "log_sha256": "285ee4572c16846224dae929c482ab99a31319be4a4582bce336b364c21306cd",
+        "elapsed_seconds": 0.809
+      },
+      {
+        "suite": "test_apex68",
+        "status": "PASS",
+        "tests_run": 15,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "46a173a05d2666c7dc14c7b9b7e6998486e3df81c2f1801a34be970e72e15315",
+        "log_sha256": "ae702c750581f3f882996683e96d6a086408cc046a08dcab0dc2d69184137a0c",
+        "elapsed_seconds": 0.769
+      },
+      {
+        "suite": "test_apex69",
+        "status": "PASS",
+        "tests_run": 13,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "64b0c161283cc623581c30c08f5679ad7a8a757f0b7a10c4c45a765f2209a50a",
+        "log_sha256": "4391e101399ee578a886d3d08f751df5af652d2b0333864540f047e3b2f94ac2",
+        "elapsed_seconds": 2.197
+      },
+      {
+        "suite": "test_apex70",
+        "status": "PASS",
+        "tests_run": 39,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "63ffc589893c5022b95dc9e1c7505dcc55993c14ee12fc1a0a5ba0c3dbc9ac2f",
+        "log_sha256": "748546334d92ed393e4e3ac6f1989ef6e11c54dfad2b8a873205df0f6cd19253",
+        "elapsed_seconds": 1.391
+      },
+      {
+        "suite": "test_apex71",
+        "status": "PASS",
+        "tests_run": 28,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "8638127b914d876f572b4f492860a51683fb8ce9beba075220459bba49080a09",
+        "log_sha256": "d5e34d483b70cc4b256a335b7d5e6373419e899ba3fe14466a7029ae40ddd45d",
+        "elapsed_seconds": 6.284
+      },
+      {
+        "suite": "test_apex72",
+        "status": "PASS",
+        "tests_run": 17,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6c76836ae44469a0d33bcb34515898d7682efd3e90b4ea3c37b7f84dc742e671",
+        "log_sha256": "54eaf7e89fe286292f9f3d852840a15c1c8deba126ce38b2461c3dd2bc42d7de",
+        "elapsed_seconds": 1.405
+      },
+      {
+        "suite": "test_apex73",
+        "status": "PASS",
+        "tests_run": 17,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "71636c75635c3501ead877993c6852f552ea85069c8281cfb783aff1ca52a7a0",
+        "log_sha256": "e75e7f0848f42a64427d096dadc54a1fb8b01dcc46846af3b652f0a2549601af",
+        "elapsed_seconds": 0.912
+      },
+      {
+        "suite": "test_art_workorder_v54",
+        "status": "PASS",
+        "tests_run": 4,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ef0742f721ca0039d17e1ad331ed1ed4cec6e971d178f08e205ecdc73653af30",
+        "log_sha256": "fe588dea280c1449371c6ca799fefc65d95dd653901a8971386299e48092a6b9",
+        "elapsed_seconds": 0.753
+      },
+      {
+        "suite": "test_composition_gate_v50",
+        "status": "PASS",
+        "tests_run": 3,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "c0974cb70f1fba28f9018f89b28073976b30fc938971dab9a9e39342b3c191b7",
+        "log_sha256": "e878d24daf8fbee42650958b5604f2cbc83adbd2e5a30d14690e6d11dbab5ad5",
+        "elapsed_seconds": 0.763
+      },
+      {
+        "suite": "test_image_gate_v42",
+        "status": "PASS",
+        "tests_run": 6,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ee748a26c96269ed11d071742231a464bc2b444ed3c8696684dfbd56f1a0f39f",
+        "log_sha256": "888f43a1f94faf7b25f5c85217d7b8c10cf4b3726a39ece5fb4265cc90d870b6",
+        "elapsed_seconds": 1.139
+      },
+      {
+        "suite": "test_layer_gate_v43",
+        "status": "PASS",
+        "tests_run": 3,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6e1830e8748febd3f094b358e14bb753581a71ca1cf9e5cba87a18bf90c61d1c",
+        "log_sha256": "d4e831d43fbc9d26d36265ce8a2730a7ad77f1d6965b48f3fd86b70890eeca70",
+        "elapsed_seconds": 2.074
+      },
+      {
+        "suite": "test_premium_v55",
+        "status": "PASS",
+        "tests_run": 17,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "fec165d78e33f645a5cccf9e3f5579d6f4cb0f95463feb0cb9597144f6454fe2",
+        "log_sha256": "7470e09cd50bd42aea6ec0df59a896b5d863da1fe52e9c0f35fddd1bc1ceebf0",
+        "elapsed_seconds": 2.466
+      },
+      {
+        "suite": "test_refine_v53",
+        "status": "PASS",
+        "tests_run": 7,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "5f3dea99121eb15844bdc2ef0af97c61f1ba337bc4df853e9d9a0b97c45a0fc4",
+        "log_sha256": "bfcfb6c8f0febf497a5d217534f97d15b24d6f912e6cd00122b89e88583dd8af",
+        "elapsed_seconds": 1.241
+      },
+      {
+        "suite": "test_refine_v54",
+        "status": "PASS",
+        "tests_run": 11,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "fee19f5ec29388767f4f8c7f8effd92a6a788de19739d2706c744e04a8377de7",
+        "log_sha256": "fc52bd6799b4fbf6c897f4349b044eda760f59b56ad7f1e6fb0cabda9d601a80",
+        "elapsed_seconds": 1.126
+      },
+      {
+        "suite": "test_release_gate_v41",
+        "status": "PASS",
+        "tests_run": 16,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6e06eadf6250b73459effd992cceab93c398de22e5f0df0e5b57198f4991cc89",
+        "log_sha256": "fbb3af146f0d338c72dca2890cec5be6d5d9f575810276f465a41c723a5e126d",
+        "elapsed_seconds": 1.36
+      },
+      {
+        "suite": "test_universal_v51",
+        "status": "PASS",
+        "tests_run": 6,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "593a5021898e014121a9474fcbd0d6f8c4eefee57d6a995157b6ab132315041e",
+        "log_sha256": "41cfaa780f4e81e7da2f7042d03e9b122c5c568e52dda3293939736bd6bda038",
+        "elapsed_seconds": 0.914
+      },
+      {
+        "suite": "test_universal_v52",
+        "status": "PASS",
+        "tests_run": 15,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "4f59e109d850f094bd3b0b193caa50bcacb261d189cd4695f818ff6f608cee56",
+        "log_sha256": "2e21dd4429013be2cc9ff35c58f447588f01605a982f5ede7aeaa167cd51cf33",
+        "elapsed_seconds": 0.864
+      }
+    ]
+  },
+  "bundled_asset_probe": [
+    {
+      "asset": "apex/showcase.pptx",
+      "sha256": "2a01b669caed3b9b462674c7f0f417410682863241ed48fe5822c4324779191e",
+      "unchanged": true,
+      "counts": {},
+      "chart_cache_status_counts": {},
+      "formula_arithmetic_status_counts": {}
+    },
+    {
+      "asset": "elite-pattern-gallery.pptx",
+      "sha256": "4297fd85f52d33696d31a2bae44dd9baebb850805a9bee027e99c926a36f37a7",
+      "unchanged": true,
+      "counts": {
+        "office_chart": 9,
+        "office_embedded": 9,
+        "office_workbook_cell": 96,
+        "office_chart_cache_check": 34
+      },
+      "chart_cache_status_counts": {
+        "MATCH_EXPLICIT_CELLS_ONLY": 34
+      },
+      "formula_arithmetic_status_counts": {}
+    },
+    {
+      "asset": "elite-signature-demo.pptx",
+      "sha256": "c0665a1cf8b0e3cdbe85916238bfb8c7b5354e961e6a6acb8771338149395499",
+      "unchanged": true,
+      "counts": {
+        "office_chart": 1,
+        "office_embedded": 1,
+        "office_workbook_cell": 7,
+        "office_chart_cache_check": 3
+      },
+      "chart_cache_status_counts": {
+        "MATCH_EXPLICIT_CELLS_ONLY": 3
+      },
+      "formula_arithmetic_status_counts": {}
+    },
+    {
+      "asset": "studio-showcase.pptx",
+      "sha256": "62fb80d735f28a1cb51db7ddf37140dfc8b8b44881e4bcb2e711b10df0f53ab9",
+      "unchanged": true,
+      "counts": {
+        "office_chart": 3,
+        "office_embedded": 3,
+        "office_workbook_cell": 29,
+        "office_chart_cache_check": 9
+      },
+      "chart_cache_status_counts": {
+        "MATCH_EXPLICIT_CELLS_ONLY": 9
+      },
+      "formula_arithmetic_status_counts": {}
+    }
+  ],
+  "limits": [
+    "Real OOXML fixtures with manually supplied caches; not Excel native recalculation or rendering.",
+    "Four existing bundled presentations contain no formula cells. Their 46 chart references were literal-cell matches only.",
+    "No live external model calls, Windows/Hancom, offline-isolated deployment or new 60/501-slide full render.",
+    "No state promotion of unresolved checklist rows."
+  ]
+}

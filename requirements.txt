@@ -1,4 +1,4 @@
-# Runtime dependencies inferred from the V5.5.0 source imports.
+# Runtime dependencies for Consulting PPT Master V6.0.0
 python-pptx
 Pillow
 PyMuPDF
@@ -8,3 +8,8 @@ playwright
 python-docx
 defusedxml
 numpy
+openpyxl
+beautifulsoup4
+olefile
+packaging
+pywin32; sys_platform == "win32"

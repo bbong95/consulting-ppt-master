@@ -1,0 +1,2130 @@
+<!doctype html>
+<html lang="ko" data-theme="dark" data-apex56-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>APEX V6.0.0 | Interactive Executive Presentation</title>
+<style>
+/*__APEX_FONT_CSS__*/
+:root {
+  --bg: #071422;
+  --surface: #0f2438;
+  --surface-2: #183652;
+  --border: #3d6280;
+  --ink: #eef6fc;
+  --ink-muted: #b7cde0;
+  --accent: #5eead4;
+  --accent-ink: #06212a;
+  --warn: #f59e0b;
+  --danger: #f87171;
+  --focus: #38bdf8;
+  --ux-ease: cubic-bezier(.22, 1, .36, 1);
+  --ux-spring: cubic-bezier(.2, .8, .2, 1.2);
+  color-scheme: dark;
+}
+:root[data-theme="light"], :root[data-apex56-theme="light"] {
+  --bg: #edf3f8;
+  --surface: #ffffff;
+  --surface-2: #e3edf5;
+  --border: #647d92;
+  --ink: #0f2537;
+  --ink-muted: #355066;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --warn: #b45309;
+  --danger: #b91c1c;
+  --focus: #0284c7;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', 'Pretendard JP', system-ui, -apple-system, sans-serif;
+}
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+body.is-presenter {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 8px;
+  z-index: 9999;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 10px;
+  outline: 3px solid var(--focus);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Top bar & Lucian #204 / #312 */
+#a77-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  min-height: 38px;
+}
+.a77-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  min-width: 0;
+}
+.a77-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+#a77-scenario-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#a77-scenario-tabs[hidden] { display: none; }
+.u204-tab {
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.u204-tab[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+#a77-live-announce {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 38vw;
+}
+
+/* Main Stage */
+#main-stage {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  overflow: hidden;
+}
+@media (min-width: 761px) {
+  #main-stage {
+    container-type: size;
+  }
+  #stage-frame {
+    width: min(100cqw, calc(100cqh * 16 / 9));
+    height: min(100cqh, calc(100cqw * 9 / 16));
+  }
+}
+#stage-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #081828;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+#view {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.textnode {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  line-height: 1.12;
+  font-synthesis: none;
+}
+#progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--accent);
+  transition: width 380ms var(--ux-ease);
+  pointer-events: none;
+}
+
+/* Three.js 3D Overlay */
+#a77-3d-overlay {
+  position: absolute;
+  right: 2.5%;
+  top: 15%;
+  width: 44%;
+  height: 70%;
+  background: rgba(7, 20, 34, 0.9);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 4;
+}
+#a77-3d-overlay[hidden] { display: none; }
+#a77-3d-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  outline: none;
+}
+#a77-3d-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.a77-3d-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 8px;
+  background: rgba(15, 36, 56, 0.95);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: #eef6fc;
+}
+.a77-3d-bar button {
+  padding: 2px 7px;
+  min-height: 24px;
+  font-size: 11px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #183652;
+  color: #eef6fc;
+  cursor: pointer;
+}
+
+/* D3 Tooltip */
+#a77-chart-tooltip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  background: #091b2e;
+  color: #f0f9ff;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+  max-width: 240px;
+  white-space: pre-line;
+}
+#a77-chart-tooltip[hidden] { display: none; }
+
+/* Lucian #256 Mobile Reflow Cards */
+#a77-reflow-cards {
+  display: none;
+}
+
+/* Bottom Presenter Navigation Bar */
+#a77-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  max-width: 100vw;
+  max-height: 130px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 7px 10px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+#a77-nav button, #a77-nav select {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 32px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  max-width: calc(100vw - 24px);
+}
+#a77-nav button:hover {
+  border-color: var(--accent);
+}
+#a77-nav button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+#jump { max-width: min(30vw, 260px); }
+#page {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(32vw, 300px);
+}
+#motion-seek { width: 76px; accent-color: var(--accent); }
+#motion-time { font-size: 11px; color: var(--ink-muted); min-width: 34px; text-align: center; }
+#a77-nav [hidden] { display: none !important; }
+
+/* Lucian #447 Theme Switch inside Nav */
+.u447 { display: inline-flex; align-items: center; }
+.u447-b {
+  position: relative;
+  width: 68px;
+  height: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: #3b82f6;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+}
+.u447-b[aria-checked="true"] { background: #1e293b; }
+.u447-th {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fbbf24;
+  transition: transform .45s var(--ux-spring), background .35s;
+}
+.u447-b[aria-checked="true"] .u447-th {
+  transform: translateX(35px);
+  background: #e2e8f0;
+}
+
+/* Dialogs: Lucian #118 Search, #042 Sections, #368 Notes, #095/#170 Data Explorer */
+dialog.a77-dialog {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  width: min(640px, 94vw);
+  max-height: 82dvh;
+  overflow: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
+}
+dialog.a77-dialog::backdrop { background: rgba(4, 12, 22, 0.72); }
+.a77-dlg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.a77-dlg-head button, dialog.a77-dialog button, dialog.a77-dialog select {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+#a77-search {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+#a77-search-list {
+  display: grid;
+  gap: 6px;
+}
+#a77-search-list button {
+  text-align: left;
+  width: 100%;
+}
+#a77-search-list button[aria-current="true"] {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+/* Lucian #042 Section Stepper */
+.u042-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 14px;
+}
+.u042-st {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+.u042-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.u042-st.cur .u042-dot {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Lucian #368 Notes Drawer */
+.u368-p {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.6;
+  outline: none;
+}
+.u368-s { padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.u368-s.on { background: var(--surface-2); border-left: 3px solid var(--accent); font-weight: 600; }
+.u368.is-f .u368-s:not(.on) { opacity: 0.45; }
+
+/* Lucian #095 / #170 Data Explorer */
+.u095-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 180px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.u095-b {
+  flex: 1 0 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 100%;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+.u095-b i {
+  display: block;
+  width: 66%;
+  height: calc(var(--h, 0) * 120px);
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+}
+.u095-b[aria-pressed="true"] i { outline: 2px solid var(--focus); }
+.u170-row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+.u170-track { position: relative; height: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.u170-ev { position: absolute; top: 2px; bottom: 2px; min-width: 4px; background: var(--accent) !important; border: 0 !important; padding: 0 !important; }
+
+/* Lucian #415 Dual-Window Presenter Console */
+#a77-presenter-console {
+  display: none;
+  padding: 14px;
+  gap: 14px;
+  overflow: auto;
+}
+body.is-presenter #a77-presenter-console {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: auto 1fr;
+}
+body.is-presenter #main-stage,
+body.is-presenter #a77-nav {
+  display: none !important;
+}
+.p-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.p-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.p-controls button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+#presenter-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+}
+#presenter-notes {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Notes aside */
+#notes {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 145px;
+  z-index: 15;
+  max-height: 28dvh;
+  overflow: auto;
+  padding: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+#notes[hidden] { display: none; }
+
+/* Mobile Reflow at <= 760px (390x844 verified zero horizontal overflow) */
+@media (max-width: 760px) {
+  #a77-topbar { padding: 5px 8px; font-size: 11px; }
+  #a77-live-announce { max-width: 100%; flex-basis: 100%; }
+  #main-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 6px 8px;
+    gap: 8px;
+  }
+  #stage-frame {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    flex: 0 0 auto;
+  }
+  #a77-3d-overlay {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 100%;
+    height: 210px;
+    margin-top: 4px;
+  }
+  #a77-reflow-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    padding-bottom: 6px;
+  }
+  .u256-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .u256-card h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .u256-card p, .u256-card li {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .u256-card ul {
+    margin: 4px 0 0;
+    padding-left: 16px;
+    display: grid;
+    gap: 4px;
+  }
+  #a77-nav {
+    max-height: 180px;
+    padding: 6px;
+    gap: 4px;
+  }
+  #a77-nav button, #a77-nav select {
+    min-height: 36px;
+    font-size: 11.5px;
+    padding: 4px 8px;
+  }
+  #page { flex-basis: 100%; max-width: 100%; text-align: center; }
+  #jump { max-width: 160px; }
+  body.is-presenter #a77-presenter-console { grid-template-columns: 1fr; }
+}
+
+/* Reduced Motion */
+body.motion-off *, body.motion-off *::before, body.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html:fullscreen #a77-topbar, html:fullscreen #a77-nav, html:fullscreen #notes { display: none !important; }
+html:fullscreen body { grid-template-rows: minmax(0, 1fr); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-stage">본문 슬라이드로 건너뛰기</a>
+
+<header id="a77-topbar" role="banner">
+  <div class="a77-brand">
+    <span class="a77-badge">APEX V6.0.0</span>
+    <span id="a77-deck-title">Executive Presentation</span>
+  </div>
+  <div id="a77-scenario-tabs" role="tablist" aria-label="시나리오 전환" hidden></div>
+  <div id="a77-live-announce" aria-live="polite" aria-atomic="true">준비 완료</div>
+</header>
+
+<main id="main-stage" role="main" tabindex="-1" aria-label="프레젠테이션 슬라이드 무대">
+  <div id="stage-frame">
+    <svg id="view" viewBox="0 0 1280 720" role="img" aria-label="슬라이드 시각화 영역"></svg>
+    <div id="a77-3d-overlay" hidden>
+      <div id="a77-3d-stage" tabindex="0" role="application" aria-label="3D 아키텍처 뷰어: 화살표 키로 회전, +/-로 확대 축소, 0으로 초기화"></div>
+      <div class="a77-3d-bar">
+        <span id="a77-3d-backend">3D</span>
+        <div>
+          <button type="button" id="a77-3d-left" aria-label="왼쪽 회전">◀</button>
+          <button type="button" id="a77-3d-right" aria-label="오른쪽 회전">▶</button>
+          <button type="button" id="a77-3d-up" aria-label="위로 회전">▲</button>
+          <button type="button" id="a77-3d-down" aria-label="아래로 회전">▼</button>
+          <button type="button" id="a77-3d-reset" aria-label="3D 시점 초기화">초기화</button>
+        </div>
+      </div>
+    </div>
+    <div id="a77-chart-tooltip" role="status" hidden></div>
+    <div id="progress" aria-hidden="true"></div>
+  </div>
+  <section id="a77-reflow-cards" aria-label="모바일 재배치 콘텐츠"></section>
+</main>
+
+<section id="a77-presenter-console" aria-label="발표자 콘솔">
+  <div class="p-controls">
+    <div>
+      <strong id="presenter-slide-num">1 / 1</strong>
+      <span id="presenter-sync-status" class="a77-badge">BroadcastChannel 동기화 대기</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="presenter-timer" aria-label="경과 시간">00:00</span>
+      <button type="button" id="presenter-timer-toggle">타이머 시작</button>
+      <button type="button" id="presenter-timer-reset">리셋</button>
+      <button type="button" id="presenter-prev">이전 장표</button>
+      <button type="button" id="presenter-next-btn">다음 장표</button>
+    </div>
+  </div>
+  <div class="p-card">
+    <h3>현재 장표</h3>
+    <strong id="presenter-current-title"></strong>
+    <div id="presenter-notes" aria-live="polite"></div>
+  </div>
+  <div class="p-card">
+    <h3>다음 장표 미리보기</h3>
+    <div id="presenter-next"></div>
+  </div>
+</section>
+
+<nav id="a77-nav" aria-label="슬라이드 탐색 및 제어">
+  <button type="button" id="prev">이전</button>
+  <button type="button" id="next">다음</button>
+  <span id="page" aria-live="polite"></span>
+  <select id="jump" aria-label="장표 선택"></select>
+  <select id="scenario" aria-label="시나리오 선택" hidden></select>
+  <button type="button" id="state" hidden>장애 전환</button>
+  <button type="button" id="a77-morph-btn" hidden>데이터 상태 전환</button>
+  <button type="button" id="motion" aria-pressed="true">모션 ON</button>
+  <button type="button" id="pause-motion">일시정지</button>
+  <input type="range" id="motion-seek" min="0" max="100" value="0" aria-label="모션 타임라인 위치">
+  <span id="motion-time">0.0s</span>
+  <button type="button" id="replay">다시 재생</button>
+  <button type="button" id="btn-presenter">발표자 모드</button>
+  <button type="button" id="a77-open" aria-haspopup="dialog">슬라이드 검색</button>
+  <button type="button" id="a59-section-open" aria-haspopup="dialog">구간 탐색</button>
+  <button type="button" id="a57-reading-open" aria-haspopup="dialog">노트 읽기</button>
+  <button type="button" id="a62-chart-open" aria-haspopup="dialog" hidden>데이터 탐색</button>
+  <span class="u447">
+    <button type="button" id="a56-theme" class="u447-b" role="switch" aria-checked="true" aria-label="다크 모드 전환">
+      <span class="u447-th" aria-hidden="true"></span>
+    </button>
+  </span>
+  <button type="button" id="notetoggle">노트</button>
+  <button type="button" id="full">전체화면</button>
+</nav>
+
+<aside id="notes" aria-label="발표자 노트" hidden></aside>
+
+<dialog id="a77-search-dialog" class="a77-dialog" aria-labelledby="a77-search-heading">
+  <div class="a77-dlg-head">
+    <strong id="a77-search-heading">슬라이드 검색 (Ctrl+K)</strong>
+    <button type="button" id="a77-search-close">닫기</button>
+  </div>
+  <input id="a77-search" type="search" aria-label="슬라이드 제목 또는 노트 검색" placeholder="제목 또는 키워드 입력">
+  <div id="a77-search-list"></div>
+  <p id="a77-search-empty" role="status" hidden>검색 결과가 없습니다.</p>
+</dialog>
+
+<dialog id="a59-sections" class="a77-dialog" aria-labelledby="a59-section-title">
+  <div class="u042">
+    <div class="a77-dlg-head">
+      <strong id="a59-section-title">슬라이드 구간 탐색</strong>
+      <button type="button" id="a59-section-close">닫기</button>
+    </div>
+    <ol class="u042-steps" aria-label="슬라이드 구간"></ol>
+    <div aria-live="polite"><h4 id="u042-range-title"></h4><p id="u042-range-desc"></p></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="u042-prev">이전 구간</button>
+      <button type="button" class="u042-next">다음 구간</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="a57-reading" class="a77-dialog" aria-labelledby="a57-reading-title">
+  <div class="u368">
+    <div class="a77-dlg-head">
+      <strong id="a57-reading-title">발표 노트 읽기 <span class="u368-n2"></span></strong>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="u368-off" aria-pressed="false">초점 켜기</button>
+        <button type="button" id="a57-reading-close">닫기</button>
+      </div>
+    </div>
+    <div class="u368-p" tabindex="0" aria-label="발표 노트 문장, 위아래 화살표로 이동"></div>
+  </div>
+</dialog>
+
+<dialog id="a62-chart" class="a77-dialog" aria-labelledby="a62-title">
+  <div class="a77-dlg-head">
+    <strong id="a62-title">원문 데이터 탐색</strong>
+    <button type="button" id="a62-close">닫기</button>
+  </div>
+  <select id="a62-picker" aria-label="차트 선택" style="width:100%;margin-bottom:10px;"></select>
+  <p id="a62-detail" aria-live="polite" style="font-weight:600;"></p>
+  <div id="a62-body"></div>
+  <p id="a62-source" style="font-size:12px;color:var(--ink-muted);"></p>
+</dialog>
+
+<script>/*__D3_V7_JS__*/</script>
+<script>/*__THREE_JS__*/</script>
+<script>
+(() => {
+  'use strict';
+
+  const DECK = /*__DECK_PAYLOAD_JSON__*/;
+  const SCENES = DECK.slides || [];
+  const ASSETS = DECK.assets || {};
+  const FONT = DECK.font || 'Pretendard';
+  const DECK_ID = DECK.deck_id || 'apex-v6';
+  const PALETTE = ['#167E8B', '#436EAA', '#D19548', '#9A657D', '#698E63', '#725FA3'];
+
+  const el = id => document.getElementById(id);
+  const svg = d3.select('#view');
+  const col = (c, fb = 'none') => (c ? '#' + String(c).replace(/^#/, '') : fb);
+  const esc = s => String(s ?? '');
+
+  let n = 0;
+  let scenarioIdx = -1;
+  let failed = false;
+  let chartStateIdx = 0;
+  let motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timerSeconds = 0;
+  let timerHandle = null;
+  let threeCleanup = null;
+  let threeState = { backend: 'none', yaw: 0.45, pitch: 0.35, zoom: 1.0 };
+
+  const announce = msg => {
+    const live = el('a77-live-announce');
+    if (live) live.textContent = msg;
+  };
+
+  /* Contrast helper for heatmap / labels */
+  function luminance(hex) {
+    const h = col(hex, '#000000').slice(1);
+    const rgb = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+    return rgb.reduce((acc, v, i) => {
+      const c = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      return acc + c * [0.2126, 0.7152, 0.0722][i];
+    }, 0);
+  }
+  function contrastText(bg) {
+    const lBg = luminance(bg);
+    const cWhite = (1.05) / (lBg + 0.05);
+    const cDark = (lBg + 0.05) / 0.05;
+    return cWhite >= cDark ? '#FFFFFF' : '#0F172A';
+  }
+
+  /* Declarative Semantic Motion Engine (E07, UPG-076, UPG-077, UPG-080) */
+  const APEXMotionV6 = (() => {
+    let animations = [];
+    let raf = 0;
+    let paused = false;
+    let total = 1;
+    const EASE = 'cubic-bezier(.22,1,.36,1)';
+
+    function reset() {
+      cancelAnimationFrame(raf);
+      animations.forEach(a => { try { a.cancel(); } catch (_) {} });
+      animations = [];
+      paused = false;
+      total = 1;
+      el('pause-motion').textContent = '일시정지';
+      el('motion-seek').value = '0';
+      el('motion-time').textContent = '0.0s';
+    }
+
+    function play(node, frames, duration, delay = 0, easing = EASE) {
+      if (!motion || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !node || !node.animate) {
+        return null;
+      }
+      const a = node.animate(frames, { duration, delay, easing, fill: 'both' });
+      a.id = 'apex-v6-track-' + animations.length;
+      animations.push(a);
+      total = Math.max(total, duration + delay);
+      return a;
+    }
+
+    function applyTrack(node, track) {
+      if (!node || !track) return;
+      const eff = track.effect || 'fade_rise';
+      const dur = Number(track.duration_ms || 480);
+      const del = Number(track.delay_ms || 0);
+      const eas = track.easing || EASE;
+      if (eff === 'stroke_draw') {
+        const line = node.querySelector('line, path');
+        if (line && typeof line.getTotalLength === 'function') {
+          const len = line.getTotalLength();
+          if (len > 0) {
+            line.setAttribute('stroke-dasharray', `${len} ${len}`);
+            play(line, [{ strokeDashoffset: len }, { strokeDashoffset: 0 }], dur, del, eas);
+            return;
+          }
+        }
+      }
+      if (eff === 'clip_reveal') {
+        play(node, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], dur, del, eas);
+      } else if (eff === 'slide_x') {
+        play(node, [{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'translateX(0px)' }], dur, del, eas);
+      } else if (eff === 'scale_in') {
+        node.style.transformBox = 'fill-box';
+        node.style.transformOrigin = 'center';
+        play(node, [{ opacity: 0, transform: 'scale(.93)' }, { opacity: 1, transform: 'scale(1)' }], dur, del, eas);
+      } else {
+        play(node, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0px)' }], dur, del, eas);
+      }
+    }
+
+    function clock() {
+      if (!animations.length) return;
+      const t = Math.max(0, ...animations.map(a => Number(a.currentTime) || 0));
+      el('motion-seek').value = String(Math.min(100, Math.round((t / total) * 100)));
+      el('motion-time').textContent = (Math.min(t, total) / 1000).toFixed(1) + 's';
+      if (t < total && !paused) raf = requestAnimationFrame(clock);
+    }
+
+    function start() {
+      cancelAnimationFrame(raf);
+      if (animations.length) {
+        raf = requestAnimationFrame(clock);
+      } else {
+        el('motion-seek').value = '100';
+      }
+    }
+
+    function togglePause() {
+      if (!animations.length) return;
+      paused = !paused;
+      animations.forEach(a => (paused ? a.pause() : a.play()));
+      el('pause-motion').textContent = paused ? '재생' : '일시정지';
+      if (!paused) start();
+    }
+
+    function seek(pct) {
+      if (!animations.length) return;
+      paused = true;
+      const target = (total * Math.max(0, Math.min(100, pct))) / 100;
+      animations.forEach(a => {
+        a.pause();
+        a.currentTime = target;
+      });
+      el('pause-motion').textContent = '재생';
+      el('motion-time').textContent = (target / 1000).toFixed(1) + 's';
+    }
+
+    function finishAll() {
+      cancelAnimationFrame(raf);
+      animations.forEach(a => { try { a.finish(); } catch (_) {} });
+      el('motion-seek').value = '100';
+      el('motion-time').textContent = (total / 1000).toFixed(1) + 's';
+      paused = false;
+      el('pause-motion').textContent = '일시정지';
+    }
+
+    function state() {
+      return {
+        motionEnabled: motion,
+        count: animations.length,
+        totalDurationMs: total,
+        items: animations.map(a => ({
+          id: a.id,
+          playState: a.playState,
+          currentTime: Number(a.currentTime) || 0,
+          endTime: a.effect ? a.effect.getComputedTiming().endTime : 0
+        }))
+      };
+    }
+
+    return { reset, play, applyTrack, start, togglePause, seek, finishAll, state };
+  })();
+
+  /* Tooltip Helpers */
+  function showTooltip(text, evt) {
+    const tip = el('a77-chart-tooltip');
+    const frame = el('stage-frame').getBoundingClientRect();
+    tip.textContent = text;
+    tip.hidden = false;
+    let x = 24;
+    let y = 24;
+    if (evt && evt.clientX !== undefined) {
+      x = evt.clientX - frame.left + 12;
+      y = evt.clientY - frame.top - 12;
+    } else if (evt && evt.target && evt.target.getBoundingClientRect) {
+      const r = evt.target.getBoundingClientRect();
+      x = r.left - frame.left + r.width / 2;
+      y = r.top - frame.top - 8;
+    }
+    tip.style.left = Math.max(8, Math.min(frame.width - 210, x)) + 'px';
+    tip.style.top = Math.max(8, Math.min(frame.height - 56, y)) + 'px';
+  }
+  function hideTooltip() {
+    el('a77-chart-tooltip').hidden = true;
+  }
+
+  /* D3 v7.9.2 Multi-Chart Renderer (8+ chart types + animated data-state morphing) */
+  function renderD3Chart(container, elem, animate) {
+    const baseSpec = elem.chart;
+    if (!baseSpec) return;
+    const states = Array.isArray(elem.states) && elem.states.length ? elem.states : null;
+    const activeState = states ? states[chartStateIdx % states.length] : null;
+    const spec = activeState ? { ...baseSpec, ...activeState, categories: activeState.categories || baseSpec.categories, series: activeState.series || baseSpec.series } : baseSpec;
+
+    const [bx, by, bw, bh] = elem.box || [80, 140, 1120, 480];
+    const t = spec.type || 'bar';
+    const cats = spec.categories || [];
+    const ss = spec.series || [];
+    const unit = spec.unit ? ' ' + spec.unit : '';
+    const dur = animate && motion ? 520 : 0;
+
+    container.selectAll('*').remove();
+    const chartG = container.append('g')
+      .attr('class', 'a77-d3-chart')
+      .attr('data-chart-type', t)
+      .attr('data-chart-state', activeState ? (activeState.id || String(chartStateIdx)) : 'default')
+      .attr('transform', `translate(${bx},${by})`);
+
+    chartG.append('rect')
+      .attr('x', 0).attr('y', 0).attr('width', bw).attr('height', bh)
+      .attr('rx', 10).attr('fill', '#ffffff').attr('fill-opacity', 0.96)
+      .attr('stroke', '#cbd5e1').attr('stroke-width', 1);
+
+    const pad = { top: ss.length > 1 ? 42 : 24, right: 34, bottom: 52, left: t === 'bar' || t === 'dumbbell' || t === 'heatmap' ? 140 : 68 };
+    const iw = Math.max(80, bw - pad.left - pad.right);
+    const ih = Math.max(80, bh - pad.top - pad.bottom);
+    const plot = chartG.append('g').attr('transform', `translate(${pad.left},${pad.top})`);
+
+    const bindTip = (sel, textFn) => {
+      sel.attr('tabindex', '0')
+        .attr('role', 'graphics-symbol')
+        .attr('aria-label', d => textFn(d))
+        .on('pointerenter', function (evt, d) { showTooltip(textFn(d), evt); })
+        .on('pointerleave', hideTooltip)
+        .on('focus', function (evt, d) { showTooltip(textFn(d), evt); })
+        .on('blur', hideTooltip);
+    };
+
+    if (ss.length > 1 && !['donut', 'doughnut', 'pie', 'heatmap'].includes(t)) {
+      const leg = chartG.append('g').attr('transform', `translate(${pad.left}, 14)`);
+      ss.forEach((s, idx) => {
+        const lg = leg.append('g').attr('transform', `translate(${idx * 135}, 0)`);
+        lg.append('rect').attr('width', 12).attr('height', 12).attr('rx', 2).attr('fill', PALETTE[idx % PALETTE.length]);
+        lg.append('text').attr('x', 17).attr('y', 10).attr('font-size', 11).attr('font-weight', 600).attr('fill', '#1e293b').text(s.name);
+      });
+    }
+
+    chartG.append('text')
+      .attr('x', bw - 14).attr('y', bh - 10).attr('text-anchor', 'end')
+      .attr('font-size', 11).attr('fill', '#475569')
+      .text(spec.unit ? `단위: ${spec.unit}` : '');
+
+    if (t === 'bar' || t === 'column') {
+      const isHoriz = t === 'bar';
+      const vals = ss.flatMap(s => s.values).filter(v => v !== null && Number.isFinite(v));
+      const minV = Math.min(0, ...vals);
+      const maxV = Math.max(0, ...vals, minV + 1);
+      if (isHoriz) {
+        const y0 = d3.scaleBand().domain(cats).range([0, ih]).padding(0.24);
+        const y1 = d3.scaleBand().domain(ss.map(s => s.name)).range([0, y0.bandwidth()]).padding(0.08);
+        const x = d3.scaleLinear().domain([minV, maxV]).nice().range([0, iw]);
+        plot.append('g').call(d3.axisLeft(y0)).selectAll('text').attr('font-size', 11).attr('fill', '#1e293b');
+        plot.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x).ticks(5)).selectAll('text').attr('font-size', 11).attr('fill', '#475569');
+        plot.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', ih).attr('stroke', '#64748b');
+        const flat = cats.flatMap((c, ci) => ss.map((s, si) => ({ c, s: s.name, si, v: s.values[ci] })));
+        const bars = plot.selectAll('.d3-mark').data(flat).join('rect')
+          .attr('class', 'd3-mark')
+          .attr('y', d => y0(d.c) + y1(d.s))
+          .attr('height', Math.max(4, y1.bandwidth()))
+          .attr('x', x(0))
+          .attr('width', 0)
+          .attr('rx', 3)
+          .attr('fill', d => PALETTE[d.si % PALETTE.length]);
+        bars.transition().duration(dur)
+          .attr('x', d => (d.v >= 0 ? x(0) : x(d.v)))
+          .attr('width', d => Math.max(2, Math.abs(x(d.v) - x(0))));
+        bindTip(bars, d => `${d.c} (${d.s}): ${d.v}${unit}`);
+      } else {
+        const x0 = d3.scaleBand().domain(cats).range([0, iw]).padding(0.24);
+        const x1 = d3.scaleBand().domain(ss.map(s => s.name)).range([0, x0.bandwidth()]).padding(0.08);
+        const y = d3.scaleLinear().domain([minV, maxV]).nice().range([ih, 0]);
+        plot.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x0)).selectAll('text').attr('font-size', 11).attr('fill', '#1e293b');
+        plot.append('g').call(d3.axisLeft(y).ticks(5)).selectAll('text').attr('font-size', 11).attr('fill', '#475569');
+        const flat = cats.flatMap((c, ci) => ss.map((s, si) => ({ c, s: s.name, si, v: s.values[ci] })));
+        const bars = plot.selectAll('.d3-mark').data(flat).join('rect')
+          .attr('class', 'd3-mark')
+          .attr('x', d => x0(d.c) + x1(d.s))
+          .attr('width', Math.max(4, x1.bandwidth()))
+          .attr('y', y(0))
+          .attr('height', 0)
+          .attr('rx', 3)
+          .attr('fill', d => PALETTE[d.si % PALETTE.length]);
+        bars.transition().duration(dur)
+          .attr('y', d => (d.v >= 0 ? y(d.v) : y(0)))
+          .attr('height', d => Math.max(2, Math.abs(y(d.v) - y(0))));
+        bindTip(bars, d => `${d.c} (${d.s}): ${d.v}${unit}`);
+      }
+    } else if (t === 'stacked_column' || t === 'stacked_bar') {
+      const rows = cats.map((c, ci) => {
+        const obj = { category: c };
+        ss.forEach(s => { obj[s.name] = Math.max(0, Number(s.values[ci]) || 0); });
+        return obj;
+      });
+      const stacked = d3.stack().keys(ss.map(s => s.name))(rows);
+      const maxTot = d3.max(stacked, layer => d3.max(layer, d => d[1])) || 1;
+      const x = d3.scaleBand().domain(cats).range([0, iw]).padding(0.28);
+      const y = d3.scaleLinear().domain([0, maxTot]).nice().range([ih, 0]);
+      plot.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x)).selectAll('text').attr('font-size', 11).attr('fill', '#1e293b');
+      plot.append('g').call(d3.axisLeft(y).ticks(5)).selectAll('text').attr('font-size', 11).attr('fill', '#475569');
+      const flat = stacked.flatMap((layer, si) => layer.map(pt => ({ key: layer.key, si, c: pt.data.category, y0: pt[0], y1: pt[1], v: pt.data[layer.key] })));
+      const bars = plot.selectAll('.d3-mark').data(flat).join('rect')
+        .attr('class', 'd3-mark')
+        .attr('x', d => x(d.c))
+        .attr('width', x.bandwidth())
+        .attr('y', ih)
+        .attr('height', 0)
+        .attr('fill', d => PALETTE[d.si % PALETTE.length]);
+      bars.transition().duration(dur)
+        .attr('y', d => y(d.y1))
+        .attr('height', d => Math.max(1, y(d.y0) - y(d.y1)));
+      bindTip(bars, d => `${d.c} / ${d.key}: ${d.v}${unit}`);
+    } else if (t === 'line' || t === 'area') {
+      const vals = ss.flatMap(s => s.values).filter(v => v !== null && Number.isFinite(v));
+      const minV = Math.min(0, ...vals);
+      const maxV = Math.max(1, ...vals);
+      const x = d3.scalePoint().domain(cats).range([0, iw]).padding(0.35);
+      const y = d3.scaleLinear().domain([minV, maxV]).nice().range([ih, 0]);
+      plot.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x)).selectAll('text').attr('font-size', 11).attr('fill', '#1e293b');
+      plot.append('g').call(d3.axisLeft(y).ticks(5)).selectAll('text').attr('font-size', 11).attr('fill', '#475569');
+      const lineGen = d3.line().defined(d => d.v !== null && Number.isFinite(d.v)).x(d => x(d.c)).y(d => y(d.v));
+      ss.forEach((s, si) => {
+        const pts = cats.map((c, ci) => ({ c, v: s.values[ci], s: s.name, si }));
+        const path = plot.append('path')
+          .datum(pts)
+          .attr('class', 'd3-mark-line')
+          .attr('fill', 'none')
+          .attr('stroke', PALETTE[si % PALETTE.length])
+          .attr('stroke-width', 2.8)
+          .attr('d', lineGen);
+        if (dur > 0 && path.node().getTotalLength) {
+          const len = path.node().getTotalLength();
+          path.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len)
+            .transition().duration(dur).attr('stroke-dashoffset', 0);
+        }
+        const dots = plot.selectAll(`.d3-dot-${si}`).data(pts.filter(d => d.v !== null)).join('circle')
+          .attr('class', `d3-mark d3-dot-${si}`)
+          .attr('cx', d => x(d.c))
+          .attr('cy', d => y(d.v))
+          .attr('r', 0)
+          .attr('fill', PALETTE[si % PALETTE.length])
+          .attr('stroke', '#ffffff').attr('stroke-width', 1.5);
+        dots.transition().duration(dur).attr('r', 5.5);
+        bindTip(dots, d => `${d.c} (${d.s}): ${d.v}${unit}`);
+      });
+    } else if (t === 'donut' || t === 'doughnut' || t === 'pie') {
+      const vals = (ss[0] ? ss[0].values : []).map((v, i) => ({ c: cats[i] || `항목 ${i + 1}`, v: Math.max(0, Number(v) || 0), i }));
+      const total = d3.sum(vals, d => d.v);
+      const R = Math.min(iw, ih) * 0.44;
+      const ir = (t === 'donut' || t === 'doughnut') ? R * 0.54 : 0;
+      const gPie = plot.append('g').attr('transform', `translate(${iw * 0.36},${ih * 0.5})`);
+      const pie = d3.pie().sort(null).value(d => d.v)(vals);
+      const arc = d3.arc().innerRadius(ir).outerRadius(R);
+      const slices = gPie.selectAll('.d3-mark').data(pie).join('path')
+        .attr('class', 'd3-mark')
+        .attr('fill', d => PALETTE[d.data.i % PALETTE.length])
+        .attr('stroke', '#ffffff').attr('stroke-width', 2)
+        .attr('d', arc);
+      if (dur > 0) {
+        slices.transition().duration(dur).attrTween('d', d => {
+          const interp = d3.interpolate({ startAngle: d.startAngle, endAngle: d.startAngle }, d);
+          return k => arc(interp(k));
+        });
+      }
+      bindTip(slices, d => `${d.data.c}: ${d.data.v}${unit} (${total > 0 ? ((d.data.v / total) * 100).toFixed(1) : 0}%)`);
+      if (t === 'donut' || t === 'doughnut') {
+        gPie.append('text').attr('text-anchor', 'middle').attr('dy', '-0.1em').attr('font-size', 12).attr('fill', '#475569').text('합계');
+        gPie.append('text').attr('text-anchor', 'middle').attr('dy', '1.1em').attr('font-size', 18).attr('font-weight', 800).attr('fill', '#0f172a').text(`${total}${unit}`);
+      }
+      const leg = plot.append('g').attr('transform', `translate(${iw * 0.66},${Math.max(10, ih * 0.14)})`);
+      vals.forEach((d, idx) => {
+        const lg = leg.append('g').attr('transform', `translate(0,${idx * 26})`);
+        lg.append('rect').attr('width', 12).attr('height', 12).attr('rx', 3).attr('fill', PALETTE[idx % PALETTE.length]);
+        lg.append('text').attr('x', 18).attr('y', 10).attr('font-size', 11.5).attr('fill', '#1e293b').text(`${d.c}: ${d.v}${unit}`);
+      });
+    } else if (t === 'waterfall') {
+      const raw = ss[0] ? ss[0].values : [];
+      let acc = 0;
+      const steps = cats.map((c, i) => {
+        const v = Number(raw[i]) || 0;
+        const lo = i === 0 ? 0 : acc;
+        const hi = lo + v;
+        acc = hi;
+        return { c, v, lo, hi, isStart: i === 0 };
+      });
+      const minV = Math.min(0, ...steps.flatMap(s => [s.lo, s.hi]));
+      const maxV = Math.max(1, ...steps.flatMap(s => [s.lo, s.hi]));
+      const x = d3.scaleBand().domain(cats).range([0, iw]).padding(0.28);
+      const y = d3.scaleLinear().domain([minV, maxV]).nice().range([ih, 0]);
+      plot.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x)).selectAll('text').attr('font-size', 11).attr('fill', '#1e293b');
+      plot.append('g').call(d3.axisLeft(y).ticks(5)).selectAll('text').attr('font-size', 11).attr('fill', '#475569');
+      const bars = plot.selectAll('.d3-mark').data(steps).join('rect')
+        .attr('class', 'd3-mark')
+        .attr('x', d => x(d.c))
+        .attr('width', x.bandwidth())
+        .attr('y', d => y(Math.max(d.lo, d.hi)))
+        .attr('height', 0)
+        .attr('rx', 3)
+        .attr('fill', d => (d.isStart ? PALETTE[1] : d.v >= 0 ? PALETTE[0] : '#BA6B60'));
+      bars.transition().duration(dur).attr('height', d => Math.max(3, Math.abs(y(d.lo) - y(d.hi))));
+      bindTip(bars, d => `${d.c}: ${d.v >= 0 && !d.isStart ? '+' : ''}${d.v}${unit} (누계 ${d.hi}${unit})`);
+    } else if (t === 'dumbbell') {
+      const s0 = ss[0] || { name: 'Before', values: [] };
+      const s1 = ss[1] || { name: 'After', values: [] };
+      const allV = [...s0.values, ...s1.values].filter(Number.isFinite);
+      const minV = Math.min(0, ...allV);
+      const maxV = Math.max(1, ...allV);
+      const y = d3.scaleBand().domain(cats).range([0, ih]).padding(0.32);
+      const x = d3.scaleLinear().domain([minV, maxV]).nice().range([0, iw]);
+      plot.append('g').call(d3.axisLeft(y)).selectAll('text').attr('font-size', 11).attr('fill', '#1e293b');
+      plot.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x).ticks(5)).selectAll('text').attr('font-size', 11).attr('fill', '#475569');
+      const rows = cats.map((c, i) => ({ c, a: Number(s0.values[i]) || 0, b: Number(s1.values[i]) || 0 }));
+      const lines = plot.selectAll('.d3-db-line').data(rows).join('line')
+        .attr('class', 'd3-db-line')
+        .attr('y1', d => y(d.c) + y.bandwidth() / 2)
+        .attr('y2', d => y(d.c) + y.bandwidth() / 2)
+        .attr('x1', d => x(d.a)).attr('x2', d => x(d.a))
+        .attr('stroke', '#94a3b8').attr('stroke-width', 3);
+      lines.transition().duration(dur).attr('x2', d => x(d.b));
+      const dA = plot.selectAll('.d3-mark-a').data(rows).join('circle')
+        .attr('class', 'd3-mark d3-mark-a')
+        .attr('cy', d => y(d.c) + y.bandwidth() / 2).attr('cx', d => x(d.a)).attr('r', 7).attr('fill', PALETTE[0]);
+      const dB = plot.selectAll('.d3-mark-b').data(rows).join('circle')
+        .attr('class', 'd3-mark d3-mark-b')
+        .attr('cy', d => y(d.c) + y.bandwidth() / 2).attr('cx', d => x(d.a)).attr('r', 7).attr('fill', PALETTE[2]);
+      dB.transition().duration(dur).attr('cx', d => x(d.b));
+      bindTip(dA, d => `${d.c} (${s0.name}): ${d.a}${unit}`);
+      bindTip(dB, d => `${d.c} (${s1.name}): ${d.b}${unit}`);
+    } else if (t === 'heatmap') {
+      const vals = ss.flatMap(s => s.values).filter(v => v !== null && Number.isFinite(v));
+      const minV = vals.length ? Math.min(...vals) : 0;
+      const maxV = vals.length ? Math.max(...vals, minV + 1) : 1;
+      const x = d3.scaleBand().domain(cats).range([0, iw]).padding(0.06);
+      const y = d3.scaleBand().domain(ss.map(s => s.name)).range([0, ih]).padding(0.06);
+      const colorScale = d3.scaleLinear().domain([minV, maxV]).range(['#e0f2fe', '#0f766e']);
+      plot.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x)).selectAll('text').attr('font-size', 11).attr('fill', '#1e293b');
+      plot.append('g').call(d3.axisLeft(y)).selectAll('text').attr('font-size', 11).attr('fill', '#1e293b');
+      const cells = ss.flatMap(s => cats.map((c, ci) => ({ row: s.name, col: c, v: s.values[ci] })));
+      const rects = plot.selectAll('.d3-mark').data(cells).join('rect')
+        .attr('class', 'd3-mark')
+        .attr('x', d => x(d.col))
+        .attr('y', d => y(d.row))
+        .attr('width', x.bandwidth())
+        .attr('height', y.bandwidth())
+        .attr('rx', 4)
+        .attr('fill', d => (d.v === null ? '#cbd5e1' : colorScale(d.v)));
+      plot.selectAll('.d3-hm-lbl').data(cells).join('text')
+        .attr('class', 'd3-hm-lbl')
+        .attr('x', d => x(d.col) + x.bandwidth() / 2)
+        .attr('y', d => y(d.row) + y.bandwidth() / 2 + 4)
+        .attr('text-anchor', 'middle')
+        .attr('font-size', 11).attr('font-weight', 700)
+        .attr('fill', d => (d.v === null ? '#334155' : contrastText(d3.color(colorScale(d.v)).formatHex())))
+        .text(d => (d.v === null ? 'N/A' : String(d.v)));
+      bindTip(rects, d => `${d.row} × ${d.col}: ${d.v === null ? 'N/A' : d.v + unit}`);
+    } else if (t === 'bump') {
+      const maxRank = Math.max(2, ...ss.flatMap(s => s.values.filter(Number.isFinite)));
+      const x = d3.scalePoint().domain(cats).range([0, iw]).padding(0.35);
+      const y = d3.scaleLinear().domain([1, maxRank]).range([10, ih - 10]);
+      plot.append('g').attr('transform', `translate(0,${ih})`).call(d3.axisBottom(x)).selectAll('text').attr('font-size', 11).attr('fill', '#1e293b');
+      plot.append('g').call(d3.axisLeft(y).ticks(maxRank).tickFormat(d3.format('d'))).selectAll('text').attr('font-size', 11).attr('fill', '#475569');
+      const lineGen = d3.line().x(d => x(d.c)).y(d => y(d.v));
+      ss.forEach((s, si) => {
+        const pts = cats.map((c, ci) => ({ c, v: Number(s.values[ci]) || 1, s: s.name }));
+        plot.append('path').datum(pts).attr('fill', 'none').attr('stroke', PALETTE[si % PALETTE.length]).attr('stroke-width', 3).attr('d', lineGen);
+        const nodes = plot.selectAll(`.d3-bump-${si}`).data(pts).join('circle')
+          .attr('class', `d3-mark d3-bump-${si}`)
+          .attr('cx', d => x(d.c)).attr('cy', d => y(d.v)).attr('r', 8)
+          .attr('fill', PALETTE[si % PALETTE.length]).attr('stroke', '#ffffff').attr('stroke-width', 2);
+        bindTip(nodes, d => `${d.s} (${d.c}): ${d.v}위`);
+      });
+    }
+  }
+
+  /* Three.js r187 Semantic 3D Engine with WebGL -> 2D Canvas Fallback + Keyboard Orbit */
+  function teardown3D() {
+    if (threeCleanup) { try { threeCleanup(); } catch (_) {} threeCleanup = null; }
+    el('a77-3d-overlay').hidden = true;
+    el('a77-3d-stage').replaceChildren();
+  }
+
+  function render3DSlide(sc) {
+    teardown3D();
+    if (!sc || !sc.requires_3d || !sc.three_spec) return;
+    const overlay = el('a77-3d-overlay');
+    const stage = el('a77-3d-stage');
+    overlay.hidden = false;
+    stage.setAttribute('aria-label', sc.three_spec.description || '3D 아키텍처 뷰어 (화살표 키로 회전, +/-로 확대 축소)');
+
+    const w = Math.max(240, stage.clientWidth || 520);
+    const h = Math.max(160, stage.clientHeight || 420);
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    stage.appendChild(canvas);
+
+    const nodes = sc.three_spec.nodes || [];
+    const links = sc.three_spec.links || [];
+    threeState = { backend: 'none', yaw: 0.48, pitch: 0.36, zoom: 1.0 };
+
+    let renderer = null;
+    if (!sc.force_2d_fallback && window.THREE) {
+      try {
+        renderer = new window.THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(w, h, false);
+        threeState.backend = 'webgl';
+      } catch (_) {
+        renderer = null;
+      }
+    }
+
+    let rafId = 0;
+    let drawFrame = () => {};
+
+    if (renderer && window.THREE) {
+      const THREE = window.THREE;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
+      scene.add(new THREE.AmbientLight(0xdbeafe, 0.9));
+      const dir = new THREE.DirectionalLight(0xffffff, 1.1);
+      dir.position.set(5, 8, 6);
+      scene.add(dir);
+
+      const group = new THREE.Group();
+      scene.add(group);
+      const byId = {};
+      nodes.forEach(nd => {
+        const geom = new THREE.BoxGeometry(1.1, 0.55, 1.1);
+        const mat = new THREE.MeshStandardMaterial({ color: col(nd.color, '#38bdf8'), roughness: 0.35, metalness: 0.25 });
+        const mesh = new THREE.Mesh(geom, mat);
+        mesh.position.set(nd.x || 0, nd.y || 0, nd.z || 0);
+        group.add(mesh);
+        byId[nd.id] = mesh.position;
+      });
+      links.forEach(lk => {
+        const a = byId[lk[0]];
+        const b = byId[lk[1]];
+        if (!a || !b) return;
+        const g = new THREE.BufferGeometry().setFromPoints([a.clone(), b.clone()]);
+        const m = new THREE.LineBasicMaterial({ color: col(lk[2], '#5eead4') });
+        group.add(new THREE.Line(g, m));
+      });
+
+      drawFrame = () => {
+        const dist = 7.5 / threeState.zoom;
+        camera.position.set(
+          Math.sin(threeState.yaw) * Math.cos(threeState.pitch) * dist,
+          Math.sin(threeState.pitch) * dist,
+          Math.cos(threeState.yaw) * Math.cos(threeState.pitch) * dist
+        );
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+        stage.dataset.orbitYaw = threeState.yaw.toFixed(3);
+        stage.dataset.orbitPitch = threeState.pitch.toFixed(3);
+        stage.dataset.orbitZoom = threeState.zoom.toFixed(3);
+      };
+      threeCleanup = () => {
+        cancelAnimationFrame(rafId);
+        try { renderer.dispose(); } catch (_) {}
+      };
+    } else {
+      threeState.backend = 'canvas2d';
+      const ctx = canvas.getContext('2d');
+      drawFrame = () => {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#071726';
+        ctx.fillRect(0, 0, w, h);
+        const cy = Math.cos(threeState.yaw), sy = Math.sin(threeState.yaw);
+        const cp = Math.cos(threeState.pitch), sp = Math.sin(threeState.pitch);
+        const project = (x, y, z) => {
+          const rx = x * cy - z * sy;
+          const rz = x * sy + z * cy;
+          const ry = y * cp - rz * sp;
+          const scale = 52 * threeState.zoom;
+          return [w / 2 + rx * scale, h / 2 - ry * scale];
+        };
+        const byId = {};
+        nodes.forEach(nd => { byId[nd.id] = project(nd.x || 0, nd.y || 0, nd.z || 0); });
+        ctx.lineWidth = 2;
+        links.forEach(lk => {
+          const p1 = byId[lk[0]], p2 = byId[lk[1]];
+          if (!p1 || !p2) return;
+          ctx.strokeStyle = col(lk[2], '#5eead4');
+          ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+        });
+        nodes.forEach(nd => {
+          const p = byId[nd.id];
+          ctx.fillStyle = col(nd.color, '#38bdf8');
+          ctx.strokeStyle = '#ffffff';
+          ctx.beginPath(); ctx.roundRect(p[0] - 28, p[1] - 14, 56, 28, 5); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#071422'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(String(nd.label || nd.id).slice(0, 10), p[0], p[1] + 4);
+        });
+        stage.dataset.orbitYaw = threeState.yaw.toFixed(3);
+        stage.dataset.orbitPitch = threeState.pitch.toFixed(3);
+        stage.dataset.orbitZoom = threeState.zoom.toFixed(3);
+      };
+      threeCleanup = () => { cancelAnimationFrame(rafId); };
+    }
+
+    stage.dataset.threeBackend = threeState.backend;
+    el('a77-3d-backend').textContent = threeState.backend === 'webgl' ? 'Three.js r187 WebGL' : '2D Canvas Fallback';
+
+    const orbit = (dy, dp, dz) => {
+      threeState.yaw += dy;
+      threeState.pitch = Math.max(-1.1, Math.min(1.1, threeState.pitch + dp));
+      threeState.zoom = Math.max(0.5, Math.min(2.2, threeState.zoom + dz));
+      drawFrame();
+    };
+    const resetOrbit = () => {
+      threeState.yaw = 0.48; threeState.pitch = 0.36; threeState.zoom = 1.0;
+      drawFrame();
+    };
+
+    el('a77-3d-left').onclick = () => orbit(-0.25, 0, 0);
+    el('a77-3d-right').onclick = () => orbit(0.25, 0, 0);
+    el('a77-3d-up').onclick = () => orbit(0, 0.18, 0);
+    el('a77-3d-down').onclick = () => orbit(0, -0.18, 0);
+    el('a77-3d-reset').onclick = resetOrbit;
+
+    stage.onkeydown = e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); orbit(-0.25, 0, 0); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); orbit(0.25, 0, 0); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); orbit(0, 0.18, 0); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); orbit(0, -0.18, 0); }
+      else if (e.key === '+' || e.key === '=') { e.preventDefault(); e.stopPropagation(); orbit(0, 0, 0.15); }
+      else if (e.key === '-') { e.preventDefault(); e.stopPropagation(); orbit(0, 0, -0.15); }
+      else if (e.key === '0') { e.preventDefault(); e.stopPropagation(); resetOrbit(); }
+    };
+
+    drawFrame();
+    if (motion && sc.three_spec.auto_rotate !== false) {
+      const spin = () => {
+        if (!motion) return;
+        threeState.yaw += 0.005;
+        drawFrame();
+        rafId = requestAnimationFrame(spin);
+      };
+      rafId = requestAnimationFrame(spin);
+    }
+  }
+
+  /* Responsive Mobile Reflow Card Builder (Lucian #256, UPG-072) */
+  function renderReflowCards(sc, activeScenario) {
+    const host = el('a77-reflow-cards');
+    host.replaceChildren();
+    const headCard = document.createElement('article');
+    headCard.className = 'u256-card';
+    const h3 = document.createElement('h3');
+    h3.textContent = sc.title || sc.message || '';
+    const meta = document.createElement('p');
+    meta.textContent = activeScenario ? `시나리오: ${activeScenario.name} — ${activeScenario.description || ''}` : (sc.subtitle || '');
+    headCard.append(h3);
+    if (meta.textContent) headCard.append(meta);
+    host.append(headCard);
+
+    const texts = [];
+    (sc.elements || []).forEach(e => {
+      if (e.text && e.text !== sc.title && e.text !== sc.message) texts.push(e.text);
+      if (e.type === 'chart' && e.chart) {
+        const c = e.chart;
+        const summary = `${c.title || c.type}: ${(c.categories || []).join(', ')} (${c.unit || ''})`;
+        texts.push(summary);
+      }
+    });
+    if (texts.length) {
+      const listCard = document.createElement('article');
+      listCard.className = 'u256-card';
+      const lh = document.createElement('h3');
+      lh.textContent = '핵심 구성 요소';
+      const ul = document.createElement('ul');
+      texts.slice(0, 12).forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.append(li);
+      });
+      listCard.append(lh, ul);
+      host.append(listCard);
+    }
+  }
+
+  /* Dual-Window BroadcastChannel + localStorage Presenter Sync (UPG-073) */
+  const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('apex-v6-sync-' + DECK_ID) : null;
+  const syncKey = 'apex-v6-sync-state-' + DECK_ID;
+  const senderId = Math.random().toString(36).slice(2, 10);
+
+  function broadcastSync() {
+    const payload = {
+      sender: senderId,
+      slide: n,
+      scenario: scenarioIdx,
+      failed,
+      motion,
+      chartStateIdx,
+      ts: Date.now()
+    };
+    if (syncChannel) {
+      try { syncChannel.postMessage(payload); } catch (_) {}
+    }
+    try { localStorage.setItem(syncKey, JSON.stringify(payload)); } catch (_) {}
+  }
+
+  function applyRemoteSync(data) {
+    if (!data || data.sender === senderId || typeof data.slide !== 'number') return;
+    const nextIdx = Math.max(0, Math.min(SCENES.length - 1, data.slide));
+    const changed = nextIdx !== n || data.scenario !== scenarioIdx || data.failed !== failed || data.motion !== motion || data.chartStateIdx !== chartStateIdx;
+    if (!changed) return;
+    n = nextIdx;
+    scenarioIdx = typeof data.scenario === 'number' ? data.scenario : -1;
+    failed = Boolean(data.failed);
+    if (typeof data.motion === 'boolean') motion = data.motion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    chartStateIdx = Number(data.chartStateIdx || 0);
+    draw(false, true);
+    const badge = el('presenter-sync-status');
+    if (badge) badge.textContent = `동기화 완료 (${n + 1} / ${SCENES.length})`;
+  }
+
+  if (syncChannel) {
+    syncChannel.onmessage = evt => applyRemoteSync(evt.data);
+  }
+  window.addEventListener('storage', evt => {
+    if (evt.key === syncKey && evt.newValue) {
+      try { applyRemoteSync(JSON.parse(evt.newValue)); } catch (_) {}
+    }
+  });
+
+  /* Presenter Console Renderer */
+  function updatePresenterConsole() {
+    if (!document.body.classList.contains('is-presenter')) return;
+    const sc = SCENES[n];
+    const nxt = SCENES[n + 1];
+    el('presenter-slide-num').textContent = `${n + 1} / ${SCENES.length}`;
+    el('presenter-current-title').textContent = sc.title || sc.message || '';
+    el('presenter-notes').textContent = sc.notes || '발표자 노트가 없습니다.';
+    el('presenter-next').textContent = nxt ? `${n + 2}. ${nxt.title || nxt.message}` : '마지막 장표입니다.';
+  }
+
+  /* Main Slide Draw */
+  function draw(animate = true, fromSync = false) {
+    document.body.classList.toggle('motion-off', !motion);
+    APEXMotionV6.reset();
+    hideTooltip();
+    svg.selectAll('*').interrupt().remove();
+
+    const sc = SCENES[n];
+    if (!sc) return;
+
+    const defs = svg.append('defs');
+    defs.append('marker')
+      .attr('id', 'a77-arrow')
+      .attr('markerWidth', 8).attr('markerHeight', 8)
+      .attr('refX', 7).attr('refY', 4)
+      .attr('orient', 'auto')
+      .append('path').attr('d', 'M0 0 L8 4 L0 8Z').attr('fill', '#38bdf8');
+
+    const root = svg.append('g').attr('id', 'a77-scene-root');
+    const bgRect = root.append('rect')
+      .attr('x', 0).attr('y', 0).attr('width', 1280).attr('height', 720)
+      .attr('fill', col(sc.background, '#081828'));
+
+    const scenarios = Array.isArray(sc.scenarios) ? sc.scenarios : (Array.isArray(sc.states) ? sc.states : []);
+    const activeScen = scenarioIdx >= 0 && scenarios[scenarioIdx] ? scenarios[scenarioIdx] : null;
+
+    // Update topbar & nav state
+    el('a77-deck-title').textContent = DECK.title || 'APEX V6.0.0 Deck';
+    el('page').textContent = `${n + 1} / ${SCENES.length} | ${sc.title || sc.message || ''}`;
+    el('jump').value = String(n);
+    el('notes').textContent = activeScen ? (activeScen.description || sc.notes || '') : (sc.notes || '');
+    el('progress').style.width = `${((n + 1) / Math.max(1, SCENES.length)) * 100}%`;
+    el('prev').disabled = n === 0;
+    el('next').disabled = n >= SCENES.length - 1;
+    el('motion').textContent = '모션 ' + (motion ? 'ON' : 'OFF');
+    el('motion').setAttribute('aria-pressed', String(motion));
+    el('pause-motion').disabled = !motion;
+    el('motion-seek').disabled = !motion;
+
+    // DR / Scenario controls
+    el('state').hidden = !sc.dr;
+    el('state').textContent = failed ? '정상 복귀' : '장애 전환';
+
+    const scenSelect = el('scenario');
+    const tabHost = el('a77-scenario-tabs');
+    tabHost.replaceChildren();
+    scenSelect.replaceChildren();
+    if (scenarios.length) {
+      scenSelect.hidden = false;
+      tabHost.hidden = false;
+      const baseOpt = document.createElement('option');
+      baseOpt.value = '-1';
+      baseOpt.textContent = '기본 상태';
+      scenSelect.append(baseOpt);
+
+      const mkTab = (label, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'u204-tab';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', String(scenarioIdx === idx));
+        b.textContent = label;
+        b.onclick = () => {
+          scenarioIdx = idx;
+          if (idx >= 0 && scenarios[idx].chart_state_index !== undefined) {
+            chartStateIdx = scenarios[idx].chart_state_index;
+          }
+          draw(false);
+          announce(`시나리오 전환: ${label}`);
+        };
+        tabHost.append(b);
+      };
+      mkTab('기본 상태', -1);
+      scenarios.forEach((st, idx) => {
+        const o = document.createElement('option');
+        o.value = String(idx);
+        o.textContent = st.name;
+        scenSelect.append(o);
+        mkTab(st.name, idx);
+      });
+      scenSelect.value = String(scenarioIdx);
+    } else {
+      scenSelect.hidden = true;
+      tabHost.hidden = true;
+    }
+
+    // Morph button visibility
+    const hasMorphCharts = (sc.elements || []).some(e => e.type === 'chart' && Array.isArray(e.states) && e.states.length > 1);
+    el('a77-morph-btn').hidden = !hasMorphCharts;
+
+    // Data Explorer visibility
+    const charts = (sc.elements || []).filter(e => e.type === 'chart');
+    el('a62-chart-open').hidden = charts.length === 0;
+
+    // Render slide elements
+    const elements = sc.elements || [];
+    const byId = {};
+    elements.forEach(e => { byId[e.id] = e; });
+    const trackMap = {};
+    ((sc.motion_graph && sc.motion_graph.tracks) || []).forEach(tr => { trackMap[tr.element_id] = tr; });
+
+    const activeEdges = activeScen && Array.isArray(activeScen.active_edges) ? new Set(activeScen.active_edges) : null;
+    const degradedNodes = activeScen && Array.isArray(activeScen.degraded_nodes) ? new Set(activeScen.degraded_nodes) : new Set();
+
+    elements.forEach((e, idx) => {
+      const g = root.append('g')
+        .attr('data-id', e.id)
+        .attr('data-type', e.type)
+        .attr('data-layer', e.layer || 'semantic')
+        .attr('data-stage', e.stage ?? 0);
+
+      let dim = 1;
+      if (failed && e.drRole === 'primary') dim = 0.25;
+      if (degradedNodes.has(e.id)) dim = 0.28;
+      if (activeEdges && e.edgeId && !activeEdges.has(e.edgeId)) dim = 0.16;
+      g.style('opacity', dim);
+
+      const [x, y, w, h] = e.box || [0, 0, 0, 0];
+      if (e.type === 'image') {
+        const href = ASSETS[e.asset] || e.href || '';
+        g.append('image')
+          .attr('x', x).attr('y', y).attr('width', w).attr('height', h)
+          .attr('preserveAspectRatio', e.fit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet')
+          .attr('href', href);
+      } else if (e.type === 'rect' || e.type === 'ellipse') {
+        const strokeColor = degradedNodes.has(e.id) ? '#f87171' : col(e.stroke, 'none');
+        if (e.type === 'rect') {
+          g.append('rect')
+            .attr('x', x).attr('y', y).attr('width', w).attr('height', h)
+            .attr('rx', e.rx ?? 6)
+            .attr('fill', col(e.fill, 'none'))
+            .attr('fill-opacity', e.fillAlpha === undefined ? 1 : e.fillAlpha / 100)
+            .attr('stroke', strokeColor)
+            .attr('stroke-width', e.strokeWidth || 1.5);
+        } else {
+          g.append('ellipse')
+            .attr('cx', x + w / 2).attr('cy', y + h / 2).attr('rx', w / 2).attr('ry', h / 2)
+            .attr('fill', col(e.fill, 'none'))
+            .attr('stroke', strokeColor)
+            .attr('stroke-width', e.strokeWidth || 1.5);
+        }
+        if (e.text) {
+          const fo = g.append('foreignObject').attr('x', x + 6).attr('y', y + 4).attr('width', Math.max(1, w - 12)).attr('height', Math.max(1, h - 8));
+          const align = e.align || 'center';
+          fo.append('xhtml:div')
+            .attr('class', 'textnode')
+            .style('justify-content', align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start')
+            .style('text-align', align)
+            .style('font-family', FONT + ', sans-serif')
+            .style('font-size', ((e.size || 14) * 4 / 3) + 'px')
+            .style('font-weight', e.bold ? '700' : '400')
+            .style('color', col(e.color, '#eef6fc'))
+            .text(e.text);
+        }
+      } else if (e.type === 'text') {
+        const fo = g.append('foreignObject').attr('x', x).attr('y', y).attr('width', Math.max(1, w)).attr('height', Math.max(1, h));
+        const align = e.align || 'left';
+        fo.append('xhtml:div')
+          .attr('class', 'textnode')
+          .style('justify-content', align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start')
+          .style('text-align', align)
+          .style('font-family', FONT + ', sans-serif')
+          .style('font-size', ((e.size || 16) * 4 / 3) + 'px')
+          .style('font-weight', e.bold ? '700' : '400')
+          .style('color', col(e.color, '#eef6fc'))
+          .text(e.text || '');
+      } else if (e.type === 'line') {
+        g.append('line')
+          .attr('x1', e.x1).attr('y1', e.y1).attr('x2', e.x2).attr('y2', e.y2)
+          .attr('stroke', col(e.color, '#38bdf8'))
+          .attr('stroke-width', e.width || 2)
+          .attr('stroke-linecap', 'round');
+      } else if (e.type === 'connector') {
+        const port = (node, p) => {
+          const [nx, ny, nw, nh] = node.box;
+          return [[nx + nw / 2, ny], [nx, ny + nh / 2], [nx + nw / 2, ny + nh], [nx + nw, ny + nh / 2]][p || 0];
+        };
+        const a = port(byId[e.from], e.from_port);
+        const b = port(byId[e.to], e.to_port);
+        const dPath = e.route === 'elbow' ? `M ${a[0]} ${a[1]} H ${(a[0] + b[0]) / 2} V ${b[1]} H ${b[0]}` : `M ${a[0]} ${a[1]} L ${b[0]} ${b[1]}`;
+        const pEl = g.append('path')
+          .attr('d', dPath)
+          .attr('fill', 'none')
+          .attr('stroke', activeEdges && e.edgeId && activeEdges.has(e.edgeId) ? '#5eead4' : col(e.color, '#38bdf8'))
+          .attr('stroke-width', e.width || 2.2);
+        if (e.directed) pEl.attr('marker-end', 'url(#a77-arrow)');
+      } else if (e.type === 'polygon') {
+        g.append('polygon')
+          .attr('points', (e.points || []).map(p => `${p[0]},${p[1]}`).join(' '))
+          .attr('fill', col(e.fill, '#38bdf8'))
+          .attr('stroke', col(e.stroke, 'none'));
+      } else if (e.type === 'chart') {
+        renderD3Chart(g, e, animate);
+      }
+
+      if (animate && motion && dim > 0.5) {
+        const track = trackMap[e.id] || {
+          element_id: e.id,
+          delay_ms: 40 + (e.stage ?? 0) * 75 + (idx % 4) * 18,
+          duration_ms: 420,
+          effect: e.type === 'line' || e.type === 'connector' ? 'stroke_draw' : e.type === 'rect' ? 'scale_in' : 'fade_rise'
+        };
+        if (e.type !== 'chart' && e.layer !== 'master') {
+          APEXMotionV6.applyTrack(g.node(), track);
+        }
+      }
+    });
+
+    // DR dynamic failover banner overlay
+    if (sc.dr) {
+      const dr = root.append('g').attr('id', 'dr-dynamic');
+      dr.append('rect').attr('x', 460).attr('y', 654).attr('width', 360).attr('height', 36).attr('rx', 8)
+        .attr('fill', failed ? '#991b1b' : '#0f766e');
+      dr.append('text').attr('x', 640).attr('y', 677).attr('text-anchor', 'middle')
+        .attr('font-size', 14).attr('font-weight', 700).attr('fill', '#ffffff')
+        .text(failed ? '주센터 장애 발생: DR센터 단독 전환 가동' : '평시 Active-Active 이중화 정상 운영');
+    }
+
+    render3DSlide(sc);
+    renderReflowCards(sc, activeScen);
+    updatePresenterConsole();
+    APEXMotionV6.start();
+    if (!fromSync) broadcastSync();
+  }
+
+  function go(k) {
+    n = Math.max(0, Math.min(SCENES.length - 1, k));
+    scenarioIdx = -1;
+    failed = false;
+    chartStateIdx = 0;
+    draw(true);
+    announce(`슬라이드 ${n + 1} / ${SCENES.length}: ${SCENES[n]?.title || ''}`);
+  }
+
+  /* Focus Trap + Escape Restore for all <dialog> Modals (UPG-075) */
+  function setupDialogTrap(dlg, triggerGetter) {
+    let lastTrigger = null;
+    const focusables = () => [...dlg.querySelectorAll('button:not([disabled]):not([hidden]), input:not([disabled]), select:not([disabled]), [tabindex="0"]')].filter(x => x.offsetParent !== null);
+    dlg.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        dlg.close();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const items = focusables();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    dlg.addEventListener('close', () => {
+      const target = lastTrigger || (typeof triggerGetter === 'function' ? triggerGetter() : null);
+      if (target && typeof target.focus === 'function') target.focus();
+      lastTrigger = null;
+    });
+    return {
+      openWith(fn) {
+        lastTrigger = document.activeElement;
+        if (fn) fn();
+        if (!dlg.open) dlg.showModal();
+      }
+    };
+  }
+
+  /* Wire Navigation & Controls */
+  SCENES.forEach((s, i) => {
+    const o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = `${i + 1}. ${s.title || s.message || '슬라이드'}`;
+    el('jump').append(o);
+  });
+  el('jump').onchange = () => go(Number(el('jump').value));
+  el('prev').onclick = () => go(n - 1);
+  el('next').onclick = () => go(n + 1);
+  el('scenario').onchange = () => {
+    scenarioIdx = Number(el('scenario').value);
+    draw(false);
+  };
+  el('state').onclick = () => {
+    failed = !failed;
+    draw(false);
+    announce(failed ? '장애 전환 활성화' : '정상 운영 복귀');
+  };
+  el('a77-morph-btn').onclick = () => {
+    chartStateIdx += 1;
+    draw(true);
+    announce(`차트 데이터 상태 전환 (${chartStateIdx})`);
+  };
+  el('motion').onclick = () => {
+    motion = !motion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    draw(motion);
+    announce(motion ? '모션 켜짐' : '모션 꺼짐');
+  };
+  el('pause-motion').onclick = () => APEXMotionV6.togglePause();
+  el('motion-seek').oninput = e => APEXMotionV6.seek(Number(e.target.value));
+  el('replay').onclick = () => draw(true);
+  el('notetoggle').onclick = () => { el('notes').hidden = !el('notes').hidden; };
+  el('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+
+  /* Theme Switch (Lucian #447) */
+  el('a56-theme').onclick = () => {
+    const nextLight = document.documentElement.dataset.theme !== 'light';
+    document.documentElement.dataset.theme = nextLight ? 'light' : 'dark';
+    document.documentElement.dataset.apex56Theme = nextLight ? 'light' : 'dark';
+    el('a56-theme').setAttribute('aria-checked', String(!nextLight));
+    announce(nextLight ? '라이트 테마 적용' : '다크 테마 적용');
+  };
+
+  /* Presenter Mode Toggle & Timer (Lucian #415) */
+  function openPresenterMode() {
+    const base = window.location.href.split('?')[0].split('#')[0];
+    const win = window.open(base + '?mode=presenter', 'apex_v6_presenter', 'width=1120,height=760');
+    broadcastSync();
+    if (!win) {
+      document.body.classList.toggle('is-presenter');
+      updatePresenterConsole();
+    }
+    announce('발표자 모드 활성화');
+  }
+  el('btn-presenter').onclick = openPresenterMode;
+  el('presenter-prev').onclick = () => go(n - 1);
+  el('presenter-next-btn').onclick = () => go(n + 1);
+  el('presenter-timer-toggle').onclick = () => {
+    if (timerHandle) {
+      clearInterval(timerHandle);
+      timerHandle = null;
+      el('presenter-timer-toggle').textContent = '타이머 시작';
+    } else {
+      timerHandle = setInterval(() => {
+        timerSeconds += 1;
+        const mm = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const ss = String(timerSeconds % 60).padStart(2, '0');
+        el('presenter-timer').textContent = `${mm}:${ss}`;
+      }, 1000);
+      el('presenter-timer-toggle').textContent = '일시정지';
+    }
+  };
+  el('presenter-timer-reset').onclick = () => {
+    timerSeconds = 0;
+    el('presenter-timer').textContent = '00:00';
+  };
+
+  /* Search Dialog (Lucian #118) */
+  const searchDlg = el('a77-search-dialog');
+  const searchTrap = setupDialogTrap(searchDlg, () => el('a77-open'));
+  function populateSearch() {
+    const q = el('a77-search').value.trim().toLowerCase();
+    const list = el('a77-search-list');
+    list.replaceChildren();
+    let count = 0;
+    SCENES.forEach((s, i) => {
+      const hay = `${i + 1} ${s.title || ''} ${s.message || ''} ${s.notes || ''}`.toLowerCase();
+      if (q && !hay.includes(q)) return;
+      count += 1;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = `${i + 1}. ${s.title || s.message}`;
+      b.setAttribute('aria-current', String(i === n));
+      b.onclick = () => { searchDlg.close(); go(i); };
+      list.append(b);
+    });
+    el('a77-search-empty').hidden = count > 0;
+  }
+  el('a77-open').onclick = () => searchTrap.openWith(() => {
+    el('a77-search').value = '';
+    populateSearch();
+    setTimeout(() => el('a77-search').focus(), 0);
+  });
+  el('a77-search').addEventListener('input', populateSearch);
+  el('a77-search-close').onclick = () => searchDlg.close();
+
+  /* Section Stepper Dialog (Lucian #042) */
+  const secDlg = el('a59-sections');
+  const secTrap = setupDialogTrap(secDlg, () => el('a59-section-open'));
+  let secRanges = [];
+  let secCur = 0;
+  function goSection(idx, moveSlide) {
+    if (idx < 0 || idx >= secRanges.length) return;
+    secCur = idx;
+    const r = secRanges[idx];
+    secDlg.querySelectorAll('.u042-st').forEach((li, k) => {
+      li.classList.toggle('cur', k === idx);
+      const b = li.querySelector('button');
+      if (k === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    secDlg.querySelector('.u042-prev').disabled = idx === 0;
+    secDlg.querySelector('.u042-next').disabled = idx >= secRanges.length - 1;
+    el('u042-range-title').textContent = `${r[0] + 1}~${r[1] + 1}장`;
+    el('u042-range-desc').textContent = SCENES[r[0]]?.title || '';
+    if (moveSlide) go(r[0]);
+  }
+  el('a59-section-open').onclick = () => secTrap.openWith(() => {
+    const k = Math.min(4, Math.max(1, SCENES.length));
+    secRanges = [];
+    const steps = secDlg.querySelector('.u042-steps');
+    steps.replaceChildren();
+    for (let i = 0; i < k; i++) {
+      const a = Math.floor((SCENES.length * i) / k);
+      const b = Math.max(a, Math.floor((SCENES.length * (i + 1)) / k) - 1);
+      secRanges.push([a, b]);
+      const li = document.createElement('li');
+      li.className = 'u042-st';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'u042-dot';
+      btn.textContent = String(i + 1);
+      btn.setAttribute('aria-label', `${a + 1}~${b + 1}장으로 이동`);
+      btn.onclick = () => goSection(i, true);
+      li.append(btn);
+      steps.append(li);
+    }
+    const curIdx = Math.max(0, secRanges.findIndex(r => r[0] <= n && n <= r[1]));
+    goSection(curIdx, false);
+    setTimeout(() => steps.querySelector('[aria-current="step"]')?.focus(), 0);
+  });
+  secDlg.querySelector('.u042-prev').onclick = () => goSection(secCur - 1, true);
+  secDlg.querySelector('.u042-next').onclick = () => goSection(secCur + 1, true);
+  el('a59-section-close').onclick = () => secDlg.close();
+
+  /* Reading Notes Dialog (Lucian #368) */
+  const readDlg = el('a57-reading');
+  const readTrap = setupDialogTrap(readDlg, () => el('a57-reading-open'));
+  let readLines = [];
+  let readCur = 0;
+  let readFocus = false;
+  function setReadLine(i) {
+    if (!readLines.length) return;
+    readCur = Math.max(0, Math.min(readLines.length - 1, i));
+    readLines.forEach((sp, k) => sp.classList.toggle('on', k === readCur));
+    readDlg.querySelector('.u368-n2').textContent = `(${readCur + 1} / ${readLines.length})`;
+  }
+  el('a57-reading-open').onclick = () => readTrap.openWith(() => {
+    const host = readDlg.querySelector('.u368-p');
+    host.replaceChildren();
+    readLines = [];
+    const raw = (SCENES[n]?.notes || '발표 노트가 없습니다.').split(/(?<=[.!?。\n])/).map(s => s.trim()).filter(Boolean);
+    raw.forEach((line, i) => {
+      const sp = document.createElement('span');
+      sp.className = 'u368-s';
+      sp.textContent = line;
+      sp.onclick = () => setReadLine(i);
+      host.append(sp);
+      readLines.push(sp);
+    });
+    setReadLine(0);
+    setTimeout(() => host.focus(), 0);
+  });
+  readDlg.querySelector('.u368-p').addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setReadLine(readCur + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setReadLine(readCur - 1); }
+  });
+  readDlg.querySelector('.u368-off').onclick = () => {
+    readFocus = !readFocus;
+    readDlg.querySelector('.u368').classList.toggle('is-f', readFocus);
+    readDlg.querySelector('.u368-off').setAttribute('aria-pressed', String(readFocus));
+    readDlg.querySelector('.u368-off').textContent = readFocus ? '초점 끄기' : '초점 켜기';
+  };
+  el('a57-reading-close').onclick = () => readDlg.close();
+
+  /* Data Explorer Dialog (Lucian #095 / #170) */
+  const chartDlg = el('a62-chart');
+  const chartTrap = setupDialogTrap(chartDlg, () => el('a62-chart-open'));
+  function renderExplorer() {
+    const charts = (SCENES[n]?.elements || []).filter(e => e.type === 'chart');
+    const c = charts[Number(el('a62-picker').value)]?.chart;
+    const body = el('a62-body');
+    body.replaceChildren();
+    if (!c) return;
+    el('a62-source').textContent = '원문 근거: ' + (c.source_ids || []).join(', ');
+    const ss = c.series || [];
+    const cats = c.categories || [];
+    if (ss.length && cats.length) {
+      const vals = ss[0].values.map(v => Number(v) || 0);
+      const max = Math.max(1, ...vals.map(Math.abs));
+      const bars = document.createElement('div');
+      bars.className = 'u095-bars';
+      cats.forEach((cat, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'u095-b';
+        b.style.setProperty('--h', String(Math.abs(vals[i]) / max));
+        b.setAttribute('aria-pressed', 'false');
+        b.innerHTML = `<span>${vals[i]}</span><i></i><em>${cat}</em>`;
+        b.onclick = () => {
+          bars.querySelectorAll('.u095-b').forEach(x => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          el('a62-detail').textContent = `${cat}: ${vals[i]} ${c.unit || ''}`;
+        };
+        bars.append(b);
+      });
+      body.append(bars);
+      el('a62-detail').textContent = `${ss[0].name || c.type} | ${cats.length}개 항목`;
+    }
+  }
+  el('a62-chart-open').onclick = () => chartTrap.openWith(() => {
+    const charts = (SCENES[n]?.elements || []).filter(e => e.type === 'chart');
+    const picker = el('a62-picker');
+    picker.replaceChildren();
+    charts.forEach((ch, idx) => {
+      const o = document.createElement('option');
+      o.value = String(idx);
+      o.textContent = `${idx + 1}. ${ch.chart?.title || ch.chart?.type || '차트'}`;
+      picker.append(o);
+    });
+    renderExplorer();
+    setTimeout(() => picker.focus(), 0);
+  });
+  el('a62-picker').onchange = renderExplorer;
+  el('a62-close').onclick = () => chartDlg.close();
+
+  /* Global Keyboard Shortcuts (WCAG 2.1 AA) */
+  document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      el('a77-open').click();
+      return;
+    }
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (e.target && e.target.id === 'a77-3d-stage') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(n + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(n - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(SCENES.length - 1); }
+    else if (e.key.toLowerCase() === 'p') { e.preventDefault(); openPresenterMode(); }
+    else if (e.key.toLowerCase() === 'm') { e.preventDefault(); el('motion').click(); }
+    else if (e.key.toLowerCase() === 't') { e.preventDefault(); el('a56-theme').click(); }
+    else if (e.key.toLowerCase() === 'r') { e.preventDefault(); draw(true); }
+  });
+
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => {
+    if (e.matches) {
+      motion = false;
+      draw(false);
+    }
+  });
+
+  /* Test & Verification Inspection Hook */
+  window.__APEX_V6__ = {
+    getVersionInfo: () => ({
+      runtime: '6.0.0',
+      d3: window.d3 ? window.d3.version : null,
+      three: window.THREE ? window.THREE.REVISION : null,
+      slides: SCENES.length,
+      lucianComponents: (DECK.lucian_registry || []).length
+    }),
+    getSlideIndex: () => n,
+    getMotionState: () => APEXMotionV6.state(),
+    finishAllAnimations: () => APEXMotionV6.finishAll(),
+    get3DState: () => ({ ...threeState }),
+    getChartStates: () => [...document.querySelectorAll('.a77-d3-chart')].map(g => ({
+      type: g.dataset.chartType,
+      state: g.dataset.chartState,
+      marks: g.querySelectorAll('.d3-mark, .d3-mark-line').length
+    })),
+    switchScenario: idx => {
+      scenarioIdx = idx;
+      draw(false);
+    },
+    morphChartState: idx => {
+      chartStateIdx = idx;
+      draw(true);
+    },
+    go: idx => go(idx)
+  };
+
+  /* Initialize Presenter Mode if ?mode=presenter */
+  if (new URLSearchParams(window.location.search).get('mode') === 'presenter') {
+    document.body.classList.add('is-presenter');
+    try {
+      const saved = JSON.parse(localStorage.getItem(syncKey) || 'null');
+      if (saved && typeof saved.slide === 'number') {
+        n = Math.max(0, Math.min(SCENES.length - 1, saved.slide));
+      }
+    } catch (_) {}
+  }
+
+  draw(true, true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+{
+  "version": "6.0.0-rc.13",
+  "formal_release_eligible": false,
+  "regression": {
+    "status": "REGRESSION_SUITE_PASS_ONLY",
+    "required_suites": 27,
+    "executed_suites": 27,
+    "passed_tests": 440,
+    "batches": [
+      {
+        "batch": "rc13-related-1.log",
+        "tests": 90,
+        "suite_counts": {
+          "test_apex60": 29,
+          "test_apex62": 22,
+          "test_apex56_scene": 5,
+          "test_apex58": 18,
+          "test_apex59": 16
+        },
+        "log_sha256": "15886527d0b01911f28ac43d112deeb66b44e9b07deebb66becb1d1533848b81",
+        "result": "PASS"
+      },
+      {
+        "batch": "rc13-related-2.log",
+        "tests": 58,
+        "suite_counts": {
+          "test_apex61": 15,
+          "test_apex68": 15,
+          "test_apex71": 28
+        },
+        "log_sha256": "100ecd4e2900bd9f483c257268c85e48543bc2fee2d0f24cf496e06e44b6acaf",
+        "result": "PASS"
+      },
+      {
+        "batch": "rc13-premium.log",
+        "tests": 40,
+        "suite_counts": {
+          "test_apex65": 28,
+          "test_apex66": 12
+        },
+        "log_sha256": "b9e3ab859674dbfa61d6ced394d9fec2da639fc39ae488865fa2da2450d252f9",
+        "result": "PASS"
+      },
+      {
+        "batch": "rc13-batch3.log",
+        "tests": 92,
+        "suite_counts": {
+          "test_apex56": 26,
+          "test_apex57": 23,
+          "test_apex64": 19,
+          "test_apex67": 24
+        },
+        "log_sha256": "622373f0678f4f752b8d0a5bc595c856a2221330b58fcfade523c9317ba6825b",
+        "result": "PASS"
+      },
+      {
+        "batch": "rc13-batch4.log",
+        "tests": 72,
+        "suite_counts": {
+          "test_apex63": 20,
+          "test_apex69": 13,
+          "test_apex70": 39
+        },
+        "log_sha256": "5471f1db1f3456d048bc825ad64edbaa0a45687cfaeabb755cbd158c32d96987",
+        "result": "PASS"
+      },
+      {
+        "batch": "rc13-batch5.log",
+        "tests": 33,
+        "suite_counts": {
+          "test_art_workorder_v54": 4,
+          "test_composition_gate_v50": 3,
+          "test_image_gate_v42": 6,
+          "test_layer_gate_v43": 3,
+          "test_premium_v55": 17
+        },
+        "log_sha256": "3874b6442ab69a3f015d924dc36774ec3267de9b3b5fa3e1f8b7c83361bb291a",
+        "result": "PASS"
+      },
+      {
+        "batch": "rc13-batch6.log",
+        "tests": 55,
+        "suite_counts": {
+          "test_refine_v53": 7,
+          "test_refine_v54": 11,
+          "test_release_gate_v41": 16,
+          "test_universal_v51": 6,
+          "test_universal_v52": 15
+        },
+        "log_sha256": "3a54d45944efa8c1dba81382ce1dceb3f96abc4f558a4c5789a301b986f0f3be",
+        "result": "PASS"
+      }
+    ],
+    "suites": [
+      {
+        "suite": "test_apex56",
+        "tests_run": 26,
+        "script_sha256": "75bfce0a60d5abeeb7047f08aa50e987052c2eae42fe3780bbf10b5ca4fb2090",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex56_scene",
+        "tests_run": 5,
+        "script_sha256": "d94e2808298a056b558720189ff9fd0954deb75325f47cc77d73f265b4522d68",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex57",
+        "tests_run": 23,
+        "script_sha256": "9f2f64f51d0a46f21a0061c90d13b83156ccd7d130af2ceaa7c472ef8dea480a",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex58",
+        "tests_run": 18,
+        "script_sha256": "ebceef67cc5ca0a017e46a493fb9c7aa06803144bb79b72fa35b86a0f8b673ce",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex59",
+        "tests_run": 16,
+        "script_sha256": "57fac3dae73e0658fcda49a0179ce320b92f693b692ea6e4de3e9d57dfd78371",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex60",
+        "tests_run": 29,
+        "script_sha256": "5e5a7f432724f8cfa10262baf30f7ed770c58a571d18e242e6437b009a524658",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex61",
+        "tests_run": 15,
+        "script_sha256": "b467cad9a1b7fe47a8426e8eacf53cdf87476d26f547b59dc9d797c63dadaa75",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex62",
+        "tests_run": 22,
+        "script_sha256": "371a1cda2a4e8d464be45a0fa63683ce07f3ae742a674b48fde8089916666a56",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex63",
+        "tests_run": 20,
+        "script_sha256": "a17690c4117d8cd246a4c2be3cbc2ea8f9561ebb132b8c728686a595fb8bfc16",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex64",
+        "tests_run": 19,
+        "script_sha256": "73efff8d56d51f6e27848a3dfc2b2e246c62cbfb552553118651ad082d606351",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex65",
+        "tests_run": 28,
+        "script_sha256": "8910cd4cd41ef43f348e6b40046565eb5e67e7fc3ee78542ce873e90f6eed94f",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex66",
+        "tests_run": 12,
+        "script_sha256": "edeb3682775279d33c9009067f22b9806b549009c81d494096d19af282683c92",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex67",
+        "tests_run": 24,
+        "script_sha256": "8ee0e3bd31f81c1266fc9687de1f4e8d1ffcedbe1edb48675c31e9a64cee3540",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex68",
+        "tests_run": 15,
+        "script_sha256": "46a173a05d2666c7dc14c7b9b7e6998486e3df81c2f1801a34be970e72e15315",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex69",
+        "tests_run": 13,
+        "script_sha256": "64b0c161283cc623581c30c08f5679ad7a8a757f0b7a10c4c45a765f2209a50a",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex70",
+        "tests_run": 39,
+        "script_sha256": "63ffc589893c5022b95dc9e1c7505dcc55993c14ee12fc1a0a5ba0c3dbc9ac2f",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_apex71",
+        "tests_run": 28,
+        "script_sha256": "8638127b914d876f572b4f492860a51683fb8ce9beba075220459bba49080a09",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_art_workorder_v54",
+        "tests_run": 4,
+        "script_sha256": "ef0742f721ca0039d17e1ad331ed1ed4cec6e971d178f08e205ecdc73653af30",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_composition_gate_v50",
+        "tests_run": 3,
+        "script_sha256": "c0974cb70f1fba28f9018f89b28073976b30fc938971dab9a9e39342b3c191b7",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_image_gate_v42",
+        "tests_run": 6,
+        "script_sha256": "ee748a26c96269ed11d071742231a464bc2b444ed3c8696684dfbd56f1a0f39f",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_layer_gate_v43",
+        "tests_run": 3,
+        "script_sha256": "6e1830e8748febd3f094b358e14bb753581a71ca1cf9e5cba87a18bf90c61d1c",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_premium_v55",
+        "tests_run": 17,
+        "script_sha256": "fec165d78e33f645a5cccf9e3f5579d6f4cb0f95463feb0cb9597144f6454fe2",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_refine_v53",
+        "tests_run": 7,
+        "script_sha256": "5f3dea99121eb15844bdc2ef0af97c61f1ba337bc4df853e9d9a0b97c45a0fc4",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_refine_v54",
+        "tests_run": 11,
+        "script_sha256": "fee19f5ec29388767f4f8c7f8effd92a6a788de19739d2706c744e04a8377de7",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_release_gate_v41",
+        "tests_run": 16,
+        "script_sha256": "6e06eadf6250b73459effd992cceab93c398de22e5f0df0e5b57198f4991cc89",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_universal_v51",
+        "tests_run": 6,
+        "script_sha256": "593a5021898e014121a9474fcbd0d6f8c4eefee57d6a995157b6ab132315041e",
+        "status": "PASS"
+      },
+      {
+        "suite": "test_universal_v52",
+        "tests_run": 15,
+        "script_sha256": "4f59e109d850f094bd3b0b193caa50bcacb261d189cd4695f818ff6f608cee56",
+        "status": "PASS"
+      }
+    ],
+    "combined_log_sha256": "dadce28fc1f50b1178ff6300cd5fa71d91ede9a264818cc8d94c52e9c998e87e",
+    "registry_recheck": {
+      "status": "PASS",
+      "tests": 1,
+      "included_in_total": false,
+      "log_sha256": "e5ceeef5ac763fa3a82bda84b63a2c3b3fac8122c72e632c996c0c30ed3d2aff"
+    }
+  },
+  "new_tests": 4,
+  "large_selection_501": {
+    "scope": "synthetic distinct candidate fingerprints, 501 ordered pages, original scoring equivalence checked separately",
+    "status": "PASS",
+    "actual_501_pptx_pdf_html": "prior RC12 evidence, not rerendered for this release"
+  },
+  "input_preflight": {
+    "active_content_before_parser": "PASS",
+    "embedded_workbook_value_mutation": "PASS"
+  },
+  "limitations": "Batched local tests, no external provider calls or actual Windows/Hancom/physical isolation, no full 60/501 page rerender this release; prior 7 visual warnings remain."
+}

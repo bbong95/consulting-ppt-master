@@ -1,0 +1,501 @@
+===== rc13-related-1.log =====
+test_actual_resume_authenticated_stage (test_apex60.Candidate.test_actual_resume_authenticated_stage) ... ok
+test_alignment_injection_blocked (test_apex60.Candidate.test_alignment_injection_blocked) ... ok
+test_authenticated_new_state (test_apex60.Candidate.test_authenticated_new_state) ... ok
+test_chart_workbook_mutation_blocked (test_apex60.Candidate.test_chart_workbook_mutation_blocked) ... ok
+test_chart_workbook_relationship_exact (test_apex60.Candidate.test_chart_workbook_relationship_exact) ... ok
+test_checkpoint_edit_rejected (test_apex60.Candidate.test_checkpoint_edit_rejected) ... ok
+test_checkpoint_key_missing (test_apex60.Candidate.test_checkpoint_key_missing) ... ok
+test_checkpoint_moved_path (test_apex60.Candidate.test_checkpoint_moved_path) ... ok
+test_checkpoint_symlink (test_apex60.Candidate.test_checkpoint_symlink) ... ok
+test_csp_actual_browser (test_apex60.Candidate.test_csp_actual_browser) ... ok
+test_duplicate_source_ids_blocked (test_apex60.Candidate.test_duplicate_source_ids_blocked) ... ok
+test_external_relationship_rejected (test_apex60.Candidate.test_external_relationship_rejected) ... ok
+test_html_appended_script_rejected (test_apex60.Candidate.test_html_appended_script_rejected) ... ok
+test_html_runtime_tamper (test_apex60.Candidate.test_html_runtime_tamper) ... ok
+test_hwpx_symbolic_link_rejected (test_apex60.Candidate.test_hwpx_symbolic_link_rejected) ... ok
+test_key_format (test_apex60.Candidate.test_key_format) ... ok
+test_matrix_variants_have_distinct_geometry (test_apex60.Candidate.test_matrix_variants_have_distinct_geometry) ... ok
+test_native_font_mutation (test_apex60.Candidate.test_native_font_mutation) ... ok
+test_notes_mutation (test_apex60.Candidate.test_notes_mutation) ... ok
+test_preflight_rejects_before_legacy_parser (test_apex60.Candidate.test_preflight_rejects_before_legacy_parser) ... ok
+test_provider_wrong_model_leaves_no_image (test_apex60.Candidate.test_provider_wrong_model_leaves_no_image) ... ok
+test_semantic_matrix_variants_preserve_cells (test_apex60.Candidate.test_semantic_matrix_variants_preserve_cells) ... ok
+test_signed_history_invalid (test_apex60.Candidate.test_signed_history_invalid) ... ok
+test_signed_incomplete_stage_still_rejected (test_apex60.Candidate.test_signed_incomplete_stage_still_rejected) ... ok
+test_string_source_ids_blocked (test_apex60.Candidate.test_string_source_ids_blocked) ... ok
+test_toolchain_change_rejected (test_apex60.Candidate.test_toolchain_change_rejected) ... ok
+test_vision_wrong_model_rejected (test_apex60.Candidate.test_vision_wrong_model_rejected) ... ok
+test_zip_symbolic_link_rejected (test_apex60.Candidate.test_zip_symbolic_link_rejected) ... ok
+test_zip_windows_absolute_path_rejected (test_apex60.Candidate.test_zip_windows_absolute_path_rejected) ... ok
+test_501_pages_selection_preserves_order (test_apex62.DiversityTests.test_501_pages_selection_preserves_order) ... ok
+test_actual_cost (test_apex62.DiversityTests.test_actual_cost) ... ok
+test_bad_fingerprint (test_apex62.DiversityTests.test_bad_fingerprint) ... ok
+test_beam_bound (test_apex62.DiversityTests.test_beam_bound) ... ok
+test_distance (test_apex62.DiversityTests.test_distance) ... ok
+test_duplicate_images_reject (test_apex62.DiversityTests.test_duplicate_images_reject) ... ok
+test_error_reject (test_apex62.DiversityTests.test_error_reject) ... ok
+test_local_risk_priority (test_apex62.DiversityTests.test_local_risk_priority) ... ok
+test_missing_page (test_apex62.DiversityTests.test_missing_page) ... ok
+test_mixed_reduces_similarity (test_apex62.DiversityTests.test_mixed_reduces_similarity) ... ok
+test_no_mutation (test_apex62.DiversityTests.test_no_mutation) ... ok
+test_optimized_cost_matches_original_beam (test_apex62.DiversityTests.test_optimized_cost_matches_original_beam) ... ok
+test_threshold (test_apex62.DiversityTests.test_threshold) ... ok
+test_unmapped_warning (test_apex62.DiversityTests.test_unmapped_warning) ... ok
+test_bar_data_preserved (test_apex62.InteractiveDataTests.test_bar_data_preserved) ... ok
+test_gantt_data_preserved (test_apex62.InteractiveDataTests.test_gantt_data_preserved) ... ok
+test_interactive_actual_browser (test_apex62.InteractiveDataTests.test_interactive_actual_browser) ... ok
+test_negative_bar_keeps_static_only (test_apex62.InteractiveDataTests.test_negative_bar_keeps_static_only) ... ok
+test_duplicate_group_edges_block (test_apex62.PatternIntegrityTests.test_duplicate_group_edges_block) ... ok
+test_explicit_group_edges_not_dropped (test_apex62.PatternIntegrityTests.test_explicit_group_edges_not_dropped) ... ok
+test_graph_explicit_topology (test_apex62.PatternIntegrityTests.test_graph_explicit_topology) ... ok
+test_native_chart_axis_font (test_apex62.PatternIntegrityTests.test_native_chart_axis_font) ... ok
+test_all_chart_geometries (test_apex56_scene.SceneTest.test_all_chart_geometries) ... ok
+test_graph_and_chart_render (test_apex56_scene.SceneTest.test_graph_and_chart_render) ... VISUAL QA: REVIEW_REQUIRED 0 2
+SCENE BROWSER: {"status": "CONTENT_LOAD_SCREEN_ONLY", "errors": [], "checks": {"content_load": true, "page_count": true, "search_open": true, "empty_state": true, "escape_close": true, "theme_toggle": true, "viewport_390x844": true, "viewport_844x390": true, "motion_reduced_motion_no_animations": true, "motion_reduced_motion_toggle_respected": true, "motion_actual_animation_created": true, "motion_seek_paused_at_half": true, "motion_resume_runs": true, "motion_replay_created": true, "motion_reduced_motion_change_cancels": true, "motion_keyboard_focus": true, "motion_keyboard_next": true, "motion_keyboard_prev": true, "mobile_no_document_overflow": true, "keyboard_focus": true}, "motion_report": {"scope": "reference", "checks": {"reduced_motion_no_animations": true, "reduced_motion_toggle_respected": true, "actual_animation_created": true, "seek_paused_at_half": true, "resume_runs": true, "replay_created": true, "reduced_motion_change_cancels": true, "keyboard_focus": true, "keyboard_next": true, "keyboard_prev": true}}, "pages": [{"slide": 1, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 3, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 2, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 3, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 4, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 15, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 5, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 16, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 6, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 7, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 4, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 8, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 9, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 11, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 10, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 11, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 12, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 13, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 4, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 14, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 5, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 15, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 4, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 16, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 12, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 17, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 18, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 19, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 20, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 5, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}, {"slide": 21, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 14, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": []}], "mobile_pages": [{"viewport": [390, 844], "pages": [{"slide": 1, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 3, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 2, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 3, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 4, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 15, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 5, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 16, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 6, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 7, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 4, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 8, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 9, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 11, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 10, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 11, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 12, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 13, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 4, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 14, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 5, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 15, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 4, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 16, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 12, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 17, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 18, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 19, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 20, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 5, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 21, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 14, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}]}, {"viewport": [844, 390], "pages": [{"slide": 1, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 3, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 2, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 3, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 4, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 15, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 5, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 16, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 6, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 7, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 4, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 8, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 9, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 11, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 10, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 11, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 12, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 13, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 13, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 4, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 14, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 5, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 15, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 4, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 16, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 12, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 17, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 18, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 19, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 18, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 20, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 5, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}, {"slide": 21, "missing": [], "overflow": 0, "prohibited_separator": false, "text_objects": 14, "geometry": {"nav": true, "canvas": true, "separated": true}, "controls_unreachable": [], "document_overflow": false}]}], "external_requests": [], "js_errors": [], "html_sha256": "48ef0079c2365339746b07753d07d50ba58942f7c6383d0d138be4cb4305626a", "release_eligible": false, "limits": "Content loading only; file:// not verified."}ok
+test_missing_invalid (test_apex56_scene.SceneTest.test_missing_invalid) ... ok
+test_negative_pie (test_apex56_scene.SceneTest.test_negative_pie) ... ok
+test_waterfall_total (test_apex56_scene.SceneTest.test_waterfall_total) ... ok
+test_all_sixty_pattern_compilation (test_apex58.Upgrade58.test_all_sixty_pattern_compilation) ... ok
+test_bad_footer (test_apex58.Upgrade58.test_bad_footer) ... ok
+test_hwpx_cell (test_apex58.Upgrade58.test_hwpx_cell) ... ok
+test_hwpx_external_entities (test_apex58.Upgrade58.test_hwpx_external_entities) ... ok
+test_hwpx_grid (test_apex58.Upgrade58.test_hwpx_grid) ... ok
+test_hwpx_missing_section (test_apex58.Upgrade58.test_hwpx_missing_section) ... ok
+test_hwpx_multi_section_order (test_apex58.Upgrade58.test_hwpx_multi_section_order) ... ok
+test_hwpx_paragraph (test_apex58.Upgrade58.test_hwpx_paragraph) ... ok
+test_hwpx_trace_evidence (test_apex58.Upgrade58.test_hwpx_trace_evidence) ... ok
+test_hwpx_zip_traversal (test_apex58.Upgrade58.test_hwpx_zip_traversal) ... ok
+test_pattern_missing_edge_source (test_apex58.Upgrade58.test_pattern_missing_edge_source) ... ok
+test_pattern_missing_value (test_apex58.Upgrade58.test_pattern_missing_value) ... ok
+test_pattern_raci_invalid (test_apex58.Upgrade58.test_pattern_raci_invalid) ... ok
+test_provider_consent (test_apex58.Upgrade58.test_provider_consent) ... ok
+test_provider_fixture_unknown_model (test_apex58.Upgrade58.test_provider_fixture_unknown_model) ... ok
+test_raw_deflate_footer (test_apex58.Upgrade58.test_raw_deflate_footer) ... ok
+test_vision_fixture (test_apex58.Upgrade58.test_vision_fixture) ... ok
+test_vision_reject_false_accept (test_apex58.Upgrade58.test_vision_reject_false_accept) ... ok
+test_actual_motion_timeline (test_apex59.V59.test_actual_motion_timeline) ... ok
+test_contrast (test_apex59.V59.test_contrast) ... ok
+test_extra_hidden_object (test_apex59.V59.test_extra_hidden_object) ... ok
+test_geometry_tamper (test_apex59.V59.test_geometry_tamper) ... ok
+test_hancom_batch_parse_once (test_apex59.V59.test_hancom_batch_parse_once) ... ok
+test_html_tamper (test_apex59.V59.test_html_tamper) ... ok
+test_invalid_shared_axis (test_apex59.V59.test_invalid_shared_axis) ... ok
+test_layout_is_deterministic (test_apex59.V59.test_layout_is_deterministic) ... ok
+test_layout_reduces_crossings (test_apex59.V59.test_layout_reduces_crossings) ... ok
+test_line_bounds (test_apex59.V59.test_line_bounds) ... ok
+test_lucian_navigation (test_apex59.V59.test_lucian_navigation) ... ok
+test_native_scatter_and_graph (test_apex59.V59.test_native_scatter_and_graph) ... ok
+test_preflight_not_acceptance (test_apex59.V59.test_preflight_not_acceptance) ... ok
+test_shared_axis (test_apex59.V59.test_shared_axis) ... ok
+test_source_alias (test_apex59.V59.test_source_alias) ... ok
+test_zip_traversal (test_apex59.V59.test_zip_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 90 tests in 16.917s
+
+OK
+
+
+===== rc13-related-2.log =====
+test_chart_clipping (test_apex61.UpgradeTests.test_chart_clipping) ... ok
+test_chart_duplicate (test_apex61.UpgradeTests.test_chart_duplicate) ... ok
+test_chart_dynamic (test_apex61.UpgradeTests.test_chart_dynamic) ... ok
+test_chart_negative (test_apex61.UpgradeTests.test_chart_negative) ... ok
+test_chart_tick_abuse (test_apex61.UpgradeTests.test_chart_tick_abuse) ... ok
+test_explicit_roundtrip (test_apex61.UpgradeTests.test_explicit_roundtrip) ... ok
+test_external (test_apex61.UpgradeTests.test_external) ... ok
+test_g10_escape (test_apex61.UpgradeTests.test_g10_escape) ... ok
+test_hwp_resource_ledger (test_apex61.UpgradeTests.test_hwp_resource_ledger) ... ok
+test_hwpx_resource_ledger (test_apex61.UpgradeTests.test_hwpx_resource_ledger) ... ok
+test_literal_dot (test_apex61.UpgradeTests.test_literal_dot) ... ok
+test_scope (test_apex61.UpgradeTests.test_scope) ... ok
+test_source_changed (test_apex61.UpgradeTests.test_source_changed) ... ok
+test_source_literal (test_apex61.UpgradeTests.test_source_literal) ... ok
+test_unreviewed_rewrite (test_apex61.UpgradeTests.test_unreviewed_rewrite) ... ok
+test_current_register (test_apex68.BrowserRequestPolicy.test_current_register) ... ok
+test_exact_primary (test_apex68.BrowserRequestPolicy.test_exact_primary) ... ok
+test_secondary_protocols (test_apex68.BrowserRequestPolicy.test_secondary_protocols) ... ok
+test_fail_single (test_apex68.Pagination.test_fail_single) ... ok
+test_id_collision (test_apex68.Pagination.test_id_collision) ... ok
+test_invalid_cap (test_apex68.Pagination.test_invalid_cap) ... ok
+test_minimum (test_apex68.Pagination.test_minimum) ... ok
+test_no_mutation (test_apex68.Pagination.test_no_mutation) ... ok
+test_no_trace_downgrade (test_apex68.Pagination.test_no_trace_downgrade) ... ok
+test_noncontiguous_partition (test_apex68.Pagination.test_noncontiguous_partition) ... ok
+test_original_wrong_mapping (test_apex68.Pagination.test_original_wrong_mapping) ... ok
+test_partial_preserved (test_apex68.Pagination.test_partial_preserved) ... ok
+test_preserve_unsplit (test_apex68.Pagination.test_preserve_unsplit) ... ok
+test_split_exact (test_apex68.Pagination.test_split_exact) ... ok
+test_unknown_source (test_apex68.Pagination.test_unknown_source) ... ok
+test_current_register_all_ids (test_apex71.CurrentRegister.test_current_register_all_ids) ... ok
+test_actual_missing_vendor (test_apex71.DependencyTests.test_actual_missing_vendor) ... ok
+test_changed_asset_blocks (test_apex71.DependencyTests.test_changed_asset_blocks) ... ok
+test_changed_version_blocks (test_apex71.DependencyTests.test_changed_version_blocks) ... ok
+test_compare_exact (test_apex71.DependencyTests.test_compare_exact) ... ok
+test_missing_dependency (test_apex71.DependencyTests.test_missing_dependency) ... ok
+test_real_local_dependencies (test_apex71.DependencyTests.test_real_local_dependencies) ... ok
+test_duplicate_allowlist (test_apex71.LockedText.test_duplicate_allowlist) ... ok
+test_exact_package (test_apex71.LockedText.test_exact_package) ... ok
+test_forbidden_dot (test_apex71.LockedText.test_forbidden_dot) ... ok
+test_group_and_table (test_apex71.LockedText.test_group_and_table) ... ok
+test_inactive_template_lock (test_apex71.LockedText.test_inactive_template_lock) ... ok
+test_inherited_logo_mutation (test_apex71.LockedText.test_inherited_logo_mutation) ... ok
+test_master_relationship_mutation (test_apex71.LockedText.test_master_relationship_mutation) ... ok
+test_new_part (test_apex71.LockedText.test_new_part) ... ok
+test_no_overwrite (test_apex71.LockedText.test_no_overwrite) ... ok
+test_no_unapproved_layout (test_apex71.LockedText.test_no_unapproved_layout) ... ok
+test_no_unapproved_text (test_apex71.LockedText.test_no_unapproved_text) ... ok
+test_original_unchanged (test_apex71.LockedText.test_original_unchanged) ... ok
+test_real_render (test_apex71.LockedText.test_real_render) ... ok
+test_source_hash (test_apex71.LockedText.test_source_hash) ... ok
+test_stale_run (test_apex71.LockedText.test_stale_run) ... ok
+test_workbook_mutation (test_apex71.LockedText.test_workbook_mutation) ... ok
+test_wrong_shape (test_apex71.LockedText.test_wrong_shape) ... ok
+test_empty_scene_still_rejected (test_apex71.SlideCountTests.test_empty_scene_still_rejected) ... ok
+test_explicit_and_paginated_beyond_150 (test_apex71.SlideCountTests.test_explicit_and_paginated_beyond_150) ... ok
+test_patterns_beyond_150 (test_apex71.SlideCountTests.test_patterns_beyond_150) ... ok
+test_scene_beyond_500 (test_apex71.SlideCountTests.test_scene_beyond_500) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 5.884s
+
+OK
+
+===== rc13-premium.log =====
+test_complete_current_and_historical_ids (test_apex65.CurrentRegisterTests.test_complete_current_and_historical_ids) ... ok
+test_altered_ppt (test_apex65.PdfReplayTests.test_altered_ppt) ... ok
+test_embedded_opaque_object (test_apex65.PdfReplayTests.test_embedded_opaque_object) ... ok
+test_exact_replay (test_apex65.PdfReplayTests.test_exact_replay) ... ok
+test_external_relationship (test_apex65.PdfReplayTests.test_external_relationship) ... ok
+test_unrelated_pdf (test_apex65.PdfReplayTests.test_unrelated_pdf) ... ok
+test_actual_selection_replay (test_apex65.PremiumReplayTests.test_actual_selection_replay) ... ok
+test_object_mutation (test_apex65.PremiumReplayTests.test_object_mutation) ... ok
+test_runtime_mutation (test_apex65.PremiumReplayTests.test_runtime_mutation) ... ok
+test_derived_numeric_claim (test_apex65.SourceBindingTests.test_derived_numeric_claim) ... ok
+test_direct_trace_requires_visible_literal (test_apex65.SourceBindingTests.test_direct_trace_requires_visible_literal) ... ok
+test_duplicate_ref (test_apex65.SourceBindingTests.test_duplicate_ref) ... ok
+test_excluded_mapped (test_apex65.SourceBindingTests.test_excluded_mapped) ... ok
+test_extra_field (test_apex65.SourceBindingTests.test_extra_field) ... ok
+test_fabricated_after (test_apex65.SourceBindingTests.test_fabricated_after) ... ok
+test_fabricated_before (test_apex65.SourceBindingTests.test_fabricated_before) ... ok
+test_fabricated_quote (test_apex65.SourceBindingTests.test_fabricated_quote) ... ok
+test_graph_detail_is_note_only (test_apex65.SourceBindingTests.test_graph_detail_is_note_only) ... ok
+test_inventory_unit (test_apex65.SourceBindingTests.test_inventory_unit) ... ok
+test_missing_field (test_apex65.SourceBindingTests.test_missing_field) ... ok
+test_missing_ref (test_apex65.SourceBindingTests.test_missing_ref) ... ok
+test_note_field_required (test_apex65.SourceBindingTests.test_note_field_required) ... ok
+test_repeated_quote_wrong_location (test_apex65.SourceBindingTests.test_repeated_quote_wrong_location) ... ok
+test_source_changed (test_apex65.SourceBindingTests.test_source_changed) ... ok
+test_valid (test_apex65.SourceBindingTests.test_valid) ... ok
+test_wrong_evidence (test_apex65.SourceBindingTests.test_wrong_evidence) ... ok
+test_wrong_source (test_apex65.SourceBindingTests.test_wrong_source) ... ok
+test_wrong_trace (test_apex65.SourceBindingTests.test_wrong_trace) ... ok
+test_failed_gate_preserves_evidence_and_allows_new_attempt (test_apex66.RetryAndRegisterTests.test_failed_gate_preserves_evidence_and_allows_new_attempt) ... ok
+test_rc7_requires_complete_register (test_apex66.RetryAndRegisterTests.test_rc7_requires_complete_register) ... ok
+test_successful_gate_not_archived (test_apex66.RetryAndRegisterTests.test_successful_gate_not_archived) ... ok
+test_candidate_page_mapping (test_apex66.UnlockedPremiumTests.test_candidate_page_mapping) ... ok
+test_candidate_pixels_replaced_and_rehashed (test_apex66.UnlockedPremiumTests.test_candidate_pixels_replaced_and_rehashed) ... ok
+test_changed_layer_order (test_apex66.UnlockedPremiumTests.test_changed_layer_order) ... ok
+test_direct_browser_required (test_apex66.UnlockedPremiumTests.test_direct_browser_required) ... ok
+test_exact_manifests (test_apex66.UnlockedPremiumTests.test_exact_manifests) ... ok
+test_locked_route_rejected (test_apex66.UnlockedPremiumTests.test_locked_route_rejected) ... ok
+test_real_adapter (test_apex66.UnlockedPremiumTests.test_real_adapter) ... ok
+test_shifted_object (test_apex66.UnlockedPremiumTests.test_shifted_object) ... ok
+test_wrong_manifest (test_apex66.UnlockedPremiumTests.test_wrong_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 27.205s
+
+OK
+
+===== rc13-batch3.log =====
+test_binary_hwp_blocked (test_apex56.Test.test_binary_hwp_blocked) ... ok
+test_brief_requires_copy_record (test_apex56.Test.test_brief_requires_copy_record) ... ok
+test_browser_actual_file (test_apex56.Test.test_browser_actual_file) ... ok
+test_browser_reject_duplicate (test_apex56.Test.test_browser_reject_duplicate) ... ok
+test_catalog_component_not_executed (test_apex56.Test.test_catalog_component_not_executed) ... ok
+test_catalog_no_network_default (test_apex56.Test.test_catalog_no_network_default) ... ok
+test_catalog_offline (test_apex56.Test.test_catalog_offline) ... ok
+test_coverage (test_apex56.Test.test_coverage) ... ok
+test_docx_table (test_apex56.Test.test_docx_table) ... ok
+test_duplicate_source (test_apex56.Test.test_duplicate_source) ... ok
+test_hwpx (test_apex56.Test.test_hwpx) ... ok
+test_invalid_slide (test_apex56.Test.test_invalid_slide) ... ok
+test_inventory (test_apex56.Test.test_inventory) ... ok
+test_middle_dot (test_apex56.Test.test_middle_dot) ... ok
+test_missing_source (test_apex56.Test.test_missing_source) ... ok
+test_modality (test_apex56.Test.test_modality) ... ok
+test_numbers_new (test_apex56.Test.test_numbers_new) ... ok
+test_numeric (test_apex56.Test.test_numeric) ... ok
+test_omission (test_apex56.Test.test_omission) ... ok
+test_other_middle_dot (test_apex56.Test.test_other_middle_dot) ... ok
+test_partial_remainder (test_apex56.Test.test_partial_remainder) ... ok
+test_path_escape (test_apex56.Test.test_path_escape) ... ok
+test_pdf_and_pptx (test_apex56.Test.test_pdf_and_pptx) ... ok
+test_protected (test_apex56.Test.test_protected) ... ok
+test_valid_copy (test_apex56.Test.test_valid_copy) ... ok
+test_xlsx_formula_hidden (test_apex56.Test.test_xlsx_formula_hidden) ... ok
+test_art_consent (test_apex57.Upgrade.test_art_consent) ... ok
+test_art_hash_and_model (test_apex57.Upgrade.test_art_hash_and_model) ... ok
+test_art_retry_real_subprocess_fixture (test_apex57.Upgrade.test_art_retry_real_subprocess_fixture) ... ok
+test_bound_artifact_mismatch (test_apex57.Upgrade.test_bound_artifact_mismatch) ... ok
+test_checkpoint_mutation (test_apex57.Upgrade.test_checkpoint_mutation) ... ok
+test_gate_direct_real_subprocess (test_apex57.Upgrade.test_gate_direct_real_subprocess) ... ok
+test_hwp_compressed (test_apex57.Upgrade.test_hwp_compressed) ... ok
+test_hwp_control (test_apex57.Upgrade.test_hwp_control) ... ok
+test_hwp_corrupt (test_apex57.Upgrade.test_hwp_corrupt) ... ok
+test_hwp_cycle (test_apex57.Upgrade.test_hwp_cycle) ... ok
+test_hwp_evidence_binding (test_apex57.Upgrade.test_hwp_evidence_binding) ... ok
+test_hwp_inventory (test_apex57.Upgrade.test_hwp_inventory) ... ok
+test_hwp_protected (test_apex57.Upgrade.test_hwp_protected) ... ok
+test_hwp_text (test_apex57.Upgrade.test_hwp_text) ... ok
+test_hwp_truncated_record (test_apex57.Upgrade.test_hwp_truncated_record) ... ok
+test_lucian_notes_real_browser (test_apex57.Upgrade.test_lucian_notes_real_browser) ... ok
+test_missing_baseline_fails (test_apex57.Upgrade.test_missing_baseline_fails) ... ok
+test_repair_exact_text (test_apex57.Upgrade.test_repair_exact_text) ... ok
+test_repair_protection (test_apex57.Upgrade.test_repair_protection) ... ok
+test_repair_real_render (test_apex57.Upgrade.test_repair_real_render) ... ok
+test_review_requires_every_actual_render_and_warning (test_apex57.Upgrade.test_review_requires_every_actual_render_and_warning) ... ok
+test_state_changed_source_rejected (test_apex57.Upgrade.test_state_changed_source_rejected) ... ok
+test_state_host_missing_no_advancement (test_apex57.Upgrade.test_state_host_missing_no_advancement) ... ok
+test_checked_without_evidence (test_apex64.AcceptanceTests.test_checked_without_evidence) ... ok
+test_duplicate_id (test_apex64.AcceptanceTests.test_duplicate_id) ... ok
+test_full_inventory_never_autoapproves (test_apex64.AcceptanceTests.test_full_inventory_never_autoapproves) ... ok
+test_hash_mutation (test_apex64.AcceptanceTests.test_hash_mutation) ... ok
+test_missing_item (test_apex64.AcceptanceTests.test_missing_item) ... ok
+test_actual_pixels (test_apex64.ReplayTests.test_actual_pixels) ... ok
+test_deleted_warnings (test_apex64.ReplayTests.test_deleted_warnings) ... ok
+test_explicit_fixture (test_apex64.ReplayTests.test_explicit_fixture) ... ok
+test_fingerprint_forgery (test_apex64.ReplayTests.test_fingerprint_forgery) ... ok
+test_ordinary_record (test_apex64.ReplayTests.test_ordinary_record) ... ok
+test_symlink_image (test_apex64.ReplayTests.test_symlink_image) ... ok
+test_unrelated_rehashed_image (test_apex64.ReplayTests.test_unrelated_rehashed_image) ... ok
+test_removed (test_apex64.SourceDiffTests.test_removed) ... ok
+test_revision (test_apex64.SourceDiffTests.test_revision) ... ok
+test_same_path (test_apex64.SourceDiffTests.test_same_path) ... ok
+test_symlink (test_apex64.SourceDiffTests.test_symlink) ... ok
+test_thresholds (test_apex64.SourceDiffTests.test_thresholds) ... ok
+test_unchanged (test_apex64.SourceDiffTests.test_unchanged) ... ok
+test_unknown_format (test_apex64.SourceDiffTests.test_unknown_format) ... ok
+test_all_patterns_matrix (test_apex67.Matrix.test_all_patterns_matrix) ... ok
+test_close_points (test_apex67.Matrix.test_close_points) ... ok
+test_coincident (test_apex67.Matrix.test_coincident) ... ok
+test_exact_boundary (test_apex67.Matrix.test_exact_boundary) ... ok
+test_exact_values (test_apex67.Matrix.test_exact_values) ... ok
+test_explicit_threshold (test_apex67.Matrix.test_explicit_threshold) ... ok
+test_graph_labels (test_apex67.Matrix.test_graph_labels) ... ok
+test_group_edge_label (test_apex67.Matrix.test_group_edge_label) ... ok
+test_no_discard_categorical (test_apex67.Matrix.test_no_discard_categorical) ... ok
+test_no_inferred_risk (test_apex67.Matrix.test_no_inferred_risk) ... ok
+test_partial_region (test_apex67.Matrix.test_partial_region) ... ok
+test_point_unknown_source (test_apex67.Matrix.test_point_unknown_source) ... ok
+test_region_source (test_apex67.Matrix.test_region_source) ... ok
+test_regions_require_thresholds (test_apex67.Matrix.test_regions_require_thresholds) ... ok
+test_scorecard_exact (test_apex67.Matrix.test_scorecard_exact) ... ok
+test_scorecard_invalid (test_apex67.Matrix.test_scorecard_invalid) ... ok
+test_scorecard_zero (test_apex67.Matrix.test_scorecard_zero) ... ok
+test_separated_points (test_apex67.Matrix.test_separated_points) ... ok
+test_span_overflow (test_apex67.Matrix.test_span_overflow) ... ok
+test_undirected_label (test_apex67.Matrix.test_undirected_label) ... ok
+test_unknown_tone (test_apex67.Matrix.test_unknown_tone) ... ok
+test_current (test_apex67.Register.test_current) ... ok
+test_downgrade (test_apex67.Register.test_downgrade) ... ok
+test_unknown_version (test_apex67.Register.test_unknown_version) ... ok
+
+----------------------------------------------------------------------
+Ran 92 tests in 11.372s
+
+OK
+DIRECT FILE TEST: {"status": "BLOCKED", "errors": ["Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmplvtrxp6c/augmented.html\nCall log:\n  - navigating to \"file:///tmp/tmplvtrxp6c/augmented.html\", waiting until \"load\"\n"], "checks": {}, "motion_report": {}, "pages": [], "mobile_pages": [], "external_requests": [], "js_errors": [], "html_sha256": "287f29dac832ddd286df2f528d3b94a491cb132344aafe56e6ff247246ea06d4", "release_eligible": false, "limits": "Actual exact Chromium file:// test, not physical isolation, Windows Office or all accessibility/motion semantics."}
+
+===== rc13-batch4.log =====
+test_actual_joint_gate_fixture (test_apex63.ActualJointGateFixture.test_actual_joint_gate_fixture) ... ok
+test_absolute_path (test_apex63.BoundGateTests.test_absolute_path) ... ok
+test_actual_layer_and_composition_binding (test_apex63.BoundGateTests.test_actual_layer_and_composition_binding) ... ok
+test_added_shape (test_apex63.BoundGateTests.test_added_shape) ... ok
+test_altered_comp_geometry (test_apex63.BoundGateTests.test_altered_comp_geometry) ... ok
+test_altered_ppt_geometry (test_apex63.BoundGateTests.test_altered_ppt_geometry) ... ok
+test_changed_html_scene (test_apex63.BoundGateTests.test_changed_html_scene) ... ok
+test_changed_paint_order (test_apex63.BoundGateTests.test_changed_paint_order) ... ok
+test_composition_review_bound (test_apex63.BoundGateTests.test_composition_review_bound) ... ok
+test_connector_geometry (test_apex63.BoundGateTests.test_connector_geometry) ... ok
+test_explicit_specialist_pass (test_apex63.BoundGateTests.test_explicit_specialist_pass) ... ok
+test_fresh_layer_browser (test_apex63.BoundGateTests.test_fresh_layer_browser) ... ok
+test_path_symlink (test_apex63.BoundGateTests.test_path_symlink) ... ok
+test_reference_path_escape (test_apex63.BoundGateTests.test_reference_path_escape) ... ok
+test_screen_rejects_content_only (test_apex63.BoundGateTests.test_screen_rejects_content_only) ... ok
+test_graph_edges_not_inferred (test_apex63.SemanticLayoutTests.test_graph_edges_not_inferred) ... ok
+test_matrix_values_preserved (test_apex63.SemanticLayoutTests.test_matrix_values_preserved) ... ok
+test_raci_responsibility_data (test_apex63.SemanticLayoutTests.test_raci_responsibility_data) ... ok
+test_return_loop_has_native_directed_edges (test_apex63.SemanticLayoutTests.test_return_loop_has_native_directed_edges) ... ok
+test_traceability_preserves_item_ids (test_apex63.SemanticLayoutTests.test_traceability_preserves_item_ids) ... ok
+test_actual_scroll_reachable (test_apex69.Controls.test_actual_scroll_reachable) ... ok
+test_actual_unreachable (test_apex69.Controls.test_actual_unreachable) ... ok
+test_duplicate_not_single (test_apex69.Controls.test_duplicate_not_single) ... ok
+test_normalized_match (test_apex69.Controls.test_normalized_match) ... ok
+test_substring_not_object (test_apex69.Controls.test_substring_not_object) ... ok
+test_current_register (test_apex69.Register.test_current_register) ... ok
+test_actual_pipeline_lock (test_apex69.RunLease.test_actual_pipeline_lock) ... ok
+test_atomic_replace_failure_preserves_journal (test_apex69.RunLease.test_atomic_replace_failure_preserves_journal) ... ok
+test_atomic_success (test_apex69.RunLease.test_atomic_success) ... ok
+test_cleanup_on_exception (test_apex69.RunLease.test_cleanup_on_exception) ... ok
+test_concurrent_block (test_apex69.RunLease.test_concurrent_block) ... ok
+test_run_symlink (test_apex69.RunLease.test_run_symlink) ... ok
+test_stale_lock_preserved (test_apex69.RunLease.test_stale_lock_preserved) ... ok
+test_new_register (test_apex70.PremiumIntegration.test_new_register) ... ok
+test_routed_g7_actual_pptx_html (test_apex70.PremiumIntegration.test_routed_g7_actual_pptx_html) ... ok
+test_routed_g7_binding (test_apex70.PremiumIntegration.test_routed_g7_binding) ... ok
+test_routed_missing_art_order (test_apex70.PremiumIntegration.test_routed_missing_art_order) ... ok
+test_routed_premium_record (test_apex70.PremiumIntegration.test_routed_premium_record) ... ok
+test_routed_unknown_review_only (test_apex70.PremiumIntegration.test_routed_unknown_review_only) ... ok
+test_claude_vision_transport_fixture (test_apex70.ProviderTests.test_claude_vision_transport_fixture) ... ok
+test_google_image_transport_fixture (test_apex70.ProviderTests.test_google_image_transport_fixture) ... ok
+test_google_vision_transport_fixture (test_apex70.ProviderTests.test_google_vision_transport_fixture) ... ok
+test_no_api_consent (test_apex70.ProviderTests.test_no_api_consent) ... ok
+test_openai_image_transport_fixture (test_apex70.ProviderTests.test_openai_image_transport_fixture) ... ok
+test_openai_vision_transport_fixture (test_apex70.ProviderTests.test_openai_vision_transport_fixture) ... ok
+test_other_model_no_written_output (test_apex70.ProviderTests.test_other_model_no_written_output) ... ok
+test_unknown_openai_response (test_apex70.ProviderTests.test_unknown_openai_response) ... ok
+test_vision_call_reuse (test_apex70.ProviderTests.test_vision_call_reuse) ... ok
+test_vision_defects_block (test_apex70.ProviderTests.test_vision_defects_block) ... ok
+test_vision_fixture_rejected (test_apex70.ProviderTests.test_vision_fixture_rejected) ... ok
+test_vision_no_consent (test_apex70.ProviderTests.test_vision_no_consent) ... ok
+test_vision_wrong_render (test_apex70.ProviderTests.test_vision_wrong_render) ... ok
+test_vision_wrong_source (test_apex70.ProviderTests.test_vision_wrong_source) ... ok
+test_authorized_cross_provider (test_apex70.Router.test_authorized_cross_provider) ... ok
+test_bad_official_domain (test_apex70.Router.test_bad_official_domain) ... ok
+test_claude_connected_generator (test_apex70.Router.test_claude_connected_generator) ... ok
+test_claude_native_generation_mislabel (test_apex70.Router.test_claude_native_generation_mislabel) ... ok
+test_claude_no_image (test_apex70.Router.test_claude_no_image) ... ok
+test_different_model_blocked (test_apex70.Router.test_different_model_blocked) ... ok
+test_freshness (test_apex70.Router.test_freshness) ... ok
+test_future_model_in_inventory (test_apex70.Router.test_future_model_in_inventory) ... ok
+test_google_quality (test_apex70.Router.test_google_quality) ... ok
+test_google_speed (test_apex70.Router.test_google_speed) ... ok
+test_missing_native_model (test_apex70.Router.test_missing_native_model) ... ok
+test_no_unauthorized_fallback (test_apex70.Router.test_no_unauthorized_fallback) ... ok
+test_opaque_native_host_stays_review_only (test_apex70.Router.test_opaque_native_host_stays_review_only) ... ok
+test_openai_quality (test_apex70.Router.test_openai_quality) ... ok
+test_openai_speed (test_apex70.Router.test_openai_speed) ... ok
+test_policy_tamper (test_apex70.Router.test_policy_tamper) ... ok
+test_synthetic_marker (test_apex70.Router.test_synthetic_marker) ... ok
+test_unknown_model_review_only (test_apex70.Router.test_unknown_model_review_only) ... ok
+test_unknown_not_selectable (test_apex70.Router.test_unknown_not_selectable) ... ok
+
+----------------------------------------------------------------------
+Ran 72 tests in 18.667s
+
+OK
+
+===== rc13-batch5.log =====
+test_rejected_revision (test_art_workorder_v54.TestArt.test_rejected_revision) ... ok
+test_revision_limit (test_art_workorder_v54.TestArt.test_revision_limit) ... ok
+test_unknown_model_blocks (test_art_workorder_v54.TestArt.test_unknown_model_blocks) ... ok
+test_wrong_hash (test_art_workorder_v54.TestArt.test_wrong_hash) ... ok
+test_contrast (test_composition_gate_v50.Tests.test_contrast) ... ok
+test_missing_review_blocks (test_composition_gate_v50.Tests.test_missing_review_blocks) ... ok
+test_window (test_composition_gate_v50.Tests.test_window) ... ok
+test_duplicate (test_image_gate_v42.TestImageGate.test_duplicate) ... ok
+test_hash (test_image_gate_v42.TestImageGate.test_hash) ... ok
+test_positive (test_image_gate_v42.TestImageGate.test_positive) ... ok
+test_review (test_image_gate_v42.TestImageGate.test_review) ... ok
+test_unknown_model (test_image_gate_v42.TestImageGate.test_unknown_model) ... ok
+test_wrong_slide (test_image_gate_v42.TestImageGate.test_wrong_slide) ... ok
+test_actual_render_and_browser (test_layer_gate_v43.ActualLayerTests.test_actual_render_and_browser) ... ok
+test_no_browser_blocks (test_layer_gate_v43.ActualLayerTests.test_no_browser_blocks) ... ok
+test_text_mutation_blocks (test_layer_gate_v43.ActualLayerTests.test_text_mutation_blocks) ... ok
+test_asset_hash_changed (test_premium_v55.PremiumTests.test_asset_hash_changed) ... ok
+test_bad_anchor (test_premium_v55.PremiumTests.test_bad_anchor) ... ok
+test_duplicate_asset_key (test_premium_v55.PremiumTests.test_duplicate_asset_key) ... ok
+test_empty_art_deck_rejected (test_premium_v55.PremiumTests.test_empty_art_deck_rejected) ... ok
+test_font_preflight_blocks_build (test_premium_v55.PremiumTests.test_font_preflight_blocks_build) ... ok
+test_font_roles (test_premium_v55.PremiumTests.test_font_roles) ... ok
+test_guard_blocks_unqualified_cli (test_premium_v55.PremiumTests.test_guard_blocks_unqualified_cli) ... ok
+test_image_presence_does_not_pass_without_plan (test_premium_v55.PremiumTests.test_image_presence_does_not_pass_without_plan) ... ok
+test_mandatory_role_native_bypass (test_premium_v55.PremiumTests.test_mandatory_role_native_bypass) ... ok
+test_missing_fonts_blocks (test_premium_v55.PremiumTests.test_missing_fonts_blocks) ... ok
+test_missing_image_blocks (test_premium_v55.PremiumTests.test_missing_image_blocks) ... ok
+test_missing_visual_plan (test_premium_v55.PremiumTests.test_missing_visual_plan) ... ok
+test_no_deck_written_on_missing_image (test_premium_v55.PremiumTests.test_no_deck_written_on_missing_image) ... ok
+test_record_hash_changed (test_premium_v55.PremiumTests.test_record_hash_changed) ... ok
+test_source_hash_mismatch (test_premium_v55.PremiumTests.test_source_hash_mismatch) ... ok
+test_unknown_model_not_certified (test_premium_v55.PremiumTests.test_unknown_model_not_certified) ... ok
+test_workorder_generated (test_premium_v55.PremiumTests.test_workorder_generated) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 2.828s
+
+OK
+
+===== rc13-batch6.log =====
+test_dense_text (test_refine_v53.RefinementTests.test_dense_text) ... ok
+test_excess_items (test_refine_v53.RefinementTests.test_excess_items) ... ok
+test_invalid_relation (test_refine_v53.RefinementTests.test_invalid_relation) ... ok
+test_layouts_themes (test_refine_v53.RefinementTests.test_layouts_themes) ... ok
+test_missing_output (test_refine_v53.RefinementTests.test_missing_output) ... ok
+test_missing_render_text (test_refine_v53.RefinementTests.test_missing_render_text) ... ok
+test_unknown_layout (test_refine_v53.RefinementTests.test_unknown_layout) ... ok
+test_anchor_collision (test_refine_v54.Tests.test_anchor_collision) ... ok
+test_comparison_variants (test_refine_v54.Tests.test_comparison_variants) ... ok
+test_correct_paint_order (test_refine_v54.Tests.test_correct_paint_order) ... ok
+test_feature_variants (test_refine_v54.Tests.test_feature_variants) ... ok
+test_graph_variants (test_refine_v54.Tests.test_graph_variants) ... ok
+test_invalid_cycle (test_refine_v54.Tests.test_invalid_cycle) ... ok
+test_invalid_hierarchy (test_refine_v54.Tests.test_invalid_hierarchy) ... ok
+test_invalid_scenario (test_refine_v54.Tests.test_invalid_scenario) ... ok
+test_opaque_cover (test_refine_v54.Tests.test_opaque_cover) ... ok
+test_unknown_edge (test_refine_v54.Tests.test_unknown_edge) ... ok
+test_unknown_evidence (test_refine_v54.Tests.test_unknown_evidence) ... ok
+test_appendix (test_release_gate_v41.GateTests.test_appendix) ... ok
+test_bad_artifact (test_release_gate_v41.GateTests.test_bad_artifact) ... ok
+test_candidate_count (test_release_gate_v41.GateTests.test_candidate_count) ... ok
+test_candidate_duplicates (test_release_gate_v41.GateTests.test_candidate_duplicates) ... ok
+test_candidate_layout (test_release_gate_v41.GateTests.test_candidate_layout) ... ok
+test_distortion (test_release_gate_v41.GateTests.test_distortion) ... ok
+test_eval (test_release_gate_v41.GateTests.test_eval) ... ok
+test_external (test_release_gate_v41.GateTests.test_external) ... ok
+test_missing_check (test_release_gate_v41.GateTests.test_missing_check) ... ok
+test_no_reflow_auth (test_release_gate_v41.GateTests.test_no_reflow_auth) ... ok
+test_pdf_page_count (test_release_gate_v41.GateTests.test_pdf_page_count) ... ok
+test_positive_fixture (test_release_gate_v41.GateTests.test_positive_fixture) ... ok
+test_stale_hash (test_release_gate_v41.GateTests.test_stale_hash) ... ok
+test_time (test_release_gate_v41.GateTests.test_time) ... ok
+test_unclosed_defect (test_release_gate_v41.GateTests.test_unclosed_defect) ... ok
+test_unknown_motion (test_release_gate_v41.GateTests.test_unknown_motion) ... ok
+test_chart_clipping (test_universal_v51.Universal.test_chart_clipping) ... ok
+test_education (test_universal_v51.Universal.test_education) ... ok
+test_finance (test_universal_v51.Universal.test_finance) ... ok
+test_generic_render (test_universal_v51.Universal.test_generic_render) ... ok
+test_health_operations (test_universal_v51.Universal.test_health_operations) ... ok
+test_invalid_source (test_universal_v51.Universal.test_invalid_source) ... ok
+test_dense_matrix (test_universal_v52.Tests.test_dense_matrix) ... ok
+test_duplicate_candidate (test_universal_v52.Tests.test_duplicate_candidate) ... /tmp/rc12/skills/consulting-ppt-master/scripts/candidate_gate_v52.py:10: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(ImageOps.grayscale(im).resize((16,16)).getdata());avg=sum(px)/len(px);return tuple(x>avg for x in px)
+ok
+test_fake_fact (test_universal_v52.Tests.test_fake_fact) ... ok
+test_false_quote (test_universal_v52.Tests.test_false_quote) ... ok
+test_feature_render (test_universal_v52.Tests.test_feature_render) ... ok
+test_html_safe (test_universal_v52.Tests.test_html_safe) ... ok
+test_hwpx_section (test_universal_v52.Tests.test_hwpx_section) ... ok
+test_layouts (test_universal_v52.Tests.test_layouts) ... ok
+test_outside (test_universal_v52.Tests.test_outside) ... ok
+test_path_traversal (test_universal_v52.Tests.test_path_traversal) ... ok
+test_unbound_claim (test_universal_v52.Tests.test_unbound_claim) ... ok
+test_valid_source (test_universal_v52.Tests.test_valid_source) ... ok
+test_wrong_hash (test_universal_v52.Tests.test_wrong_hash) ... ok
+test_wrong_page (test_universal_v52.Tests.test_wrong_page) ... ok
+test_xlsx_stored_value_and_formula (test_universal_v52.Tests.test_xlsx_stored_value_and_formula) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 1.059s
+
+OK
+
+===== register recheck (not counted again) =====
+test_current_register_all_ids (test_apex71.CurrentRegister.test_current_register_all_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

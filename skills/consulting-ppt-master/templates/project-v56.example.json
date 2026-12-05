@@ -1,0 +1,61 @@
+{
+  "schema": "apex-project-v56",
+  "sources": [
+    "source.txt"
+  ],
+  "brief": "premium-v55-brief.json",
+  "trace": "trace-v56.json",
+  "copy": [
+    {
+      "slide": 1,
+      "field": "title",
+      "before": "실제 원문 인용문",
+      "after": "원문과 의미가 같은 실제 문구",
+      "source_refs": [
+        {
+          "source_id": "REPLACE_WITH_INVENTORY_SRC_ID",
+          "evidence_id": "REPLACE_WITH_VERIFIED_BRIEF_EVIDENCE_ID",
+          "quote": "실제 원문 인용문"
+        }
+      ],
+      "protected": [],
+      "derived_numbers": false,
+      "semantic_review": "독립 의미 및 서법 검수 후 작성",
+      "review_status": "PENDING"
+    },
+    {
+      "slide": 1,
+      "field": "decision",
+      "before": "실제 원문 인용문",
+      "after": "원문과 의미가 같은 실제 문구",
+      "source_refs": [
+        {
+          "source_id": "REPLACE_WITH_INVENTORY_SRC_ID",
+          "evidence_id": "REPLACE_WITH_VERIFIED_BRIEF_EVIDENCE_ID",
+          "quote": "실제 원문 인용문"
+        }
+      ],
+      "protected": [],
+      "derived_numbers": false,
+      "semantic_review": "독립 의미 및 서법 검수 후 작성",
+      "review_status": "PENDING"
+    },
+    {
+      "slide": 1,
+      "field": "conclusion",
+      "before": "실제 원문 인용문",
+      "after": "원문과 의미가 같은 실제 문구",
+      "source_refs": [
+        {
+          "source_id": "REPLACE_WITH_INVENTORY_SRC_ID",
+          "evidence_id": "REPLACE_WITH_VERIFIED_BRIEF_EVIDENCE_ID",
+          "quote": "실제 원문 인용문"
+        }
+      ],
+      "protected": [],
+      "derived_numbers": false,
+      "semantic_review": "독립 의미 및 서법 검수 후 작성",
+      "review_status": "PENDING"
+    }
+  ]
+}

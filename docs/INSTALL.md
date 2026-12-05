@@ -1,16 +1,24 @@
-# Standalone installation — draft
-Clone the authorized private repository using an authenticated GitHub account. Do not put tokens into URLs or files.
-```sh
+# Installation Guide — Consulting PPT Master V6.0.0
+
+Clone the authorized repository and install Python + Playwright dependencies:
+
+```powershell
 git clone https://github.com/bbong95/consulting-ppt-master.git
 cd consulting-ppt-master
-python -m venv .venv
-```
-Activate the virtual environment (`.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on POSIX), then install candidate dependencies:
-```sh
 python -m pip install -r requirements.txt
 python -m playwright install chromium
-python apex_cli.py --help
 ```
-Install LibreOffice and official static Pretendard + Pretendard JP font families (weights 100, 300, 400, 500, 600, 700, 900) yourself. Set APEX_PRETENDARD_DIR to the local font directory. Font binaries are not included. For Windows use `$env:APEX_PRETENDARD_DIR = "C:\path\to\fonts"`; for POSIX use `export APEX_PRETENDARD_DIR=/path/to/fonts`. Confirm actual OS font installation and render behavior.
-Use `python apex_cli.py prepare brief.json --report preflight.json` and follow the upstream contract. Actual generated images and provenance are mandatory. Build, select and audit are not substitutes for the full G1–G10 release gate.
-Four original binary showcase assets were unavailable. The distribution rebuild uses the existing V5.5.0 demo inputs and generators; see assets/distribution-assets.json for provenance when generated. Run python ci/check_source.py to verify the distribution. For original-size parity run python ci/check_source.py --require-original; regenerated demos must not be described as original files. This guide and dependencies have not been executed or validated. Third-party license review and integration testing remain required.
+
+## Verify Official V6.0.0 Package & Acceptance Register
+
+```powershell
+python ci/check_source.py --require-original
+python apex_cli.py --help
+python apex_cli.py selftest --out .verify/selftest
+python apex_cli.py accept skills/consulting-ppt-master/references/v60-acceptance-checklist.json --out .verify/acceptance.json
+```
+
+## Optional Local Runtime Tools & Fonts
+- **Fonts**: Install all 14 official static Pretendard & Pretendard JP weights (`100, 300, 400, 500, 600, 700, 900`) and optionally set `APEX_PRETENDARD_DIR` (Korean-only decks only require the 7 Pretendard weights).
+- **Offline Web Libraries**: `assets/apex/d3.v7.min.js` (`7.9.2`, ISC) and `assets/apex/three.min.js` (`0.187.0`, MIT) are bundled locally for zero-network `file://` execution.
+- **Render & Office Suites**: LibreOffice (`soffice`/`libreoffice`) for PDF rasterization; Windows Microsoft PowerPoint/Excel (`win32com`) and Hancom Office 2024 for native COM/HWP verification; live OpenAI/Gemini/Host image & cross-provider Vision Critic backends for hero slides.

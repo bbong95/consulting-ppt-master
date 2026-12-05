@@ -1,4 +1,4 @@
 ---
 trigger: manual
 ---
-Read AGENTS.md and the upstream V5.5.0 contract before undertaking slide production. Apply all gates; missing actual image generation is a blocker.
+Read AGENTS.md, skills/consulting-ppt-master/SKILL.md, and skills/consulting-ppt-master/references/v60-official-release-audit.md before undertaking slide production. Enforce G1-G10 gates and real image/vision/Office verification.

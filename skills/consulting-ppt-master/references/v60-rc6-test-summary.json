@@ -1,0 +1,389 @@
+{
+  "version": "6.0.0-rc.6",
+  "formal_release_eligible": false,
+  "regression": {
+    "status": "REGRESSION_SUITE_PASS_ONLY",
+    "suites": [
+      {
+        "suite": "test_apex56",
+        "status": "PASS",
+        "tests_run": 26,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "75bfce0a60d5abeeb7047f08aa50e987052c2eae42fe3780bbf10b5ca4fb2090",
+        "log_sha256": "8b71353774d4cdb9007c1ffddaf501d01347618bdecc2457a9d741171429e00d",
+        "elapsed_seconds": 6.69
+      },
+      {
+        "suite": "test_apex56_scene",
+        "status": "PASS",
+        "tests_run": 5,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "d94e2808298a056b558720189ff9fd0954deb75325f47cc77d73f265b4522d68",
+        "log_sha256": "a841fd6938ed81186fd5bc68a96d24542acb18141a80e1acf075c426b226d3d5",
+        "elapsed_seconds": 8.887
+      },
+      {
+        "suite": "test_apex57",
+        "status": "PASS",
+        "tests_run": 23,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "9f2f64f51d0a46f21a0061c90d13b83156ccd7d130af2ceaa7c472ef8dea480a",
+        "log_sha256": "1e73f9682d5e41b1102cd55f1f9fe857f301bf444a89f37f05882c9e4bab7ddd",
+        "elapsed_seconds": 9.439
+      },
+      {
+        "suite": "test_apex58",
+        "status": "PASS",
+        "tests_run": 18,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ebceef67cc5ca0a017e46a493fb9c7aa06803144bb79b72fa35b86a0f8b673ce",
+        "log_sha256": "37e52b4480a4764c1bfcf484008b2f03c4aabbef4c12edf1a8b5506a406391e1",
+        "elapsed_seconds": 1.075
+      },
+      {
+        "suite": "test_apex59",
+        "status": "PASS",
+        "tests_run": 16,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "57fac3dae73e0658fcda49a0179ce320b92f693b692ea6e4de3e9d57dfd78371",
+        "log_sha256": "55eeb4e6162426bca0151f537d18f0ce301d0356059be8c7856375cc72844f37",
+        "elapsed_seconds": 4.701
+      },
+      {
+        "suite": "test_apex60",
+        "status": "PASS",
+        "tests_run": 27,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6f9bd909ac058c1d77a78b5fadb2f7c5cd16bd4c6defb7cb3d13561a662e9084",
+        "log_sha256": "dba4b44b327e8cbbd4dd117804c76f1367e3f07ffa85970ef20ca6e5f3ec542b",
+        "elapsed_seconds": 3.378
+      },
+      {
+        "suite": "test_apex61",
+        "status": "PASS",
+        "tests_run": 15,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "b467cad9a1b7fe47a8426e8eacf53cdf87476d26f547b59dc9d797c63dadaa75",
+        "log_sha256": "fa691a0c95f20442e22bbd576ca20bd6e3223ae163e499122e12a9c101368d0b",
+        "elapsed_seconds": 0.96
+      },
+      {
+        "suite": "test_apex62",
+        "status": "PASS",
+        "tests_run": 20,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "896a6e4c377b4b2443e86594890b4381d23bec0ac1a311dcafe569720b5e0381",
+        "log_sha256": "838ae6c5abfaa93185079c52b3fcded6923609add4239b29da0cbd0ff2ffc772",
+        "elapsed_seconds": 2.497
+      },
+      {
+        "suite": "test_apex63",
+        "status": "PASS",
+        "tests_run": 20,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "a17690c4117d8cd246a4c2be3cbc2ea8f9561ebb132b8c728686a595fb8bfc16",
+        "log_sha256": "f784455b5ecb964c887113415bf5f5f8bad54f2d1cea22b6ac071141f7e15cdd",
+        "elapsed_seconds": 21.242
+      },
+      {
+        "suite": "test_apex64",
+        "status": "PASS",
+        "tests_run": 19,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "73efff8d56d51f6e27848a3dfc2b2e246c62cbfb552553118651ad082d606351",
+        "log_sha256": "62b8281677900b7af0c02077800d414ecd06614a5f2da1ed400eb458fce0c374",
+        "elapsed_seconds": 1.516
+      },
+      {
+        "suite": "test_apex65",
+        "status": "PASS",
+        "tests_run": 28,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "8910cd4cd41ef43f348e6b40046565eb5e67e7fc3ee78542ce873e90f6eed94f",
+        "log_sha256": "666790c2610fef6a1a8eb37d27e65674f229b451e8b5e6d083a2026e9cb0a1dd",
+        "elapsed_seconds": 14.386
+      },
+      {
+        "suite": "test_art_workorder_v54",
+        "status": "PASS",
+        "tests_run": 4,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ef0742f721ca0039d17e1ad331ed1ed4cec6e971d178f08e205ecdc73653af30",
+        "log_sha256": "c936c08b3640818bab8949f5b67344870b5ecf5f755d4ec4fb3c3ad0db88dfce",
+        "elapsed_seconds": 1.042
+      },
+      {
+        "suite": "test_composition_gate_v50",
+        "status": "PASS",
+        "tests_run": 3,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "c0974cb70f1fba28f9018f89b28073976b30fc938971dab9a9e39342b3c191b7",
+        "log_sha256": "ea9efbd99003a6d64108e15e3eaa1b95b826d7529045f6e4b5cd41006a4a3a08",
+        "elapsed_seconds": 1.015
+      },
+      {
+        "suite": "test_image_gate_v42",
+        "status": "PASS",
+        "tests_run": 6,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "ee748a26c96269ed11d071742231a464bc2b444ed3c8696684dfbd56f1a0f39f",
+        "log_sha256": "58467b0d9013fb51db2ceb854fe3799aab2c3a6c8a4bcdfd83f69d9286265c59",
+        "elapsed_seconds": 1.224
+      },
+      {
+        "suite": "test_layer_gate_v43",
+        "status": "PASS",
+        "tests_run": 3,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6e1830e8748febd3f094b358e14bb753581a71ca1cf9e5cba87a18bf90c61d1c",
+        "log_sha256": "7b732138de252e28f49e3d173aaaf8e9450a079f7586b1232c4617e11ba5eece",
+        "elapsed_seconds": 2.494
+      },
+      {
+        "suite": "test_premium_v55",
+        "status": "PASS",
+        "tests_run": 17,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "97ae0f4a0bfb6fc9f3ff3bb145cb1f3f35eb97fe5d097a1af249f3fbfa7b586a",
+        "log_sha256": "86a49f6df46c3515bde8120146e014de64c62bf51be57c8f20fcf39aac9b9431",
+        "elapsed_seconds": 2.767
+      },
+      {
+        "suite": "test_refine_v53",
+        "status": "PASS",
+        "tests_run": 7,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "5f3dea99121eb15844bdc2ef0af97c61f1ba337bc4df853e9d9a0b97c45a0fc4",
+        "log_sha256": "80b7e9c0ad8e7bfee99165c424bde7ed85026758851e1417bae81f632363ad23",
+        "elapsed_seconds": 1.404
+      },
+      {
+        "suite": "test_refine_v54",
+        "status": "PASS",
+        "tests_run": 11,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "fee19f5ec29388767f4f8c7f8effd92a6a788de19739d2706c744e04a8377de7",
+        "log_sha256": "9130c2dbcd7844d7c057367bc168e4f427ddc2c93f7f7a7396951b2841f232a1",
+        "elapsed_seconds": 1.256
+      },
+      {
+        "suite": "test_release_gate_v41",
+        "status": "PASS",
+        "tests_run": 16,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "6e06eadf6250b73459effd992cceab93c398de22e5f0df0e5b57198f4991cc89",
+        "log_sha256": "d462a4e9a6b970f18243905fc5a9f9332c2d6aab52119865b1589f189648d74c",
+        "elapsed_seconds": 1.483
+      },
+      {
+        "suite": "test_universal_v51",
+        "status": "PASS",
+        "tests_run": 6,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "593a5021898e014121a9474fcbd0d6f8c4eefee57d6a995157b6ab132315041e",
+        "log_sha256": "bf4d7c4aaaa40a80a3a7ca39b15b4bf5bb6d07ac2bc0125ea360be319e6a630a",
+        "elapsed_seconds": 1.019
+      },
+      {
+        "suite": "test_universal_v52",
+        "status": "PASS",
+        "tests_run": 15,
+        "skipped": 0,
+        "returncode": 0,
+        "script_sha256": "4f59e109d850f094bd3b0b193caa50bcacb261d189cd4695f818ff6f608cee56",
+        "log_sha256": "a3dcf24e1905fb07770ef5e77fae5141150dc659dd47a208b45279d5887bec38",
+        "elapsed_seconds": 1.218
+      }
+    ],
+    "errors": [],
+    "required_suites": 21,
+    "executed_suites": 21,
+    "passed_tests": 305,
+    "release_eligible": false,
+    "limits": "A passing negative-path test can confirm a blocker; it does not certify that the blocked capability works. Live API, native Office, file://, all visual reviews and actual G1-G10 acceptance remain independently required."
+  },
+  "reference_render": {
+    "status": "REVIEW_REQUIRED",
+    "pattern_count": 60,
+    "actual_render_pages": 60,
+    "structure_errors": 0,
+    "text_errors": 0,
+    "browser_content_errors": 0,
+    "browser_file_status": "BLOCKED",
+    "external_requests": 0,
+    "js_errors": 0,
+    "critical_render_risks": 0,
+    "font_mismatches": [],
+    "warnings": {
+      "similar_layout_or_content": 8
+    },
+    "errors": [],
+    "release_eligible": false,
+    "limits": "Synthetic input library only, not all real documents or independent visual acceptance."
+  },
+  "actual_hancom_literal_evidence": {
+    "documents": [
+      {
+        "document": 1,
+        "format": ".hwpx",
+        "literal_units": 70,
+        "verified": 70,
+        "errors": 0,
+        "unchanged": true
+      },
+      {
+        "document": 2,
+        "format": ".hwp",
+        "literal_units": 474,
+        "verified": 474,
+        "errors": 0,
+        "unchanged": true
+      },
+      {
+        "document": 3,
+        "format": ".hwpx",
+        "literal_units": 1179,
+        "verified": 1179,
+        "errors": 0,
+        "unchanged": true
+      },
+      {
+        "document": 4,
+        "format": ".hwpx",
+        "literal_units": 1152,
+        "verified": 1152,
+        "errors": 0,
+        "unchanged": true
+      },
+      {
+        "document": 5,
+        "format": ".hwp",
+        "literal_units": 1782,
+        "verified": 1782,
+        "errors": 0,
+        "unchanged": true
+      }
+    ],
+    "total_verified": 4657,
+    "total_errors": 0
+  },
+  "actual_pptx_pdf_replay": {
+    "status": "PPTX_PDF_REPLAY_PASS_ONLY",
+    "pages": 60,
+    "artifact_hashes": {
+      "pptx": "595b4f6aeab22aab789a22b7f0d155262f11ab55622f07883591a180b5eb133d",
+      "pdf": "46cfe5f894582bfd7e271d0937824ca6af69e3a08d5da4f48a382ee796e36a1d"
+    },
+    "limits": "Same installed renderer, exact pixels/text/font names; no native Windows Office certification."
+  },
+  "premium_replay": {
+    "status": "PASS_SYNTHETIC_FIXTURE_ONLY",
+    "candidate_count": 3,
+    "selected_count": 1,
+    "object_and_runtime_mutation_rejected": true,
+    "model_unverified": true,
+    "notes_and_visible_fields_checked": true
+  },
+  "remaining_similarity_pairs": [
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        4,
+        14
+      ],
+      "perceptual_distance": 8
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        8,
+        47
+      ],
+      "perceptual_distance": 4
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        13,
+        44
+      ],
+      "perceptual_distance": 7
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        23,
+        30
+      ],
+      "perceptual_distance": 3
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        45,
+        46
+      ],
+      "perceptual_distance": 0
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        45,
+        48
+      ],
+      "perceptual_distance": 2
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        46,
+        48
+      ],
+      "perceptual_distance": 2
+    },
+    {
+      "type": "similar_layout_or_content",
+      "slides": [
+        47,
+        54
+      ],
+      "perceptual_distance": 7
+    }
+  ],
+  "catalog_alignment": {
+    "ids": 60,
+    "exact_names": 58,
+    "normalized_name_variants": [
+      "P17",
+      "P45"
+    ]
+  },
+  "limitations": [
+    "actual API provider and independent visual reviewer not verified",
+    "native Windows Office, Hancom original rendering and physical isolated network not tested",
+    "direct file:// blocked by host policy",
+    "unlocked premium complete G8/G9 adapters and general automatic repair remain incomplete",
+    "D3 and Three.js current official bundles not integrated",
+    "8 visual similarity warnings remain"
+  ]
+}

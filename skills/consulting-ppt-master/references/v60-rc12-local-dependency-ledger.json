@@ -1,0 +1,577 @@
+{
+  "schema": "apex-local-dependency-ledger-v1",
+  "status": "LOCAL_DEPENDENCY_METADATA_PASS_ONLY",
+  "python": "3.13.5",
+  "platform": "Linux",
+  "direct_imports": {
+    "PIL": {
+      "distribution": "pillow",
+      "scripts": [
+        "anchor_asset_v51.py",
+        "apex56_scene.py",
+        "apex56_visual_qa.py",
+        "apex57_assets.py",
+        "apex57_repair.py",
+        "apex58_provider.py",
+        "apex61_hancom_resources.py",
+        "apex63_release.py",
+        "apex66_premium_gate.py",
+        "art_workorder_v54.py",
+        "candidate_gate_v52.py",
+        "compose_v50.py",
+        "composition_gate_v50.py",
+        "image_gate_v42.py",
+        "layer_gate_v43.py",
+        "layered_scene_v43.py",
+        "layered_scene_v51.py",
+        "premium_v55.py",
+        "refine_v53.py",
+        "refine_v54.py",
+        "release_gate_v41.py",
+        "semantic_scene_v51.py",
+        "typography_v55.py",
+        "universal_render_v52.py"
+      ]
+    },
+    "bs4": {
+      "distribution": "beautifulsoup4",
+      "scripts": [
+        "apex56_integrity.py"
+      ]
+    },
+    "defusedxml": {
+      "distribution": "defusedxml",
+      "scripts": [
+        "apex56_integrity.py",
+        "apex58_hancom.py",
+        "apex60_package.py",
+        "apex65_provenance.py",
+        "evidence_v52.py"
+      ]
+    },
+    "docx": {
+      "distribution": "python-docx",
+      "scripts": [
+        "evidence_v52.py"
+      ]
+    },
+    "fitz": {
+      "distribution": "pymupdf",
+      "scripts": [
+        "apex56_integrity.py",
+        "apex56_visual_qa.py",
+        "apex58_fonts.py",
+        "apex63_release.py",
+        "apex65_provenance.py",
+        "apex66_premium_gate.py",
+        "evidence_v52.py",
+        "premium_v55.py",
+        "refine_v53.py",
+        "refine_v54.py",
+        "release_gate_v41.py",
+        "visual_screen_v54.py"
+      ]
+    },
+    "fontTools": {
+      "distribution": "fonttools",
+      "scripts": [
+        "apex58_fonts.py",
+        "apex61_workflow.py",
+        "typography_v55.py"
+      ]
+    },
+    "lxml": {
+      "distribution": "lxml",
+      "scripts": [
+        "apex56_scene_audit.py",
+        "apex59_scene_contract.py",
+        "apex71_locked_text.py",
+        "layered_scene_v43.py",
+        "layered_scene_v51.py"
+      ]
+    },
+    "numpy": {
+      "distribution": "numpy",
+      "scripts": [
+        "anchor_asset_v51.py",
+        "apex56_visual_qa.py",
+        "compose_v50.py",
+        "composition_gate_v50.py"
+      ]
+    },
+    "openpyxl": {
+      "distribution": "openpyxl",
+      "scripts": [
+        "apex56_integrity.py",
+        "apex56_scene_audit.py",
+        "apex59_scene_contract.py"
+      ]
+    },
+    "packaging": {
+      "distribution": "packaging",
+      "scripts": [
+        "apex71_dependencies.py"
+      ]
+    },
+    "playwright": {
+      "distribution": "playwright",
+      "scripts": [
+        "apex56_browser_qa.py",
+        "apex58_fonts.py",
+        "apex63_release.py",
+        "apex_browser_qa.py",
+        "studio_qa.py"
+      ]
+    },
+    "pptx": {
+      "distribution": "python-pptx",
+      "scripts": [
+        "apex.py",
+        "apex56_integrity.py",
+        "apex56_scene.py",
+        "apex56_scene_audit.py",
+        "apex58_fonts.py",
+        "apex59_scene_contract.py",
+        "apex63_release.py",
+        "apex66_premium_gate.py",
+        "build_gallery.py",
+        "evidence_v52.py",
+        "layer_gate_v43.py",
+        "layered_scene_v43.py",
+        "layered_scene_v51.py",
+        "premium_v55.py",
+        "refine_v53.py",
+        "refine_v54.py",
+        "render_plan.py",
+        "select_v53.py",
+        "select_v54.py",
+        "studio.py",
+        "studio_qa.py",
+        "universal_render_v51.py",
+        "universal_render_v52.py"
+      ]
+    }
+  },
+  "distributions": {
+    "beautifulsoup4": {
+      "name": "beautifulsoup4",
+      "version": "4.14.3",
+      "license_summary": "License :: OSI Approved :: MIT License",
+      "license_metadata_sha256": "012477eb0ae60687750030b5b3d1206dd5a17244ffe5ed5300044feaf6ae62ad",
+      "license_files": [
+        {
+          "file": "beautifulsoup4-4.14.3.dist-info/licenses/LICENSE",
+          "sha256": "55b4d8d4b1e5bc86d10efac91b74c87bcb77526b0f5b9edaf8b9cd2adc7397b2"
+        }
+      ],
+      "record_metadata_sha256": "17fc491d86064676453885887a24c3d9d5026ee9593023b2fdcdb442b2c55194"
+    },
+    "defusedxml": {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "license_summary": "License :: OSI Approved :: Python Software Foundation License",
+      "license_metadata_sha256": "dfe47b2d1049c3dddbf9890c26a23be923d6b8f68f5f552fb4dbb25210f3a303",
+      "license_files": [
+        {
+          "file": "defusedxml-0.7.1.dist-info/LICENSE",
+          "sha256": "b80ce9da8c42a1f91079627fbbe2bf27210ae108a0ffe5f077d5b08e076c24c8"
+        }
+      ],
+      "record_metadata_sha256": "bd1150c2896b970a27756ed0252b9a5a745f4edf6e4c36fa3dd78dd9c88c5c6e"
+    },
+    "et-xmlfile": {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "license_summary": "License :: OSI Approved :: MIT License",
+      "license_metadata_sha256": "012477eb0ae60687750030b5b3d1206dd5a17244ffe5ed5300044feaf6ae62ad",
+      "license_files": [],
+      "record_metadata_sha256": "64e339e4de12b61168aa7ca7ef3d5620a7a9ee5e5d5600611074e6e43fa261d6"
+    },
+    "fonttools": {
+      "name": "fonttools",
+      "version": "4.63.0",
+      "license_summary": "MIT",
+      "license_metadata_sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+      "license_files": [
+        {
+          "file": "fonttools-4.63.0.dist-info/licenses/LICENSE",
+          "sha256": "6787208f83f659ccbc2223b2fde952ffa6f7e8aca62f1a8a2bf5bc51bb1b2383"
+        },
+        {
+          "file": "fonttools-4.63.0.dist-info/licenses/LICENSE.external",
+          "sha256": "94a83aaee0729a0f302d34acc4acecbd9d58366f262429075fe557e4a54b2e69"
+        }
+      ],
+      "record_metadata_sha256": "53849a116b5a2099533e418fcaf6b36944bab8c731c9abc3237151db408191ee"
+    },
+    "greenlet": {
+      "name": "greenlet",
+      "version": "3.5.1",
+      "license_summary": "MIT AND PSF-2.0",
+      "license_metadata_sha256": "470174a16095602224bddbb6e87d9aff4790f90cfa09fc585051932c54791b7c",
+      "license_files": [
+        {
+          "file": "greenlet-3.5.1.dist-info/licenses/LICENSE",
+          "sha256": "769831d6e5dfaf2c20802faccff1fafb4c2025dd8f6253dfa47fcad59d4d0979"
+        },
+        {
+          "file": "greenlet-3.5.1.dist-info/licenses/LICENSE.PSF",
+          "sha256": "e5ff3c23c110e494cd7d736c10fd96d462457bafeca310840db6527298c7d46b"
+        }
+      ],
+      "record_metadata_sha256": "bf00ac8d944b3452918383661afade7d7c59ecb4a7bb5bdfe88a8a6bf1173f89"
+    },
+    "lxml": {
+      "name": "lxml",
+      "version": "6.1.1",
+      "license_summary": "BSD-3-Clause",
+      "license_metadata_sha256": "118dbcd2d5c9f9b296a9ede9fcc469c5840f7b98ad2c88461055bf2ceda38037",
+      "license_files": [
+        {
+          "file": "lxml-6.1.1.dist-info/licenses/LICENSE.txt",
+          "sha256": "8fc2b568133516e46845d2147917adeee1648e70ae9ab5ed6c5417afef4ce855"
+        },
+        {
+          "file": "lxml-6.1.1.dist-info/licenses/LICENSES.txt",
+          "sha256": "41d49dd406aa0e1548a6d5f21a30d6bf638b3cd96eb7289dd348d83ed2e40392"
+        }
+      ],
+      "record_metadata_sha256": "d08ed127f60858859eea00a526e6decff3680efa6a939021ea9d26f1aecc752f"
+    },
+    "numpy": {
+      "name": "numpy",
+      "version": "2.3.5",
+      "license_summary": "License :: OSI Approved :: BSD License",
+      "license_metadata_sha256": "a9d12a80ef01f6c56c47128aaa0ce1518ca8c9925333ee56da07691788a2fe26",
+      "license_files": [
+        {
+          "file": "numpy-2.3.5.dist-info/LICENSE.txt",
+          "sha256": "2046a3130e50b11c01659b3a0d963e6ae0b7436ff8e89cbcfd9e87bc6112d595"
+        }
+      ],
+      "record_metadata_sha256": "54d42d8b30f975a36b67c23ccc2856fb8829a81f62f70bdb92d8c5ff1e7710ec"
+    },
+    "openpyxl": {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "license_summary": "License :: OSI Approved :: MIT License",
+      "license_metadata_sha256": "012477eb0ae60687750030b5b3d1206dd5a17244ffe5ed5300044feaf6ae62ad",
+      "license_files": [],
+      "record_metadata_sha256": "12cb4e65b0e7c8db0d69dff80c49c4441a56e5c3205c5ef24cc1bb008a6ec7d2"
+    },
+    "packaging": {
+      "name": "packaging",
+      "version": "25.0",
+      "license_summary": "License :: OSI Approved :: Apache Software License, License :: OSI Approved :: BSD License",
+      "license_metadata_sha256": "9fecb6fe4183996924d75ae1c77d9d1a1bd847f8e47d613bf22be92719b9eb62",
+      "license_files": [
+        {
+          "file": "packaging-25.0.dist-info/licenses/LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "file": "packaging-25.0.dist-info/licenses/LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "file": "packaging-25.0.dist-info/licenses/LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      ],
+      "record_metadata_sha256": "d3a16aa967723b94c9de0e683681bfe056fed547755bced90e8f0ed85818f467"
+    },
+    "pillow": {
+      "name": "pillow",
+      "version": "12.3.0",
+      "license_summary": "MIT-CMU",
+      "license_metadata_sha256": "3855f83eee504691f6f2d0eb2097e49d2568479d4fa3e2b9160a013d2b9eb2a5",
+      "license_files": [
+        {
+          "file": "pillow-12.3.0.dist-info/licenses/LICENSE",
+          "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
+        }
+      ],
+      "record_metadata_sha256": "56c05f211bd853e95f0556dc42ec9d5c28934dc4dafa344cbbcc9c1f3c04ba9d"
+    },
+    "playwright": {
+      "name": "playwright",
+      "version": "1.57.0",
+      "license_summary": "Apache-2.0",
+      "license_metadata_sha256": "2af71558e438db0b73a20beab92dc278a94e1bbe974c00c1a33e3ab62d53a608",
+      "license_files": [
+        {
+          "file": "playwright-1.57.0.dist-info/licenses/LICENSE",
+          "sha256": "7fab1461b41970ff376f1c9303a637076bfaaeb71cd12dd3a1c44aaf59a1a2b9"
+        }
+      ],
+      "record_metadata_sha256": "4e6bfa10d3177cb10a0e876f2cac828b836a52da9c44dd180f32cc6a27413aca"
+    },
+    "pyee": {
+      "name": "pyee",
+      "version": "13.0.1",
+      "license_summary": "License :: OSI Approved :: MIT License",
+      "license_metadata_sha256": "012477eb0ae60687750030b5b3d1206dd5a17244ffe5ed5300044feaf6ae62ad",
+      "license_files": [
+        {
+          "file": "pyee-13.0.1.dist-info/licenses/LICENSE",
+          "sha256": "1ff556ca206b107f10e1c562ae454d3292e0296c3510eb90eb7f114caee32a66"
+        }
+      ],
+      "record_metadata_sha256": "3cc613a5469819953806396e83ac7bb3f62fcf588ca612c7b4779c48efddea73"
+    },
+    "pymupdf": {
+      "name": "PyMuPDF",
+      "version": "1.26.7",
+      "license_summary": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License",
+      "license_metadata_sha256": "40e60697600535eabfb5ae05f72829d88cfe8d02dd4792f5a754f6f51dabe55b",
+      "license_files": [
+        {
+          "file": "pymupdf-1.26.7.dist-info/COPYING",
+          "sha256": "40e60697600535eabfb5ae05f72829d88cfe8d02dd4792f5a754f6f51dabe55b"
+        }
+      ],
+      "record_metadata_sha256": "223cf38e285a5082f271e5feed09d3f07ceea7323dbdf465ec66004d6d3a5984"
+    },
+    "python-docx": {
+      "name": "python-docx",
+      "version": "1.2.0",
+      "license_summary": "License :: OSI Approved :: MIT License",
+      "license_metadata_sha256": "012477eb0ae60687750030b5b3d1206dd5a17244ffe5ed5300044feaf6ae62ad",
+      "license_files": [
+        {
+          "file": "python_docx-1.2.0.dist-info/licenses/LICENSE",
+          "sha256": "7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132"
+        }
+      ],
+      "record_metadata_sha256": "1d547f8711eb298c9da57d60212d8fd315b9b0c7ccc0812b0925031790d901ff"
+    },
+    "python-pptx": {
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "license_summary": "License :: OSI Approved :: MIT License",
+      "license_metadata_sha256": "012477eb0ae60687750030b5b3d1206dd5a17244ffe5ed5300044feaf6ae62ad",
+      "license_files": [
+        {
+          "file": "python_pptx-1.0.2.dist-info/LICENSE",
+          "sha256": "7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132"
+        }
+      ],
+      "record_metadata_sha256": "47bb6a06a7eb72a709776d32c46fc2ffec3671fc1a55ad20cefecadc95e26a23"
+    },
+    "soupsieve": {
+      "name": "soupsieve",
+      "version": "2.8.4",
+      "license_summary": "MIT",
+      "license_metadata_sha256": "e5dcffe836b6ec8a58e492419b550e65fb8cbdc308503979e5dacb33ac7ea3b7",
+      "license_files": [
+        {
+          "file": "soupsieve-2.8.4.dist-info/licenses/LICENSE.md",
+          "sha256": "76a0acdb98c3a63681e20b6f096699ef8cad5fb35d56eef8387e0fa71d797a9a"
+        }
+      ],
+      "record_metadata_sha256": "ae103c22fbf4f141732e606976f8d274f7596d121246e3a5299e651e4e84425e"
+    },
+    "typing-extensions": {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license_summary": "PSF-2.0",
+      "license_metadata_sha256": "606b04e71db9ca7a05d4fcb08cc69001946922a9b909de4932413ea640da9486",
+      "license_files": [
+        {
+          "file": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        }
+      ],
+      "record_metadata_sha256": "79c1b7588aa3aa868e4555c79a8efc889f0cee9892dc35b208e1cef9bbf876a8"
+    },
+    "xlsxwriter": {
+      "name": "xlsxwriter",
+      "version": "3.2.9",
+      "license_summary": "License :: OSI Approved :: BSD License",
+      "license_metadata_sha256": "a9d12a80ef01f6c56c47128aaa0ce1518ca8c9925333ee56da07691788a2fe26",
+      "license_files": [
+        {
+          "file": "xlsxwriter-3.2.9.dist-info/LICENSE.txt",
+          "sha256": "cf08b60a4ded986b58a617cb8304373bda5c4eff42fb4e30d7597b616e116e87"
+        }
+      ],
+      "record_metadata_sha256": "815538ff47851d24c7a9c895280c88c9173c679bc5f34904cfcfd71733dfd770"
+    }
+  },
+  "required_edges": [
+    {
+      "from": "beautifulsoup4",
+      "to": "soupsieve",
+      "constraint": ">=1.6.1",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "beautifulsoup4",
+      "to": "typing-extensions",
+      "constraint": ">=4.0.0",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "openpyxl",
+      "to": "et-xmlfile",
+      "constraint": "",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "playwright",
+      "to": "greenlet",
+      "constraint": "<4.0.0,>=3.1.1",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "playwright",
+      "to": "pyee",
+      "constraint": "<14,>=13",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "pyee",
+      "to": "typing-extensions",
+      "constraint": "",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "python-docx",
+      "to": "lxml",
+      "constraint": ">=3.1.0",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "python-docx",
+      "to": "typing-extensions",
+      "constraint": ">=4.9.0",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "python-pptx",
+      "to": "lxml",
+      "constraint": ">=3.1.0",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "python-pptx",
+      "to": "pillow",
+      "constraint": ">=3.3.2",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "python-pptx",
+      "to": "typing-extensions",
+      "constraint": ">=4.9.0",
+      "extras": [],
+      "direct_url": false
+    },
+    {
+      "from": "python-pptx",
+      "to": "xlsxwriter",
+      "constraint": ">=0.5.7",
+      "extras": [],
+      "direct_url": false
+    }
+  ],
+  "vendored": [
+    {
+      "component": "d3",
+      "version": "3.5.6",
+      "asset": {
+        "path": "assets/apex/d3.v3.min.js",
+        "sha256": "a643b74067e8e03f8fc5eec9494c79b87aa6e33ccd953902b31d23e0463c69f6",
+        "bytes": 151143
+      },
+      "license": {
+        "path": "assets/apex/D3-LICENSE.txt",
+        "sha256": "d45cf4a2435cf42d983a62dca49af39a5c69d61c84fea2bb1edb1737ac30b090",
+        "bytes": 1426
+      }
+    },
+    {
+      "component": "lucian-uxui",
+      "version": "447",
+      "asset": {
+        "path": "scripts/apex56_lucian447.html",
+        "sha256": "383d10cf0e0406459da62bd24d794edf2c080e7c8adf009fe84d506e77febf42",
+        "bytes": 5887
+      },
+      "license": {
+        "path": "references/lucian-LICENSE.txt",
+        "sha256": "9ed2e1b9b7fd4c9c2e0edf1018826ecf4118934439d349d322a9139cb23c4e86",
+        "bytes": 1066
+      }
+    },
+    {
+      "component": "lucian-uxui",
+      "version": "368",
+      "asset": {
+        "path": "scripts/apex57_lucian368.html",
+        "sha256": "28cb72cdd674c6dd9f2ce2f8ec384924ca29afc044fc00fd97618f8c25ec7bab",
+        "bytes": 5272
+      },
+      "license": {
+        "path": "references/lucian-LICENSE.txt",
+        "sha256": "9ed2e1b9b7fd4c9c2e0edf1018826ecf4118934439d349d322a9139cb23c4e86",
+        "bytes": 1066
+      }
+    },
+    {
+      "component": "lucian-uxui",
+      "version": "042",
+      "asset": {
+        "path": "scripts/apex59_lucian042.html",
+        "sha256": "02eeb1ebaec705c8d5acfacd4a836d1660bfe026edb224ac718a7f339ae23300",
+        "bytes": 6407
+      },
+      "license": {
+        "path": "references/lucian-LICENSE.txt",
+        "sha256": "9ed2e1b9b7fd4c9c2e0edf1018826ecf4118934439d349d322a9139cb23c4e86",
+        "bytes": 1066
+      }
+    },
+    {
+      "component": "lucian-uxui",
+      "version": "095,170",
+      "asset": {
+        "path": "scripts/apex62_lucian_data.html",
+        "sha256": "9f81093fe40a483aee57bdd757b44cbb2cc89f0a001a7e645a73c9d9f6c9c907",
+        "bytes": 9742
+      },
+      "license": {
+        "path": "references/lucian-LICENSE.txt",
+        "sha256": "9ed2e1b9b7fd4c9c2e0edf1018826ecf4118934439d349d322a9139cb23c4e86",
+        "bytes": 1066
+      }
+    }
+  ],
+  "native_commands": {
+    "libreoffice": true,
+    "chromium": true,
+    "node": true,
+    "npm": true,
+    "pwsh": false
+  },
+  "optional_unbundled": {
+    "three": "requires separately approved official local bundle",
+    "d3_v7": "not bundled; existing 3.5.6 preserved",
+    "windows_office": "target environment required",
+    "hancom": "target environment required",
+    "pretendard": "operator installed; not redistributed"
+  },
+  "errors": [],
+  "warnings": [],
+  "release_eligible": false,
+  "limits": "Local metadata plus vendor byte hash inventory. No independent license clearance, signed supply-chain audit, wheel hashes, install recovery, external bundle acquisition or target-environment certification."
+}

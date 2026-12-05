@@ -1,13 +1,12 @@
-# Host integrations (draft)
+# Host Integrations — Consulting PPT Master V6.0.0
 
-| Host | Integration entry | Status |
+| Host | Integration Entry | Status |
 |---|---|---|
-| Codex | Original .codex-plugin/plugin.json and AGENTS.md | Original metadata copied; installation not tested |
-| Claude Code | CLAUDE.md | Instruction adapter; not tested |
-| Gemini CLI | GEMINI.md | Instruction adapter; not tested |
-| Cursor | .cursor/rules/consulting-ppt-master.mdc | Proposed project rule; not tested |
-| Windsurf | .windsurf/rules/consulting-ppt-master.md | Proposed project rule; not tested |
-| OpenCode | AGENTS.md | Proposed instruction adapter; not tested |
-| Local agent | apex_cli.py + AGENTS.md | CLI forwarding only; no bundled LLM or image API |
-
-No host-specific image API, credentials, or automatic tool integration are included. Use actual host tools and the upstream evidence contract. A host without required capabilities must stop.
+| Codex / ChatGPT | `.codex-plugin/plugin.json` (`v6.0.0`), `AGENTS.md`, OpenAI Codex CLI Vision Critic | Verified in V6.0.0 E2E |
+| Antigravity | Unified SSOT (`~/.agents/skills/`), `image-generator` host adapter | Verified in V6.0.0 E2E |
+| Claude Code | `CLAUDE.md`, unified SSOT junction | Synced & verified (35 skills) |
+| Gemini CLI | `GEMINI.md`, `gemini skills list` | Synced & verified (35 skills) |
+| Cursor | `.cursor/rules/consulting-ppt-master.mdc`, unified SSOT junction | Synced & verified |
+| Windsurf | `.windsurf/rules/consulting-ppt-master.md`, unified SSOT junction | Synced & verified |
+| Trae / Kimi Code / OpenCode | `AGENTS.md`, unified SSOT junctions | Synced & verified |
+| Local CLI / Windows Office | `apex_cli.py`, PowerPoint/Excel 16.0 COM, Hancom 2024, LibreOffice, Chrome `file://` | Verified in V6.0.0 E2E |

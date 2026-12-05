@@ -1,0 +1,27 @@
+{
+  "artifact_hashes": {
+    "pptx": "ACTUAL_SHA256",
+    "html": "ACTUAL_SHA256",
+    "pdf": "ACTUAL_SHA256"
+  },
+  "manifests": {
+    "g1g6": "evidence-release.json",
+    "g7": "evidence-images.json",
+    "g8": "evidence-layer.json",
+    "g9": "evidence-composition.json",
+    "g10": "evidence-semantic.json"
+  },
+  "manifest_bindings": {
+    "g1g6": "ACTUAL_SHA256",
+    "g7": "ACTUAL_SHA256",
+    "g8": "ACTUAL_SHA256",
+    "g9": "ACTUAL_SHA256",
+    "g10": "ACTUAL_SHA256",
+    "g8_browser": "ACTUAL_SHA256",
+    "g9_review": "ACTUAL_SHA256",
+    "specialist_review": "ACTUAL_SHA256"
+  },
+  "g8_browser": "actual-layer-browser.json",
+  "g9_review": "actual-composition-review.json",
+  "specialist_review": "actual-visual-review.json"
+}

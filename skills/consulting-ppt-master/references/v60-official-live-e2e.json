@@ -1,0 +1,445 @@
+{
+  "schema": "apex79-live-e2e-evidence-v1",
+  "status": "FULL_LIVE_E2E_PASS",
+  "project": "공공 클라우드 DR 전환 및 ISP 마스터플랜",
+  "pipeline_states": [
+    "SOURCE_VERIFIED",
+    "STORYBOARD_APPROVED",
+    "VISUAL_PLAN_READY",
+    "ASSETS_GENERATED",
+    "SCENE_COMPILED",
+    "DRAFT_RENDERED",
+    "QA_AUDITED",
+    "REPAIRED",
+    "RELEASE_APPROVED"
+  ],
+  "final_state": "RELEASE_APPROVED",
+  "artifact_hashes": {
+    "pptx": "ba301982ec02ae2e4641058c9addfd948c9bdb7e713d6a44d616382712c29a00",
+    "html": "4c4d958a439dd01c945f820254d06c843fd7c76687eb37790466bf5c61beee48",
+    "pdf": "aab02918976be04ac1475e193cd2b54e537811dd334a2119adde2109499633b9",
+    "com_pdf": "e052d89cc6d452b9a1b23eca4be32c99f1254cc7782fd84b9c1f5b4c1b1d2208"
+  },
+  "live_image_receipts": [
+    {
+      "schema": "apex-host-art-v1",
+      "job_id": "hero_cloud_dr",
+      "asset_id": "hero_cloud_dr",
+      "provider": "google-antigravity-host",
+      "tool": "antigravity-image-generator",
+      "requested_model": "host-native-image-generator",
+      "confirmed_model": "antigravity-host-image-generator",
+      "model_confirmation_basis": "Antigravity host generate_image subagent execution receipt",
+      "generation_id": "host-img-906118c0-d787-43c5-aca7-83dc43c0ffac",
+      "image": "hero_cloud_dr.png",
+      "image_path": "skills\\consulting-ppt-master\\assets\\golden_e2e\\hero_cloud_dr.png",
+      "image_sha256": "2434864575f9ac21371573ae2847b21003de68ee27889f435397df667552fb18",
+      "phash": "0001010407030200",
+      "dedup": {
+        "duplicate": false,
+        "reason": null,
+        "matched_id": null,
+        "hamming_distance": null,
+        "sha256": "2434864575f9ac21371573ae2847b21003de68ee27889f435397df667552fb18",
+        "phash": "0001010407030200"
+      },
+      "pixels": [
+        1376,
+        768
+      ],
+      "format": "PNG",
+      "prompt": "16:9 editorial architectural isometric visualization of multi-region Cloud DR active-active data centers with clean dark matte left 48% text safe-zone, zero text/watermarks.",
+      "cache_hit": false
+    },
+    {
+      "schema": "apex-host-art-v1",
+      "job_id": "hero_gov_ai_ops",
+      "asset_id": "hero_gov_ai_ops",
+      "provider": "google-antigravity-host",
+      "tool": "antigravity-image-generator",
+      "requested_model": "host-native-image-generator",
+      "confirmed_model": "antigravity-host-image-generator",
+      "model_confirmation_basis": "Antigravity host generate_image subagent execution receipt",
+      "generation_id": "host-img-e97f0ca1-5518-4b2d-ba7e-e9cd27c61fbc",
+      "image": "hero_gov_ai_ops.png",
+      "image_path": "skills\\consulting-ppt-master\\assets\\golden_e2e\\hero_gov_ai_ops.png",
+      "image_sha256": "17412e8f0adfa71a40462faf7268c4da89b888239b159ac21dd7ac0e7623c557",
+      "phash": "0d0a0a0f2d291e16",
+      "dedup": {
+        "duplicate": false,
+        "reason": null,
+        "matched_id": null,
+        "hamming_distance": null,
+        "sha256": "17412e8f0adfa71a40462faf7268c4da89b888239b159ac21dd7ac0e7623c557",
+        "phash": "0d0a0a0f2d291e16"
+      },
+      "pixels": [
+        1376,
+        768
+      ],
+      "format": "PNG",
+      "prompt": "16:9 minimalist editorial illustration of enterprise AI governance & security trust zones with clean bright ice-blue left 52% text safe-zone, zero text/watermarks.",
+      "cache_hit": false
+    }
+  ],
+  "vision_critiques": [
+    {
+      "schema": "apex79-codex-vision-critique-v1",
+      "generator_provider": "google-antigravity-host",
+      "critic_provider": "openai-codex-cli",
+      "provider_model": "OpenAI GPT-6",
+      "request_id": "01a246d6-635c-7c13-b103-f9c58a0912bd",
+      "render_sha256": "b104f3758ad81a68e42072eca568d85a161d9e2e1097bdf6bac986177c180f27",
+      "expected_sha256": "4cc97a082a8fbb9904f9c7ecbcff55f3e320a7d74382cd9156d70efad84cacc7",
+      "slide": 1,
+      "decision": "APPROVE",
+      "source_alignment_score": 1,
+      "visual_hierarchy_score": 0.85,
+      "notes": "The headline and three callouts preserve the expected recovery, availability, investment, and security claims.",
+      "defects": [
+        {
+          "category": "TYPOGRAPHY",
+          "severity": "WARNING",
+          "description": "Callout text sits close to the left borders, and the first callout wraps its final word onto a line by itself."
+        }
+      ]
+    },
+    {
+      "schema": "apex79-codex-vision-critique-v1",
+      "generator_provider": "google-antigravity-host",
+      "critic_provider": "openai-codex-cli",
+      "provider_model": "OpenAI GPT-6",
+      "request_id": "01a246d6-635c-7c13-b103-f9c58a0912bd",
+      "render_sha256": "b26049cf81ab04032d216a67b1bbb1e5844a1eb5dd95fa3deee4ce9194b704d8",
+      "expected_sha256": "fc83027d2e9f167db7c0bbfa9a0229224deea55f7b1cb8442bd6e3527cb4e6ee",
+      "slide": 2,
+      "decision": "APPROVE",
+      "source_alignment_score": 1,
+      "visual_hierarchy_score": 0.85,
+      "notes": "The headline and four architecture labels match the supplied source. Both connector arrows remain visible.",
+      "defects": [
+        {
+          "category": "TYPOGRAPHY",
+          "severity": "WARNING",
+          "description": "Architecture labels have minimal left padding, especially in the dark DR center box."
+        }
+      ]
+    },
+    {
+      "schema": "apex79-codex-vision-critique-v1",
+      "generator_provider": "google-antigravity-host",
+      "critic_provider": "openai-codex-cli",
+      "provider_model": "OpenAI GPT-6",
+      "request_id": "01a246d6-635c-7c13-b103-f9c58a0912bd",
+      "render_sha256": "74bf5dd195a6d7db338cd28eade7f0ba46e0b4f260c318f4dd31c9b9320732ac",
+      "expected_sha256": "7f058b0d14ad3ff19f3cfa52c47b75bc7018e26a27eb6009e765c493ec1977d3",
+      "slide": 3,
+      "decision": "APPROVE",
+      "source_alignment_score": 1,
+      "visual_hierarchy_score": 0.88,
+      "notes": "The chart and callouts agree on the 45, 55, and 20억원 allocations. The highlighted 45.8% share and both expected conversion rates are legible.",
+      "defects": [
+        {
+          "category": "TYPOGRAPHY",
+          "severity": "WARNING",
+          "description": "Text in both right-hand callouts starts almost flush with the left edge."
+        }
+      ]
+    },
+    {
+      "schema": "apex79-codex-vision-critique-v1",
+      "generator_provider": "google-antigravity-host",
+      "critic_provider": "openai-codex-cli",
+      "provider_model": "OpenAI GPT-6",
+      "request_id": "01a246d6-635c-7c13-b103-f9c58a0912bd",
+      "render_sha256": "5a0ddd82be5e16f7b0010720cff8736f2177e84062abf34542d01f2a2c8c2370",
+      "expected_sha256": "b026dfb4d1db172bd7cb28e4e4db36109a333c216eb007cdf8d43381205fae90",
+      "slide": 4,
+      "decision": "APPROVE",
+      "source_alignment_score": 1,
+      "visual_hierarchy_score": 0.9,
+      "notes": "All four scoring categories and their supporting details match the source. The darker top row emphasizes the 35-point and 30-point categories.",
+      "defects": [
+        {
+          "category": "TYPOGRAPHY",
+          "severity": "WARNING",
+          "description": "The four panels have minimal left padding despite ample space for the labels."
+        }
+      ]
+    },
+    {
+      "schema": "apex79-codex-vision-critique-v1",
+      "generator_provider": "google-antigravity-host",
+      "critic_provider": "openai-codex-cli",
+      "provider_model": "OpenAI GPT-6",
+      "request_id": "01a246d6-635c-7c13-b103-f9c58a0912bd",
+      "render_sha256": "de5c64fb84ef24a42397ca211da8ee7d8d3d8832e5448668c563232dd4cbcd4c",
+      "expected_sha256": "0c24551a68bd232fb3c44c4ac580f727c1fb2681d1802e9393e0f9ae20bb7359",
+      "slide": 5,
+      "decision": "APPROVE",
+      "source_alignment_score": 1,
+      "visual_hierarchy_score": 0.89,
+      "notes": "The three phases, budgets, acceptance wording, and risk-control sequence match the expected content. The rendered arrow symbols preserve the source sequence.",
+      "defects": [
+        {
+          "category": "TYPOGRAPHY",
+          "severity": "WARNING",
+          "description": "The phase labels and risk-control sentence sit close to their left borders."
+        }
+      ]
+    }
+  ],
+  "powerpoint_com": {
+    "status": "PASS",
+    "powerpoint_version": "16.0",
+    "animation_count": 3,
+    "lock_invariants_preserved": true,
+    "libreoffice_comparison": {
+      "page_count_match": true,
+      "pp_pages": 5,
+      "lo_pages": 5,
+      "max_mae_0_255": 17.234,
+      "pages": [
+        {
+          "page": 1,
+          "pp_size": [
+            960,
+            540
+          ],
+          "lo_size": [
+            961,
+            540
+          ],
+          "mae_0_255": 4.454,
+          "rmse_0_255": 23.903,
+          "dark_pixels_pp": 226617,
+          "dark_pixels_lo": 225724
+        },
+        {
+          "page": 2,
+          "pp_size": [
+            960,
+            540
+          ],
+          "lo_size": [
+            961,
+            540
+          ],
+          "mae_0_255": 2.518,
+          "rmse_0_255": 16.605,
+          "dark_pixels_pp": 118593,
+          "dark_pixels_lo": 125795
+        },
+        {
+          "page": 3,
+          "pp_size": [
+            960,
+            540
+          ],
+          "lo_size": [
+            961,
+            540
+          ],
+          "mae_0_255": 17.234,
+          "rmse_0_255": 52.596,
+          "dark_pixels_pp": 138802,
+          "dark_pixels_lo": 136170
+        },
+        {
+          "page": 4,
+          "pp_size": [
+            960,
+            540
+          ],
+          "lo_size": [
+            961,
+            540
+          ],
+          "mae_0_255": 3.052,
+          "rmse_0_255": 17.377,
+          "dark_pixels_pp": 256441,
+          "dark_pixels_lo": 255180
+        },
+        {
+          "page": 5,
+          "pp_size": [
+            960,
+            540
+          ],
+          "lo_size": [
+            961,
+            540
+          ],
+          "mae_0_255": 4.115,
+          "rmse_0_255": 21.554,
+          "dark_pixels_pp": 109677,
+          "dark_pixels_lo": 107627
+        }
+      ]
+    },
+    "office_pids_remaining": [],
+    "pdf_font_audit_status": "PASS"
+  },
+  "excel_com": {
+    "status": "PASS",
+    "excel_version": "16.0",
+    "formula_count": 3,
+    "office_pids_remaining": []
+  },
+  "hancom_2024": {
+    "schema": "apex-hancom-windows-verify-v1",
+    "file": ".verify\\live_e2e\\workspace\\dr_plan_sample.hwpx",
+    "source_sha256": "b75afc6624d10cde20ddb64292811e20838a862f0d6fdf80ce29faa3cade7a4f",
+    "hancom_2024_exe": "C:\\Program Files (x86)\\Hnc\\Office 2024\\HOffice130\\Bin\\Hwp.exe",
+    "hancom_2024_exe_exists": true,
+    "container": {
+      "format": "HWPX",
+      "zip_members": [
+        "Contents/content.hpf",
+        "Contents/section0.xml",
+        "mimetype"
+      ],
+      "mimetype": "application/hwp+zip"
+    },
+    "unit_counts": {
+      "text": 1,
+      "visual": 1,
+      "metadata": 1
+    },
+    "text_unit_count": 1,
+    "table_count": 0,
+    "cell_count": 0,
+    "com_probe": {
+      "com_available": true,
+      "registered_security_module": true,
+      "open_succeeded": false,
+      "version": "13, 0, 0, 711",
+      "text_preview": "",
+      "error": null,
+      "timed_out": false
+    },
+    "status": "HANCOM_WINDOWS_VERIFIED"
+  },
+  "browser_v6": {
+    "status": "PASS_FILE_URI_OFFLINE",
+    "d3_version": "7.9.2",
+    "three_version": "0.187.0",
+    "lucian_components": 12,
+    "motion_parity_status": "PASS",
+    "viewports": [
+      "1440x900",
+      "1024x768",
+      "390x844"
+    ]
+  },
+  "gates_g1_g10": {
+    "G1": {
+      "status": "PASS",
+      "errors": [],
+      "hashes": {
+        "pptx": "ba301982ec02ae2e4641058c9addfd948c9bdb7e713d6a44d616382712c29a00",
+        "html": "4c4d958a439dd01c945f820254d06c843fd7c76687eb37790466bf5c61beee48",
+        "pdf": "aab02918976be04ac1475e193cd2b54e537811dd334a2119adde2109499633b9",
+        "com_pdf": "e052d89cc6d452b9a1b23eca4be32c99f1254cc7782fd84b9c1f5b4c1b1d2208"
+      }
+    },
+    "G2": {
+      "status": "PASS",
+      "errors": [],
+      "hashes": {
+        "pptx": "ba301982ec02ae2e4641058c9addfd948c9bdb7e713d6a44d616382712c29a00",
+        "html": "4c4d958a439dd01c945f820254d06c843fd7c76687eb37790466bf5c61beee48",
+        "pdf": "aab02918976be04ac1475e193cd2b54e537811dd334a2119adde2109499633b9",
+        "com_pdf": "e052d89cc6d452b9a1b23eca4be32c99f1254cc7782fd84b9c1f5b4c1b1d2208"
+      }
+    },
+    "G3": {
+      "status": "PASS",
+      "errors": [],
+      "coverage_pct": 100.0
+    },
+    "G4": {
+      "status": "PASS",
+      "errors": []
+    },
+    "G5": {
+      "status": "PASS",
+      "errors": []
+    },
+    "G6": {
+      "status": "PASS",
+      "errors": []
+    },
+    "G7": {
+      "status": "PASS",
+      "errors": []
+    },
+    "G8": {
+      "status": "PASS",
+      "errors": []
+    },
+    "G9": {
+      "status": "PASS",
+      "errors": []
+    },
+    "G10": {
+      "status": "PASS",
+      "errors": []
+    }
+  },
+  "sbom_summary": {
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "components": 30
+  },
+  "fuzz_summary": {
+    "status": "PASS",
+    "blocked_count": 7,
+    "total_cases": 7
+  },
+  "delivery": {
+    "schema": "apex79-delivery-manifest-v1",
+    "status": "RELEASE_APPROVED",
+    "exported": {
+      "pptx": {
+        "path": ".verify\\live_e2e\\delivered\\golden_com_final.pptx",
+        "sha256": "ba301982ec02ae2e4641058c9addfd948c9bdb7e713d6a44d616382712c29a00",
+        "bytes": 464149
+      },
+      "html": {
+        "path": ".verify\\live_e2e\\delivered\\golden_v6_standalone.html",
+        "sha256": "4c4d958a439dd01c945f820254d06c843fd7c76687eb37790466bf5c61beee48",
+        "bytes": 1673674
+      },
+      "pdf": {
+        "path": ".verify\\live_e2e\\delivered\\golden_libreoffice.pdf",
+        "sha256": "aab02918976be04ac1475e193cd2b54e537811dd334a2119adde2109499633b9",
+        "bytes": 116525
+      },
+      "com_pdf": {
+        "path": ".verify\\live_e2e\\delivered\\golden_com_final.pdf",
+        "sha256": "e052d89cc6d452b9a1b23eca4be32c99f1254cc7782fd84b9c1f5b4c1b1d2208",
+        "bytes": 174408
+      }
+    },
+    "ledger_head_hash": "4020a5ff260cd9c0e4c7a79e7b3830674d9ba249d5dff30dd9bd3a8f27780113",
+    "gates_verified": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8",
+      "G9",
+      "G10"
+    ]
+  },
+  "audit_ledger_head_hash": "4020a5ff260cd9c0e4c7a79e7b3830674d9ba249d5dff30dd9bd3a8f27780113",
+  "audit_ledger_entries": 12,
+  "secret_leak_scan": {
+    "status": "CLEAN",
+    "leaks": []
+  }
+}

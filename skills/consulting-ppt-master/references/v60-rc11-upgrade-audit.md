@@ -1,0 +1,9 @@
+# V6.0.0 RC11 — Adaptive Multi-Provider Image & Vision Routing
+
+- 신규 작업에서 GPT Image 2.5 고정 모델 작업지시 제거. 호스트가 확인한 공식 모델과 실제 가용성, 사용자 승인 공급자, 목적 기준 순위를 입력받아 모델 선택. 과거 brief의 바인딩된 이미지 재현 호환 유지. `HOST_AUTO`는 실제 모델 ID가 아니며 확인되지 않은 모델은 검토 전용.
+- `apex70_models.py`: 카탈로그 날짜/공급자/역할/공식 문서 도메인/가용성/순위 검증, 선택된 생성/별도 비전 모델, 정책 해시. Claude는 네이티브 이미지 생성 모델로 등록하지 않음. 별도 공급자 접근에는 명시 허용 필요. 카탈로그는 운영자/호스트 확인 데이터이며 자동 원격 검색 또는 인증이 아니다.
+- `apex70_provider.py`: OpenAI Images/Responses, Gemini generateContent, Claude Messages vision의 직접 API 요청 및 응답 검증. 실제 API 과금 및 외부 전송은 개별 승인 필요. API 키 미포함, 자동 유료 재시도/공급자 변경 금지. 호스트 내장 도구는 호스트가 별도 호출. 응답 모델이 확인되지 않으면 UNKNOWN. 합성 응답 시험은 실호출 아님.
+- 프리미엄 preflight, 이미지 작업지시, G7 및 인증 실행 경로 연계. G7과 실제 제작 brief의 생성 기록, 해시, 장표, 공급자/모델 일치. SCREENED 단계의 전 장표 별도 비전 요청 및 최종 gate bundle에 결속. 결함/불확실/다른 렌더/원문 변경/중복 호출/미확인 비전 모델 차단. 기존 인간 전문 검토 유지. 기록의 해시 일치는 공급자 신원 인증이 아님.
+- 신규 39개 시험, 기존 369개 시험, 최종 26개 모듈 408건 통과. 모듈별 배치 실행; 한 배치 시간 제한 이후 잔여 모듈 개별 재실행. 실제 Gemini 정책 합성 이미지 후보 3장 및 최종 1장 재생성, 네이티브 객체 31개, 편집형 텍스트 13개, REVIEW_ONLY_MODEL_UNVERIFIED 유지. 실호출 0회. 60종 참조 제작은 RC10 결과 유지, 이번 버전에서 재실행하지 않음.
+- 공식 참고 문서: https://developers.openai.com/api/docs/models ; https://developers.openai.com/api/reference/resources/images/methods/generate ; https://ai.google.dev/gemini-api/docs/image-generation ; https://ai.google.dev/gemini-api/docs/models ; https://ai.google.dev/api/generate-content ; https://platform.claude.com/docs/en/build-with-claude/vision ; https://platform.claude.com/docs/en/models/overview ; https://platform.claude.com/docs/en/api/messages . 예시 가용성은 모두 false, 등급은 정책값(성능 실측 아님).
+- 기존 부분 구현/외부 차단/미해결 시각 위험 124개 관리 행 유지. P0-03/P0-04/E06은 실모델 및 별도 실제 검토 미완료로 BLOCKED_EXTERNAL 유지. Windows Office, 한컴, 직접 파일 및 물리적 폐쇄망, 범용 자율수정, 전문 윤문/멀티에이전트, 최신 D3/Three.js 및 전체 실무 수락은 미완료. 정식 무결점 V6.0.0 아님.

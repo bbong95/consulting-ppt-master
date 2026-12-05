@@ -1,0 +1,186 @@
+{
+  "schema": "lucian-v60-registry-v1",
+  "version": "6.0.0",
+  "source": "https://github.com/Seokwoooo/lucian-uxui-prompt/blob/main/api/v1/index.json",
+  "catalog_total": 480,
+  "license": "MIT",
+  "license_file": "references/lucian-LICENSE.txt",
+  "copyright": "Copyright (c) 2026 Seokwoooo",
+  "curated_count": 12,
+  "legacy_ported_ids": ["447", "368", "042", "095", "170"],
+  "expanded_ids": ["118", "204", "256", "312", "389", "415", "463"],
+  "policy": "Offline-first independently authored adaptations adhering to MIT license attribution, zero external fetches, WCAG 2.1 AA keyboard/focus/contrast compliance, and reduced-motion support.",
+  "components": [
+    {
+      "id": "447",
+      "name": "Day/Night Presenter Theme Switch",
+      "category": "toggles-pickers",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#447",
+      "rationale": "High-contrast dark/light room projection switch with spring knob physics and reduced-motion bypass for briefing rooms.",
+      "runtime_selector": "#a56-theme",
+      "wcag_features": ["role=switch", "aria-checked", "focus-visible ring", "reduced-motion instant state"],
+      "interactive_test": "test_theme_toggle_and_accessibility",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "368",
+      "name": "Speaker Notes Reading Focus Drawer",
+      "category": "scroll-motion",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#368",
+      "rationale": "Sentence-by-sentence speaker script focus rail with rolling index indicator so presenters can track talking points cleanly.",
+      "runtime_selector": "#a57-reading",
+      "wcag_features": ["dialog modal", "ArrowUp/ArrowDown line focus", "Escape close & focus restore", "focus trap"],
+      "interactive_test": "test_reading_notes_modal_focus_trap",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "042",
+      "name": "Executive Section Progress Stepper",
+      "category": "navigation",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#042",
+      "rationale": "Chunked multi-section stepper letting executives jump directly across deck chapters (Overview, Architecture, Financials, Roadmap).",
+      "runtime_selector": "#a59-sections",
+      "wcag_features": ["aria-current=step", "keyboard step activation", "Escape restore focus"],
+      "interactive_test": "test_section_stepper_navigation",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "095",
+      "name": "Interactive Metric Bar Explorer",
+      "category": "widgets-charts",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#095",
+      "rationale": "Source-bound bar comparison explorer with series tabs and per-bar keyboard inspection without inventing periods or values.",
+      "runtime_selector": "#a62-chart",
+      "wcag_features": ["aria-pressed series tabs", "ArrowLeft/ArrowRight bar navigation", "aria-live metric readout"],
+      "interactive_test": "test_chart_explorer_and_d3_morph",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "170",
+      "name": "Schedule Range & Minimap Zoom",
+      "category": "layout-schedule-design",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#170",
+      "rationale": "WBS/roadmap task range inspector with interactive zoom window and minimap overview for dense consulting schedules.",
+      "runtime_selector": "#a62-chart",
+      "wcag_features": ["keyboard task focus", "zoom toggle aria-pressed", "tabular-nums alignment"],
+      "interactive_test": "test_chart_explorer_and_d3_morph",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "118",
+      "name": "Quick Slide Search & Command Palette",
+      "category": "inputs-search",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#118",
+      "rationale": "Instant Ctrl+K slide title/note search palette with explicit empty-state recovery and keyboard selection.",
+      "runtime_selector": "#a77-search-dialog",
+      "wcag_features": ["Ctrl+K shortcut", "aria-live empty status", "modal focus trap", "Escape restores trigger focus"],
+      "interactive_test": "test_search_modal_focus_trap_and_empty_state",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "204",
+      "name": "Failover & Before/After Scenario Switcher",
+      "category": "menus-tabs",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#204",
+      "rationale": "Segmented tab bar for interactive DR failover, active-active, and before/after architecture simulation.",
+      "runtime_selector": "#a77-scenario-tabs",
+      "wcag_features": ["role=tablist", "role=tab", "aria-selected", "aria-live scenario change announcement"],
+      "interactive_test": "test_failover_scenario_simulation",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "256",
+      "name": "Responsive Mobile Content Reflow Cards",
+      "category": "cards-content",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#256",
+      "rationale": "Automatically reflows dense 16:9 multi-column slide content into readable vertical cards at <=760px viewports with zero horizontal overflow.",
+      "runtime_selector": "#a77-reflow-cards",
+      "wcag_features": ["zero horizontal scroll overflow", "semantic heading hierarchy", "44px touch targets"],
+      "interactive_test": "test_mobile_reflow_390x844_zero_overflow",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "312",
+      "name": "Accessible Live Region Status Toast",
+      "category": "alerts-feedback",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#312",
+      "rationale": "Non-intrusive status toast and screen-reader live announcer for motion state, presenter sync, and scenario switches.",
+      "runtime_selector": "#a77-live-announce",
+      "wcag_features": ["aria-live=polite", "aria-atomic=true", "non-blocking pointer-events:none"],
+      "interactive_test": "test_wcag_landmarks_and_live_announcements",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "389",
+      "name": "D3 v7 Animated Data-State Morph & Tooltip",
+      "category": "data-motion",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#389",
+      "rationale": "Purposeful D3 v7 data-state transition morphing (Baseline vs Target/Failover) with accessible hover/focus tooltips.",
+      "runtime_selector": "#a77-chart-tooltip",
+      "wcag_features": ["keyboard focusable marks", "high-contrast tooltip", "instant zero-duration morph when reduced-motion active"],
+      "interactive_test": "test_all_8_d3_charts_and_morphing",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "415",
+      "name": "Dual-Window Synchronized Presenter Console",
+      "category": "workflow-systems",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#415",
+      "rationale": "BroadcastChannel + localStorage synchronized second-screen presenter view with speaker notes, elapsed timer, and next-slide preview.",
+      "runtime_selector": "#a77-presenter-console",
+      "wcag_features": ["P shortcut", "live elapsed timer controls", "cross-window ARIA status sync"],
+      "interactive_test": "test_presenter_mode_broadcast_channel_sync",
+      "status": "INTEGRATED_AND_TESTED"
+    },
+    {
+      "id": "463",
+      "name": "Semantic Motion Timeline Rail & Scrubber",
+      "category": "loading-progress",
+      "license": "MIT",
+      "license_file": "references/lucian-LICENSE.txt",
+      "source_url": "https://lucianlabs.dev/uxui-prompt/#463",
+      "rationale": "Per-slide deterministic motion score timeline with play/pause, seek scrubber, replay, and M-key motion toggle.",
+      "runtime_selector": "#a77-motion-rail",
+      "wcag_features": ["aria-valuenow scrubber", "M shortcut", "prefers-reduced-motion auto-disable"],
+      "interactive_test": "test_motion_graph_and_completion_parity",
+      "status": "INTEGRATED_AND_TESTED"
+    }
+  ],
+  "rejected_categories": [
+    {
+      "category": "sign-in-sign-up",
+      "reason": "Offline closed-network consulting presentation deck must never collect credentials or render authentication forms."
+    },
+    {
+      "category": "commerce-pricing",
+      "reason": "Retail checkout/cart widgets are irrelevant to technical/executive consulting decks unless explicitly authored as pricing tables."
+    },
+    {
+      "category": "promos-rewards",
+      "reason": "Gamified promotional popups conflict with executive consulting tone and WCAG focus discipline."
+    }
+  ],
+  "not_claimed": "12 curated offline-adapted components verified; remaining catalog entries outside these 12 are intentionally unselected."
+}

@@ -2,6 +2,10 @@
 name: apex-art-director
 description: "APEX 제안 발표 및 시각적 전면 개편에서 디자인 품질과 실제 후보 렌더 비교를 통제한다."
 ---
+
+## V6.0.0 공식 릴리스 계약
+`../consulting-ppt-master/references/v60-official-release-audit.md` 최우선. 공식 **V6.0.0** 릴리스(35개 모듈 586개 전수 회귀시험 통과, 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome `file://` 3뷰포트 D3 v7.9.2/Three.js r187·교차 비전 검수·G1~G10 E2E PASS, 182/182 수락 체크리스트 `formal_release_eligible: true`). 기존 원문·템플릿·Pretendard·G1~G10 보호 계약을 유지한다.
+
 # APEX V4.1 Art Direction
 1. `../consulting-ppt-master/references/apex-4.1-contract.md`, `apex-policy.md`, `visual-patterns.json`을 읽는다. 원문 근거, 평가 항목, 청중, 발표 시간, 고객 템플릿/CI 보호 범위 고정. 레퍼런스와 콘텐츠 근거 분리.
 2. 각 장표의 판단 메시지, 실제 12대 관계, 21종 논리 구조와 60종 표현 패턴, 지배적 시각 요소, 12열 그리드, 정보밀도 및 시선 흐름을 결정. 예제 색·문구·도형 기계 복제 금지.

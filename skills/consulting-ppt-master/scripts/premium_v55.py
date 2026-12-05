@@ -68,7 +68,7 @@ def plan_check(b,root):
     if len(set(str(k) for k in keys))!=len(keys):errors.append('distinct core art assets required; duplicate planned asset keys')
     return {'errors':errors,'source_proof':proof,'required':required,'eligible':eligible,'min_generated':min_generated,'policy':'PREMIUM_INFOGRAPHIC'}
 
-def check_asset(a,key,root):
+def check_asset(a,key,root,policy=None):
     f=local(root,a['path']); fail(a.get('sha256')==digest(f),f'{key}: asset hash mismatch')
     fail(validstr(a.get('source')) and validstr(a.get('role')),f'{key}: asset source/role missing')
     with Image.open(f) as im:
@@ -80,24 +80,35 @@ def check_asset(a,key,root):
     for field in ('tool','generation_id','requested_model','confirmed_model','model_confirmation_basis','reviewer','critique','visual_role'):
         fail(validstr(r.get(field)),f'{key}: generation record {field} missing')
     fail(r.get('image_sha256')==a['sha256'] and r.get('visual_role')==a['role'],f'{key}: generation record not bound to image bytes/role')
-    fail(r['requested_model']==MODEL,f'{key}: wrong requested model')
+    if policy is not None:
+        from apex70_models import generation_record
+        verified=generation_record(policy,r)
+    else:
+        fail(r['requested_model']==MODEL,f'{key}: wrong legacy requested model')
+        fail(r['confirmed_model'] in (MODEL,'UNKNOWN'),f'{key}: unauthorized substitute model')
+        verified=r['confirmed_model']==MODEL
     fail(r.get('review')=='ACCEPT' and r.get('anchor_review')=='PASS' and r.get('text_free_review')=='PASS',f'{key}: actual image/anchor/text-free review not complete')
     # An UNKNOWN model can be inspected internally but must never be exported as compliant.
-    fail(r['confirmed_model'] in (MODEL,'UNKNOWN'),f'{key}: unauthorized substitute model')
-    return {'key':key,'sha256':a['sha256'],'size':size,'generation_id':r['generation_id'],'model_verified_record':r['confirmed_model']==MODEL,'confirmed_model':r['confirmed_model'],'record_sha256':digest(rp)}
+    return {'key':key,'sha256':a['sha256'],'size':size,'generation_id':r['generation_id'],'model_verified_record':verified,'confirmed_model':r['confirmed_model'],'requested_model':r['requested_model'],'provider':r.get('provider'),'tool':r['tool'],'provider_response_sha256':r.get('provider_response_sha256'),'record_sha256':digest(rp)}
 
 def preflight(b,root):
-    p=plan_check(b,root); missing=[];records=[];errors=list(p['errors']);hashes=[]
+    p=plan_check(b,root); missing=[];records=[];errors=list(p['errors']);hashes=[];policy=b.get('model_routing')
+    if 'model_routing' in b:
+        try:
+            from apex70_models import validate_policy
+            validate_policy(policy)
+        except Exception as ex:errors.append('invalid model routing: '+str(ex))
     for i in p['required']:
         s=b['slides'][i-1];key=s['visual'].get('asset_key')
         try:
             a=b.get('assets',{}).get(key);fail(isinstance(a,dict),f'{key}: no actual asset')
-            rec=check_asset(a,key,root);rec['slide']=i;records.append(rec);hashes.append(rec['sha256'])
+            rec=check_asset(a,key,root,policy);rec['slide']=i;records.append(rec);hashes.append(rec['sha256'])
         except Exception as ex:missing.append({'slide':i,'asset_key':key,'reason':str(ex)})
     if len(hashes)!=len(set(hashes)):errors.append('duplicate generated image bytes across required slides')
+    if len({r['generation_id'] for r in records})!=len(records):errors.append('duplicate generation invocation IDs')
     unknown=[r['slide'] for r in records if not r['model_verified_record']]
     status='BLOCKED_PLAN' if errors else 'WAITING_FOR_ACTUAL_IMAGE_GENERATION' if missing else 'INTERNAL_BUILD_ALLOWED'
-    return dict(status=status,errors=errors,missing=missing,required=p['required'],eligible=p['eligible'],min_generated=p['min_generated'],assets=records,model_unverified_slides=unknown,source_proof=p['source_proof'],limitations='Host generation metadata and visual review must be genuine; record validation is not independent model attestation.')
+    return dict(status=status,model_routing=policy,legacy_model_compatibility=policy is None,errors=errors,missing=missing,required=p['required'],eligible=p['eligible'],min_generated=p['min_generated'],assets=records,model_unverified_slides=unknown,source_proof=p['source_proof'],limitations='Host generation metadata and visual review must be genuine; record validation is not independent model attestation.')
 
 def require_fonts():
     from typography_v55 import preflight_fonts
@@ -225,6 +236,7 @@ def build(brief,out,theme='editorial',d3=None,lo='libreoffice'):
         fail(s.get('layout') in FAMILIES,f'S{i}: auto candidate layout unsupported; custom scene required')
         if i in p['required']:fail(s['layout']=='feature',f'S{i}: generated visual needs feature candidates or a custom anchored scene, never plain shape fallback')
     out.parent.mkdir(parents=True,exist_ok=True)
+    lo=lo if lo and lo!='libreoffice' else (__import__('apex_platform').find_libreoffice() or lo)
     from refine_v54 import run
     with tempfile.TemporaryDirectory(prefix='apex55-private-',dir=out.parent) as tmp:
         t=Path(tmp);report=run(bp,t,theme,d3,lo)
@@ -242,6 +254,7 @@ def choose(brief,root,selection,out,lo='libreoffice'):
     if p['status']!='INTERNAL_BUILD_ALLOWED':return p
     fonts=require_fonts()
     if fonts['errors']:return {'status':'BLOCKED_FONT_FILES','font_preflight':fonts,'preflight':p}
+    lo=lo if lo and lo!='libreoffice' else (__import__('apex_platform').find_libreoffice() or lo)
     saved=load(root/'premium-preflight.json');fail(saved['brief_sha256']==digest(bp),'stale premium preflight')
     report=load(root/'refinement-report.json');entries=sorted([e for e in report['candidates'] if 'page' in e],key=lambda e:e['page']);a=audit_outputs(root/'candidates.pptx',bp,root/'candidates.html',[e['source_slide'] for e in entries]);fail(not a['errors'],'candidate art audit failed: '+str(a['errors']))
     from select_v54 import select

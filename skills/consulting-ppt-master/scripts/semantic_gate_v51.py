@@ -11,8 +11,11 @@ def audit(d,root):
    if not str(s.get(k,'')).strip():errors.append(f"slide {s.get('slide')}: missing {k}")
   if s.get('fit_flags'):errors.append(f"slide {s.get('slide')}: unresolved fit estimates")
  for name in ['pptx','html','pdf']:
-  a=d.get('artifacts',{}).get(name,{});p=root/a.get('path','')
-  if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=a.get('sha256'):errors.append(name+' evidence missing/hash mismatch')
+  a=d.get('artifacts',{}).get(name,{})
+  try:
+   rel=Path(a.get('path',''));p=(root/rel).resolve();p.relative_to(root.resolve())
+   if rel.is_absolute() or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=a.get('sha256'):raise ValueError('invalid artifact')
+  except (ValueError,TypeError,OSError):errors.append(name+' evidence missing/hash mismatch/outside root')
  for k in ['source_trace_review','semantic_relationship_review','image_label_anchor_review','independent_full_render_review','core_candidate_comparison','browser_execution','all_prior_gates']:
   if d.get('checks',{}).get(k)!='PASS':missing.append(k)
  return {'schema':'apex-semantic-v5.1','structure':'PASS' if not errors else 'FAIL','verdict':'RELEASE_ELIGIBLE' if not errors and not missing else 'BLOCKED','errors':errors,'unverified':missing,'limitation':'Records/fit and file hash checks do not establish aesthetic or semantic truth.'}

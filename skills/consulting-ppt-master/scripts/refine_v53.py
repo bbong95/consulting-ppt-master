@@ -70,11 +70,12 @@ def run(brief,out,theme='editorial',d3=None,lo='libreoffice'):
             entries.append(dict(source_slide=i,variant=v,status='RENDER_PENDING',page=len(prs.slides),expected=expected,element_count=len(s.elements)))
     if not scenes:raise ValueError('no renderable candidates; revise source-bound brief')
     ppt=out/'candidates.pptx';html=out/'candidates.html';pdf=out/'candidates.pdf';prs.save(ppt)
-    root=Path(__file__).resolve().parent;d3=Path(d3) if d3 else root.parent/'assets/apex/d3.v3.min.js';lib=d3.read_text()
+    root=Path(__file__).resolve().parent;d3=Path(d3) if d3 else root.parent/'assets/apex/d3.v3.min.js';lib=d3.read_text(encoding='utf8')
     if len(lib)<50000 or 'd3' not in lib:raise ValueError('D3 bundle invalid')
-    runtime=(root/'layered_runtime_v51.html').read_text();html.write_text(runtime.replace('/*__D3__*/',lib).replace('/*__SCENES__*/',safe_json(scenes)).replace('/*__ASSETS__*/',safe_json(assets)),encoding='utf8')
+    runtime=(root/'layered_runtime_v51.html').read_text(encoding='utf8');html.write_text(runtime.replace('/*__D3__*/',lib).replace('/*__SCENES__*/',safe_json(scenes)).replace('/*__ASSETS__*/',safe_json(assets)),encoding='utf8')
     # A real renderer must exist, and a failure blocks screening rather than silently using a mock.
-    if not shutil.which(lo):raise RuntimeError('LibreOffice unavailable; host render required')
+    lo=lo if lo and lo!='libreoffice' else (__import__('apex_platform').find_libreoffice() or lo)
+    if not shutil.which(lo) and not Path(str(lo)).is_file():raise RuntimeError('LibreOffice unavailable; host render required')
     pdf.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as prof:
         r=subprocess.run([lo,'-env:UserInstallation='+Path(prof).as_uri(),'--headless','--convert-to','pdf','--outdir',str(out),str(ppt)],capture_output=True,text=True,timeout=180)

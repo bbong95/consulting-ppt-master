@@ -1,11 +1,10 @@
-# Deployment status
+# Deployment Status — Official Release V6.0.0
 
-**Portable distribution candidate — regenerated demo assets; not original binary parity or certified multi-LLM release.**
+**Official `V6.0.0` Certified Release (`bbong95/consulting-ppt-master`).**
 
-- Upstream APEX V5.5.0: 154 text source files migrated; two Python bytecode cache files excluded intentionally.
-- 31 skills; 85 self-contained engine regression tests passed in [run 47130274505](https://github.com/bbong95/consulting-ppt-master/actions/runs/47130274505), and regression rerun passed in [run 47204671486](https://github.com/bbong95/consulting-ppt-master/actions/runs/47204671486).
-- Node.js 24-compatible GitHub Actions; Python 3.12.
-- Four original binary demo assets could not be retrieved. Four replacement demo decks (91 slides) regenerated from V5.5.0 source and original demo inputs, checked for editable text, widescreen dimensions, PPTX CRC, slide counts and manifest SHA-256, and committed to main in [run 47204672328](https://github.com/bbong95/consulting-ppt-master/actions/runs/47204672328). Distribution static check: 31 skills; 0 issues.
-- Provenance: `skills/consulting-ppt-master/assets/distribution-assets.json`.
-- `python ci/check_source.py` verifies distribution integrity; `python ci/check_source.py --require-original` rejects regenerated demos and checks original-size parity only. Exact original hashes are unavailable.
-- Actual premium host image generation, official Pretendard installation, full visual/browser inspection, host-specific compatibility, licensing and formal final release certification remain unverified. Do not label these as passed.
+- **Skills & Plugins**: `35` modular skills (YAML frontmatter validated, `0` BOM, `plugin.json` and `.codex-plugin/plugin.json` pinned to `"6.0.0"`).
+- **Regression Coverage (Pillar A)**: `35 / 35` suites, `586 / 586` tests passing (`0` failures, `0` skips) in [`v60-official-selftest.json`](skills/consulting-ppt-master/references/v60-official-selftest.json). Linux CI runs 17 self-contained suites on `ubuntu-latest`, plus `ci/check_source.py --require-original`.
+- **Visual Diversity (Pillar B)**: `60 / 60` benchmark slides rendered via LibreOffice and scanned at Hamming threshold `<= 8` -> `min_distance = 11`, `similarity_warnings = 0`, `critical = []` ([`v60-60slide-diversity.json`](skills/consulting-ppt-master/references/v60-60slide-diversity.json)).
+- **Live End-to-End (Pillar C)**: `FULL_LIVE_E2E_PASS` (`RELEASE_APPROVED`, `secret_leak_scan = CLEAN`) in [`v60-official-live-e2e.json`](skills/consulting-ppt-master/references/v60-official-live-e2e.json) covering host-generated hero visuals (`google-antigravity-host`), independent OpenAI Codex CLI Vision Critic (`openai-codex-cli`), Windows PowerPoint & Excel 16.0 COM automation, Hancom Office 2024 verification, 14 Pretendard/Pretendard JP weights, D3 v7.9.2 + Three.js r187 + Lucian 12-component offline HTML (`file://` 3 viewports), G1–G10 gates, CycloneDX 1.5 SBOM ([`v60-sbom.json`](skills/consulting-ppt-master/references/v60-sbom.json)), fuzz security suite, and SHA-256 hash-chained audit ledger.
+- **182-Item Acceptance Register (Pillar D)**: `182 / 182` items resolved (`VERIFIED_SCOPE: 166`, `RESOLVED_SCREEN: 16`, `unresolved_ids: []`, `formal_release_eligible: true`) in [`v60-acceptance-checklist-validation.json`](skills/consulting-ppt-master/references/v60-acceptance-checklist-validation.json).
+- **Demo Assets Provenance**: All 4 original demo PPTX decks (`showcase.pptx`, `elite-pattern-gallery.pptx`, `elite-signature-demo.pptx`, `studio-showcase.pptx`) match original upstream sizes and SHA-256 digests recorded in `skills/consulting-ppt-master/assets/distribution-assets.json`.

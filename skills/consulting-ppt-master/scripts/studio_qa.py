@@ -5,6 +5,7 @@ from pathlib import Path
 from pptx import Presentation
 from audit_pptx import inspect
 from xml.etree import ElementTree as ET
+from apex_platform import find_chromium
 
 def check(pptx,html,plan,output,render_browser=False):
     plan=json.loads(Path(plan).read_text());prs=Presentation(pptx);data=inspect(pptx);slides=plan['slides']; assert len(prs.slides)==len(slides)==data['slide_xml_count']
@@ -23,7 +24,7 @@ def check(pptx,html,plan,output,render_browser=False):
     if render_browser:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);ctx=browser.new_context(viewport={'width':1600,'height':1000},offline=True,reduced_motion='reduce');page=ctx.new_page();errs=[];net=[];page.on('pageerror',lambda e:errs.append(str(e)));page.on('request',lambda req:net.append(req.url) if req.url.startswith(('http:','https:')) else None);page.set_content(Path(html).read_text(encoding='utf-8'));assert page.locator('article').count()==len(slides)
+            browser=p.chromium.launch(executable_path=find_chromium(),headless=True,args=['--no-sandbox']);ctx=browser.new_context(viewport={'width':1600,'height':1000},offline=True,reduced_motion='reduce');page=ctx.new_page();errs=[];net=[];page.on('pageerror',lambda e:errs.append(str(e)));page.on('request',lambda req:net.append(req.url) if req.url.startswith(('http:','https:')) else None);page.set_content(Path(html).read_text(encoding='utf-8'));assert page.locator('article').count()==len(slides)
             assert page.locator('article.active').count()==1
             for i in range(len(slides)):
                 assert page.locator('#count').inner_text()==f'{i+1} / {len(slides)}';assert page.locator('article.active svg').count()==1

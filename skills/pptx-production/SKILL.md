@@ -2,6 +2,19 @@
 name: pptx-production
 description: "컨설팅 스타일의 실제 편집 가능한 PowerPoint 파일 신규 생성, 원본 마스터 유지, 문구·본문 도식·목표 이미지의 범위 제한 수정이 필요할 때 사용한다."
 ---
+
+## V6.0.0 공식 릴리스 계약
+`../consulting-ppt-master/references/v60-official-release-audit.md` 최우선. 공식 **V6.0.0** 릴리스(35개 모듈 586개 전수 회귀시험 통과, 60종 레이아웃 유사도 경고 0건, 실제 Windows PowerPoint/Excel COM·Hancom 2024·Chrome `file://` 3뷰포트 D3 v7.9.2/Three.js r187·교차 비전 검수·G1~G10 E2E PASS, 182/182 수락 체크리스트 `formal_release_eligible: true`). 기존 원문·템플릿·Pretendard·G1~G10 보호 계약을 유지한다.
+
+## RC14 최우선 원문 객체 및 차트 검수 계약
+`../consulting-ppt-master/references/v60-rc14-contract.md` 적용. PDF/OOXML object ledger, 신규 source unit 검토/추적, 지원 내장 Workbook 명시 셀과 chart cache 대조. 외부 관계 및 수식 실행 금지. 이전 장표 수 상한 금지, 고객 템플릿, 모델 선택 및 최종 수락 기준 유지. 28개 모듈 457개 시험, 182개 관리 ID. 정식 수락 미완료.
+
+## RC13 최우선 실행 및 검수 계약
+`../consulting-ppt-master/references/v60-rc13-contract.md` 적용. 전체 제작 및 후보 선택의 장표 수 고정 상한 금지. OOXML/Workbook 객체 파서 전 사전 package 검사. 27개 모듈 440개 실제 회귀시험, 182개 관리 ID 유지. RC12 고객 템플릿 보호와 RC11 최신 가용 모델 선택 및 모든 최종 수락 기준 유지. 정식 수락 미완료.
+
+## RC12 최우선 장표 수 및 템플릿 보호 계약
+`../consulting-ppt-master/references/v60-rc12-contract.md` 적용. 전체 장표 수 고정 상한 금지. 사용자 지정 장표 수와 원문 보존, 단일 PPTX 기본, 임의 축소/누락/분할 금지. 실제 RAM/디스크/ZIP 보안 및 렌더링 자원 한계 유지. 텍스트 전용 잠금 템플릿은 승인 run 외 패키지 보호. 27개 모듈 최종 436개, 182개 등록부, 120장 반복 패턴 및 501장 단순 텍스트 실제 제작 시험. RC11 공급자 독립 모델 및 기존 G1~G10/독립 검수 유지. 정식 수락 미완료.
+
 # 실제 PPTX 제작 및 수정
 `../consulting-ppt-master/references/master-v1.0-clean.md` PART 3~7, 10, 12~14 및 `../consulting-ppt-master/references/implementation-policy.md`를 읽는다.
 

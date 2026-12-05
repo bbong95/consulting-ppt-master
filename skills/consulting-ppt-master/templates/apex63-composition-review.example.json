@@ -1,0 +1,10 @@
+{
+  "reference_comparison": "PENDING",
+  "all_slide_full_size_review": "PENDING",
+  "independent_visual_review": "PENDING",
+  "core_candidate_comparison": "PENDING",
+  "post_fix_full_render": "PENDING",
+  "artifact_hashes": {"pptx": "ACTUAL_SHA256", "html": "ACTUAL_SHA256", "pdf": "ACTUAL_SHA256"},
+  "render_sha256s": ["ACTUAL_FIRST_PAGE_RENDER_SHA256", "ACTUAL_NEXT_PAGE_RENDER_SHA256"],
+  "instructions": "All five actual independent checks must be explicitly PASS. Use actual hashes of exact final files and every final PDF render in slide order. This example does not authorize any release."
+}

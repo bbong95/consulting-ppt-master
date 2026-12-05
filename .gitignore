@@ -8,5 +8,8 @@ output/
 work/
 internal-candidates/
 internal-selected/
+.tmp*/
+.verify*/
+dist/
 *.ttf
 *.otf
