@@ -1,198 +1,270 @@
-# Consulting PPT Master V6.0.0 — Complete User Guide
+# Consulting PPT Master V6.0.0 — Everyday User Guide
 
 [한국어](USER_GUIDE.ko.md) | **English** | [English README](../README.md) | [한국어 README](../README.ko.md) | [Install Guide](INSTALL.md)
 
-> **Friendly, End-to-End Practical Manual** — Everything from zero-code AI agent prompt recipes (Antigravity, Claude Code, Codex, Gemini CLI, Cursor, Windsurf) to locked corporate template protection, live Excel-bound PowerPoint charts, `apex_cli.py` automation, and G1–G10 quality verification.
+> **No coding experience required!**
+> Drop your everyday documents (HWPX, PDF, Excel, Word, or a draft PPT) into a folder and ask your AI assistant in plain language. Consulting PPT Master builds **fully editable PowerPoint slides (`.pptx`)** and **offline interactive web slides (`.html`)**, while automatically checking numbers, layouts, and brand templates for you.
+
+![Consulting PPT Master V6.0.0 4-Step Workflow](images/01-workflow-overview-en.png)
 
 ---
 
-## 30-Second Role Finder
+## Find Your Starting Point in 30 Seconds
 
-| Your Role & Goal | Jump Directly To | First Action to Try |
-|---|---|---|
-| **Consultant · Strategist · PM** (Generate proposals/decks via AI chat) | [Chapter 2](#chapter-2--how-to-direct-ai-agents-effectively) · [Chapter 3](#chapter-3--5-ready-to-copy-real-world-prompt-recipes) | Fill the Task Input Card + paste a prompt recipe |
-| **Corporate Brand / Template Owner** (Edit slides without breaking locked masters) | [Recipe 3](#recipe-3-locked-corporate-template-safe-update) · [Chapter 4](#chapter-4--core-safeguards--quality-contracts) | Enforce `TEMPLATE LOCK` + allowed target ranges |
-| **Developer · Automation Engineer** (Build CI/CD, PPTX, or offline HTML pipelines) | [Chapter 1](#chapter-1--5-minute-first-run-quickstart) · [Chapter 5](#chapter-5--complete-apex_clipy-reference--walkthrough) | Run `prepare` → `build` → `select` → `audit` & `runtime-v6` |
-| **QA · Security · Release Auditor** (Inspect G1–G10 gates, SBOM, 182-item register) | [Chapter 7](#chapter-7--understanding-g1g10-quality-gates--verdicts) · [Chapter 8](#chapter-8--faq--troubleshooting-recipes) | Run `selftest` (586/586), `accept` (182/182), `orchestrate` |
+| What You Want to Do | Jump Straight To |
+|---|---|
+| **Create proposals or strategy decks via AI chat (No coding)** | [See Real Output Examples](#what-you-actually-get) → [Step 2: 4-Point Secret](#step-2--the-4-point-secret-to-great-slides) |
+| **Update a company template safely without moving logos or headers** | [Scenario C: Locked Company Template Update](#scenario-c-safely-updating-a-locked-company-template) |
+| **Fix text overlaps and upgrade screenshot charts in an existing PPT** | [Scenario D: Audit & Upgrade an Existing Draft PPT](#scenario-d-polishing--upgrading-an-existing-ppt-draft) |
+| **Run CLI automation (`apex_cli.py`) or inspect G1–G10 gates (Developers)** | [Appendix: Developer & Auditor Reference](#appendix-developer--auditor-reference) |
 
 ---
 
-<a id="chapter-1--5-minute-first-run-quickstart"></a>
+<a id="what-you-actually-get"></a>
 
-## Chapter 1 — 5-Minute First-Run Quickstart
+## What You Actually Get (Visual Showcase)
 
-Once installed, follow these **3 steps** in order to confirm repository health, multi-LLM skill availability, and your first offline interactive HTML deck.
+### 1. Fully Editable Native PowerPoint Slides (`.pptx`)
 
-### Step 1: Verify Package Integrity & 182/182 Register (10 seconds)
+Nothing is baked into flat images unless you ask for background art. Open the generated `.pptx` in PowerPoint and every headline, table, architecture block, roadmap milestone, and chart bar remains **100% editable**.
 
+![Editable Native PPTX Output Examples](images/02-sample-pptx-slides.png)
+
+> **What to notice**: From the dark editorial cover (top-left) to the waterfall variance chart (top-right), dual-site DR architecture diagram (bottom-left), and 4-phase roadmap (bottom-right), each slide chooses the right visual structure automatically.
+
+---
+
+### 2. Automatic Anti-Repetition Across 60 Proven Slide Patterns
+
+When every slide looks like another bullet list, audiences tune out. Consulting PPT Master selects cleanly across 60 consulting-grade structures (Service Blueprints, Dual-Site Topologies, Donut Breakdowns, Decision Trees, Gantt Charts, KPI Bentos) with zero repetitive pattern warnings.
+
+![60-Pattern Anti-Repetition Gallery Sample](images/03-pattern-gallery-preview.png)
+
+---
+
+### 3. Clean Separation Between Visual Artwork & Editable Foreground Text
+
+When creating hero cover or To-Be vision slides, background artwork is rendered without baked-in text so headlines, callouts, and labels sit cleanly on top as editable PowerPoint text boxes.
+
+![V6.0.0 Hero Infographics Showcase](images/04-hero-visuals-showcase.png)
+
+---
+
+### 4. Zero-Network Interactive HTML Decks (`file://` Double-Click Ready)
+
+Even on conference-room PCs without PowerPoint or internet access, opening the `.html` deliverable in Chrome or Edge launches responsive interactive slides with built-in **Presenter Mode, Slide Search, Section Navigator, and Speaker Notes**.
+
+![Offline Interactive HTML Deck Preview](images/05-interactive-html-desktop.png)
+
+---
+
+## Step 1 — Easiest Way to Start
+
+If you already use **Antigravity, Claude Code, Codex (ChatGPT), Gemini CLI, Cursor, or Windsurf**, just open your project folder in that AI assistant and describe what you want in everyday English.
+
+<details>
+<summary><b>First-Time Setup on Your Computer (Click to expand)</b></summary>
+
+If this is your first time setting up the project locally, run these one-time steps:
+
+**Windows (PowerShell):**
 ```powershell
+# 1) Clone the repository
+git clone https://github.com/bbong95/consulting-ppt-master.git
+Set-Location consulting-ppt-master
+
+# 2) Install Python runtime & Chromium for browser preview checks
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+
+# 3) Verify everything is healthy ("0 issue(s)" = ready!)
 python ci/check_source.py --require-original
 ```
 
-You should see exit code `0` with all three verification lines:
-
-```text
-Source syntax and skill inventory: 35 skills; 0 issue(s).
-Acceptance register V6.0.0: 182/182 resolved, stdlib SHA-256 check passed.
-Static check V6.0.0: 35 skills; 0 issue(s).
-```
-
-### Step 2: Confirm Global Multi-LLM Skills Link
-
+**Link all 35 skills globally to your AI assistants on Windows:**
 ```powershell
-# Windows PowerShell: verify unified SSOT directory (~/.agents/skills/)
-Get-ChildItem "$HOME\.agents\skills" -Directory | Where-Object { $_.Name -match '^(consulting-ppt-master|apex-|creative-director|pptx-|visual-|studio-|source-|presentation-|data-|diagram-|architecture-|chart-|design-|dual-|motion-|native-|semantic-)' } | Measure-Object
-
-# Gemini CLI verification
-gemini skills list
+$ssot = Join-Path $HOME ".agents\skills"
+New-Item -ItemType Directory -Force -Path $ssot | Out-Null
+Get-ChildItem ".\skills" -Directory | ForEach-Object {
+    $dest = Join-Path $ssot $_.Name
+    if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
+    Copy-Item $_.FullName $dest -Recurse -Force
+}
+@(".claude\skills", ".codex\skills", ".gemini\skills", ".cursor\skills", ".codeium\windsurf\skills") | ForEach-Object {
+    $t = Join-Path $HOME $_
+    New-Item -ItemType Directory -Force -Path (Split-Path $t -Parent) | Out-Null
+    if (-not (Test-Path $t)) { New-Item -ItemType Junction -Path $t -Target $ssot | Out-Null }
+}
 ```
 
-### Step 3: Build & Open Your First Offline Interactive HTML Deck (10 seconds)
+**macOS / Linux users:** Copy the Bash snippet from [Install Guide (INSTALL.md)](INSTALL.md) or the [English README](../README.md).
 
-Generate a standalone D3 v7.9.2 + Three.js r187 HTML presentation that runs offline via `file://` in any browser:
+</details>
+
+**Want a 10-second preview right now?** Run this optional command and double-click `.verify/my-first-deck.html` in Chrome or Edge:
 
 ```powershell
 python apex_cli.py runtime-v6 showcase --out-html .verify/my-first-deck.html --verify-dir .verify/my-first-qa
 ```
 
-- Open `.verify/my-first-deck.html` directly in Chrome or Edge (`file://`) to explore responsive layouts (`1440x900`, `1024x768`, `390x844`), 12 Lucian MIT UI components, and Presenter Mode.
-- `.verify/my-first-qa` contains Playwright screenshots and automated DOM/console verification logs.
+---
+
+<a id="step-2--the-4-point-secret-to-great-slides"></a>
+
+## Step 2 — The 4-Point Secret to Great Slides
+
+Simply asking *"Make me a nice 20-slide PPT"* forces the AI to guess which numbers matter and risks altering your corporate layout. Including **four short details** transforms your first draft immediately:
+
+![Clear 4-Point Prompt Comparison](images/06-before-after-en.png)
+
+### Simple Copy-Paste Request Card
+
+Paste this into your AI chat and fill in the brackets:
+
+```text
+Please build a presentation using consulting-ppt-master.
+
+1. Source files to use: (e.g., rfp.hwpx, budget.xlsx, specs.pdf)
+2. Audience / time / slide count: (e.g., Executive Committee / 15-min pitch / 18 slides, 16:9)
+3. Work mode: (New Build / Redesign Existing PPT / Update Charts Only / Polish Text Only / Audit Only)
+4. Company template rules: (e.g., Keep logos, headers, and masters in corp-template.pptx locked; use Pretendard font)
+5. Output files wanted: (e.g., out/final-deck.pptx and offline HTML out/web-deck.html)
+```
+
+> **Tip**: Want to approve the outline before generating slides? Add: *"First show me only the slide-by-slide outline/storyboard and wait for my confirmation before generating any PPTX file."*
 
 ---
 
-<a id="chapter-2--how-to-direct-ai-agents-effectively"></a>
+## Step 3 — 5 Ready-to-Copy Real-World Prompt Examples
 
-## Chapter 2 — How to Direct AI Agents Effectively
+Pick the scenario closest to yours, swap in your filenames, and paste it straight into chat.
 
-Giving your AI assistant a structured **Task Input Card** and an explicit **Work Mode** dramatically improves first-pass fidelity over vague prompts.
+### Scenario A: New Public-Sector / Enterprise Proposal from Documents
 
-### 2-1. Copy-Pasteable Task Input Card (Based on `task-input.md`)
-
-Adapted from [task-input.md](../skills/consulting-ppt-master/templates/task-input.md):
-
-```markdown
-# Task Input Card
-- Target file / pages / objects: draft.pptx or Net-New Build
-- Work mode: Full New Build
-- Project / Client / Delivery team: Next-Gen Public Cloud DR ISP / Ministry / Strategy Practice
-- Engagement tier: ISP
-- Audience / Context / Duration: 7 Evaluation Committee Members / Final Proposal Pitch / 15 min (18-22 slides)
-- Governing thesis: Achieve RTO <= 15 min and RPO 0s via multi-region Active-Active DR migration
-- Mandatory facts, metrics, dates, IDs: rfp.hwpx REQ-001..REQ-024, budget.xlsx tables, Phase 1 Go-Live Q4 2026
-- Confirmed flow: As-Is Diagnosis -> Target Architecture -> 3-Phase Roadmap -> Financial ROI
-- Assumptions / Exclusions: Vendor unit pricing estimated at RFP ceiling until final contract
-- Source evidence files: rfp.hwpx, budget.xlsx, dr-spec.pdf
-- Aspect ratio / Slide count / Master: 16:9 / 20 slides / Net-new or locked corp-template.pptx
-- CI_MAIN / CI_TINT_LIGHT / CI_TINT_MID / CI_FONT: #0B3C5D / #EEF4FA / #CFE0F0 / Pretendard
-- Client logo: assets/client-logo.png (lock aspect ratio and coordinates)
-- Preserve verbatim: Cover/divider masters and existing slide numbers
-- Output formats & verification: Editable PPTX + offline file:// HTML + source-mapping.csv + G1-G10 audit
+**What to say:**
+```text
+Use consulting-ppt-master to read rfp.hwpx, budget.xlsx, and dr-spec.pdf in this folder and build a proposal deck.
+- Audience & length: 20 slides (16:9) for a 15-minute evaluation briefing.
+- Accuracy: Use only verified facts and requirement IDs from the source files; never invent numbers.
+- Charts: Build budget charts as editable PowerPoint charts linked to budget.xlsx (no static chart images).
+- Outputs: Save out/proposal.pptx, offline out/proposal.html, and source-mapping.csv showing where each slide figure came from.
 ```
 
-### 2-2. Supported Work Modes
-
-State your desired scope explicitly in the first line of your prompt:
-
-| Work Mode | Best Used When | Agent Behavior |
-|---|---|---|
-| **Full New Build** | Creating a proposal or strategy deck from source files | Full pipeline: source traceability → storyboard → 60-pattern diversity → PPTX + HTML + G1–G10 QA |
-| **Restructure Existing Deck** | An existing draft PPTX has weak narrative flow or messy structure | Inspects existing masters/protected objects first, reorders flow, upgrades layouts |
-| **Slide Diagram / Body Only** | Updating charts or diagrams on specific slides without touching others | Records protected zones, replaces only targeted slide diagrams with native vectors |
-| **Hero / Target Visual** | Generating 1–2 high-impact To-Be vision or hero infographic visuals | Generates visuals via authorized host/model adapter + verifies G7/G8 layering |
-| **Copywriting / Polish Only** | Refining slide headlines and governing messages without moving boxes | Preserves exact source numbers/meanings, removes decorative middle dots (`·`/`ㆍ`) |
-| **Design / Storyboard Only** | Reviewing slide plan and visual architecture before creating files | Outputs structured storyboard/plan only (no binary file edits before approval) |
-| **Audit Only** | Running forensic QA on a finished PPTX without altering it | Read-only G1–G10 diagnostics, overlap/clipping/chart-cache check, markdown report |
-| **Requirement Mapping / Reference Analysis** | Building `source-mapping.csv` from RFPs or dissecting reference decks | Maps `SRC-ID` ↔ deliverable requirements 1:1 and summarizes reference patterns |
+**What you receive:**
+- A 20-slide editable PowerPoint file (`out/proposal.pptx`)
+- An offline browser deck (`out/proposal.html`)
+- A traceability spreadsheet (`source-mapping.csv`) linking claims to source documents
 
 ---
 
-<a id="chapter-3--5-ready-to-copy-real-world-prompt-recipes"></a>
+### Scenario B: Executive / Board Strategy Briefing (15-Minute Format)
 
-## Chapter 3 — 5 Ready-to-Copy Real-World Prompt Recipes
-
-### Recipe 1: Public-Sector ISP / Cloud DR Proposal
-
+**What to say:**
 ```text
-Use consulting-ppt-master (source-storyboard, data-storytelling, architecture-visualizer, dual-render-studio)
-to analyze rfp.hwpx, budget.xlsx, and dr-spec.pdf without dropping any source requirements.
-
-Requirements:
-1. Work mode: Full New Build (20 slides for a 15-min presentation, 16:9, Pretendard typography)
-2. Every metric and requirement ID (REQ-*) must link to a source evidence ID (SRC-ID) in source-mapping.csv
-3. Build financial/budget charts as editable native OOXML charts bound to budget.xlsx (no static chart images)
-4. Enforce layout diversity (design-diversity-engine) and ban decorative middle dots (·/ㆍ) in Korean copy
-5. Export out/proposal.pptx, out/proposal.html (offline file:// D3 v7.9.2 + Three.js r187), and the G1-G10 audit report.
+Use consulting-ppt-master on quarterly-results.xlsx and board-notes.md to produce an 18-slide Q4 board briefing.
+- Put one crisp takeaway headline ("governing message") at the top of every slide backed by verified numbers and charts.
+- Avoid repetitive layouts across slides.
+- Add likely executive Q&A talking points into Speaker Notes for each key slide.
 ```
 
-### Recipe 2: Executive Board Quarterly Strategy Deck
+**What you receive:**
+- Decision-ready board deck with sharp slide takeaways and Speaker Notes prepared for Q&A.
 
-```text
-Apply presentation-narrative, apex-korean-copywriting, and chart-craft-director to synthesize
-quarterly-results.xlsx and board-notes.md into an 18-slide executive board presentation.
+---
 
-- Strictly follow one governing message per slide backed by explicit source_fact evidence IDs.
-- No invented statistics, unverified claims, or middle-dot bullet concatenation.
-- Populate Speaker Notes with executive Q&A talking points tailored for a 15-minute briefing.
-```
+<a id="scenario-c-safely-updating-a-locked-company-template"></a>
 
-<a id="recipe-3-locked-corporate-template-safe-update"></a>
+### Scenario C: Safely Updating a Locked Company Template (`TEMPLATE LOCK`)
 
-### Recipe 3: Locked Corporate Template Safe Update (`TEMPLATE LOCK`)
-
+**What to say:**
 ```text
 [CRITICAL: TEMPLATE LOCK MODE]
-Never overwrite corp-template.pptx; write changes only to a copy at out/q4-updated.pptx.
-
-- Preserve slide masters, layouts, theme XML, client logo bytes/aspect ratio/coordinates, headers, footers, and page numbers untouched.
-- Only update body content regions on slides 4 through 11 using new-kpi.xlsx; leave all other slides and objects unmodified.
-- Verify master/logo parity after editing with apex71_locked_text and Gate G1.
+Never overwrite corp-template.pptx; write output only to a copy at out/q4-updated.pptx.
+- Keep all slide masters, themes, company logos (size & position), headers, footers, and page numbers 100% untouched.
+- Update only the content inside slides 4 through 11 using data from new-kpi.xlsx; leave all other slides alone.
 ```
 
-### Recipe 4: Existing PPTX Quality Audit + Auto-Repair + Chart Upgrade
-
-```text
-Audit draft-deck.pptx first with pptx-quality-audit and visual-qa-engine:
-1. Report all text overflows, overlapping boxes, misalignment, and contrast failures.
-2. Automatically repair layout collisions via apex76_layout_diversity.py.
-3. Replace static bitmap charts on slides 6, 9, and 14 with editable native OOXML charts linked to data.xlsx.
-4. Export re-rendered PDF comparison and cross-provider Vision Critic findings to out/qa-report.md.
-```
-
-### Recipe 5: Air-Gapped / Conference Offline Interactive HTML Deck (`file://`)
-
-```text
-Use apex77_runtime_v6.py, apex-lucian-uxui, and semantic-motion-director to build an offline HTML
-presentation designed to open directly via file:// in Chrome with zero internet access.
-
-- Zero external CDN references (bundle local D3 v7.9.2 and Three.js r187 only).
-- Include Lucian UI controls (Presenter Mode, section navigation, keyboard shortcuts).
-- Verify 0 console errors across 1440x900, 1024x768, and 390x844 viewports in Playwright.
-```
+**What you receive:**
+- Untouched original `corp-template.pptx` plus a safe copy (`out/q4-updated.pptx`) with your exact corporate branding intact.
 
 ---
 
-<a id="chapter-4--core-safeguards--quality-contracts"></a>
+<a id="scenario-d-polishing--upgrading-an-existing-ppt-draft"></a>
 
-## Chapter 4 — Core Safeguards & Quality Contracts
+### Scenario D: Polishing & Upgrading an Existing Draft PPT
 
-Four enforced engineering contracts distinguish Consulting PPT Master V6.0.0 from ad-hoc slide generators:
+**What to say:**
+```text
+Please inspect draft-deck.pptx and clean it up:
+1. First list any overlapping shapes, clipped text boxes, alignment issues, or low-contrast text.
+2. Automatically repair the layout collisions and save to out/polished-deck.pptx.
+3. Replace the static screenshot charts on slides 6, 9, and 14 with real editable PowerPoint charts driven by data.xlsx.
+```
 
-| Safeguard | What It Prevents | Underlying Mechanism |
-|---|---|---|
-| **1. `TEMPLATE LOCK`** | Distorted client logos, corrupted master XML, overwritten original templates | Locks master/theme XML & logo bytes outside authorized edit regions; fails closed at Gate G1 (`apex71_locked_text.py`) |
-| **2. Excel Workbook Binding** | Chart bars visually contradicting their underlying numbers | Matches Excel cell coordinates against embedded OOXML `chart1.xml` caches and recalculates via Excel COM (`apex74_workbook_binding.py`, `apex78_office_typo.py`) |
-| **3. Source Traceability** | LLM-invented percentages, dates, or unsupported claims | Binds every claim to `evidence_ids`, file SHA-256 hashes, and line/page/cell locators (`apex56_integrity.py`, `apex75_consulting_intel.py`) |
-| **4. Typography & 60-Pattern Diversity** | Cookie-cutter repetitive slides, overflowing text boxes, middle-dot clutter | Measures 14 static Pretendard weights precisely, bans `·`/`ㆍ`, guarantees zero-similarity diversity (`min_distance = 11`, `0` warnings) (`apex76_layout_diversity.py`) |
+**What you receive:**
+- A clean audit summary plus an upgraded PPTX with repaired layouts and real editable Excel-backed charts.
 
 ---
 
-<a id="chapter-5--complete-apex_clipy-reference--walkthrough"></a>
+### Scenario E: Air-Gapped / Conference-Room Offline HTML Deck (`file://`)
 
-## Chapter 5 — Complete `apex_cli.py` Reference & Walkthrough
+**What to say:**
+```text
+Build an offline interactive HTML presentation (out/conference-deck.html) from the materials in this folder so it opens via file:// in Chrome without internet access.
+- Do not rely on any external CDN URLs; bundle everything needed locally.
+- Enable keyboard arrow navigation and Presenter Mode with speaker notes.
+```
 
-### 5-1. Sample `brief.json` Input Schema
+**What you receive:**
+- A self-contained HTML presentation ready to copy onto a USB drive and present anywhere.
 
-Based on [semantic-brief-v52.example.json](../skills/consulting-ppt-master/templates/semantic-brief-v52.example.json):
+---
+
+## Step 4 — How to Review & Request Follow-Up Edits (5-Point Checklist)
+
+1. **Click inside PowerPoint**: Confirm headlines, bullets, and chart bars can be clicked and edited normally.
+2. **Spot-check key numbers**: Compare KPIs and financials against `source-mapping.csv`.
+3. **Ask for targeted single-slide tweaks**: No need to regenerate everything — reference slide numbers directly:
+   - *"Change Slide 7 from a table into a clean 3-step horizontal process diagram."*
+   - *"Shorten the body text on Slide 12 into 3 concise takeaways."*
+4. **Test the offline `.html` file**: Open it in Chrome/Edge and try Left/Right arrow keys and **Presenter Mode**.
+5. **Confirm original template safety**: Verify your original corporate `.pptx` timestamp/file remained untouched and changes live in `out/...`.
+
+---
+
+## Step 5 — Everyday FAQ
+
+**Q1. Do I need to know Python or coding to use this?**
+- **No.** Once set up (either locally or linked into Claude Code / Codex / Antigravity / Gemini CLI / Cursor / Windsurf), you simply describe your presentation goal in everyday language.
+
+**Q2. Do I need paid OpenAI or Gemini API keys?**
+- **No.** Document ingestion, editable PPTX generation, offline HTML compilation, and local verification work without paid API keys. (Optional external image generation and cross-provider vision review run when your host adapter or API keys are configured.)
+
+**Q3. Will my company template or logo get messed up?**
+- **No.** In `TEMPLATE LOCK` mode, the original file is never overwritten and any unintended byte/pixel change to locked masters, themes, or logos blocks completion automatically.
+
+**Q4. Can the AI hallucinate fake statistics or case studies?**
+- All metrics and citations bind to source file hashes and line/cell locators. Unsupported stats are flagged rather than silently invented.
+
+**Q5. Is there a limit on slide count (e.g., 50+ or 100+ page RFPs)?**
+- **No.** V6.0.0 explicitly bans arbitrary slide truncation or forced splitting and has been regression-tested up to 120-slide pattern decks and 501-slide text decks.
+
+**Q6. Does it work on macOS and Linux?**
+- **Yes.** PPTX generation, LibreOffice PDF rendering, offline HTML compilation, and Playwright browser QA all run natively on Windows, macOS, and Linux. (Only Microsoft Office COM & Hancom Office 2024 steps run exclusively on Windows.)
+
+**Q7. Why do Korean line wraps look slightly off on a fresh PC?**
+- Install the official static **Pretendard** font weights on your machine so PowerPoint and PDF metrics match cleanly.
+
+---
+
+<a id="appendix-developer--auditor-reference"></a>
+
+## Appendix: Developer & Auditor Reference
+
+<details>
+<summary><b>1) Full <code>apex_cli.py</code> Subcommand Reference &amp; <code>brief.json</code> Schema (Expand)</b></summary>
+
+### Sample `brief.json` (`semantic-brief-v52.example.json`)
 
 ```json
 {
@@ -230,96 +302,54 @@ Based on [semantic-brief-v52.example.json](../skills/consulting-ppt-master/templ
 }
 ```
 
-### 5-2. Full Subcommand Reference
+### 9 CLI Subcommands
 
-| Subcommand | Exact Command Example | Output & Notes |
+| Subcommand | Exact Command | Purpose |
 |---|---|---|
-| **`prepare`** | `python apex_cli.py prepare brief.json --report .verify/prepare_report.json` | Runs V5.5/V6.0 preflight checks and creates infographic workorders |
-| **`build`** | `python apex_cli.py build brief.json --out .verify/candidates --report .verify/build_report.json` | Generates candidate slide builds (optional flags: `--theme`, `--d3`, `--lo`) |
-| **`select`** | `python apex_cli.py select brief.json .verify/candidates selection.json --out .verify/final.pptx --report .verify/select_report.json` | Assembles winning candidates into the final `.pptx` deliverable |
-| **`audit`** | `python apex_cli.py audit .verify/final.pptx --brief brief.json --html .verify/deck.html --report .verify/audit_report.json` | Audits final PPTX/HTML deliverables against brief & source evidence |
-| **`runtime-v6 showcase`** | `python apex_cli.py runtime-v6 showcase --out-html .verify/deck.html --verify-dir .verify/browser_qa` | Compiles offline D3 v7.9.2 + Three.js r187 HTML and runs 3-viewport `file://` QA |
-| **`runtime-v6 verify`** | `python apex_cli.py runtime-v6 verify .verify/deck.html --out-dir .verify/verify_report` | Directly verifies any standalone V6 HTML file via `file://` |
-| **`selftest`** | `python apex_cli.py selftest --out .verify/selftest` | Executes all 35 regression suites (`586` tests; optional: `--reference-render`, `--reference-only`) |
-| **`accept`** | `python apex_cli.py accept skills/consulting-ppt-master/references/v60-acceptance-checklist.json --out .verify/acceptance.json` | Verifies 182-item V6.0.0 acceptance register & SHA-256 bindings (`--historical` for archived inspection) |
-| **`orchestrate`** | `python apex_cli.py orchestrate sbom --root . --out .verify/sbom.json`<br>`python apex_cli.py orchestrate fuzz --out .verify/fuzz.json`<br>`python apex_cli.py orchestrate egress-check --url https://api.openai.com`<br>`python apex_cli.py orchestrate verify-ledger --ledger .verify/audit_ledger.jsonl` | Generates CycloneDX 1.5 SBOM / runs input fuzz suite / verifies outbound URL allowlist (exit `0` ALLOWED; adding `--offline` blocks outbound hosts with exit `2`) / validates hash-chained ledger |
-| **`live-e2e`** | `python apex_cli.py live-e2e --out .verify/e2e_local --local-verify-only`<br>`python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provider codex-cli` | Runs full golden E2E pipeline (`--local-verify-only` for zero-billing local COM/Hancom/Playwright checks; `--vision-provider`: `auto`, `codex-cli`, `openai`, `google`) |
+| `prepare` | `python apex_cli.py prepare brief.json --report .verify/prepare_report.json` | Preflight & infographic workorder |
+| `build` | `python apex_cli.py build brief.json --out .verify/candidates --report .verify/build_report.json` | Candidate slide generation |
+| `select` | `python apex_cli.py select brief.json .verify/candidates selection.json --out .verify/final.pptx --report .verify/select_report.json` | Assemble winning candidates |
+| `audit` | `python apex_cli.py audit .verify/final.pptx --brief brief.json --html .verify/deck.html --report .verify/audit_report.json` | Audit PPTX/HTML deliverables |
+| `runtime-v6 showcase` | `python apex_cli.py runtime-v6 showcase --out-html .verify/deck.html --verify-dir .verify/browser_qa` | Build offline D3 v7.9.2 + Three.js r187 HTML & run 3-viewport `file://` QA |
+| `runtime-v6 verify` | `python apex_cli.py runtime-v6 verify .verify/deck.html --out-dir .verify/verify_report` | Direct `file://` HTML QA |
+| `selftest` | `python apex_cli.py selftest --out .verify/selftest` | Run 35 suites (586 tests) |
+| `accept` | `python apex_cli.py accept skills/consulting-ppt-master/references/v60-acceptance-checklist.json --out .verify/acceptance.json` | Validate 182/182 SHA-256 acceptance register |
+| `orchestrate` | `python apex_cli.py orchestrate sbom --root . --out .verify/sbom.json`<br>`python apex_cli.py orchestrate fuzz --out .verify/fuzz.json`<br>`python apex_cli.py orchestrate egress-check --url https://api.openai.com`<br>`python apex_cli.py orchestrate verify-ledger --ledger .verify/audit_ledger.jsonl` | CycloneDX 1.5 SBOM / Fuzz suite / Egress policy (`--offline` exits `2`) / Ledger integrity |
+| `live-e2e` | `python apex_cli.py live-e2e --out .verify/e2e_local --local-verify-only`<br>`python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provider codex-cli` | Golden E2E pipeline |
 
----
+</details>
 
-<a id="chapter-6--multi-llm-host-tips"></a>
+<details>
+<summary><b>2) G1–G10 Quality Gates &amp; Release Verdicts (Expand)</b></summary>
 
-## Chapter 6 — Multi-LLM Host Integration Tips
-
-| AI Host | Entry Config | Practical Workflow Tip |
-|---|---|---|
-| **Antigravity** | `~/.agents/skills/` (Direct SSOT) | Pairs with the built-in `image-generator` host adapter to supply signed visual receipts (`--host-receipts`) to `live-e2e` without external API keys. |
-| **Claude Code** | [CLAUDE.md](../CLAUDE.md), `~/.claude/skills/` | Auto-loads repository rules from `CLAUDE.md`; start your prompt by naming `consulting-ppt-master` and the desired Work Mode. |
-| **OpenAI Codex / ChatGPT** | [.codex-plugin/plugin.json](../.codex-plugin/plugin.json), [AGENTS.md](../AGENTS.md) | With OAuth Codex CLI signed in, pass `--vision-provider codex-cli` to run independent cross-provider Vision Critic review without `OPENAI_API_KEY`. |
-| **Gemini CLI** | [GEMINI.md](../GEMINI.md), `~/.gemini/skills/` | Run `gemini skills list` to confirm all 35 skills are enabled in your workspace/global scope. |
-| **Cursor** | [.cursor/rules/consulting-ppt-master.mdc](../.cursor/rules/consulting-ppt-master.mdc) | Cursor automatically enforces typography, traceability, and G1–G10 rules whenever skills or files in this repo are referenced. |
-| **Windsurf** | [.windsurf/rules/consulting-ppt-master.md](../.windsurf/rules/consulting-ppt-master.md) | Keeps V6.0.0 execution paths and copywriting constraints active automatically across multi-file edits. |
-
----
-
-<a id="chapter-7--understanding-g1g10-quality-gates--verdicts"></a>
-
-## Chapter 7 — Understanding G1–G10 Quality Gates & Verdicts
-
-### 7-1. Quality Gates G1–G10
-
-| Gate | Verification Focus |
+| Gate | Focus |
 |---|---|
-| **G1** | Source/ZIP integrity, locked template master/layout/theme/logo byte parity, OOXML validity |
-| **G2** | Bidirectional source traceability (`SRC-ID`, SHA-256 hashes) and numeric/requirement coverage |
-| **G3** | Native PPTX editability (editable shapes, tables, integer `pt`, Excel-bound chart parity) |
-| **G4** | Professional Korean/English copywriting (zero `·`/`ㆍ`, 1 message per slide, speaker notes) |
-| **G5** | Pretendard 14-weight font metrics, overflow/clipping/overlap/contrast enforcement |
-| **G6** | 60-pattern visual diversity (`PASS_ZERO_SIMILARITY`, `0` warnings) & output hash binding |
-| **G7** | Live/host generated image provenance (`model`, request metadata, SHA-256 & pHash receipts) |
-| **G8** | Clean layer separation (text-free background visuals vs editable foreground objects) |
-| **G9** | Composition balance, art windows, safe margins, label anchors & non-locked replay checks |
-| **G10** | Semantic scene contract, offline `file://` 3-viewport HTML QA, motion & cross-provider Vision Critic |
+| **G1** | Source/ZIP integrity & locked template master/logo byte parity |
+| **G2** | Bidirectional source traceability (`SRC-ID`, SHA-256) |
+| **G3** | Native PPTX editability & Excel-bound `chart1.xml` parity |
+| **G4** | Copywriting quality (no decorative middle dots, 1 message/slide, speaker notes) |
+| **G5** | Pretendard metrics, overflow, overlap & contrast verification |
+| **G6** | 60-pattern diversity (`PASS_ZERO_SIMILARITY`, `0` warnings) & output hashes |
+| **G7** | Live/host generated image provenance (`model`, SHA-256, pHash) |
+| **G8** | Layer separation (text-free background visuals + editable foreground objects) |
+| **G9** | Composition balance, art windows, safe margins & label anchors |
+| **G10** | Semantic scene contract, 3-viewport `file://` QA & cross-provider Vision Critic |
 
-### 7-2. Release Verdicts
+- **Verdicts**: `RELEASE_APPROVED` (all gates + live checks passed) · `REVIEW_ONLY` (local verification / awaiting external review) · `BLOCKED` (gate failure, template tampering, or secret leak detected)
 
-- **`RELEASE_APPROVED`**: All G1–G10 gates plus live COM/Browser/Vision Critic checks passed cleanly with `secret_leak_scan = CLEAN`.
-- **`REVIEW_ONLY`**: Local verification completed cleanly (`--local-verify-only`), or live external visual/critic approval was intentionally withheld (never auto-promoted to final release).
-- **`BLOCKED`**: One or more G1–G10 gates failed, a locked template was altered, required evidence is missing, or potential secret leakage was flagged.
+</details>
 
----
+<details>
+<summary><b>3) Troubleshooting &amp; Host Integration Paths (Expand)</b></summary>
 
-<a id="chapter-8--faq--troubleshooting-recipes"></a>
+- **Windows SHA-256 mismatch**: Ensure `.gitattributes` (`* text=auto eol=lf`) is active and run `git add --renormalize .`
+- **PDF table parsing**: Use `requirements.txt` pinned `PyMuPDF>=1.24,<2.0`
+- **Host Configs**: Antigravity (`~/.agents/skills/`), Claude Code ([CLAUDE.md](../CLAUDE.md)), Codex ([AGENTS.md](../AGENTS.md), [.codex-plugin/plugin.json](../.codex-plugin/plugin.json)), Gemini CLI ([GEMINI.md](../GEMINI.md)), Cursor ([.cursor/rules/consulting-ppt-master.mdc](../.cursor/rules/consulting-ppt-master.mdc)), Windsurf ([.windsurf/rules/consulting-ppt-master.md](../.windsurf/rules/consulting-ppt-master.md))
 
-## Chapter 8 — FAQ & Troubleshooting Recipes
-
-### Q1. Can I run Consulting PPT Master without paid OpenAI or Gemini API keys?
-- **Yes.** Core workflows (`prepare`/`build`/`select`/`audit`, `runtime-v6`, `selftest`, `accept`, `orchestrate`) require zero paid API keys.
-- For `live-e2e`, pass `--local-verify-only` for free local verification, or supply host-generated visual receipts (`--host-receipts`) paired with OAuth Codex CLI (`--vision-provider codex-cli`).
-
-### Q2. Does it work on macOS and Linux?
-- **Yes.** Python engines, LibreOffice PDF rasterization, Playwright Chromium `file://` QA, and all 17 core CI regression suites are verified on Linux (`ubuntu-latest` CI) and macOS. Only Windows PowerPoint/Excel COM and Hancom Office 2024 steps require Windows.
-
-### Q3. Why do Korean characters wrap unexpectedly or fall back to another font?
-- Install the 14 official static weights of **Pretendard** and **Pretendard JP** (`100, 300, 400, 500, 600, 700, 900`) and set `APEX_PRETENDARD_DIR` to that directory (Korean-only decks only require the 7 Pretendard weights).
-
-### Q4. Why does `ci/check_source.py` report a SHA-256 mismatch right after cloning on Windows?
-- Make sure [.gitattributes](../.gitattributes) (`* text=auto eol=lf`) is active and renormalize any local CRLF working-tree conversions:
-  ```powershell
-  git add --renormalize .
-  python ci/check_source.py --require-original
-  ```
-
-### Q5. PDF table/drawing extraction tests fail after installing packages manually.
-- Newer `PyMuPDF` 2.x releases alter synthetic drawing table detection. Always install pinned versions via `python -m pip install -r requirements.txt` (`PyMuPDF>=1.24,<2.0`).
-
-### Q6. Is there a maximum slide count limit?
-- **No.** Starting from RC12+, Consulting PPT Master prohibits arbitrary slide-count truncation or forced splitting and has been regression-tested with up to 120-slide pattern decks and 501-slide text decks.
+</details>
 
 ---
 
-### Further Reading
-
-- [English README](../README.md) · [한국어 README](../README.ko.md) · [한국어 상세 사용 가이드](USER_GUIDE.ko.md)
-- [Installation Guide](INSTALL.md) · [Host Integrations](../adapters/README.md) · [Deployment Status](../DEPLOYMENT_STATUS.md)
-- [Official V6.0.0 Release Audit](../skills/consulting-ppt-master/references/v60-official-release-audit.md) · [182-Item Acceptance Checklist](../skills/consulting-ppt-master/references/v60-acceptance-checklist.md)
+### Related Documentation
+- [English README](../README.md) · [한국어 README](../README.ko.md) · [한국어 사용 설명서](USER_GUIDE.ko.md) · [Install Guide](INSTALL.md)
+- [Host Integrations](../adapters/README.md) · [Official V6.0.0 Audit Report](../skills/consulting-ppt-master/references/v60-official-release-audit.md)
