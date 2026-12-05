@@ -1,8 +1,10 @@
 """Validate V6.0.0 source syntax, 35-skill inventory, 182-item acceptance register, and demo PPTX provenance."""
 import ast
 import argparse
+import collections
 import hashlib
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
@@ -33,10 +35,77 @@ PROVENANCE = {
     "elite-signature-demo.pptx": ("render_plan.py", "templates/demo-render-plan.json"),
     "studio-showcase.pptx": ("studio.py", "templates/studio-demo.json"),
 }
+REQUIRED_REGISTER_IDS = (
+    {f"P0-{i:02}" for i in range(1, 11)}
+    | {f"P1-{i:02}" for i in range(1, 11)}
+    | {f"E{i:02}" for i in range(1, 14)}
+    | {f"UPG-{i:03}" for i in range(1, 101)}
+    | {
+        "VIS-04-14", "VIS-04-28", "VIS-04-44", "VIS-08-47", "VIS-13-44",
+        "VIS-14-28", "VIS-14-44", "VIS-15-30", "VIS-23-30", "VIS-28-44",
+        "VIS-45-46", "VIS-45-48", "VIS-46-48", "VIS-47-54", "VIS-13-14",
+    }
+    | {f"FIX-{i:03}" for i in range(1, 6)}
+    | {f"RC6-{i:03}" for i in range(1, 9)}
+    | {f"RC7-{i:03}" for i in range(1, 4)}
+    | {f"RC8-{i:03}" for i in range(1, 5)}
+    | {f"RC9-{i:03}" for i in range(1, 4)}
+    | {f"RC10-{i:03}" for i in range(1, 4)}
+    | {f"RC11-{i:03}" for i in range(1, 5)}
+    | {f"RC12-{i:03}" for i in range(1, 5)}
+)
 
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_register_stdlib(reg_path: Path) -> tuple[list[str], int]:
+    """Pure-stdlib validation of the 182-item V6.0.0 acceptance register & SHA-256 bindings."""
+    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    errors = []
+    if reg.get("schema") != "apex-v6-acceptance-register-v9":
+        errors.append(f"unexpected checklist schema: {reg.get('schema')}")
+    if reg.get("version") != "6.0.0":
+        errors.append(f"unexpected checklist version: {reg.get('version')}")
+    rows = reg.get("items", [])
+    ids = [r.get("id") for r in rows]
+    counts = collections.Counter(ids)
+    missing = REQUIRED_REGISTER_IDS - set(ids)
+    if missing:
+        errors.append(f"missing required IDs: {sorted(missing)}")
+    if any(v != 1 for v in counts.values()):
+        errors.append("duplicate requirement IDs")
+    ref_root = reg_path.parent.resolve()
+    for r in rows:
+        k = r.get("id", "?")
+        st = r.get("state")
+        if st not in ("VERIFIED_SCOPE", "RESOLVED_SCREEN"):
+            errors.append(f"{k}: unresolved or invalid state for V6.0.0 release: {st}")
+        for field in ("requirement", "scope", "acceptance", "remaining", "observed"):
+            if not isinstance(r.get(field), str) or not r[field].strip():
+                errors.append(f"{k}: missing {field}")
+        ev = r.get("evidence", [])
+        if not ev:
+            errors.append(f"{k}: missing evidence")
+        for item in ev:
+            rel = item.get("path", "")
+            digest = item.get("sha256", "")
+            if not isinstance(rel, str) or not rel or "\\" in rel or rel.startswith("/") or ".." in Path(rel).parts:
+                errors.append(f"{k}: invalid evidence path {rel!r}")
+                continue
+            target = (ref_root / rel).resolve()
+            try:
+                target.relative_to(ref_root)
+            except ValueError:
+                errors.append(f"{k}: evidence path escapes references dir: {rel!r}")
+                continue
+            if not target.is_file():
+                errors.append(f"{k}: missing evidence file: {rel}")
+                continue
+            if not re.fullmatch(r"[0-9a-f]{64}", digest) or sha(target) != digest:
+                errors.append(f"{k}: evidence sha256 mismatch for {rel}")
+    return errors, len(rows)
 
 
 def check(require_original: bool = False) -> int:
@@ -123,20 +192,11 @@ def check(require_original: bool = False) -> int:
         except (OSError, ValueError, zipfile.BadZipFile, RuntimeError, KeyError, TypeError, ET.ParseError) as exc:
             errors.append(f"{path.relative_to(ROOT)}: {exc}")
 
-    # Validate 182-item V6.0.0 acceptance register & SHA-256 evidence bindings
-    if str(SCRIPTS) not in sys.path:
-        sys.path.insert(0, str(SCRIPTS))
-    try:
-        from apex64_acceptance import validate as validate_register
-        reg_path = REFERENCES / "v60-acceptance-checklist.json"
-        reg = json.loads(reg_path.read_text(encoding="utf-8"))
-        res = validate_register(reg, reg_path.parent, expected_version="6.0.0")
-        if res["errors"] or res["unresolved_ids"] or not res["formal_release_eligible"] or res["item_count"] != 182:
-            errors.append(f"Acceptance register failed: {res}")
-        else:
-            print(f"Acceptance register V6.0.0: {res['item_count']}/182 resolved, formal_release_eligible={res['formal_release_eligible']}", flush=True)
-    except Exception as exc:
-        errors.append(f"Acceptance validation exception: {exc}")
+    reg_path = REFERENCES / "v60-acceptance-checklist.json"
+    reg_errs, item_count = validate_register_stdlib(reg_path)
+    errors.extend(reg_errs)
+    if not reg_errs:
+        print(f"Acceptance register V6.0.0: {item_count}/182 resolved, stdlib SHA-256 check passed.", flush=True)
 
     for err in errors:
         print(f"ERROR: {err}", file=sys.stderr, flush=True)

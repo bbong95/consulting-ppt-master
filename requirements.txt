@@ -1,7 +1,7 @@
 # Runtime dependencies for Consulting PPT Master V6.0.0
 python-pptx
 Pillow
-PyMuPDF
+PyMuPDF>=1.24,<2.0
 fonttools
 lxml
 playwright
@@ -12,4 +12,6 @@ openpyxl
 beautifulsoup4
 olefile
 packaging
+openai
+google-genai
 pywin32; sys_platform == "win32"
