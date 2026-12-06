@@ -663,8 +663,10 @@ def capture_original(
         elif isinstance(page_or_sheet, int):
             pno = page_or_sheet
         else:
-            m = re.search(r'(\d+)', str(page_or_sheet))
-            pno = int(m.group(1)) if m else 1
+            m = re.fullmatch(r'(?:page:)?(\d+)', str(page_or_sheet))
+            if not m:
+                raise ValueError('Invalid PDF page selector')
+            pno = int(m.group(1))
         with fitz.open(p) as doc:
             if pno < 1 or pno > len(doc):
                 raise ValueError(f'PDF page {pno} out of range 1..{len(doc)} for {p.name}')
@@ -709,7 +711,9 @@ def capture_original(
             filtered = [
                 u for u in units
                 if str(u.get('page_or_sheet', '')) == sel
-                or str(u.get('locator', '')).startswith(sel)
+                or str(u.get('locator', '')) == sel
+                or str(u.get('locator', '')).startswith(sel + ':')
+                or str(u.get('locator', '')).startswith(sel + '/')
                 or (sel.isdigit() and str(u.get('page_or_sheet', '')) in (sel, f'slide:{sel}', f'para:{sel}', f'line:{sel}'))
             ]
             # For xlsx/xlsm, support 1-based sheet index
@@ -724,8 +728,9 @@ def capture_original(
                     target_sh = sheets[idx]
                     filtered = [u for u in units if u.get('page_or_sheet') == target_sh]
                     selector_label = target_sh
-            if filtered:
-                units = filtered
+            if not filtered:
+                raise ValueError(f'No document units match selector {sel!r}')
+            units = filtered
 
         for u in units:
             txt = str(u.get('text') or '').strip()
@@ -737,7 +742,7 @@ def capture_original(
 
         _render_text_card_png(
             png_path,
-            title=_strip_dots(f'원본 증적 캡처 | {p.name} ({selector_label})'),
+            title=_strip_dots(f'추출 텍스트 검토용 (원본 화면 아님) | {p.name} ({selector_label})'),
             subtitle=f'Source SHA-256: {source_hash[:24]}... | Format: {ext} | Macro Executed: False',
             lines=extracted_lines or ['(추출된 텍스트 없음 - 시각 검토 필요)'],
         )
@@ -764,6 +769,9 @@ def capture_original(
         'security_notes': security_notes,
         'captured_at': _utc_now(),
         'status': 'CAPTURED_REVIEW_REQUIRED',
+        'capture_kind': 'PDF_PAGE_RENDER' if ext == '.pdf' else 'EXTRACTED_TEXT_PREVIEW',
+        'native_visual_capture': ext == '.pdf',
+        'redaction_visual_verified': False,
         'original_file_untouched': True,
     }
     json_path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -776,21 +784,19 @@ def capture_original(
 # ---------------------------------------------------------------------------
 
 def _check_capture_integrity(cap: dict[str, Any]) -> tuple[bool, str | None]:
-    src = Path(str(cap.get('source_path') or ''))
-    expected_src_sha = str(cap.get('source_sha256') or '')
-    if src.is_file() and expected_src_sha:
-        actual_src_sha = sha256_file(src)
-        if actual_src_sha != expected_src_sha:
-            return False, f'source_sha256_changed:{expected_src_sha[:12]}->{actual_src_sha[:12]}'
-    elif expected_src_sha and not src.is_file():
-        return False, 'source_file_missing'
+    for path_key, hash_key, label in (
+        ('source_path', 'source_sha256', 'source'),
+        ('capture_path', 'capture_sha256', 'capture'),
+    ):
+        path = Path(str(cap.get(path_key) or ''))
+        expected = str(cap.get(hash_key) or '')
+        if not re.fullmatch(r'[0-9a-f]{64}', expected):
+            return False, f'{label}_sha256_missing_or_invalid'
+        if not path.is_file() or is_reparse_or_symlink(path):
+            return False, f'{label}_file_missing_or_unsafe'
+        if sha256_file(path) != expected:
+            return False, f'{label}_sha256_changed'
 
-    cap_path = Path(str(cap.get('capture_path') or ''))
-    expected_cap_sha = str(cap.get('capture_sha256') or '')
-    if cap_path.is_file() and expected_cap_sha:
-        actual_cap_sha = sha256_file(cap_path)
-        if actual_cap_sha != expected_cap_sha:
-            return False, f'capture_sha256_changed:{expected_cap_sha[:12]}->{actual_cap_sha[:12]}'
     return True, None
 
 
