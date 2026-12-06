@@ -1,9 +1,9 @@
-# Consulting PPT Master V7.0.0 — Everyday User Guide
+# Consulting PPT Master V7.0.0 + V7.1.0-NIA — Everyday User Guide
 
 [한국어](USER_GUIDE.ko.md) | **English** | [English README](../README.md) | [한국어 README](../README.ko.md) | [Install Guide](INSTALL.md)
 
 > **No coding experience required!**
-> Drop your everyday documents (multi-file RFP bundles across `.pdf`, `.hwpx`, `.docx`, `.xlsx`, or a draft `.pptx`) into a folder and ask your AI assistant in plain language. Consulting PPT Master V7.0.0 builds **9-archetype editable PowerPoint decks (`.pptx`)**, **submission-grade Word (`.docx`) and pure-Python KS X 6101 Hancom (`.hwpx`) documents**, **12-deliverable RFP bid packages** (including pre-bid inquiries, 1:1 synced scripts, and baseline-safe PM annexes), **3-track Project Management deliverables (AST-audited Excel formulas + `.docx`/`.hwpx` + PPTX + HTML)**, **zero-network D3 `7.9.2` HTML decks**, and **opt-in macro-free M365 live interactive Office embeds** using **72 WCAG AA + CVD True Visual DNA profiles** across **12 topic categories**.
+> Drop your everyday documents (multi-file RFP bundles across `.pdf`, `.hwpx`, `.docx`, `.xlsx`, or a draft `.pptx`) into a folder and ask your AI assistant in plain language. Consulting PPT Master V7.0.0 + V7.1.0-NIA builds **9-archetype editable PowerPoint decks (`.pptx`)**, **submission-grade Word (`.docx`) and pure-Python KS X 6101 Hancom (`.hwpx`) documents**, **12-deliverable RFP bid packages**, **3-track baseline-safe Project Management deliverables**, **zero-network D3 `7.9.2` HTML decks**, **opt-in macro-free M365 live interactive Office embeds**, and full **NIA Public IT Engine workflows (`apex88`–`apex102`, `52` unified skills, `58` regression suites, `144` Visual DNA profiles, `29` unified CLI subcommands)** with fail-closed gates.
 
 ![Consulting PPT Master V7.0.0 4-Step Workflow](images/01-workflow-overview-en.png)
 
@@ -18,7 +18,8 @@
 | **Pick from 12 topic categories / 72 Visual DNA profiles (WCAG AA + CVD)** | [12-Category / 72-Profile Visual DNA Matrix](#12-category-72-profile-design-matrix) |
 | **Update a company template safely without moving logos or headers** | [Scenario D: Locked Company Template Update](#scenario-d-safely-updating-a-locked-company-template) |
 | **Fix text overlaps and upgrade screenshot charts in an existing PPT** | [Scenario E: Audit & Upgrade an Existing Draft PPT](#scenario-e-polishing--upgrading-an-existing-ppt-draft) |
-| **Run CLI automation (`apex_cli.py`, 16 subcommands) or inspect `G1`–`G10` / `B1`–`B10` / `PM1`–`PM8` gates** | [Appendix: Developer & Auditor Reference](#appendix-developer--auditor-reference) |
+| **Run NIA Public IT workflows (ISP/ISMP, 36-process lifecycle, 28 forms, Decimal audit cost)** | [Scenario H: NIA Public IT Engine (`V7.1.0-NIA`)](#scenario-h-nia-public-it-engine-v710-nia) |
+| **Run CLI automation (`apex_cli.py`, 29 subcommands) or inspect `G1`–`G10` / `B1`–`B10` / `PM1`–`PM8` / `NI01`–`NI48` gates** | [Appendix: Developer & Auditor Reference](#appendix-developer--auditor-reference) |
 
 ---
 
@@ -267,6 +268,23 @@ Build an offline D3 v7.9.2 interactive HTML presentation (out/conference-deck.ht
 
 ---
 
+### Scenario H: NIA Public IT Engine (`V7.1.0-NIA`)
+
+Run NIA public IT standards verification, ISP/ISMP planning (2025.12 9th ed. cloud-first update), 36-process `PM.A01`–`PM.F03` lifecycle management, 28 official forms, offline 8-format inspection evidence, `Decimal` audit-fee Excel COM oracle parity, and `NI01`–`NI48` release gates:
+
+```bash
+python apex_cli.py standards discover --board 99852 --board 99860
+python apex_cli.py public-plan classify --project ./project.json
+python apex_cli.py public-lifecycle select --project-type SI_BUILD
+python apex_cli.py public-form render --form-id FORM-2018-14 --data ./form_data.json --out-dir ./out_nia/forms
+python apex_cli.py public-audit inspect --rfp ./rfp_criteria.json --candidates ./out_nia/forms/FORM-2018-14.hwpx
+python apex_cli.py public-cost audit-fee --project-cost 1500000000 --audit-type THREE_STAGE --ratebook-version 2026.1
+python apex_cli.py public-ops playbook --system ./system.json --sla-contract ./sla.json
+python apex_cli.py public-gate verify --run-dir ./out_nia --out ./out_nia/gate_verify.json
+```
+
+---
+
 ## Step 4 — How to Review & Request Follow-Up Edits (5-Point Checklist)
 
 1. **Click inside PowerPoint, Word, Hancom & Excel**: Confirm `.pptx` shapes/charts remain editable, `.docx`/`.hwpx` render cleanly, and `.xlsx` cells contain AST-audited formulas (`=SUM`, `=IF`, `=ROUND`, zero `#DIV/0!`/`#REF!`).
@@ -304,7 +322,7 @@ Build an offline D3 v7.9.2 interactive HTML presentation (out/conference-deck.ht
 ## Appendix: Developer & Auditor Reference
 
 <details>
-<summary><b>1) Full 16-Subcommand <code>apex_cli.py</code> Reference (Expand)</b></summary>
+<summary><b>1) Full 29-Subcommand <code>apex_cli.py</code> Reference (21 Core + 8 NIA, Expand)</b></summary>
 
 | Subcommand | Exact Command | Purpose |
 |---|---|---|
@@ -315,7 +333,7 @@ Build an offline D3 v7.9.2 interactive HTML presentation (out/conference-deck.ht
 | `doc` | `python apex_cli.py doc build --demo --out-dir out_doc --stem report --formats md,docx,hwpx`<br>`python apex_cli.py doc validate-hwpx out_doc/report.hwpx`<br>`python apex_cli.py doc validate-docx out_doc/report.docx` | Pure-Python KS X 6101 `.hwpx` (+ `apex58_hancom` round-trip), executive `.docx`, LibreOffice `.pdf` & `apply_content_envelope` |
 | `visual` | `python apex_cli.py visual compose-pptx specs.json --out-pptx out.pptx`<br>`python apex_cli.py visual audit-pptx out.pptx --out-dir qa_out`<br>`python apex_cli.py visual build-html payload.json --out-html out.html --mode proposal`<br>`python apex_cli.py visual verify-html out.html --out-dir vp_out` | 9-archetype PPTX (`13` `chrome_style` geometries, `--template` lock), D3 `7.9.2` HTML & LibreOffice/Playwright QA |
 | `live-office` | `python apex_cli.py live-office showcase-widgets --out-dir out_live`<br>`python apex_cli.py live-office embed-pptx --spec deck.json --out-pptx out.pptx`<br>`python apex_cli.py live-office embed-xlsx --base-xlsx model.xlsx --widget-html w.html --out-xlsx out.xlsx`<br>`python apex_cli.py live-office validate --path out.pptx`<br>`python apex_cli.py live-office emit-ltsc-job --slides-dir html --out-dir ltsc --mode pphtml` | Opt-in macro-free M365 `we:webextension` (`fa000000210`) embed, 3D Stack & GoalSeek widgets, LTSC manifests |
-| `selftest` | `python apex_cli.py selftest --out .verify/selftest` | Run all **43** regression suites (**817** tests) |
+| `selftest` | `python apex_cli.py selftest --out .verify/selftest` | Run all **58** regression suites (**904** tests) |
 | `accept` | `python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json` | Validate **237 / 237** SHA-256 acceptance register (`apex-v7-acceptance-register-v1`) |
 | `runtime-v6` | `python apex_cli.py runtime-v6 showcase --out-html .verify/deck.html --verify-dir .verify/browser_qa`<br>`python apex_cli.py runtime-v6 verify .verify/deck.html --out-dir .verify/verify_report` | Compile & verify offline D3 v7.9.2 + Three.js r187 HTML via `file://` across 3 viewports |
 | `prepare` | `python apex_cli.py prepare brief.json --report .verify/prepare_report.json` | Preflight & infographic workorder |
@@ -324,6 +342,15 @@ Build an offline D3 v7.9.2 interactive HTML presentation (out/conference-deck.ht
 | `audit` | `python apex_cli.py audit .verify/final.pptx --brief brief.json --html .verify/deck.html --report .verify/audit_report.json` | Audit PPTX/HTML deliverables |
 | `orchestrate` | `python apex_cli.py orchestrate sbom --root . --out .verify/sbom.json`<br>`python apex_cli.py orchestrate fuzz --out .verify/fuzz.json`<br>`python apex_cli.py orchestrate egress-check --url https://api.openai.com --offline`<br>`python apex_cli.py orchestrate verify-ledger --ledger .verify/audit_ledger.jsonl` | CycloneDX 1.5 SBOM / Fuzz suite / Egress policy / Hash-chained audit ledger |
 | `live-e2e` | `python apex_cli.py live-e2e --out .verify/e2e_local --local-verify-only`<br>`python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provider codex-cli` | Golden E2E pipeline |
+| `forensic` / `runtime` / `release` / `motion` / `critic` | `python apex_cli.py forensic rfp.pdf --out out_f`<br>`python apex_cli.py motion --out out_m`<br>`python apex_cli.py critic --pptx out.pptx` | V7.1 RFP forensics, runtime adapters, ZIP security gate, M01–M32 motion & render critic (`apex88`–`apex95`) |
+| `standards` | `python apex_cli.py standards discover --board 99852 --board 99860`<br>`python apex_cli.py standards status --source-id LAW-01 --as-of 2026-12-07` | NIA board discovery/sync, CID PDF OCR recovery & law currency verification (`apex96`) |
+| `public-plan` | `python apex_cli.py public-plan classify --project proj.json`<br>`python apex_cli.py public-plan final-review --bundle b.json` | `ISP-01`–`17`, `ISMP-01`–`20`, `ISP-R01`–`12` review & `<20B` non-auto-exemption (`apex97`) |
+| `public-lifecycle` | `python apex_cli.py public-lifecycle select --project-type SI_BUILD`<br>`python apex_cli.py public-lifecycle freeze --plan p.json --baseline-id BL-1` | `PM.A01`–`PM.F03` 36 processes, RACI, immutable baseline & `STALE` propagation (`apex98`) |
+| `public-form` | `python apex_cli.py public-form list`<br>`python apex_cli.py public-form render --form-id FORM-2018-14 --data d.json --out-dir out_f` | 28 official forms + 52 attachments, PII masking & signature-forgery guard (`apex99`) |
+| `public-audit` | `python apex_cli.py public-audit inspect --rfp rfp.json --candidates a.hwpx`<br>`python apex_cli.py public-audit audit --artifacts a.json --role-track VENDOR_PREP` | Offline 8-format inspection, 5-track audit controls & `STALE` retest (`apex100`/`102`) |
+| `public-cost` | `python apex_cli.py public-cost audit-fee --project-cost 1500000000 --ratebook-version 2026.1`<br>`python apex_cli.py public-cost compare-xlsx --workbook calc.xlsx --use-excel-com` | Pure `Decimal` costing, 6 cost buckets & NIA audit XLSX COM oracle parity (`apex101`) |
+| `public-ops` | `python apex_cli.py public-ops playbook --system sys.json --sla-contract sla.json`<br>`python apex_cli.py public-ops visualize --bundle b.json --out-dir out_vis` | `LAW-01` ops/SOP/SLA (`BASELINE_ONLY`), Public AI & N13 `D73`–`D138` visuals (`apex102`) |
+| `public-gate` | `python apex_cli.py public-gate acceptance --out .verify/nia_acceptance.json`<br>`python apex_cli.py public-gate verify --run-dir runs/nia --out .verify/nia_gate.json` | **333 / 333** NIA acceptance register & `NI01`–`NI48` fail-closed gate (`apex64`/`102`) |
 
 </details>
 

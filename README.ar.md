@@ -1,22 +1,34 @@
 <div dir="rtl">
 
-# Consulting PPT Master V7.0.0 (Sovereign Proposal, PM & Visual Studio)
+# Consulting PPT Master V7.0.0 + V7.1.0-NIA (Sovereign Proposal, PM, Public IT & Visual Studio)
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | **العربية** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
 [![Release v7.0.0](https://img.shields.io/badge/Release-v7.0.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
-[![Skills 42](https://img.shields.io/badge/Skills-42%20Unified-1F883D)](#منظومة-المهارات-الموحدة-42-مهارة)
-[![Tests 817/817](https://img.shields.io/badge/Tests-817%2F817%20PASS-1F883D)](skills/consulting-ppt-master/references/v70-official-selftest.json)
-[![Acceptance 237/237](https://img.shields.io/badge/Acceptance-237%2F237%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v70-acceptance-checklist.md)
-[![Design Matrix 72 Visual DNA](https://img.shields.io/badge/Visual%20DNA-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#مصفوفة-التصميم-المصنفة-12-فئة-72-ملفًا)
+[![EC v7.1.0-nia](https://img.shields.io/badge/Engineering%20Candidate-v7.1.0--nia--ec-8250DF)](skills/consulting-ppt-master/references/v71-nia-contract.md)
+[![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#منظومة-المهارات-الموحدة-42-مهارة)
+[![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
+[![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#مصفوفة-التصميم-المصنفة-12-فئة-72-ملفًا)
 
-> **الإصدار الرسمي `v7.0.0`** — منصة **Sovereign Proposal, PM & Visual Studio** متعددة النماذج اللغوية (`42` مهارة موحدة، `43` حزمة اختبار انحداري، `817` اختبارًا، `237` بند قبول). توسع V6.1.0 بمحرك RFP متعدد الملفات وتنسيق `.docx` واستفسارات ما قبل العطاء وقاعدة معرفة 5 صيغ وبوابات `B1`–`B10` / `G1`–`G10` (`apex80`–`apex82`)، ومصفوفة **True Visual DNA من 12 فئة / 72 ملفًا** مع 8 أزواج WCAG 2.1 AA وفصل CVD (`apex83`)، ومحرك **PM آمن لخط الأساس** مع مدقق AST لصيغ Excel (`apex84`)، وناشر **`.docx` وKS X 6101 `.hwpx` وPDF** (`apex85`)، وجسر **9 أنماط بصرية مع D3 `7.9.2` دون شبكة** (`apex86`)، وتضمين **Office تفاعلي دون وحدات ماكرو لـ M365** (`apex87`)، وأمر التشخيص `apex_cli.py doctor`.
+> **الإصدار الرسمي `v7.0.0` + محرك NIA للأنظمة العامة `v7.1.0-nia-ec` (مرشح هندسي)** — يحافظ على خط الأساس المعتمد (`42` مهارة أساسية، `237` بند قبول، `7` أصول أساسية) ويوسّعه إلى **`52` مهارة موحدة**، و**`58` حزمة اختبار انحداري (`apex01`–`apex102`, `904` اختبارات ناجحة)**، و**`333` بند قبول (شاملة `NI01`–`NI48`)**، و**`24` فئة / `144` ملف Visual DNA**، و**`29` أمرًا عبر `apex_cli.py` (تشمل `8` أوامر NIA)**.
 >
-> 📖 **أدلة الاستخدام المفصلة**: [الدليل الإنجليزي (English User Guide)](docs/USER_GUIDE.md) | [الدليل الكوري المفصل (한국어)](docs/USER_GUIDE.ko.md) — البداية السريعة في 5 دقائق، أوامر الجملة الواحدة، مرجع `apex_cli.py` الكامل (16 أمرًا)، وبوابات `G1`–`G10` و`B1`–`B10` و`PM1`–`PM8`.
+> 📖 **أدلة الاستخدام المفصلة**: [الدليل الإنجليزي (English User Guide)](docs/USER_GUIDE.md) | [الدليل الكوري المفصل (한국어)](docs/USER_GUIDE.ko.md) | [عقد V7.1.0-NIA](skills/consulting-ppt-master/references/v71-nia-contract.md)
 
 ---
 
-## أبرز إضافات الإصدار V7.0.0
+## أبرز إضافات V7.1.0-NIA (`apex88`–`apex102`)
+
+1. **قاعدة معايير NIA والتحقق من القوانين (`apex96`, `standards`)**: مزامنة لوحات NIA (`99852`, `99860`, `99953`)، واستعادة PDF عبر OCR، والتحقق من SHA-256 لـ `LOC-01`–`LOC-03`.
+2. **منهجية ISP/ISMP ومراجعة الإصدار 9 (2025.12) (`apex97`, `public-plan`)**: تنفيذ `ISP-01`–`17` و`ISMP-01`–`20` و`ISP-R01`–`12` مع منع الإعفاء التلقائي دون 20 مليار وون (`CONDITIONAL_REVIEW_REQUIRED`).
+3. **دورة حياة الحكومة الإلكترونية من 36 عملية (`apex98`, `public-lifecycle`)**: مسارات `PM.A01`–`PM.F03` (`F00`)، ومصفوفة RACI، وتجميد خط الأساس ونشر حالة `STALE`.
+4. **28 نموذجًا رسميًا وفحص 8 صيغ دون اتصال (`apex99`, `apex100`, `public-form`, `public-audit`)**: حماية PII ومنع تزوير التواقيع، وتوليد `.docx`/`.hwpx`/`.xlsx`، والفحص الحتمي دون ذكاء اصطناعي.
+5. **محرك التكاليف بدقة `Decimal` ومطابقة Excel COM (`apex101`, `public-cost`)**: فصل 6 سلال مالية، ومطابقة حاسبات NIA الرسمية عبر 40 متجهًا في Excel COM دون أي فرق (`0`).
+6. **تدقيق 5 مسارات، تشغيل SLA وفق LAW-01، ذكاء اصطناعي عام وبوابة `NI01`–`NI48` (`apex102`, `public-ops`, `public-gate`)**: فرض `BASELINE_ONLY` عند غياب القياسات الفعلية وربط تصاميم `D73`–`D138`.
+
+---
+
+## أبرز إضافات الإصدار V7.0.0 (خط الأساس المعتمد)
 
 1. **محرك RFP-to-Proposal متعدد الملفات (`apex80`، `apex81`، `apex82`)**:
    - **حزمة RFP متعددة الملفات وتنسيق `.docx` (`analyze_rfp_bundle`)**: تحليل `.pdf` و`.hwp` و`.hwpx` و`.docx` و`.xlsx` و`.md` و`.txt` مع دمج جداول PDF متعددة الصفحات وتحذير PDF الممسوح ضوئيًا (`ocr_required`) وكشف التعارضات بين المستندات (`cross_doc_conflicts`).

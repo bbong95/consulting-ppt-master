@@ -1,20 +1,32 @@
-# Consulting PPT Master V7.0.0 (Sovereign Proposal, PM & Visual Studio)
+# Consulting PPT Master V7.0.0 + V7.1.0-NIA (Sovereign Proposal, PM, Public IT & Visual Studio)
 
 [English](README.md) | [한국어](README.ko.md) | **日本語** | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
 [![Release v7.0.0](https://img.shields.io/badge/Release-v7.0.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
-[![Skills 42](https://img.shields.io/badge/Skills-42%20Unified-1F883D)](#42種類の統合スキルエコシステム)
-[![Tests 817/817](https://img.shields.io/badge/Tests-817%2F817%20PASS-1F883D)](skills/consulting-ppt-master/references/v70-official-selftest.json)
-[![Acceptance 237/237](https://img.shields.io/badge/Acceptance-237%2F237%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v70-acceptance-checklist.md)
-[![Design Matrix 72 Visual DNA](https://img.shields.io/badge/Visual%20DNA-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#12カテゴリ72プロファイルvisual-dnaマトリクス)
+[![EC v7.1.0-nia](https://img.shields.io/badge/Engineering%20Candidate-v7.1.0--nia--ec-8250DF)](skills/consulting-ppt-master/references/v71-nia-contract.md)
+[![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#42種類の統合スキルエコシステム)
+[![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
+[![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#12カテゴリ72プロファイルvisual-dnaマトリクス)
 
-> **正式リリース `v7.0.0`** — 複数ファイル RFP 入札提案、公式文書（`.docx` および純粋 Python KS X 6101 `.hwpx`）発行、ベースライン安全 3 トラック PM 成果物（静的 Excel AST 監査）、72 種 True Visual DNA レンダリング、さらにオプトイン無マクロ M365 ライブオフィス埋め込みまで統合するマルチ LLM **Sovereign Proposal, PM & Visual Studio**（`42` 統合スキル、`43` 回帰スイート、`817` テスト、`237` 受入基準）です。
+> **公式リリース `v7.0.0` 維持 + `v7.1.0-nia-ec` NIA 公共情報化エンジン (Engineering Candidate)** — `v7.0.0` 基準（`42` 基底スキル、`237` 受入 ID、`7` 重要アセット）を保護しつつ、**`52` 統合スキル**、**`58` 回帰スイート (`apex01`–`apex102`, `904` テスト PASS)**、**`333` 受入 ID (`NI01`–`NI48` 含む)**、**`24` カテゴリ / `144` Visual DNA プロファイル**、**`29` 統合 CLI サブコマンド（NIA 8 コマンド含む）**へ拡張しました。
 >
-> 📖 **詳細ユーザーガイド**: [English User Guide](docs/USER_GUIDE.md) | [韓国語詳細ガイド (한국어)](docs/USER_GUIDE.ko.md) — 5分クイックスタート、1文 RFP・PM プロンプト、`apex_cli.py` 全16コマンド解説、`G1`–`G10` / `B1`–`B10` / `PM1`–`PM8` ゲート、FAQ 収録。
+> 📖 **詳細ユーザーガイド**: [English User Guide](docs/USER_GUIDE.md) | [韓国語詳細ガイド (한국어)](docs/USER_GUIDE.ko.md) | [V7.1.0-NIA 契約](skills/consulting-ppt-master/references/v71-nia-contract.md)
 
 ---
 
-## V7.0.0 の主な新機能
+## V7.1.0-NIA 主な新機能 (`apex88`–`apex102`)
+
+1. **NIA 公共標準 KB・法令検証 (`apex96_public_standard_kb.py`, `standards`)**: NIA 掲示板 (`99852`, `99860`, `99953`) 同期、CID 文字化け PDF の PNG/OCR 復元、`LOC-01`–`LOC-03` SHA-256 検証。
+2. **ISP/ISMP 方法論 & 第9版 2025.12 改定 (`apex97_isp_ismp_methodology.py`, `public-plan`)**: `ISP-01`–`17`、`ISMP-01`–`20`、`ISP-R01`–`12`（クラウド優先・DR 連携）、20 億ウォン未満自動免除ブロック (`CONDITIONAL_REVIEW_REQUIRED`)。
+3. **電子政府 36 プロセスライフサイクル (`apex98_public_lifecycle.py`, `public-lifecycle`)**: `PM.A01`–`PM.F03` (`F00` 常時管理)、RACI、不変ベースライン凍結および `STALE` 連鎖伝播。
+4. **公式 28 書式 & 8 形式オフライン検査 (`apex99`, `apex100`, `public-form`, `public-audit`)**: `FORM-2018-01`–`28` + 52 添付、PII マスク・署名偽造防止、`.hwp`/`.hwpx`/`.pdf`/`.pptx`/`.docx`/`.xlsx`/`.xlsm`/`.txt` 決定的検査。
+5. **純粋 `Decimal` 対価・監理対価 Excel COM 検証 (`apex101_government_cost_engine.py`, `public-cost`)**: 6 コストバケット分離、2021.1–2026.1 単価表、NIA 公式 XLSX 40 ベクトル Excel COM 一致検証（不一致 0 件）。
+6. **5 役割監理・LAW-01 SLA・公共 AI・N13 可視化・`NI01`–`NI48` ゲート (`apex102`, `public-ops`, `public-gate`)**: 実測値なし時の `BASELINE_ONLY` 強制、`D73`–`D138` 連携、Fail-Closed 検証。
+
+---
+
+## V7.0.0 の主な新機能（公式認証ベースライン）
 
 1. **複数ファイル RFP-to-Proposal 統合エンジン (`apex80`, `apex81`, `apex82`)**:
    - **複数ファイル・`.docx` RFP バンドル (`analyze_rfp_bundle`)**: `.pdf`、`.hwp`、`.hwpx`、`.docx`、`.xlsx`、`.md`、`.txt` を統合解析し、複数ページ PDF 表の結合、スキャン PDF 警告（`ocr_required`）、文書間競合（`cross_doc_conflicts`）を検出します。

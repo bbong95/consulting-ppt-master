@@ -1,20 +1,32 @@
-# Consulting PPT Master V7.0.0 (Sovereign Proposal, PM & Visual Studio)
+# Consulting PPT Master V7.0.0 + V7.1.0-NIA (Sovereign Proposal, PM, Public IT & Visual Studio)
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [Français](README.fr.md) | **Deutsch** | [Español](README.es.md)
 
 [![Release v7.0.0](https://img.shields.io/badge/Release-v7.0.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
-[![Skills 42](https://img.shields.io/badge/Skills-42%20Unified-1F883D)](#vollständiges-42-skill-ökosystem)
-[![Tests 817/817](https://img.shields.io/badge/Tests-817%2F817%20PASS-1F883D)](skills/consulting-ppt-master/references/v70-official-selftest.json)
-[![Acceptance 237/237](https://img.shields.io/badge/Acceptance-237%2F237%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v70-acceptance-checklist.md)
-[![Design Matrix 72 Visual DNA](https://img.shields.io/badge/Visual%20DNA-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#12-kategorien-72-profile-design-matrix)
+[![EC v7.1.0-nia](https://img.shields.io/badge/Engineering%20Candidate-v7.1.0--nia--ec-8250DF)](skills/consulting-ppt-master/references/v71-nia-contract.md)
+[![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#vollständiges-42-skill-ökosystem)
+[![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
+[![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#12-kategorien-72-profile-design-matrix)
 
-> **Offizielles Release `v7.0.0`** — Multi-LLM-Framework **Sovereign Proposal, PM & Visual Studio** (`42` vereinheitlichte Skills, `43` Regressions-Suites, `817` Tests, `237` Abnahmekriterien). Erweitert V6.1.0 um Multi-File- & `.docx`-RFP-Forensik, Pre-Bid-Rückfragen `.xlsx`, 5-Format-KB und `B1`–`B10` / `G1`–`G10`-Gates (`apex80`–`apex82`), die **12-Kategorien-/72-Profile-True-Visual-DNA-Matrix** (`apex83`), **Baseline-sichere 3-Track-PM-Lieferobjekte** mit statischem Excel-AST-Auditor (`apex84`), den **Formal-Document-Publisher für `.docx`, KS X 6101 `.hwpx` & PDF** (`apex85`), die **9-Archetyp-Visual-Render-Bridge mit D3 `7.9.2` Offline-HTML** (`apex86`), **makrofreie M365-Live-Office-Einbettung** (`apex87`) und `apex_cli.py doctor`.
+> **Offizielles Release `v7.0.0` + `v7.1.0-nia-ec` NIA Public IT Engine (Engineering Candidate)** — Bewahrt die zertifizierte `v7.0.0`-Basis (`42` Basis-Skills, `237` Abnahme-IDs, `7` Kern-Assets) und erweitert sie auf **`52` vereinheitlichte Skills**, **`58` Regressions-Suites (`apex01`–`apex102`, `904` Tests PASS)**, **`333` Abnahme-IDs (inkl. `NI01`–`NI48`)**, **`24` Kategorien / `144` Visual-DNA-Profile** und **`29` CLI-Unterbefehle (inkl. `8` NIA-Befehle)**.
 >
-> 📖 **Ausführliche Benutzerhandbücher**: [English User Guide](docs/USER_GUIDE.md) | [Koreanisches Handbuch (한국어)](docs/USER_GUIDE.ko.md) — 5-Minuten-Schnellstart, 1-Satz-Prompts, `apex_cli.py`-Referenz (16 Unterbefehle), `G1`–`G10` / `B1`–`B10` / `PM1`–`PM8`-Gates & FAQ.
+> 📖 **Ausführliche Benutzerhandbücher**: [English User Guide](docs/USER_GUIDE.md) | [Koreanisches Handbuch (한국어)](docs/USER_GUIDE.ko.md) | [V7.1.0-NIA-Vertrag](skills/consulting-ppt-master/references/v71-nia-contract.md)
 
 ---
 
-## Was ist neu in V7.0.0
+## Was ist neu in V7.1.0-NIA (`apex88`–`apex102`)
+
+1. **NIA-Standards-KB & Gesetzesprüfung (`apex96`, `standards`)**: Synchronisation der NIA-Boards (`99852`, `99860`, `99953`), CID-PDF-OCR-Wiederherstellung und `LOC-01`–`LOC-03` SHA-256-Prüfung.
+2. **ISP/ISMP-Methodik & 9. Ausg. 2025.12 Cloud-First (`apex97`, `public-plan`)**: `ISP-01`–`17`, `ISMP-01`–`20`, `ISP-R01`–`12` inkl. Sperre automatischer `<20 Mrd. KRW`-Ausnahmen (`CONDITIONAL_REVIEW_REQUIRED`).
+3. **36-Prozess-E-Gov-Lebenszyklus (`apex98`, `public-lifecycle`)**: `PM.A01`–`PM.F03` (`F00` Dauerprozess), RACI, unveränderliche Baseline-Snapshots & `STALE`-Kaskade.
+4. **28 offizielle Formulare & Offline-8-Format-Prüfung (`apex99`, `apex100`, `public-form`, `public-audit`)**: PII-Maskierung, Signaturfälschungsschutz, editierbarer `.docx`/`.hwpx`/`.xlsx`-Export und deterministische Offline-Evidenz ohne KI.
+5. **Reine `Decimal`-Kosten & Excel-COM-Auditgebühren-Parität (`apex101`, `public-cost`)**: 6 getrennte Kosten-Buckets, `2021.1`–`2026.1`-Tarife und 40-Vektor-Excel-COM-Parität gegen offizielle NIA-XLSX (0 Abweichungen).
+6. **5-Rollen-Audit, LAW-01 SLA, Public AI, N13-Visualisierung & `NI01`–`NI48`-Gate (`apex102`, `public-ops`, `public-gate`)**: Erzwingt `BASELINE_ONLY` ohne Istwerte, bindet `D73`–`D138` und prüft Fail-Closed.
+
+---
+
+## Was ist neu in V7.0.0 (Bewahrte offizielle Basis)
 
 1. **Multi-File-RFP-to-Proposal-Engine (`apex80`, `apex81`, `apex82`)**:
    - **Multi-File- & `.docx`-RFP-Bündel (`analyze_rfp_bundle`)**: Parst `.pdf`, `.hwp`, `.hwpx`, `.docx`, `.xlsx`, `.md` und `.txt` gemeinsam, führt mehrseitige PDF-Tabellen zusammen, meldet `ocr_required` bei gescannten PDFs und erkennt `cross_doc_conflicts`.

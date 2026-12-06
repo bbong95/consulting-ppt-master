@@ -1,4 +1,4 @@
-# Installation Guide — Consulting PPT Master V6.0.0
+# Installation Guide — Consulting PPT Master V7.0.0 + V7.1.0-NIA
 
 Clone the authorized repository and install Python + Playwright dependencies:
 
@@ -9,13 +9,15 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium
 ```
 
-## Verify Official V6.0.0 Package & Acceptance Register
+## Verify Official Baseline (`v7.0.0`) & V7.1.0-NIA Candidate (`58` Suites / `333` IDs)
 
 ```powershell
-python ci/check_source.py --require-original
+python ci/check_source.py --require-original --require-nia-catalogs
+python apex_cli.py doctor
 python apex_cli.py --help
 python apex_cli.py selftest --out .verify/selftest
-python apex_cli.py accept skills/consulting-ppt-master/references/v60-acceptance-checklist.json --out .verify/acceptance.json
+python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance_v70.json
+python apex_cli.py public-gate acceptance --out .verify/acceptance_v71_nia.json
 ```
 
 ## Optional Local Runtime Tools & Fonts

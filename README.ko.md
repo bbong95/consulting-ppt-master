@@ -1,20 +1,41 @@
-# Consulting PPT Master V7.0.0 (Sovereign Proposal, PM & Visual Studio)
+# Consulting PPT Master V7.0.0 + V7.1.0-NIA (Sovereign Proposal, PM, Public IT & Visual Studio)
 
 [English](README.md) | **한국어** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
 [![Release v7.0.0](https://img.shields.io/badge/Release-v7.0.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
-[![Skills 42](https://img.shields.io/badge/Skills-42%20Unified-1F883D)](#전체-42개-통합-스킬-생태계)
-[![Tests 817/817](https://img.shields.io/badge/Tests-817%2F817%20PASS-1F883D)](skills/consulting-ppt-master/references/v70-official-selftest.json)
-[![Acceptance 237/237](https://img.shields.io/badge/Acceptance-237%2F237%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v70-acceptance-checklist.md)
-[![Design Matrix 72 Visual DNA](https://img.shields.io/badge/Visual%20DNA-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#12-카테고리-72-프로파일-visual-dna-매트릭스)
+[![EC v7.1.0-nia](https://img.shields.io/badge/Engineering%20Candidate-v7.1.0--nia--ec-8250DF)](skills/consulting-ppt-master/references/v71-nia-contract.md)
+[![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#전체-52개-통합-스킬-생태계)
+[![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
+[![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#12-카테고리-72-프로파일-visual-dna-매트릭스)
 
-> **공식 정식 릴리즈 `v7.0.0`** — 다중 파일 RFP 입찰 제안, 공식 문서(`.docx` 및 KS X 6101 `.hwpx`) 발행, 기준선 안전 3트랙 사업관리(PM) 산출물, 72종 Visual DNA 렌더링 및 무매크로 M365 라이브 오피스 임베드까지 통합 자동화하는 멀티 LLM **Sovereign Proposal, PM & Visual Studio**(`42`개 통합 스킬, `43`개 회귀 스위트, `237`개 수용 기준)입니다.
+> **공식 릴리즈 `v7.0.0` 기반 + `v7.1.0-nia-ec` NIA 공공 정보화사업 전문 엔진 (Engineering Candidate)** — 인증된 `v7.0.0` 기준선(`plugin.json` `"7.0.0"` 고정, 기본 42개 스킬, 237개 V7.0 수용 기준, 7종 핵심 에셋)을 100% 보존하면서 **통합 52개 스킬(기본 42개 + NIA 10개)**, **58개 회귀 스위트(`apex01`~`apex102`, 904개 테스트 PASS)**, **333개 수용 기준(V7.0 237 + V7.1 48 + NIA 48 `NI01`~`NI48`)**, **24카테고리 144프로파일 Visual DNA**, **29개 통합 CLI 하위 명령(신규 NIA 8종 포함)**으로 확장했습니다.
 >
-> 📖 **친절한 완전 상세 사용 가이드**: [한국어 상세 사용 가이드](docs/USER_GUIDE.ko.md) | [English User Guide](docs/USER_GUIDE.md) — 5분 빠른 시작, 1문장 RFP 제안서 및 PM 산출물 프롬프트, 작업 입력 카드, `apex_cli.py` 전체 16개 명령어, `G1`~`G10` / `B1`~`B10` / `PM1`~`PM8` 게이트 및 FAQ 수록.
+> 📖 **상세 사용 가이드**: [한국어 상세 사용 가이드](docs/USER_GUIDE.ko.md) | [English User Guide](docs/USER_GUIDE.md) | [V7.1.0-NIA 계약서](skills/consulting-ppt-master/references/v71-nia-contract.md) — 5분 빠른 시작, 1문장 RFP 및 PM 프롬프트, `apex_cli.py` 전체 29개 명령어, NIA 공공 표준 엔진 사용법, `G1`~`G10` / `B1`~`B10` / `PM1`~`PM8` / `NI01`~`NI48` 게이트 및 FAQ 수록.
 
 ---
 
-## V7.0.0 핵심 업그레이드
+## V7.1.0-NIA 핵심 업그레이드 (`apex88`~`apex102`)
+
+1. **NIA 공공 표준 KB 및 법령 현행성 검증 (`apex96_public_standard_kb.py`, `apex_cli.py standards`)**:
+   - NIA 공식 게시판(`cbIdx=99852`, `99860`, `99953`) 예의 바른 크롤링 및 동기화, 콘텐츠 해시 기반 첨부 수집, CID 손상 PDF 페이지 PNG 렌더링 및 OCR 복원(`LOC-01`~`LOC-03` SHA-256 검증), 6단계 검증 상태 분리(`listed`, `post_opened`, `attachment_acquired`, `full_pages_parsed`, `review_approved`, `currency_verified`)와 과거 지침 및 입안예고 강제 적용 차단을 수행합니다.
+2. **ISP/ISMP 방법론 및 2025.12 제9판 클라우드 우선 검토 (`apex97_isp_ismp_methodology.py`, `apex_cli.py public-plan`)**:
+   - `ISP-01`~`17`(4단계), `ISMP-01`~`20`(4단계), `ISP-R01`~`12`(2025.12 제9판 일부개정 클라우드 네이티브 전환 및 DR 연계)를 체계화하며, 20억 원 미만 사업 자동 면제를 금지(`CONDITIONAL_REVIEW_REQUIRED`)합니다.
+3. **공공 SW 36개 프로세스 생애주기 및 불변 기준선 변경 영향 (`apex98_public_lifecycle.py`, `apex_cli.py public-lifecycle`)**:
+   - 디자인 프로파일(`D01`~`D144`)과 충돌하지 않는 `PM.A01`~`PM.F03`(`F00` 상시관리 포함) 36개 프로세스, RACI 충돌 점검, SHA-256 불변 동결 기준선(`freeze_baseline`), 변경 요청 시 WBS/산출물/검수/원가/일정 `STALE` 연쇄 전파를 지원합니다.
+4. **공식 28종 서식 및 오프라인 8포맷 검사 증적 (`apex99`, `apex100`, `public-form`, `public-audit`)**:
+   - `FORM-2018-01`~`28` 및 첨부 52종을 4가지 출처 모드(`CUSTOMER_LOCKED`, `OFFICIAL_NATIVE`, `RECONSTRUCTED_REFERENCE`, `INTERNAL_DRAFT`)로 관리하며, PII 자동 마스킹과 서명 위조 차단(`[서명 필요 / HUMAN_APPROVAL_REQUIRED]`), 편집형 `.docx`/`.hwpx`/`.xlsx` 생성 및 보호 레이아웃 비교를 수행합니다.
+   - `apex100`은 LLM 호출 없는 오프라인 결정론적 8포맷(`.hwp`/`.hwpx`/`.pdf`/`.pptx`/`.docx`/`.xlsx`/`.xlsm`/`.txt`) 검사, 원본/캡처 SHA-256 결속, 모수 분리(`MISSING`/`NEEDS_HUMAN_REVIEW`를 `PASS`로 치환 금지), 해시 변경 시 `STALE` 재시험을 수행합니다.
+5. **순수 `Decimal` 대가산정 및 감리대가 Excel 오라클 대사 (`apex101_government_cost_engine.py`, `apex_cli.py public-cost`)**:
+   - 부동소수점 오차 없는 `decimal.Decimal` 연산과 법정 원 단위 절사, 6개 금액 버킷(`build_cost`, `ops_cost`, `tco`, `audit_fee`, `proposal_price`, `contract_price`) 분리, 단가표 버전 관리(`2024.5`, `2025.1`, `2026.1`), 정적 Excel AST 검사 및 실물 NIA 감리대가 XLSX(`AUD-01`~`03`) 40벡터 COM 재계산 대사(불일치 `0`건)를 입증했습니다.
+6. **5역할 감리, LAW-01 운영/SLA, 공공 AI, N13 시각화 및 릴리스 게이트 (`apex102`, `public-audit`, `public-ops`, `public-gate`)**:
+   - 감리 5개 역할 트랙과 인간 승인 종결(`VERIFIED_CLOSED`), LAW-01 안정성/SOP/DR 플레이북(실측 미입력 시 `BASELINE_ONLY`), 공공 AI(`REG-12`/`AI-02` vs `DRAFT_NOT_ENFORCED`), N13 `D73`~`D138` PPTX/HTML 바인딩, `NI01`~`NI48` Fail-Closed 검증을 제공합니다.
+7. **V7.1 코어 포렌식, 보안 게이트, 144종 Visual DNA, M01~M32 모션, Excel AST (`apex88`~`apex95`)**:
+   - `forensic`, `runtime`, `release`, `motion`, `critic` 명령과 24카테고리 144프로파일 Visual DNA(`design-profiles-catalog-v71.json`)를 통합했습니다.
+
+---
+
+## V7.0.0 핵심 업그레이드 (보존된 공식 인증 기준선)
 
 1. **다중 파일 RFP-to-Proposal 통합 엔진 (`apex80`, `apex81`, `apex82`)**:
    - **다중 파일 및 `.docx` RFP 번들 (`analyze_rfp_bundle`)**: `.pdf`, `.hwp`, `.hwpx`, `.docx`, `.xlsx`, `.md`, `.txt`를 통합 파싱하고 PDF 연속 표를 병합하며, 스캔 PDF 탐지(`ocr_required` 경고) 및 문서 간 충돌(`cross_doc_conflicts`)을 검출합니다.
@@ -280,20 +301,36 @@ python apex_cli.py live-office validate --path ./out_interactive.pptx
 python apex_cli.py live-office emit-ltsc-job --slides-dir ./html_slides --out-dir ./ltsc_out --mode pphtml
 ```
 
-### 예시 5 — 소스 무결성, 237개 수용 원장 및 43스위트 전체 회귀 검증
+### 예시 5 — 소스 무결성, 수용 원장(`237`/`285`/`333`) 및 58스위트 전체 회귀 검증
 
 ```bash
-# 표준 라이브러리 기반 SHA-256 원장 + 42개 스킬 + 72 Visual DNA 프로파일 + 원본 데모 PPTX 4종 검증
-python ci/check_source.py --require-original
+# 표준 라이브러리 기반 SHA-256 원장(237 + 285 + 333) + 52개 스킬 + 72 Visual DNA + NIA 카탈로그 검증
+python ci/check_source.py --require-original --require-nia-catalogs
 
 # 237개 V7.0.0 수용 항목 전체 검증 리포트 생성
 python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json
 
-# 43개 테스트 스위트(817개 테스트) 전체 실행
+# NIA 333개 V7.1.0-nia-ec 수용 원장 검증
+python apex_cli.py public-gate acceptance --out .verify/nia_acceptance.json
+
+# 58개 테스트 스위트(apex01..apex102, 904개 테스트) 전체 실행
 python apex_cli.py selftest --out .verify/selftest
 ```
 
-### 예시 6 — AI 에이전트 자연어 프롬프트 활용 예시 (1문장 즉시 실행)
+### 예시 6 — NIA 공공 정보화사업 전문 CLI (`standards`, `public-plan`, `public-lifecycle`, `public-form`, `public-audit`, `public-cost`, `public-ops`, `public-gate`)
+
+```bash
+python apex_cli.py standards discover --board 99852 --board 99860
+python apex_cli.py public-plan classify --project ./project.json
+python apex_cli.py public-lifecycle select --project-type SI_BUILD
+python apex_cli.py public-form list
+python apex_cli.py public-audit inspect --rfp ./rfp_criteria.json --candidates ./out/report.docx
+python apex_cli.py public-cost audit-fee --project-cost 1500000000 --ratebook-version 2026.1
+python apex_cli.py public-ops playbook --system ./system.json --sla-contract ./sla.json
+python apex_cli.py public-gate verify --run-dir ./out_nia
+```
+
+### 예시 7 — AI 에이전트 자연어 프롬프트 활용 예시 (1문장 즉시 실행)
 
 1. **1문장 다중 파일 RFP 입찰 제안서 패키지**:
    > *"`@consulting-ppt-master` 첨부한 RFP를 분석하여 입찰 제출용 제안서(`.docx`/`.hwpx`, 9아키타입 PPTX, D3 v7.9.2 HTML, 1:1 발표 스크립트, 사전질의서, PM 부록)와 `B1`~`B10` / `G1`~`G10` 게이트 검증을 완료해."*
@@ -304,25 +341,26 @@ python apex_cli.py selftest --out .verify/selftest
 
 ---
 
-<a id="전체-42개-통합-스킬-생태계"></a>
+<a id="전체-52개-통합-스킬-생태계"></a>
 
-## 전체 42개 통합 스킬 생태계
+## 전체 52개 통합 스킬 생태계 (기존 42개 + NIA 10개)
 
 | 분류 | 포함 스킬 (`skills/*/SKILL.md`) |
 |---|---|
 | **오케스트레이션 및 코어** (3) | `consulting-ppt-master`, `apex-execution-core`, `source-storyboard` |
 | **RFP 제안, KB, Visual DNA, PM, 공식문서, 시각 브리지, 라이브 오피스 (V6.1~V7.0)** (7) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables`, `formal-document-publisher`, `visual-render-bridge`, `live-office-interactive-embed` |
+| **NIA 공공 표준, 방법론, 생애주기, 서식, 검사증적, 대가, 감리 및 준수 (V7.1-NIA)** (10) | `public-isp-methodology`, `public-ismp-methodology`, `public-project-lifecycle`, `official-form-registry`, `deliverable-orchestrator`, `inspection-evidence-engine`, `government-cost-estimator`, `regulatory-compliance-engine`, `isp-final-review-auditor`, `contract-change-impact-engine` |
 | **스토리라인 및 카피라이팅** (3) | `presentation-narrative`, `apex-korean-copywriting`, `source-style-adapter` |
 | **아트 디렉션 및 시각 체계** (9) | `creative-director`, `apex-art-director`, `apex-art-direction-studio`, `studio-art-direction`, `apex-composition-director`, `apex-editorial-refinement`, `design-diversity-engine`, `visual-pattern-engine`, `apex-visual-engineering` |
 | **인포그래픽, 다이어그램 및 차트** (8) | `apex-infographic-first`, `apex-layered-infographic`, `apex-image-art-director`, `architecture-visualizer`, `chart-craft-director`, `data-storytelling`, `diagram-design`, `native-vector-engine` |
 | **모션, 웹 런타임 및 듀얼 렌더** (6) | `apex-data-motion`, `apex-semantic-director`, `apex-lucian-uxui`, `dual-render-studio`, `motion-engine`, `semantic-motion-director` |
 | **프로덕션 및 릴리즈 품질 게이트** (6) | `pptx-production`, `pptx-quality-audit`, `visual-qa-engine`, `apex-regression-certification`, `apex-release-audit`, `studio-release-gate` |
 
-*(총 `42`개 스킬이 `skills/` 하위에 정식 탑재되어 있습니다.)*
+*(총 `52`개 스킬이 `skills/` 하위에 정식 탑재되어 있습니다.)*
 
 ---
 
-## 핵심 V6.0.0~V7.0.0 엔진 모듈 (`skills/consulting-ppt-master/scripts/`)
+## 핵심 V6.0.0~V7.1.0-NIA 엔진 모듈 (`skills/consulting-ppt-master/scripts/`)
 
 | 모듈 | 주요 역할 |
 |---|---|
@@ -340,6 +378,14 @@ python apex_cli.py selftest --out .verify/selftest
 | `apex85_formal_doc_engine.py` | 공식 문서 발행기: 순수 파이썬 KS X 6101 `.hwpx` (`apex58_hancom` 왕복 검증), 제출용 `.docx`, 정직 상태 LibreOffice `.pdf` 및 `apply_content_envelope` |
 | `apex86_visual_bridge.py` | 9대 아키타입 PPTX(`13`종 `chrome_style`, 자동 페이지 분할, `--template` 잠금), D3 `7.9.2` HTML(슬라이드별 동적 테마 및 9종 모션 안무) 및 LibreOffice/Playwright QA |
 | `apex87_live_office_embed.py` | 옵트인 무매크로 M365 `we:webextension`(`fa000000210`) + `mc:AlternateContent` + PNG 폴백 `.pptx`/`.xlsx`, 3D 스택 및 GoalSeek 위젯, LTSC 매니페스트 (`Krocean/*` MIT 출처 준수) |
+| `apex88_source_forensics.py` ~ `apex95_runtime_adapters.py` | V7.1 RFP 포렌식(`apex88`), 실패 차단 ZIP/보안 게이트(`apex89`), SceneIR(`apex90`), 144종 Visual Atlas(`apex91`), M01~M32 모션(`apex92`), 렌더 비평(`apex93`), Excel AST/COM 재계산(`apex94`), 런타임 어댑터(`apex95`) |
+| `apex96_public_standard_kb.py` | NIA 게시판 탐색/동기화(`99852`, `99860`, `99953`), 6단계 상태 플래그, `LOC-01`~`03` 검증 및 CID 손상 PDF OCR 복원(`nia-standards-registry.json`) |
+| `apex97_isp_ismp_methodology.py` | `ISP-01`~`17`, `ISMP-01`~`20`, `ISP-R01`~`12`(2025.12 제9판 클라우드 우선 및 DR 개정), 20억 미만 자동 면제 차단(`nia-methodology-catalog.json`) |
+| `apex98_public_lifecycle.py` | `PM.A01`~`PM.F03` 36개 전자정부 프로세스(`F00` 상시관리), RACI, 불변 동결 기준선 및 `STALE` 연쇄 전파(`nia-lifecycle-processes.json`) |
+| `apex99_official_form_engine.py` | `FORM-2018-01`~`28` + 첨부 52종, 4종 출처 모드, PII 마스킹, 서명 위조 차단 및 보호 레이아웃 비교(`nia-official-forms-registry.json`) |
+| `apex100_inspection_evidence.py` | 오프라인 결정론적 8포맷(`.hwp`/`.hwpx`/`.pdf`/`.pptx`/`.docx`/`.xlsx`/`.xlsm`/`.txt`) 검사, SHA-256 캡처 결속, 모수 분리 및 `STALE` 재시험 |
+| `apex101_government_cost_engine.py` | 순수 `Decimal` 대가산정 및 감리대가, 6대 버킷 분리, 단가표 버전(`2024.5`/`2025.1`/`2026.1`), AST 검사 및 실물 Excel COM 대사(`nia-ratebooks-catalog.json`) |
+| `apex102_compliance_audit.py` | 감리 5역할 트랙, LAW-01 운영/SOP/SLA(`BASELINE_ONLY`), 공공 AI `REG-12`/`AI-02`, N13 `D73`~`D138` 시각화 결합 및 `NI01`~`NI48` 게이트(`nia-compliance-controls.json`) |
 
 ---
 
@@ -349,4 +395,4 @@ python apex_cli.py selftest --out .verify/selftest
 - **Windows 체크아웃 시 SHA-256 불일치 발생**: `.gitattributes` (`* text=auto eol=lf`)가 적용된 상태에서 `git add --renormalize .`로 LF 줄바꿈을 유지하세요.
 - **PDF 표 추출 및 엑셀 수식 생성**: `requirements.txt`의 `PyMuPDF>=1.24,<2.0`, `openpyxl>=3.1.2,<4.0`, `python-docx`, `defusedxml` 등 보수적 범위 고정을 `pip check`로 검증합니다.
 - **사내 제안 지식베이스 보호**: `PROPOSAL_KNOWLEDGE_BASE/`는 `.gitignore`에 기본 등록되어 있으며 `apex_cli.py proposal kb-audit` 및 `G10` OOXML ZIP 내부 포함 후행 스캔으로 기밀 유출을 차단합니다.
-- **참고 문서**: [상세 사용 가이드 (KO)](docs/USER_GUIDE.ko.md) | [User Guide (EN)](docs/USER_GUIDE.md) | [V7.0.0 계약서](skills/consulting-ppt-master/references/v70-contract.md) | [V7.0.0 감사 리포트](skills/consulting-ppt-master/references/v70-official-release-audit.md) | [외부 참조 레지스터](skills/consulting-ppt-master/references/external-reference-register.md) | [docs/INSTALL.md](docs/INSTALL.md) | [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) | [AGENTS.md](AGENTS.md) | [CLAUDE.md](CLAUDE.md) | [GEMINI.md](GEMINI.md) | [공식 `v7.0.0` 릴리즈](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
+- **참고 문서**: [상세 사용 가이드 (KO)](docs/USER_GUIDE.ko.md) | [User Guide (EN)](docs/USER_GUIDE.md) | [V7.0.0 계약서](skills/consulting-ppt-master/references/v70-contract.md) | [V7.1.0-NIA 계약서](skills/consulting-ppt-master/references/v71-nia-contract.md) | [V7.1.0-NIA 333항목 원장](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json) | [V7.0.0 감사 리포트](skills/consulting-ppt-master/references/v70-official-release-audit.md) | [외부 참조 레지스터](skills/consulting-ppt-master/references/external-reference-register.md) | [docs/INSTALL.md](docs/INSTALL.md) | [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) | [AGENTS.md](AGENTS.md) | [CLAUDE.md](CLAUDE.md) | [GEMINI.md](GEMINI.md) | [공식 `v7.0.0` 릴리즈](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)

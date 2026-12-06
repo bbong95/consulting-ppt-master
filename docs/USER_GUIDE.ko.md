@@ -1,9 +1,9 @@
-# Consulting PPT Master V7.0.0 — 누구나 쉽게 쓰는 친절한 사용 설명서
+# Consulting PPT Master V7.0.0 + V7.1.0-NIA — 누구나 쉽게 쓰는 친절한 사용 설명서
 
 **한국어** | [English](USER_GUIDE.md) | [한국어 README](../README.ko.md) | [English README](../README.md) | [설치 안내](INSTALL.md)
 
 > **코딩을 몰라도 괜찮습니다!**
-> 다중 파일 제안요청서(`.pdf`, `.hwpx`, `.docx`, `.xlsx`), 초안 PPT 파일만 폴더에 넣고 AI에게 평소 말하듯 한 문장만 입력하면, **9대 아키타입 편집형 파워포인트(`.pptx`)**, **제출용 워드(`.docx`) 및 순수 파이썬 KS X 6101 한글(`.hwpx`) 문서**, **12종 입찰 제안 산출물 패키지**(사전질의서, 1:1 발표 스크립트, 기준선 안전 PM 부록 포함), **3트랙 기준선 안전 사업관리(PM) 산출물**(정적 AST 검증 실수식 엑셀 + `.docx`/`.hwpx` + PPTX + HTML), **인터넷 없는 회의실에서도 열리는 D3 `7.9.2` 오프라인 웹 자료(`.html`)**, 그리고 **옵트인 무매크로 M365 인터랙티브 오피스 파일**까지 **12카테고리 72프로파일 Visual DNA**로 자동 생성하고 검증해 드립니다.
+> 다중 파일 제안요청서(`.pdf`, `.hwpx`, `.docx`, `.xlsx`), 초안 PPT 파일만 폴더에 넣고 AI에게 평소 말하듯 한 문장만 입력하면, **9대 아키타입 편집형 파워포인트(`.pptx`)**, **제출용 워드(`.docx`) 및 순수 파이썬 KS X 6101 한글(`.hwpx`) 문서**, **12종 입찰 제안 산출물 패키지**, **3트랙 기준선 안전 사업관리(PM) 산출물**, **인터넷 없는 회의실에서도 열리는 D3 `7.9.2` 오프라인 웹 자료(`.html`)**, **옵트인 무매크로 M365 인터랙티브 오피스 파일**은 물론 **V7.1.0-NIA 공공 정보화사업 전문 엔진(`apex88`~`apex102`, 통합 `52`개 스킬, `58`개 회귀 스위트, `144`종 Visual DNA, `29`개 CLI 명령)**까지 자동 생성하고 검증해 드립니다.
 
 ![Consulting PPT Master V7.0.0 4단계 작업 흐름](images/01-workflow-overview-ko.png)
 
@@ -18,7 +18,8 @@
 | **12개 주제 카테고리 / 72개 Visual DNA 프로파일 고르기** | [12카테고리 72프로파일 Visual DNA 매트릭스](#12카테고리-72프로파일-디자인-매트릭스) |
 | **회사 로고와 기존 양식(템플릿)은 그대로 두고 내용만 채우기** | [시나리오 D: 회사 기존 템플릿 안전하게 채우기](#시나리오-d-회사-기존-템플릿-안전하게-채우기) |
 | **이미 만든 PPT의 겹침, 오탈자, 차트만 깔끔하게 손보기** | [시나리오 E: 기존 PPT 다듬고 차트 업그레이드하기](#시나리오-e-기존-ppt-초안-다듬고-차트-업그레이드하기) |
-| **자동화 명령어(`apex_cli.py` 16개) 및 품질 게이트 확인 (개발자용)** | [부록: 개발자 및 고급 사용자 참고서](#부록-개발자-및-고급-사용자-참고서) |
+| **NIA 공공 정보화사업(ISP/ISMP/감리/대가/공식서식) 수행하기** | [시나리오 H: NIA 공공 정보화사업 전문 엔진 (`V7.1.0-NIA`)](#시나리오-h-nia-공공-정보화사업-전문-엔진-v710-nia) |
+| **자동화 명령어(`apex_cli.py` 29개) 및 품질 게이트 확인 (개발자용)** | [부록: 개발자 및 고급 사용자 참고서](#부록-개발자-및-고급-사용자-참고서) |
 
 ---
 
@@ -265,6 +266,43 @@ proposal-knowledge-base 스킬로 13폴더 구조의 PROPOSAL_KNOWLEDGE_BASE/를
 
 ---
 
+### 시나리오 H: NIA 공공 정보화사업 전문 엔진 (`V7.1.0-NIA`)
+
+공공 ISP/ISMP, 전자정부 36개 프로세스 생애주기, 공식 28종 서식, 8포맷 오프라인 검사 증적, 순수 `Decimal` 대가 및 감리대가 산정, 감리 5역할 트랙 및 LAW-01 운영/SLA/공공 AI 점검을 CLI 또는 자연어로 바로 실행합니다.
+
+```bash
+# 1. NIA 공식 게시판 및 현행 법령 확인
+python apex_cli.py standards discover --board 99852 --board 99860
+python apex_cli.py standards status --source-id LAW-01 --as-of 2026-12-07
+
+# 2. ISP/ISMP 방법론 분류 및 2025.12 제9판 최종검토 (20억 미만 자동 면제 차단)
+python apex_cli.py public-plan classify --project ./project.json --out ./out_nia/classify.json
+python apex_cli.py public-plan final-review --bundle ./isp_bundle.json --project ./project.json
+
+# 3. 36개 전자정부 프로세스(PM.A01..PM.F03), RACI, 불변 기준선 및 변경영향 STALE 전파
+python apex_cli.py public-lifecycle select --project-type SI_BUILD --out ./out_nia/processes.json
+python apex_cli.py public-lifecycle raci --project-type SI_BUILD --out ./out_nia/raci.json
+python apex_cli.py public-lifecycle freeze --plan ./out_nia/processes.json --baseline-id BL-2026-01 --approver "PM_승인자"
+
+# 4. 공식 28종 서식 렌더링(PII 마스킹 + 서명 위조 차단) 및 8포맷 오프라인 검사 증적
+python apex_cli.py public-form list
+python apex_cli.py public-form render --form-id FORM-2018-14 --data ./form_data.json --out-dir ./out_nia/forms --formats docx,hwpx,xlsx
+python apex_cli.py public-audit inspect --rfp ./rfp_criteria.json --candidates ./out_nia/forms/FORM-2018-14.hwpx
+
+# 5. 순수 Decimal FP/MM/HW, 감리대가 및 NIA 공식 XLSX Excel COM 오라클 대사
+python apex_cli.py public-cost audit-fee --project-cost 1500000000 --audit-type THREE_STAGE --ratebook-version 2026.1
+python apex_cli.py public-cost compare-xlsx --workbook ./audit_calc_2026.1.xlsx --use-excel-com
+
+# 6. LAW-01 운영/SLA(실측 미입력 시 BASELINE_ONLY), 공공 AI, N13 시각화 및 NI01..NI48 게이트
+python apex_cli.py public-ops playbook --system ./system.json --sla-contract ./sla.json
+python apex_cli.py public-ops ai-check --spec ./ai_spec.json
+python apex_cli.py public-ops visualize --bundle ./nia_bundle.json --profiles D73 D90 --out-dir ./out_nia/visuals
+python apex_cli.py public-gate acceptance --out ./out_nia/nia_acceptance.json
+python apex_cli.py public-gate verify --run-dir ./out_nia --out ./out_nia/gate_verify.json
+```
+
+---
+
 ## 4단계: 완성된 결과물 확인 & 추가 수정 요청하기 (5분 체크리스트)
 
 1. **파워포인트, 워드, 한글, 엑셀 직접 열어보기**: 슬라이드 글자 및 차트가 직접 수정되는지, `.docx`/`.hwpx`가 깨짐 없이 열리는지, 엑셀 수식이 정적 AST 및 재계산 검증(`#DIV/0!`, `#REF!` 0건)을 통과했는지 확인하세요.
@@ -302,7 +340,7 @@ proposal-knowledge-base 스킬로 13폴더 구조의 PROPOSAL_KNOWLEDGE_BASE/를
 ## 부록: 개발자 및 고급 사용자 참고서
 
 <details>
-<summary><b>1) <code>apex_cli.py</code> 전체 16개 하위 명령어 레퍼런스 (펼쳐보기)</b></summary>
+<summary><b>1) <code>apex_cli.py</code> 전체 29개 하위 명령어 레퍼런스 (기존 21개 + NIA 8개, 펼쳐보기)</b></summary>
 
 | 명령어 | 실행 예시 | 설명 |
 |---|---|---|
@@ -313,8 +351,8 @@ proposal-knowledge-base 스킬로 13폴더 구조의 PROPOSAL_KNOWLEDGE_BASE/를
 | `doc` | `python apex_cli.py doc build --demo --out-dir out_doc --stem report --formats md,docx,hwpx`<br>`python apex_cli.py doc validate-hwpx out_doc/report.hwpx`<br>`python apex_cli.py doc validate-docx out_doc/report.docx` | 순수 파이썬 KS X 6101 `.hwpx`(`apex58_hancom` 왕복 검증), 제출용 `.docx`, LibreOffice `.pdf` 및 `apply_content_envelope` |
 | `visual` | `python apex_cli.py visual compose-pptx specs.json --out-pptx out.pptx`<br>`python apex_cli.py visual audit-pptx out.pptx --out-dir qa_out`<br>`python apex_cli.py visual build-html payload.json --out-html out.html --mode proposal`<br>`python apex_cli.py visual verify-html out.html --out-dir vp_out` | 9대 아키타입 PPTX(`13`종 `chrome_style`, `--template` 잠금), D3 `7.9.2` HTML 및 LibreOffice/Playwright QA |
 | `live-office` | `python apex_cli.py live-office showcase-widgets --out-dir out_live`<br>`python apex_cli.py live-office embed-pptx --spec deck.json --out-pptx out.pptx`<br>`python apex_cli.py live-office embed-xlsx --base-xlsx model.xlsx --widget-html w.html --out-xlsx out.xlsx`<br>`python apex_cli.py live-office validate --path out.pptx`<br>`python apex_cli.py live-office emit-ltsc-job --slides-dir html --out-dir ltsc --mode pphtml` | 옵트인 무매크로 M365 `we:webextension`(`fa000000210`) 임베드, 3D 스택 및 GoalSeek 위젯, LTSC 매니페스트 |
-| `selftest` | `python apex_cli.py selftest --out .verify/selftest` | **43**개 모듈 / **817**개 전수 회귀 테스트 실행 |
-| `accept` | `python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json` | **237 / 237** 수용 원장 SHA-256 검증 (`apex-v7-acceptance-register-v1`, `formal_release_eligible: true`) |
+| `selftest` | `python apex_cli.py selftest --out .verify/selftest` | **58**개 모듈 / **904**개 전수 회귀 테스트 실행 |
+| `accept` | `python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json` | **237 / 237** V7.0.0 수용 원장 SHA-256 검증 (`apex-v7-acceptance-register-v1`) |
 | `runtime-v6` | `python apex_cli.py runtime-v6 showcase --out-html .verify/deck.html --verify-dir .verify/browser_qa`<br>`python apex_cli.py runtime-v6 verify .verify/deck.html --out-dir .verify/verify_report` | D3 v7.9.2 + Three.js r187 오프라인 HTML 빌드 및 3뷰포트 `file://` QA |
 | `prepare` | `python apex_cli.py prepare brief.json --report .verify/prepare_report.json` | 사전 점검 및 인포그래픽 작업지시서 생성 |
 | `build` | `python apex_cli.py build brief.json --out .verify/candidates --report .verify/build_report.json` | 슬라이드별 레이아웃 후보군 생성 |
@@ -322,6 +360,15 @@ proposal-knowledge-base 스킬로 13폴더 구조의 PROPOSAL_KNOWLEDGE_BASE/를
 | `audit` | `python apex_cli.py audit .verify/final.pptx --brief brief.json --html .verify/deck.html --report .verify/audit_report.json` | PPTX, HTML, 원문 간 정합성 감사 |
 | `orchestrate` | `python apex_cli.py orchestrate sbom --root . --out .verify/sbom.json`<br>`python apex_cli.py orchestrate fuzz --out .verify/fuzz.json`<br>`python apex_cli.py orchestrate egress-check --url https://api.openai.com --offline`<br>`python apex_cli.py orchestrate verify-ledger --ledger .verify/audit_ledger.jsonl` | CycloneDX 1.5 SBOM / 퍼징 시험 / 이그레스 차단 점검 / 해시 감사 원장 검증 |
 | `live-e2e` | `python apex_cli.py live-e2e --out .verify/e2e_local --local-verify-only`<br>`python apex_cli.py live-e2e --out .verify/e2e_live --max-images 2 --vision-provider codex-cli` | 전체 골든 E2E 파이프라인 실행 |
+| `forensic` / `runtime` / `release` / `motion` / `critic` | `python apex_cli.py forensic rfp.pdf --out out_f`<br>`python apex_cli.py motion --out out_m`<br>`python apex_cli.py critic --pptx out.pptx` | V7.1 RFP 포렌식, 런타임 어댑터, 릴리스 보안 게이트, M01~M32 모션 및 렌더 비평 (`apex88`~`apex95`) |
+| `standards` | `python apex_cli.py standards discover --board 99852 --board 99860`<br>`python apex_cli.py standards status --source-id LAW-01 --as-of 2026-12-07` | NIA 표준 게시판 탐색/동기화, 로컬 PDF OCR 복원 및 법령 현행성 검증 (`apex96`) |
+| `public-plan` | `python apex_cli.py public-plan classify --project proj.json`<br>`python apex_cli.py public-plan final-review --bundle b.json` | `ISP-01`~`17`, `ISMP-01`~`20`, `ISP-R01`~`12` 검토 및 20억 미만 자동면제 차단 (`apex97`) |
+| `public-lifecycle` | `python apex_cli.py public-lifecycle select --project-type SI_BUILD`<br>`python apex_cli.py public-lifecycle freeze --plan p.json --baseline-id BL-1` | `PM.A01`~`PM.F03` 36개 프로세스, RACI, 불변 기준선 및 `STALE` 변경 전파 (`apex98`) |
+| `public-form` | `python apex_cli.py public-form list`<br>`python apex_cli.py public-form render --form-id FORM-2018-14 --data d.json --out-dir out_f` | 공식 28종 서식 + 52종 첨부 생성, PII 마스킹 및 서명 위조 차단 (`apex99`) |
+| `public-audit` | `python apex_cli.py public-audit inspect --rfp rfp.json --candidates a.hwpx`<br>`python apex_cli.py public-audit audit --artifacts a.json --role-track VENDOR_PREP` | 8포맷 오프라인 검사 증적, 감리 5역할 트랙 및 `STALE` 재시험 (`apex100`/`102`) |
+| `public-cost` | `python apex_cli.py public-cost audit-fee --project-cost 1500000000 --ratebook-version 2026.1`<br>`python apex_cli.py public-cost compare-xlsx --workbook calc.xlsx --use-excel-com` | 순수 `Decimal` 대가산정, 6대 버킷 분리 및 NIA 감리대가 XLSX COM 대사 (`apex101`) |
+| `public-ops` | `python apex_cli.py public-ops playbook --system sys.json --sla-contract sla.json`<br>`python apex_cli.py public-ops visualize --bundle b.json --out-dir out_vis` | `LAW-01` 운영/SOP/SLA(`BASELINE_ONLY`), 공공 AI 및 N13 `D73`~`D138` 시각화 (`apex102`) |
+| `public-gate` | `python apex_cli.py public-gate acceptance --out .verify/nia_acceptance.json`<br>`python apex_cli.py public-gate verify --run-dir runs/nia --out .verify/nia_gate.json` | **333 / 333** NIA 수용 원장 및 `NI01`~`NI48` Fail-Closed 게이트 (`apex64`/`102`) |
 
 </details>
 

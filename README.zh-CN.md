@@ -1,20 +1,32 @@
-# Consulting PPT Master V7.0.0 (Sovereign Proposal, PM & Visual Studio)
+# Consulting PPT Master V7.0.0 + V7.1.0-NIA (Sovereign Proposal, PM, Public IT & Visual Studio)
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | **简体中文** | [العربية](README.ar.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
 [![Release v7.0.0](https://img.shields.io/badge/Release-v7.0.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
-[![Skills 42](https://img.shields.io/badge/Skills-42%20Unified-1F883D)](#完整-42-项统一技能生态)
-[![Tests 817/817](https://img.shields.io/badge/Tests-817%2F817%20PASS-1F883D)](skills/consulting-ppt-master/references/v70-official-selftest.json)
-[![Acceptance 237/237](https://img.shields.io/badge/Acceptance-237%2F237%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v70-acceptance-checklist.md)
-[![Design Matrix 72 Visual DNA](https://img.shields.io/badge/Visual%20DNA-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#12-分类-72-visual-dna-矩阵)
+[![EC v7.1.0-nia](https://img.shields.io/badge/Engineering%20Candidate-v7.1.0--nia--ec-8250DF)](skills/consulting-ppt-master/references/v71-nia-contract.md)
+[![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#完整-42-项统一技能生态)
+[![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
+[![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#12-分类-72-visual-dna-矩阵)
 
-> **正式发布版 `v7.0.0`** — 集多文件 RFP 招投标、正式文档（`.docx` 与纯 Python KS X 6101 `.hwpx`）签发、基线安全三轨 PM 交付物（含静态 Excel AST 审计）、72 项 True Visual DNA 渲染与可选无宏 M365 实时交互嵌入于一体的多模型 **Sovereign Proposal, PM & Visual Studio**（`42` 项统一技能、`43` 项回归套件、`817` 个测试用例、`237` 项验收标准）。
+> **正式基线 `v7.0.0` + `v7.1.0-nia-ec` NIA 公共信息化专业引擎 (Engineering Candidate)** — 在完整保留 `v7.0.0` 基线（`42` 项基础技能、`237` 项验收标准、`7` 项核心资产）基础上，扩展至 **`52` 项统一技能**、**`58` 套回归测试 (`apex01`–`apex102`, `904` 项通过)**、**`333` 项验收标准（含 `NI01`–`NI48`）**、**`24` 分类 / `144` 配置 Visual DNA** 及 **`29` 个 `apex_cli.py` 命令（含 `8` 个 NIA 公共 IT 子命令）**。
 >
-> 📖 **完整分步使用指南**: [English User Guide](docs/USER_GUIDE.md) | [韩文完整指南 (한국어)](docs/USER_GUIDE.ko.md) — 5 分钟快速入门、一句话 RFP 与 PM 提示词、`apex_cli.py` 全 16 项命令参考、`G1`–`G10` / `B1`–`B10` / `PM1`–`PM8` 门禁及 FAQ。
+> 📖 **完整分步使用指南**: [English User Guide](docs/USER_GUIDE.md) | [韩文完整指南 (한국어)](docs/USER_GUIDE.ko.md) | [V7.1.0-NIA 契约](skills/consulting-ppt-master/references/v71-nia-contract.md)
 
 ---
 
-## V7.0.0 核心升级亮点
+## V7.1.0-NIA 核心升级 (`apex88`–`apex102`)
+
+1. **NIA 公共标准知识库与法规时效核验 (`apex96_public_standard_kb.py`, `standards`)**：同步 NIA 公告栏 (`99852`, `99860`, `99953`)，支持乱码 CID PDF 渲染 OCR 恢复与 `LOC-01`–`LOC-03` SHA-256 校验。
+2. **ISP/ISMP 方法论及第 9 版 2025.12 云优先修订 (`apex97`, `public-plan`)**：涵盖 `ISP-01`–`17`、`ISMP-01`–`20`、`ISP-R01`–`12`，禁止 20 亿韩元以下自动豁免 (`CONDITIONAL_REVIEW_REQUIRED`)。
+3. **电子政务 36 流程生命周期与不可变基线 (`apex98`, `public-lifecycle`)**：`PM.A01`–`PM.F03`（含 `F00` 常态轨道）、RACI、冻结基线及变更触发 `STALE` 级联传播。
+4. **28 项官方表单与 8 格式离线检验取证 (`apex99`, `apex100`, `public-form`, `public-audit`)**：PII 自动脱敏、防伪签名守卫、`FORM-2018-01`–`28` 可编辑导出及无 AI 确定性检验。
+5. **纯 `Decimal` 造价与监理费 Excel COM 对账 (`apex101`, `public-cost`)**：严格分离 6 类金额桶，支持 `2021.1`–`2026.1` 费率库，通过 NIA 官方 XLSX 40 向量 Excel COM 一致性核验（0 偏差）。
+6. **5 角色监理、LAW-01 SLA、公共 AI、N13 可视化与 `NI01`–`NI48` 门禁 (`apex102`, `public-ops`, `public-gate`)**：无实测值强制 `BASELINE_ONLY`，支持 `D73`–`D138` 绑定与 Fail-Closed 门禁校验。
+
+---
+
+## V7.0.0 核心升级亮点（保留官方认证基线）
 
 1. **多文件 RFP-to-Proposal 集成引擎 (`apex80`, `apex81`, `apex82`)**：
    - **多文件及 `.docx` RFP 包 (`analyze_rfp_bundle`)**：联合解析 `.pdf`、`.hwp`、`.hwpx`、`.docx`、`.xlsx`、`.md`、`.txt`，合并跨页 PDF 表格，针对扫描件输出 `ocr_required` 告警并检测跨文档冲突（`cross_doc_conflicts`）。
