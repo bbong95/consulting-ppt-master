@@ -945,3 +945,37 @@ def extract_bid_constraints(units: list[dict[str, Any]]) -> tuple[list[dict[str,
         'volume_limit': volume_summary,
     }
     return constraints, overrides
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import json
+    from pathlib import Path
+    import apex80_rfp_proposal_intel as a80
+
+    parser = argparse.ArgumentParser(prog='apex88_source_forensics.py', description='APEX V7.1 RFP Source Forensics CLI')
+    sub = parser.add_subparsers(dest='command', required=True)
+    p_aud = sub.add_parser('audit', help='Run deep RFP extraction, reconciliation, eval hierarchy, and constraint audit')
+    p_aud.add_argument('rfp_paths', nargs='+', help='One or more RFP files (.pdf/.docx/.hwpx/.xlsx/.md/.txt)')
+    p_aud.add_argument('--out', type=Path, help='Optional output JSON path')
+    args = parser.parse_args(argv)
+
+    if args.command == 'audit':
+        res = a80.analyze_rfp_full(args.rfp_paths[0]) if len(args.rfp_paths) == 1 else a80.analyze_rfp_bundle(list(args.rfp_paths))
+        payload = json.dumps(res, ensure_ascii=False, indent=2) + '\n'
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(payload, encoding='utf-8', newline='\n')
+        print(json.dumps({
+            'status': 'OK',
+            'requirement_count': len(res.get('requirements', [])),
+            'eval_leaf_count': len(res.get('evaluation', [])),
+            'ocr_required': bool(res.get('ocr_required', False)),
+            'out': str(args.out) if args.out else None,
+        }, ensure_ascii=False))
+        return 0
+    return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

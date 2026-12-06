@@ -166,12 +166,19 @@ _DEFAULT_PALETTES: dict[str, dict[str, str]] = {
 
 def _strip_dots(text: Any) -> str:
     """Remove prohibited middle dots from Korean copy without altering meaning."""
-    s = str(text if text is not None else '')
+    s = str(text if text is not None else '').replace('\u00ad', ' ').replace('\u200b', '')
     for ch in DOTS:
         s = s.replace(ch, ', ')
     s = re.sub(r'\s*,\s*,\s*', ', ', s)
     s = re.sub(r'\s{2,}', ' ', s)
     return s.strip()
+
+
+def _clip_box_text(text: Any, max_chars: int) -> str:
+    cleaned = re.sub(r'\s+', ' ', _strip_dots(text)).strip()
+    if len(cleaned) <= max_chars:
+        return cleaned
+    return cleaned[:max(4, max_chars - 3)].rstrip() + '...'
 
 
 def _clean_nested(obj: Any) -> Any:
@@ -1830,11 +1837,14 @@ def _render_strategy_pillars(ctx: _CanvasCtx, spec: dict[str, Any], slide_no: in
     pal = ctx.palette
     is_pill = ctx.chrome_style in ('bento_rounded', 'clinical_capsule', 'aurora_ribbon')
 
-    # CSF top banner
-    csf = _strip_dots(spec.get('csf_banner') or spec.get('csf') or '핵심 성공요인(CSF): 원문 요구사항 기반 아키텍처 정합성 및 무중단 이행 통제')
+    # CSF top banner (bounded cleanly to prevent overflow on dense real RFPs)
+    csf = _clip_box_text(
+        spec.get('csf_banner') or spec.get('csf') or '핵심 성공요인(CSF): 원문 요구사항 기반 아키텍처 정합성 및 무중단 이행 통제',
+        110,
+    )
     ctx.rect(0.48, 1.58, 1.55, 0.56, 'CSF 핵심요인', fill=pal['highlight'], size_pt=11.0, fg=pal['on_highlight'], bold=True, align=PP_ALIGN.CENTER, pill=is_pill)
     ctx.card(2.14, 1.58, 10.68, 0.56, fill=pal['surface'], stroke=pal['highlight'], stroke_pt=max(1.1, ctx.border_width_pt), accent_color=pal['highlight'], name='CSF_BANNER_CARD')
-    ctx.textbox(2.26, 1.60, 10.44, 0.52, csf, size_pt=11.5, fg=pal['on_surface'], bg_hint=pal['surface'], bold=True, font_name=ctx.heading_font)
+    ctx.textbox(2.26, 1.60, 10.44, 0.52, csf, size_pt=10.5 if len(csf) <= 75 else 9.5, fg=pal['on_surface'], bg_hint=pal['surface'], bold=True, font_name=ctx.heading_font)
 
     pillars = list(spec.get('pillars') or [])[:4]
     if not pillars:
@@ -1846,27 +1856,32 @@ def _render_strategy_pillars(ctx: _CanvasCtx, spec: dict[str, Any], slide_no: in
     n_p = len(pillars)
     gap = 0.22
     col_w = (12.34 - gap * (n_p - 1)) / n_p
+    item_char_lim = 36 if n_p >= 3 else 52
+    sum_char_lim = 48 if n_p >= 4 else 62
     for idx, p in enumerate(pillars):
         px = 0.48 + idx * (col_w + gap)
         hdr_bg = pal['accent'] if idx % 2 == 0 else pal['accent_secondary']
         hdr_fg = pal['on_accent'] if idx % 2 == 0 else pal['on_accent_secondary']
         ctx.card(px, 2.30, col_w, 3.75, fill=pal['surface'], stroke=pal['line'], accent_color=hdr_bg, name=f'PILLAR_CARD_{idx + 1}')
-        ctx.rect(px, 2.30, col_w, 0.62, f'0{idx + 1}  {_strip_dots(p.get("title") or "전략 축")}', fill=hdr_bg, size_pt=12.0, fg=hdr_fg, bold=True, align=PP_ALIGN.CENTER, rounded=False, font_name=ctx.heading_font)
-        summary = _strip_dots(p.get('summary') or p.get('description') or '')
-        ctx.textbox(px + 0.12, 3.00, col_w - 0.24, 0.72, summary, size_pt=10.5, fg=pal['on_surface'], bg_hint=pal['surface'], bold=True, anchor=MSO_ANCHOR.TOP, font_name=ctx.body_font)
+        ctx.rect(px, 2.30, col_w, 0.62, f'0{idx + 1}  {_clip_box_text(p.get("title") or "전략 축", 24)}', fill=hdr_bg, size_pt=11.5, fg=hdr_fg, bold=True, align=PP_ALIGN.CENTER, rounded=False, font_name=ctx.heading_font)
+        summary = _clip_box_text(p.get('summary') or p.get('description') or '', sum_char_lim)
+        ctx.textbox(px + 0.12, 3.00, col_w - 0.24, 0.72, summary, size_pt=10.0, fg=pal['on_surface'], bg_hint=pal['surface'], bold=True, anchor=MSO_ANCHOR.TOP, font_name=ctx.body_font)
 
-        sub_items = [str(_strip_dots(it)) for it in (p.get('items') or p.get('initiatives') or [])[:4] if str(it).strip()]
+        sub_items = [_clip_box_text(it, item_char_lim) for it in (p.get('items') or p.get('initiatives') or [])[:4] if str(it).strip()]
         for j, item_txt in enumerate(sub_items):
             iy = 3.80 + j * 0.52
             ctx.rect(
                 px + 0.12, iy, col_w - 0.24, 0.44,
-                item_txt, fill=pal['bg'], stroke=pal['line'], size_pt=9.5,
+                item_txt, fill=pal['bg'], stroke=pal['line'], size_pt=9.0,
                 fg=resolve_wcag_text_color(pal['bg'], pal['ink'], palette=pal),
                 font_name=ctx.body_font,
             )
 
-    foundation = _strip_dots(spec.get('foundation') or '공통 기반: 표준 프레임워크 준수, 보안 컴플라이언스 및 산출물 품질 게이트 상시 적용')
-    ctx.rect(0.48, 6.20, 12.34, 0.60, foundation, fill=pal['accent'], size_pt=11.0, fg=pal['on_accent'], bold=True, align=PP_ALIGN.CENTER, font_name=ctx.heading_font)
+    foundation = _clip_box_text(
+        spec.get('foundation') or '공통 기반: 표준 프레임워크 준수, 보안 컴플라이언스 및 산출물 품질 게이트 상시 적용',
+        108,
+    )
+    ctx.rect(0.48, 6.20, 12.34, 0.60, foundation, fill=pal['accent'], size_pt=10.0, fg=pal['on_accent'], bold=True, align=PP_ALIGN.CENTER, font_name=ctx.heading_font)
 
 
 def _render_architecture_layered(ctx: _CanvasCtx, spec: dict[str, Any], slide_no: int, total_slides: int, deck_title: str) -> None:

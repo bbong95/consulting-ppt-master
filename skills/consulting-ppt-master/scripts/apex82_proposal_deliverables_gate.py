@@ -194,7 +194,7 @@ _DARK_PALETTE: dict[str, str] = {
 
 def _strip_dots(text: Any) -> str:
     """Remove prohibited middle dots cleanly without modifying numbers or identifiers."""
-    s = str(text or '')
+    s = str(text or '').replace('\u00ad', ' ').replace('\u200b', '')
     for ch in DOTS:
         s = s.replace(ch, ', ')
     s = re.sub(r'\s*,\s*,\s*', ', ', s)
@@ -1657,19 +1657,23 @@ def build_proposal_pptx(
     pillars = [
         {
             'title': f'전략 0{i}',
-            'summary': wt,
-            'items': [f'대응 CSF: {csfs[(i - 1) % len(csfs)]}' if csfs else '원문 요구사항 전수 이행', '단계별 품질 게이트 검증'],
+            'summary': _strip_dots(wt)[:65],
+            'items': [
+                _strip_dots(f'대응 CSF: {str(csfs[(i - 1) % len(csfs)])[:34]}') if csfs else '원문 요구사항 전수 이행',
+                '단계별 품질 게이트 검증',
+            ],
         }
         for i, wt in enumerate((win_themes[:4] or ['원문 기반 무결점 사업 완수']), 1)
     ]
+    scope_brief = re.sub(r'\s+', ' ', _strip_dots(meta.get('scope') or '제안요청서 전 범위')).strip()[:72]
     slide_specs.append({
         'archetype': 'strategy_pillars',
         'profile': st_prof,
         'title': chapters[0]['title'] if chapters else '1. 사업 이해 및 핵심 수주 전략',
-        'governing': chapters[0]['summary'] if chapters else '요구사항 기반 핵심 전략 수립',
-        'csf_banner': ', '.join(csfs[:3]) if csfs else '발주기관 핵심 성공요인 달성',
+        'governing': _strip_dots(chapters[0]['summary'])[:110] if chapters else '요구사항 기반 핵심 전략 수립',
+        'csf_banner': _strip_dots(', '.join(str(c)[:34] for c in csfs[:3])) if csfs else '발주기관 핵심 성공요인 달성',
         'pillars': pillars,
-        'foundation': f'사업 범위: {meta.get("scope", "제안요청서 전 범위")}',
+        'foundation': f'사업 범위 요약: {scope_brief}',
     })
 
     # 3. Evaluation Split Chart (ensures native table + chart)
@@ -1804,20 +1808,20 @@ def build_bid_presentation_pptx(
             'archetype': 'strategy_pillars',
             'profile': st_prof,
             'title': '사업 이해 및 핵심 수주 전략 (Win Themes)',
-            'governing': f'{meta["title"]}의 성공적 이행을 위해 {len(win_themes)}대 핵심 전략과 CSF를 수립하였다',
-            'csf_banner': ', '.join(csfs[:3]) if csfs else '발주기관 핵심 성공요인 및 무중단 이행 확보',
+            'governing': _strip_dots(f'{meta["title"]}의 성공적 이행을 위해 {len(win_themes)}대 핵심 전략과 CSF를 수립하였다')[:115],
+            'csf_banner': _strip_dots(', '.join(str(c)[:34] for c in csfs[:3])) if csfs else '발주기관 핵심 성공요인 및 무중단 이행 확보',
             'pillars': [
                 {
                     'title': f'WIN THEME 0{i}',
-                    'summary': wt,
+                    'summary': _strip_dots(wt)[:65],
                     'items': [
-                        f'대응 CSF: {csfs[(i - 1) % len(csfs)]}' if csfs else '안정적 사업 완수',
+                        _strip_dots(f'대응 CSF: {str(csfs[(i - 1) % len(csfs)])[:34]}') if csfs else '안정적 사업 완수',
                         f'요구사항 {len(req_responses)}건 전수 연계',
                     ],
                 }
                 for i, wt in enumerate((win_themes[:3] or ['요구사항 전수 추적 및 품질 게이트']), 1)
             ],
-            'foundation': f'사업 범위 요약: {meta["scope"]} | 원칙: 미확인 제안사 증빙({VENDOR_EVIDENCE_TAG}) 엄격 분리',
+            'foundation': f'사업 범위 요약: {re.sub(chr(92) + "s+", " ", _strip_dots(meta["scope"])).strip()[:64]} | 원칙: {VENDOR_EVIDENCE_TAG} 분리',
             'bullets': list(win_themes[:3]),
             'req_ids': [],
         },
@@ -1851,32 +1855,80 @@ def build_bid_presentation_pptx(
         'req_ids': [r['req_id'] for r in req_responses],
     })
 
-    # 5..4+R. Requirement Bento Slides (uncapped, zero truncation)
-    for resp in req_responses:
-        sec10 = resp.get('sections_10') or {}
-        slide_specs.append({
-            'archetype': 'requirement_bento',
-            'profile': tech_prof,
-            'req_id': resp['req_id'],
-            'title': f'{resp["req_id"]} {resp["name"]} 상세 대응',
-            'governing': sec10.get('2. 제안 전략') or '세부 조건 100% 추적 및 시험 완료 기준 명시',
-            'source_ref': f'{resp.get("section", "RFP 본문")} ({resp.get("source_id", "")})',
-            'understanding': sec10.get('1. 요구사항 이해', ''),
-            'strategy': sec10.get('2. 제안 전략', ''),
-            'methodology': sec10.get('4. 적용 기술 및 방법론', ''),
-            'process': sec10.get('5. 단계별 수행절차', ''),
-            'deliverables': sec10.get('7. 산출물', ''),
-            'rnr': sec10.get('6. 담당 역할 및 책임', ''),
-            'verification': sec10.get('8. 검증 및 완료 기준', ''),
-            'evidence': (
-                f'{sec10.get("3. 세부 수행방안", "")}\n'
-                f'{sec10.get("9. 기대효과", "")}\n'
-                f'{sec10.get("10. 원문 요구사항 대응 근거", "")}'
-            ).strip(),
-            'zone_char_budget': 420,
-            'bullets': [f'{s["sub_id"]}: {s["text"]}' for s in (resp.get('sub_conditions') or [])[:4]],
-            'req_ids': [resp['req_id']],
-        })
+    # 5..4+R. Requirement Bento Slides (respect explicit RFP presentation_max_pages if constrained; otherwise uncapped)
+    wg_pres = rfp_analysis.get('writing_guidelines') or {}
+    pres_limit_raw = wg_pres.get('presentation_max_pages')
+    pres_limit = int(pres_limit_raw) if isinstance(pres_limit_raw, (int, float)) and int(pres_limit_raw) >= 12 else None
+
+    if pres_limit is not None and (len(req_responses) + 7) > pres_limit and req_responses:
+        avail_req_slots = max(1, pres_limit - 9)
+        by_cat: dict[str, list[dict[str, Any]]] = {}
+        for r_item in req_responses:
+            cat_k = _strip_dots(r_item.get('category') or r_item.get('section') or '일반 요구사항')
+            by_cat.setdefault(cat_k, []).append(r_item)
+
+        groups: list[tuple[str, list[dict[str, Any]]]] = []
+        max_per_slide = max(4, (len(req_responses) + avail_req_slots - 1) // avail_req_slots)
+        for cat_k, items in by_cat.items():
+            for i in range(0, len(items), max_per_slide):
+                groups.append((cat_k, items[i:i + max_per_slide]))
+        if len(groups) > avail_req_slots:
+            groups = []
+            step = max(2, (len(req_responses) + avail_req_slots - 1) // avail_req_slots)
+            for i in range(0, len(req_responses), step):
+                chunk = req_responses[i:i + step]
+                groups.append((_strip_dots(chunk[0].get('category') or '핵심 요구사항'), chunk))
+
+        for g_idx, (cat_k, chunk) in enumerate(groups, 1):
+            rep = chunk[0]
+            sec10 = rep.get('sections_10') or {}
+            req_ids = [r['req_id'] for r in chunk]
+            req_summary = '; '.join(f"{r['req_id']}({_strip_dots(r.get('name', ''))[:18]})" for r in chunk)
+            slide_specs.append({
+                'archetype': 'requirement_bento',
+                'profile': tech_prof,
+                'req_id': req_ids[0],
+                'title': f'{cat_k} ({g_idx}) | {", ".join(req_ids[:4])}{" 외" if len(req_ids) > 4 else ""}',
+                'governing': _strip_dots(f'{cat_k} 영역 {len(chunk)}건 요구사항을 단일 아키텍처와 검증 기준으로 통합 이행한다')[:140],
+                'source_ref': f'RFP {cat_k} ({len(chunk)}건 통합)',
+                'understanding': _strip_dots(f'포함 항목: {req_summary}')[:220],
+                'strategy': _strip_dots(sec10.get('2. 제안 전략') or '요구사항 전수 추적 및 무중단 이행')[:200],
+                'methodology': _strip_dots(sec10.get('4. 적용 기술 및 방법론') or '표준 아키텍처 및 자동 검증')[:200],
+                'process': _strip_dots(sec10.get('5. 단계별 수행절차') or '분석-설계-검증-전환')[:180],
+                'deliverables': _strip_dots(sec10.get('7. 산출물') or '추적표 및 검증 결과서')[:180],
+                'rnr': _strip_dots(sec10.get('6. 담당 역할 및 책임') or 'PM 총괄 / 영역별 PL 검증')[:180],
+                'verification': _strip_dots(sec10.get('8. 검증 및 완료 기준') or '정량 SLA 및 시험 통과 기준 준수')[:200],
+                'evidence': _strip_dots(f'대응 요구사항 ID: {", ".join(req_ids)}')[:240],
+                'zone_char_budget': 280,
+                'bullets': [f"{r['req_id']}: {_strip_dots(r.get('name', ''))[:32]}" for r in chunk[:4]],
+                'req_ids': req_ids,
+            })
+    else:
+        for resp in req_responses:
+            sec10 = resp.get('sections_10') or {}
+            slide_specs.append({
+                'archetype': 'requirement_bento',
+                'profile': tech_prof,
+                'req_id': resp['req_id'],
+                'title': f'{resp["req_id"]} {resp["name"]} 상세 대응',
+                'governing': sec10.get('2. 제안 전략') or '세부 조건 100% 추적 및 시험 완료 기준 명시',
+                'source_ref': f'{resp.get("section", "RFP 본문")} ({resp.get("source_id", "")})',
+                'understanding': sec10.get('1. 요구사항 이해', ''),
+                'strategy': sec10.get('2. 제안 전략', ''),
+                'methodology': sec10.get('4. 적용 기술 및 방법론', ''),
+                'process': sec10.get('5. 단계별 수행절차', ''),
+                'deliverables': sec10.get('7. 산출물', ''),
+                'rnr': sec10.get('6. 담당 역할 및 책임', ''),
+                'verification': sec10.get('8. 검증 및 완료 기준', ''),
+                'evidence': (
+                    f'{sec10.get("3. 세부 수행방안", "")}\n'
+                    f'{sec10.get("9. 기대효과", "")}\n'
+                    f'{sec10.get("10. 원문 요구사항 대응 근거", "")}'
+                ).strip(),
+                'zone_char_budget': 420,
+                'bullets': [f'{s["sub_id"]}: {s["text"]}' for s in (resp.get('sub_conditions') or [])[:4]],
+                'req_ids': [resp['req_id']],
+            })
 
     # WBS Gantt Timeline
     phases = methodology_plan.get('phases') or []

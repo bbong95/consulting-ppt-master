@@ -816,3 +816,34 @@ def verify_motion_gallery_5viewports(
         'webgl_fallback_verified': webgl_fallback_ok,
         'reduced_motion_verified': reduced_motion_ok,
     }
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    parser = argparse.ArgumentParser(prog='apex92_motion_runtime.py', description='APEX V7.1 Semantic Motion Runtime CLI')
+    sub = parser.add_subparsers(dest='command', required=True)
+    p_bg = sub.add_parser('build-gallery', help='Build offline M01-M32 Motion Recipe Gallery HTML')
+    p_bg.add_argument('--out', type=Path, required=True, help='Output HTML path')
+    p_bg.add_argument('--title', default='APEX V7.1 Semantic Motion Runtime (M01-M32)', help='HTML title')
+    p_v5 = sub.add_parser('verify-5vp', help='Verify Motion Gallery over direct file:// across 5 viewports')
+    p_v5.add_argument('html_path', type=Path, help='Path to Motion Recipe Gallery HTML')
+    p_v5.add_argument('--screenshots-dir', type=Path, help='Optional screenshot output directory')
+    p_v5.add_argument('--out', type=Path, help='Optional QA JSON output path')
+    args = parser.parse_args(argv)
+
+    if args.command == 'build-gallery':
+        res = build_motion_recipe_gallery_html(args.out, title=args.title)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+    if args.command == 'verify-5vp':
+        res = verify_motion_gallery_5viewports(args.html_path, screenshots_dir=args.screenshots_dir)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(res, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+        print(json.dumps({'status': res['status'], 'passed': res['passed'], 'recipes_verified': res['recipes_verified_count']}, ensure_ascii=False))
+        return 0 if res.get('passed') else 2
+    return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

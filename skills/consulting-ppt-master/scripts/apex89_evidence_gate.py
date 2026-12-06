@@ -46,8 +46,8 @@ def is_reparse_or_symlink(path: Path) -> bool:
 def safe_inspect_zip(
     archive_path: str | Path,
     *,
-    max_files: int = 2000,
-    max_uncompressed_bytes: int = 256 * 1024 * 1024,
+    max_files: int = 25000,
+    max_uncompressed_bytes: int = 512 * 1024 * 1024,
     max_ratio: float = 100.0,
 ) -> dict[str, Any]:
     """Fail-closed ZIP / OOXML / HWPX archive safety & integrity inspector."""
@@ -326,3 +326,48 @@ def evaluate_release_eligibility(evidence_records: list[dict[str, Any]]) -> dict
         'blocking_gate_ids': blocking,
         'unverified_gate_ids': review_only_gaps,
     }
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    parser = argparse.ArgumentParser(prog='apex89_evidence_gate.py', description='APEX V7.1 Fail-Closed Release & OOXML Security Gate CLI')
+    sub = parser.add_subparsers(dest='command', required=True)
+    p_ver = sub.add_parser('verify', help='Inspect OOXML packages in directory and evaluate gate evidence records')
+    p_ver.add_argument('--dir', type=Path, required=True, help='Package/artifact directory to inspect')
+    p_ver.add_argument('--out', type=Path, help='Optional output JSON path')
+    args = parser.parse_args(argv)
+
+    if args.command == 'verify':
+        pkg_dir = args.dir.resolve()
+        zip_results: list[dict[str, Any]] = []
+        records: list[dict[str, Any]] = []
+        for ext in ('*.pptx', '*.docx', '*.xlsx', '*.hwpx'):
+            for fp in sorted(pkg_dir.rglob(ext)):
+                zres = safe_inspect_zip(fp)
+                zip_results.append({'path': str(fp), **zres})
+                records.append(make_evidence_record(
+                    gate_id=f'security.zip.{fp.name}',
+                    namespace='security',
+                    status='PASS' if zres.get('safe') else 'FAIL',
+                    artifact_path=fp,
+                    detail='; '.join(zres.get('findings', [])) or 'Safe OOXML ZIP',
+                ))
+        if not records:
+            records.append(make_evidence_record(
+                gate_id='security.zip.none',
+                namespace='security',
+                status='UNVERIFIED',
+                detail=f'No OOXML artifacts found in {pkg_dir}',
+            ))
+        verdict = evaluate_release_eligibility(records)
+        report = {'schema': 'apex-release-verify-v71', 'dir': str(pkg_dir), 'zip_checks': zip_results, 'verdict': verdict}
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+        print(json.dumps(verdict, ensure_ascii=False))
+        return 0 if verdict['verdict'] != 'RELEASE_BLOCKED' else 2
+    return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

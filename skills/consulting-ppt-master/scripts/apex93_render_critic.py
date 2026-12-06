@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import tempfile
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -107,6 +109,61 @@ def inspect_pptx_geometry_and_fonts(pptx_path: str | Path) -> dict[str, Any]:
     }
 
 
+def export_pptx_pdf_chunked(
+    src_pptx: Path,
+    out_pdf: Path,
+    lo_bin: str,
+    *,
+    chunk_size: int = 25,
+) -> tuple[bool, str]:
+    """Export PPTX to PDF using chunked slide lists when large to prevent LibreOffice OOM/timeouts."""
+    import fitz
+
+    src = Path(src_pptx).resolve()
+    out_pdf = Path(out_pdf).resolve()
+    out_pdf.parent.mkdir(parents=True, exist_ok=True)
+    if out_pdf.exists():
+        out_pdf.unlink()
+
+    with zipfile.ZipFile(src, 'r') as zf:
+        pres_xml = zf.read('ppt/presentation.xml').decode('utf-8')
+        m_list = re.search(r'(<p:sldIdLst>)(.*?)(</p:sldIdLst>)', pres_xml, flags=re.S)
+        sld_items = re.findall(r'<p:sldId\b[^>]*/>', m_list.group(2)) if m_list else []
+
+    with tempfile.TemporaryDirectory(prefix='apex93-lo-chunk-') as tmp_dir, tempfile.TemporaryDirectory(prefix='apex93-lo-prof-') as prof_dir:
+        tmp_p = Path(tmp_dir)
+        prof_uri = Path(prof_dir).as_uri()
+        if not m_list or len(sld_items) <= chunk_size:
+            cmd = [lo_bin, f'-env:UserInstallation={prof_uri}', '--headless', '--convert-to', 'pdf', '--outdir', str(tmp_p), str(src)]
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+            cand = tmp_p / f'{src.stem}.pdf'
+            if proc.returncode != 0 or not cand.is_file():
+                return False, (proc.stderr or proc.stdout or f'rc={proc.returncode}')[:400]
+            shutil.copyfile(cand, out_pdf)
+            return True, ''
+
+        merged = fitz.open()
+        for ci, start in enumerate(range(0, len(sld_items), chunk_size)):
+            chunk_elems = ''.join(sld_items[start:start + chunk_size])
+            new_pres_xml = pres_xml[:m_list.start(2)] + chunk_elems + pres_xml[m_list.end(2):]
+            c_ppt = tmp_p / f'chunk_{ci:03d}.pptx'
+            with zipfile.ZipFile(src, 'r') as zin, zipfile.ZipFile(c_ppt, 'w', compression=zipfile.ZIP_DEFLATED) as zout:
+                for item in zin.infolist():
+                    data = new_pres_xml.encode('utf-8') if item.filename == 'ppt/presentation.xml' else zin.read(item.filename)
+                    zout.writestr(item, data)
+            cmd = [lo_bin, f'-env:UserInstallation={prof_uri}', '--headless', '--convert-to', 'pdf', '--outdir', str(tmp_p), str(c_ppt)]
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+            c_pdf = tmp_p / f'chunk_{ci:03d}.pdf'
+            if proc.returncode != 0 or not c_pdf.is_file():
+                merged.close()
+                return False, f'chunk {ci} failed: {(proc.stderr or proc.stdout or proc.returncode)[:300]}'
+            with fitz.open(str(c_pdf)) as bdoc:
+                merged.insert_pdf(bdoc)
+        merged.save(str(out_pdf))
+        merged.close()
+    return True, ''
+
+
 def render_and_critique_pptx(
     pptx_path: str | Path,
     out_dir: str | Path,
@@ -146,29 +203,14 @@ def render_and_critique_pptx(
         }
 
     pdf_path = out_p / f'{src.stem}.pdf'
-    with tempfile.TemporaryDirectory(prefix='apex93-lo-prof-') as prof_dir:
-        cmd = [
-            lo,
-            f'-env:UserInstallation={Path(prof_dir).as_uri()}',
-            '--headless',
-            '--convert-to',
-            'pdf',
-            '--outdir',
-            str(out_p),
-            str(src),
-        ]
-        try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
-        except Exception as exc:
-            return {'status': 'VISUAL_RENDER_FAILED', 'passed': False, 'source_sha256': src_sha, 'geometry': geom, 'errors': [str(exc)]}
-
-    if proc.returncode != 0 or not pdf_path.is_file():
+    ok_pdf, err_pdf = export_pptx_pdf_chunked(src, pdf_path, lo, chunk_size=25)
+    if not ok_pdf or not pdf_path.is_file():
         return {
             'status': 'VISUAL_RENDER_FAILED',
             'passed': False,
             'source_sha256': src_sha,
             'geometry': geom,
-            'errors': [(proc.stderr or proc.stdout or f'rc={proc.returncode}').strip()[:400]],
+            'errors': [err_pdf or 'Chunked LibreOffice PDF export failed'],
         }
 
     import fitz  # PyMuPDF
@@ -221,3 +263,26 @@ def render_and_critique_pptx(
         'geometry': geom,
         'critical_defects': critical_defects,
     }
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    parser = argparse.ArgumentParser(prog='apex93_render_critic.py', description='APEX V7.1 Render Critic CLI')
+    sub = parser.add_subparsers(dest='command', required=True)
+    p_cr = sub.add_parser('critique', help='Render PPTX via LibreOffice/PyMuPDF and critique geometry/fonts/blanks')
+    p_cr.add_argument('pptx_path', type=Path, help='Input PPTX path')
+    p_cr.add_argument('--out', type=Path, required=True, help='Output directory for PDF/PNG/report')
+    p_cr.add_argument('--dpi', type=int, default=120, help='Rasterization DPI')
+    args = parser.parse_args(argv)
+
+    if args.command == 'critique':
+        res = render_and_critique_pptx(args.pptx_path, args.out, dpi=args.dpi)
+        Path(args.out).mkdir(parents=True, exist_ok=True)
+        (Path(args.out) / 'critic_report.json').write_text(json.dumps(res, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+        print(json.dumps({'status': res['status'], 'passed': res['passed'], 'critical_defects': res.get('critical_defects', [])}, ensure_ascii=False))
+        return 0 if res.get('passed') else 2
+    return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

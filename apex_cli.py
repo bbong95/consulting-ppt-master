@@ -27,6 +27,11 @@ PM_DELIVERABLES = SCRIPTS / "apex84_pm_deliverables.py"
 FORMAL_DOC = SCRIPTS / "apex85_formal_doc_engine.py"
 VISUAL_BRIDGE = SCRIPTS / "apex86_visual_bridge.py"
 LIVE_OFFICE = SCRIPTS / "apex87_live_office_embed.py"
+FORENSIC = SCRIPTS / "apex88_source_forensics.py"
+RELEASE = SCRIPTS / "apex89_evidence_gate.py"
+MOTION = SCRIPTS / "apex92_motion_runtime.py"
+CRITIC = SCRIPTS / "apex93_render_critic.py"
+RUNTIME = SCRIPTS / "apex95_runtime_adapters.py"
 
 CORE_PACKAGES: tuple[tuple[str, str], ...] = (
     ("pptx", "python-pptx"),
@@ -277,6 +282,11 @@ def main() -> int:
             ("visual", "Compose 9-archetype PPTX, compile D3 v7.9.2 HTML & run visual/3-viewport QA"),
             ("live-office", "Embed macro-free M365 interactive HTML widgets into PPTX/XLSX & emit LTSC manifests"),
             ("doctor", "Inspect Python, packages, Pretendard, LibreOffice, Playwright Chromium, and COM readiness"),
+            ("forensic", "Run V7.1 RFP source forensics and reconciliation audit"),
+            ("runtime", "Probe V7.1 local/host runtime adapters and capability boundaries"),
+            ("release", "Inspect OOXML/ZIP artifacts and evaluate V7.1 release gate evidence"),
+            ("motion", "Build and 5-viewport verify M01-M32 offline semantic motion gallery"),
+            ("critic", "Run LibreOffice/PyMuPDF geometry, blank-page, and Pretendard render critic"),
         ):
             sub.add_parser(name, help=help_text)
         parser.print_help()
@@ -298,6 +308,11 @@ def main() -> int:
         "doc": FORMAL_DOC,
         "visual": VISUAL_BRIDGE,
         "live-office": LIVE_OFFICE,
+        "forensic": FORENSIC,
+        "runtime": RUNTIME,
+        "release": RELEASE,
+        "motion": MOTION,
+        "critic": CRITIC,
     }
     if cmd in mapping:
         return run_script(mapping[cmd], rest)
