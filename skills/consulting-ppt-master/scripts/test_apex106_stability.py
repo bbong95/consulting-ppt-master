@@ -35,3 +35,12 @@ class StabilityTests(unittest.TestCase):
             cap=evidence.capture_original(source,'page:1',root/'out')
             self.assertTrue(cap['native_visual_capture'])
             self.assertFalse(cap['redaction_visual_verified'])
+
+    def test_missing_capture_file_or_hash_is_stale(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t); source=root/'input.txt'; source.write_text('evidence',encoding='utf-8')
+            cap=evidence.capture_original(source,'line:1',root/'out',criterion_id='REQ-01')
+            self.assertTrue(evidence._check_capture_integrity(cap)[0])
+            self.assertFalse(evidence._check_capture_integrity({**cap,'capture_sha256':''})[0])
+            Path(cap['capture_path']).unlink()
+            self.assertFalse(evidence._check_capture_integrity(cap)[0])
