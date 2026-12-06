@@ -1,0 +1,255 @@
+{
+  "schema": "apex-nia-compliance-v71",
+  "version": "1.0.0",
+  "updated_at": "2026-12-07T00:00:00+09:00",
+  "role_tracks": {
+    "AUDIT_PROCUREMENT": {
+      "label_ko": "발주자 감리 발주 및 관리",
+      "source_ref": "AUD-09",
+      "can_issue_statutory_audit_pass": false,
+      "can_close_finding": false,
+      "outputs": ["감리 발주계획", "감리 RFP 후보", "적정 대가 산정자료"]
+    },
+    "AUDITOR_WORKSPACE": {
+      "label_ko": "독립 감리법인 수행 작업공간",
+      "source_ref": "AUD-05, AUD-09, LAW-02",
+      "can_issue_statutory_audit_pass": true,
+      "can_close_finding": true,
+      "outputs": ["감리계획", "점검표", "발견사항", "재확인 결과", "감리보고서 초안"]
+    },
+    "VENDOR_PREP": {
+      "label_ko": "수행사 감리 사전준비 및 대응",
+      "source_ref": "AUD-06",
+      "can_issue_statutory_audit_pass": false,
+      "can_close_finding": false,
+      "outputs": ["자료 준비 대장", "요구사항 매핑", "예상질의", "시정조치 증적"]
+    },
+    "OWNER_INSPECTION": {
+      "label_ko": "발주기관 검사 및 검수",
+      "source_ref": "LOC-03 PM.E01",
+      "can_issue_statutory_audit_pass": false,
+      "can_close_finding": false,
+      "separate_from_statutory_audit": true,
+      "outputs": ["검사요청", "검사항목별 검토", "검사조서 초안"]
+    },
+    "INTERNAL_QA": {
+      "label_ko": "내부 품질점검",
+      "source_ref": "LOC-03 PM.D08",
+      "can_issue_statutory_audit_pass": false,
+      "can_close_finding": false,
+      "separate_from_statutory_audit": true,
+      "outputs": ["내부 품질점검표", "내부 시정조치"]
+    }
+  },
+  "finding_lifecycle": {
+    "states": [
+      "OPEN",
+      "RESPONSE_PROPOSED",
+      "CORRECTION_IN_PROGRESS",
+      "RETEST_PENDING",
+      "VERIFIED_CLOSED",
+      "REOPENED",
+      "ACCEPTED_EXCEPTION"
+    ],
+    "transitions": {
+      "OPEN": ["RESPONSE_PROPOSED", "ACCEPTED_EXCEPTION"],
+      "RESPONSE_PROPOSED": ["CORRECTION_IN_PROGRESS", "REOPENED", "ACCEPTED_EXCEPTION"],
+      "CORRECTION_IN_PROGRESS": ["RETEST_PENDING", "REOPENED"],
+      "RETEST_PENDING": ["VERIFIED_CLOSED", "REOPENED", "ACCEPTED_EXCEPTION"],
+      "VERIFIED_CLOSED": ["REOPENED"],
+      "REOPENED": ["RESPONSE_PROPOSED", "CORRECTION_IN_PROGRESS", "ACCEPTED_EXCEPTION"],
+      "ACCEPTED_EXCEPTION": ["REOPENED"]
+    },
+    "human_signoff_required_for": ["VERIFIED_CLOSED", "ACCEPTED_EXCEPTION"]
+  },
+  "audit_controls": [
+    {
+      "control_id": "AUD-CTL-01",
+      "domain": "COMMON_CONTRACT",
+      "title": "사업 범위, 요구사항, 변경 기준선 및 단계별 산출물 승인 추적",
+      "source_ref": "AUD-05, LAW-02",
+      "candidate_status": "DESIGN_CANDIDATE",
+      "required_evidence": ["contract_baseline", "change_log", "approved_deliverables"],
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO"]
+    },
+    {
+      "control_id": "AUD-CTL-02",
+      "domain": "APPLICATION_FUNCTION",
+      "title": "응용 기능 명세, 인터페이스 규격, 오류 처리 및 통합 시험 로그 확인",
+      "source_ref": "AUD-05",
+      "candidate_status": "DESIGN_CANDIDATE",
+      "required_evidence": ["functional_spec", "icd_document", "integration_test_log"],
+      "applicable_project_types": ["SI_BUILD"]
+    },
+    {
+      "control_id": "AUD-CTL-03",
+      "domain": "DATA_BIGDATA",
+      "title": "데이터 표준 정의, 품질 프로파일링, 계보 및 보존/접근 통제",
+      "source_ref": "AUD-05",
+      "candidate_status": "DESIGN_CANDIDATE",
+      "required_evidence": ["erd_standard", "data_quality_report", "lineage_map"],
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP"]
+    },
+    {
+      "control_id": "AUD-CTL-04",
+      "domain": "CLOUD",
+      "title": "클라우드 서비스 모델 책임 경계, 네트워크/자원 구성 및 가용성 검증",
+      "source_ref": "AUD-05, LOC-01 ISP-R10",
+      "candidate_status": "DESIGN_CANDIDATE",
+      "required_evidence": ["cloud_architecture", "responsibility_matrix", "failover_test_log"],
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO"]
+    },
+    {
+      "control_id": "AUD-CTL-05",
+      "domain": "DR_BCP",
+      "title": "BIA, RTO/RPO 목표, 백업/복제 및 실제 재해복구 훈련 결과 검증",
+      "source_ref": "AUD-05, LAW-01",
+      "candidate_status": "DESIGN_CANDIDATE",
+      "required_evidence": ["bia_rto_rpo", "backup_verification_log", "dr_drill_report"],
+      "applicable_project_types": ["SI_BUILD", "MAINTENANCE_ITO"]
+    },
+    {
+      "control_id": "AUD-CTL-06",
+      "domain": "OPS_MAINTENANCE",
+      "title": "SLA 지표 정의 및 실측, 표준운영절차(SOP), 자산/변경/장애/예방점검 증적",
+      "source_ref": "AUD-05, REG-01, REG-03, LAW-01",
+      "candidate_status": "DESIGN_CANDIDATE",
+      "required_evidence": ["sla_contract", "sop_flowchart", "preventive_check_log", "incident_register"],
+      "applicable_project_types": ["MAINTENANCE_ITO", "SI_BUILD"]
+    },
+    {
+      "control_id": "AUD-CTL-07",
+      "domain": "SECURITY_PRIVACY",
+      "title": "보안 정책, 인증/권한, 암호화, 접근 로그, 취약점 점검 및 개인정보 안전성 조치",
+      "source_ref": "AUD-05, 개인정보 보호법",
+      "candidate_status": "DESIGN_CANDIDATE",
+      "required_evidence": ["security_architecture", "vulnerability_scan_report", "privacy_impact_or_safeguards"],
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO"]
+    },
+    {
+      "control_id": "AUD-CTL-08",
+      "domain": "AI_SYSTEM",
+      "title": "공공 AI 데이터 품질, 모델 버전/평가셋 해시, 편향/오류 및 인간 감독 기록",
+      "source_ref": "AUD-05, REG-12, AI-02",
+      "candidate_status": "DESIGN_CANDIDATE",
+      "conditional_flag": "ai_enabled",
+      "required_evidence": ["ai_evaluation_report", "dataset_hash_record", "human_oversight_protocol"],
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI"]
+    }
+  ],
+  "ops_stability_domains": [
+    {"id": "OPS-01", "name": "서비스 및 시스템 인벤토리", "law_ref": "LAW-01"},
+    {"id": "OPS-02", "name": "안정성 현황 및 자체점검", "law_ref": "LAW-01, REG-04"},
+    {"id": "OPS-03", "name": "표준운영절차(SOP)", "law_ref": "REG-03"},
+    {"id": "OPS-04", "name": "표준예방점검", "law_ref": "REG-01"},
+    {"id": "OPS-05", "name": "장애관리 및 복구", "law_ref": "REG-02, REG-03"},
+    {"id": "OPS-06", "name": "문제 및 재발방지(RCA)", "law_ref": "REG-02"},
+    {"id": "OPS-07", "name": "변경 및 배포 관리", "law_ref": "REG-03"},
+    {"id": "OPS-08", "name": "백업 및 소산 관리", "law_ref": "LAW-01"},
+    {"id": "OPS-09", "name": "재해복구(DR) 훈련 및 검증", "law_ref": "LAW-01"}
+  ],
+  "public_ai_controls": [
+    {
+      "id": "AI-CTL-01",
+      "title": "과제 발굴 및 비AI 대안 적정성 검토",
+      "source_id": "AI-02",
+      "binding_status": "BINDING_GUIDELINE",
+      "required_fields": ["purpose", "target_users", "non_ai_alternative_review"]
+    },
+    {
+      "id": "AI-CTL-02",
+      "title": "데이터 적정성, 민감정보 분류 및 폐쇄망 경계 준수",
+      "source_id": "AI-02",
+      "binding_status": "BINDING_GUIDELINE",
+      "required_fields": ["data_classification", "deployment_boundary", "evaluation_dataset_hash"]
+    },
+    {
+      "id": "AI-CTL-03",
+      "title": "모델/공급망 버전 고정 및 원격 외부 전송 차단 검증",
+      "source_id": "REG-12, AI-02",
+      "binding_status": "BINDING_GUIDELINE",
+      "required_fields": ["model_id", "version", "provider", "external_transfer_approved"]
+    },
+    {
+      "id": "AI-CTL-04",
+      "title": "정량 성능, 안전, 오류 및 편향 실증 평가와 폴백 정의",
+      "source_id": "AI-02",
+      "binding_status": "BINDING_GUIDELINE",
+      "required_fields": ["acceptance_metrics", "fallback", "risk_controls"]
+    },
+    {
+      "id": "AI-CTL-05",
+      "title": "인간 감독 체계 및 변경관리 승인",
+      "source_id": "AI-02",
+      "binding_status": "BINDING_GUIDELINE",
+      "required_fields": ["human_approval"]
+    },
+    {
+      "id": "AI-CTL-06",
+      "title": "AI 허브 운영관리 지침 개정안(입안예고) 연계 참조",
+      "source_id": "REG-10",
+      "binding_status": "DRAFT_NOT_ENFORCED",
+      "required_fields": []
+    }
+  ],
+  "n13_profile_bindings": {
+    "isp": {"profiles": ["D73", "D75", "D76", "D78"], "motion_recipes": ["M01", "M16", "M21", "M09"]},
+    "ismp": {"profiles": ["D74", "D75", "D77"], "motion_recipes": ["M15", "M28", "M30"]},
+    "audit": {"profiles": ["D85", "D97", "D136"], "motion_recipes": ["M28", "M19"]},
+    "inspection": {"profiles": ["D77", "D136"], "motion_recipes": ["M28", "M32"]},
+    "cost": {"profiles": ["D76", "D121"], "motion_recipes": ["M09", "M31"]},
+    "ops": {"profiles": ["D79", "D80", "D137"], "motion_recipes": ["M17", "M18", "M29", "M19"]},
+    "ai": {"profiles": ["D91", "D92", "D85"], "motion_recipes": ["M11", "M14", "M28"]},
+    "lifecycle": {"profiles": ["D133", "D134", "D135", "D138"], "motion_recipes": ["M21", "M22", "M30"]}
+  },
+  "ni_gates": [
+    {"id": "NI01", "name": "게시판 전체 목록", "category": "standards"},
+    {"id": "NI02", "name": "개별 게시물", "category": "standards"},
+    {"id": "NI03", "name": "첨부 수집 및 무결성", "category": "standards"},
+    {"id": "NI04", "name": "수집 재개 및 변경", "category": "standards"},
+    {"id": "NI05", "name": "보안", "category": "security"},
+    {"id": "NI06", "name": "3개 원본 파일", "category": "standards"},
+    {"id": "NI07", "name": "한글 깨짐 복원", "category": "standards"},
+    {"id": "NI08", "name": "원문 구조", "category": "standards"},
+    {"id": "NI09", "name": "버전 그래프", "category": "standards"},
+    {"id": "NI10", "name": "적용성", "category": "standards"},
+    {"id": "NI11", "name": "법령 충돌 및 권리", "category": "standards"},
+    {"id": "NI12", "name": "ISP 활동", "category": "methodology"},
+    {"id": "NI13", "name": "ISMP 활동", "category": "methodology"},
+    {"id": "NI14", "name": "ISP/ISMP 분기", "category": "methodology"},
+    {"id": "NI15", "name": "검토 12개 기준", "category": "methodology"},
+    {"id": "NI16", "name": "신청서 및 검토", "category": "methodology"},
+    {"id": "NI17", "name": "공공 프로세스 36개", "category": "lifecycle"},
+    {"id": "NI18", "name": "조건부 워크플로", "category": "lifecycle"},
+    {"id": "NI19", "name": "권한 및 승인", "category": "lifecycle"},
+    {"id": "NI20", "name": "변경 기준선", "category": "lifecycle"},
+    {"id": "NI21", "name": "산출물 대사", "category": "lifecycle"},
+    {"id": "NI22", "name": "계획 및 실적 분리", "category": "lifecycle"},
+    {"id": "NI23", "name": "공식 서식 등록", "category": "forms"},
+    {"id": "NI24", "name": "서식 렌더링", "category": "forms"},
+    {"id": "NI25", "name": "계약상 필수값", "category": "forms"},
+    {"id": "NI26", "name": "감리 적용성", "category": "audit"},
+    {"id": "NI27", "name": "감리 독립성", "category": "audit"},
+    {"id": "NI28", "name": "감리 점검항목", "category": "audit"},
+    {"id": "NI29", "name": "시정조치", "category": "audit"},
+    {"id": "NI30", "name": "검사증적 8포맷", "category": "inspection"},
+    {"id": "NI31", "name": "검사기준 및 분모", "category": "inspection"},
+    {"id": "NI32", "name": "캡처 재현", "category": "inspection"},
+    {"id": "NI33", "name": "비용 대사", "category": "cost"},
+    {"id": "NI34", "name": "비용 유형 분리", "category": "cost"},
+    {"id": "NI35", "name": "공식 단가 등록", "category": "cost"},
+    {"id": "NI36", "name": "감리대가 오라클", "category": "cost"},
+    {"id": "NI37", "name": "Excel 실계산", "category": "cost"},
+    {"id": "NI38", "name": "운영안정성 기준", "category": "ops"},
+    {"id": "NI39", "name": "SOP 프로세스", "category": "ops"},
+    {"id": "NI40", "name": "SLA 지표", "category": "ops"},
+    {"id": "NI41", "name": "예방 및 장애", "category": "ops"},
+    {"id": "NI42", "name": "DR 및 백업", "category": "ops"},
+    {"id": "NI43", "name": "공공 AI", "category": "ai"},
+    {"id": "NI44", "name": "실제 연계 실행", "category": "integration"},
+    {"id": "NI45", "name": "시각화 및 서식 연계", "category": "visualization"},
+    {"id": "NI46", "name": "E2E 실제 사업", "category": "integration"},
+    {"id": "NI47", "name": "로컬 폐쇄망 및 회귀", "category": "release"},
+    {"id": "NI48", "name": "최종 릴리스 결속", "category": "release"}
+  ]
+}
