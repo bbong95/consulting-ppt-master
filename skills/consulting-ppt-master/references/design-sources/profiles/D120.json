@@ -1,0 +1,103 @@
+{
+  "profile_id": "D120",
+  "padded_id": "D120",
+  "name": "Circular Economy Flow",
+  "name_ko": "자원순환 물질수지 흐름",
+  "category_id": "CAT-20",
+  "reference_ids": [
+    "S28",
+    "S07",
+    "S05"
+  ],
+  "motion_track_ids": [
+    "M15",
+    "M07"
+  ],
+  "pattern_ids": [
+    "P34",
+    "P32",
+    "P26"
+  ],
+  "design_dna": {
+    "chrome_style": "clean_glass",
+    "header_layout": "left-accent-bar",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "precision-12-col",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D120",
+      "source_id": "S28",
+      "effective_source_id": "S28",
+      "role": "composition",
+      "publisher": "IEA",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.iea.org/data-and-statistics/data-tools/energy-sankey",
+      "exact_example_url": "https://www.iea.org/data-and-statistics/data-tools/energy-sankey",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "IEA Terms of Use (Diagram structure observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D120 (자원순환 물질수지 흐름) composition 역할에 대해 S28 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D120",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "relationship_data",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/complex-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D120 (자원순환 물질수지 흐름) relationship_data 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D120",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "motion_interaction",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/labeled-scatter-plot.vg.json",
+      "file_path": "docs/examples/labeled-scatter-plot.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D120 (자원순환 물질수지 흐름) motion_interaction 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

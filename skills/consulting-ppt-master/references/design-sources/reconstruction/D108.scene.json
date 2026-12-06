@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D108",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D108",
+      "source_manifest_sha256": "914859aced541a324642e43a04b79cf798993e879da1a8f2fe4c9ba02a5da90a",
+      "scene_id": "D108-sample-01-hero",
+      "governing_claim_id": "CLM-D108-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S04",
+        "S05",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D108",
+      "pattern_id": "P31",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D108-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D108-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D108-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D108-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D108 인터랙티브 수업 데이터 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D108-hero-node-1",
+          "target": "D108-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D108-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 69
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 48
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M31",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D108-hero-node-1",
+          "D108-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D108-hero-title",
+          "D108-hero-node-1",
+          "D108-hero-node-2"
+        ],
+        "text_equivalent": "D108 인터랙티브 수업 데이터 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F6F8FC",
+          "surface": "#ECEEF4",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#1D4ED8",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "ebd06d19025edc6719bda90bdbafd1ce540869ecb80d6b61c36dcdd5de44d9f7"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D108",
+      "source_manifest_sha256": "914859aced541a324642e43a04b79cf798993e879da1a8f2fe4c9ba02a5da90a",
+      "scene_id": "D108-sample-02-semantic",
+      "governing_claim_id": "CLM-D108-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S04",
+        "S05",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D108",
+      "pattern_id": "P35",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D108-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D108-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D108-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D108-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D108 인터랙티브 수업 데이터 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D108-relationship-node-1",
+          "target": "D108-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D108-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 69
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 48
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M05",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D108-relationship-node-1",
+          "D108-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D108-relationship-title",
+          "D108-relationship-node-1",
+          "D108-relationship-node-2"
+        ],
+        "text_equivalent": "D108 인터랙티브 수업 데이터 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F6F8FC",
+          "surface": "#ECEEF4",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#1D4ED8",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "2acadea9bf7221ddc7896b6c3aac7dfe5992851749052b27e51437eb1c661cb4"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D108",
+      "source_manifest_sha256": "914859aced541a324642e43a04b79cf798993e879da1a8f2fe4c9ba02a5da90a",
+      "scene_id": "D108-sample-03-evidence",
+      "governing_claim_id": "CLM-D108-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S04",
+        "S05",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D108",
+      "pattern_id": "P45",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D108-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D108-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D108-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D108-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D108 인터랙티브 수업 데이터 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D108-evidence-node-1",
+          "target": "D108-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D108-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 69
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 48
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M17",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D108-evidence-node-1",
+          "D108-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D108-evidence-title",
+          "D108-evidence-node-1",
+          "D108-evidence-node-2"
+        ],
+        "text_equivalent": "D108 인터랙티브 수업 데이터 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F6F8FC",
+          "surface": "#ECEEF4",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#1D4ED8",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "d7561dab8519903ee26c95f3dbfc533a3d10b440f0a04568130ea5708ee2aca4"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "profile_id": "D49",
+  "padded_id": "D049",
+  "name": "Digital Health & EMR",
+  "name_ko": "디지털 헬스케어 및 병원 EMR",
+  "category_id": "CAT-08",
+  "reference_ids": [
+    "S01",
+    "S05",
+    "S11"
+  ],
+  "motion_track_ids": [
+    "M17"
+  ],
+  "pattern_ids": [
+    "P21",
+    "P29",
+    "P31",
+    "P22",
+    "P26"
+  ],
+  "design_dna": {
+    "chrome_style": "clinical_capsule",
+    "header_layout": "capsule-status-header",
+    "card_style": "rounded-capsule",
+    "corner_radius_pt": 12,
+    "border_width_pt": 1.25,
+    "accent_motif": "status-dot",
+    "grid_system": "12-col",
+    "bg_motif": "clinical-wash"
+  },
+  "bindings": [
+    {
+      "profile_id": "D49",
+      "source_id": "S01",
+      "effective_source_id": "S01",
+      "role": "composition",
+      "publisher": "Microsoft Create",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/",
+      "exact_example_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/infographics",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Services Agreement (Design observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D49 (디지털 헬스케어 및 병원 EMR) composition 역할에 대해 S01 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D49",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "relationship_data",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/parallel-coordinates-interactive.vg.json",
+      "file_path": "docs/examples/parallel-coordinates-interactive.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D49 (디지털 헬스케어 및 병원 EMR) relationship_data 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D49",
+      "source_id": "S11",
+      "effective_source_id": "S11",
+      "role": "motion_interaction",
+      "publisher": "GSAP",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://gsap.com/docs/v3/GSAP/Timeline/",
+      "exact_example_url": "dist/EasePack.min.js",
+      "file_path": "dist/EasePack.min.js",
+      "commit_sha": "5e6c35ff8eedea12d4f229129def635277d8b0f2",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "GSAP-Standard-No-Charge (Non-OSI; observe API/exclude from OSI bundle)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D49 (디지털 헬스케어 및 병원 EMR) motion_interaction 역할에 대해 S11 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

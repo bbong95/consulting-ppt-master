@@ -25,6 +25,7 @@ CATALOG_VERSION = "7.0.0"
 SCRIPTS_DIR = Path(__file__).resolve().parent
 SKILL_ROOT = SCRIPTS_DIR.parent
 DEFAULT_CATALOG_PATH = SKILL_ROOT / "references" / "design-profiles-catalog.json"
+V71_CATALOG_PATH = SKILL_ROOT / "references" / "design-profiles-catalog-v71.json"
 DEFAULT_ELITE_PATH = SKILL_ROOT / "references" / "elite-design-profiles.json"
 DEFAULT_PATTERNS_PATH = SKILL_ROOT / "references" / "visual-patterns.json"
 
@@ -338,9 +339,14 @@ def check_profile_contrast(profile: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def load_catalog(catalog_path: str | Path | None = None) -> dict[str, Any]:
-    """Load the 12-category / 72-profile design catalog JSON."""
-    path = Path(catalog_path) if catalog_path is not None else DEFAULT_CATALOG_PATH
+def load_catalog(catalog_path: str | Path | None = None, *, include_v71: bool = False) -> dict[str, Any]:
+    """Load the 12-category/72-profile V7.0 catalog or opt-in 24-category/144-profile V7.1 catalog."""
+    if catalog_path is not None:
+        path = Path(catalog_path)
+    elif include_v71 and V71_CATALOG_PATH.is_file():
+        path = V71_CATALOG_PATH
+    else:
+        path = DEFAULT_CATALOG_PATH
     return json.loads(path.read_text(encoding="utf-8"))
 
 

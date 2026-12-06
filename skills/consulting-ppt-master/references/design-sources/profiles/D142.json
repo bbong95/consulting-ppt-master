@@ -1,0 +1,104 @@
+{
+  "profile_id": "D142",
+  "padded_id": "D142",
+  "name": "Organic Material Editorial",
+  "name_ko": "유기적 소재 에디토리얼",
+  "category_id": "CAT-24",
+  "reference_ids": [
+    "S36",
+    "S35",
+    "S01"
+  ],
+  "motion_track_ids": [
+    "M03",
+    "M30"
+  ],
+  "pattern_ids": [
+    "P51",
+    "P55",
+    "P58"
+  ],
+  "design_dna": {
+    "chrome_style": "clean_glass",
+    "header_layout": "left-accent-bar",
+    "card_style": "outline-accent",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "grid-crosshair",
+    "grid_system": "hero-3-panel",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D142",
+      "source_id": "S36",
+      "effective_source_id": "S36",
+      "role": "composition",
+      "publisher": "Smithsonian",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://www.si.edu/openaccess",
+      "exact_example_url": "README.md",
+      "file_path": "README.md",
+      "commit_sha": "c2ac3e2a671755e03e1ec439ad7b9b0020636281",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 403,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "CC0-1.0 (Smithsonian Open Access via official GitHub repo)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D142 (유기적 소재 에디토리얼) composition 역할에 대해 S36 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D142",
+      "source_id": "S35",
+      "effective_source_id": "S35",
+      "role": "relationship_data",
+      "publisher": "The Met Museum",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://www.metmuseum.org/hubs/open-access",
+      "exact_example_url": "README.md",
+      "file_path": "README.md",
+      "commit_sha": "edaffe3e7c98210368be25e6e6be89c1e0776e37",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "CC0-1.0 (Met Open Access via official GitHub repo)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D142 (유기적 소재 에디토리얼) relationship_data 역할에 대해 S35 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D142",
+      "source_id": "S01",
+      "effective_source_id": "S01",
+      "role": "motion_interaction",
+      "publisher": "Microsoft Create",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/",
+      "exact_example_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/business",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Services Agreement (Design observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D142 (유기적 소재 에디토리얼) motion_interaction 역할에 대해 S01 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

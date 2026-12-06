@@ -1,0 +1,104 @@
+{
+  "profile_id": "D93",
+  "padded_id": "D093",
+  "name": "Data Quality Lens",
+  "name_ko": "데이터 품질 렌즈",
+  "category_id": "CAT-16",
+  "reference_ids": [
+    "S05",
+    "S06",
+    "S23"
+  ],
+  "motion_track_ids": [
+    "M14",
+    "M06"
+  ],
+  "pattern_ids": [
+    "P37",
+    "P36",
+    "P31"
+  ],
+  "design_dna": {
+    "chrome_style": "ledger_rule",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "vertical-rule",
+    "grid_system": "matrix-2x2",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D93",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "composition",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/calendar-view.vg.json",
+      "file_path": "docs/examples/calendar-view.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D93 (데이터 품질 렌즈) composition 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D93",
+      "source_id": "S06",
+      "effective_source_id": "S06",
+      "role": "relationship_data",
+      "publisher": "Apache ECharts",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/apache/echarts-examples",
+      "exact_example_url": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/bar-background.ts",
+      "file_path": "public/examples/ts/bar-background.ts",
+      "commit_sha": "88ca004030e999073a15303e5fe32462b8fefae2",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "Apache-2.0",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D93 (데이터 품질 렌즈) relationship_data 역할에 대해 S06 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D93",
+      "source_id": "S23",
+      "effective_source_id": "S23",
+      "role": "motion_interaction",
+      "publisher": "KOSIS",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://kosis.kr/visual/dataVisualExp/explain.do",
+      "exact_example_url": "https://kosis.kr/visual/dataVisualExp/explain.do",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (Statistics Korea KOSIS)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D93 (데이터 품질 렌즈) motion_interaction 역할에 대해 S23 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

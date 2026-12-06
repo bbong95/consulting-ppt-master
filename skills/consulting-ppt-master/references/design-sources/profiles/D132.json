@@ -1,0 +1,102 @@
+{
+  "profile_id": "D132",
+  "padded_id": "D132",
+  "name": "Accessible Experience Audit",
+  "name_ko": "UX 접근성 감사 근거",
+  "category_id": "CAT-22",
+  "reference_ids": [
+    "S03",
+    "S38",
+    "S34"
+  ],
+  "motion_track_ids": [
+    "M30",
+    "M28"
+  ],
+  "pattern_ids": [
+    "P11",
+    "P41",
+    "P42"
+  ],
+  "design_dna": {
+    "chrome_style": "technical_frame",
+    "header_layout": "left-accent-bar",
+    "card_style": "outline-accent",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "grid-crosshair",
+    "grid_system": "timeline-horizontal",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D132",
+      "source_id": "S03",
+      "effective_source_id": "S03",
+      "role": "composition",
+      "publisher": "USWDS",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://designsystem.digital.gov/components/data-visualizations/",
+      "exact_example_url": "https://designsystem.digital.gov/components/data-visualizations/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC0-1.0 / US Federal Public Domain",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D132 (UX 접근성 감사 근거) composition 역할에 대해 S03 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D132",
+      "source_id": "S38",
+      "effective_source_id": "S38",
+      "role": "relationship_data",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS UI Components)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D132 (UX 접근성 감사 근거) relationship_data 역할에 대해 S38 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D132",
+      "source_id": "S34",
+      "effective_source_id": "S34",
+      "role": "motion_interaction",
+      "publisher": "Microsoft Fluent 2",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://fluent2.microsoft.design/get-started/design",
+      "exact_example_url": "https://fluent2.microsoft.design/get-started/design",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "MIT (Microsoft Fluent 2 Design System)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D132 (UX 접근성 감사 근거) motion_interaction 역할에 대해 S34 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D109",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D109",
+      "source_manifest_sha256": "d6d09fe9d8f0c1a1cb3a8a672934ebc67f5e8e94360c47e0212c40adddaea065",
+      "scene_id": "D109-sample-01-hero",
+      "governing_claim_id": "CLM-D109-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S24",
+        "S33",
+        "S36"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D109",
+      "pattern_id": "P06",
+      "archetype": "strategy_pillars",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D109-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D109-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D109-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D109-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D109 고령친화 서비스 디자인 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D109-hero-node-1",
+          "target": "D109-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D109-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 70
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 49
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M03",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D109-hero-node-1",
+          "D109-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D109-hero-title",
+          "D109-hero-node-1",
+          "D109-hero-node-2"
+        ],
+        "text_equivalent": "D109 고령친화 서비스 디자인 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFF9F2",
+          "surface": "#F5EFEA",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#9A3412",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "76feddc48ed06cac21744e6782469dc974e2288225c800b723c3a7624a7bb9c9"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D109",
+      "source_manifest_sha256": "d6d09fe9d8f0c1a1cb3a8a672934ebc67f5e8e94360c47e0212c40adddaea065",
+      "scene_id": "D109-sample-02-semantic",
+      "governing_claim_id": "CLM-D109-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S24",
+        "S33",
+        "S36"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D109",
+      "pattern_id": "P16",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D109-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D109-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D109-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D109-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D109 고령친화 서비스 디자인 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D109-relationship-node-1",
+          "target": "D109-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D109-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 70
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 49
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M16",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D109-relationship-node-1",
+          "D109-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D109-relationship-title",
+          "D109-relationship-node-1",
+          "D109-relationship-node-2"
+        ],
+        "text_equivalent": "D109 고령친화 서비스 디자인 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFF9F2",
+          "surface": "#F5EFEA",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#9A3412",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "387f4e2170cd9a3b4625f367a644ddbb6c052217d34d4a30cd036984daed0500"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D109",
+      "source_manifest_sha256": "d6d09fe9d8f0c1a1cb3a8a672934ebc67f5e8e94360c47e0212c40adddaea065",
+      "scene_id": "D109-sample-03-evidence",
+      "governing_claim_id": "CLM-D109-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S24",
+        "S33",
+        "S36"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D109",
+      "pattern_id": "P55",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D109-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D109-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D109-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D109-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D109 고령친화 서비스 디자인 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D109-evidence-node-1",
+          "target": "D109-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D109-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 70
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 49
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M18",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D109-evidence-node-1",
+          "D109-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D109-evidence-title",
+          "D109-evidence-node-1",
+          "D109-evidence-node-2"
+        ],
+        "text_equivalent": "D109 고령친화 서비스 디자인 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFF9F2",
+          "surface": "#F5EFEA",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#9A3412",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "7f15b79c0cd2fd423fae000db8d31bb2bbbe34c43d970f0b8f24fe4e10026c8c"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "profile_id": "D43",
+  "padded_id": "D043",
+  "name": "Figma Collaborative Canvas",
+  "name_ko": "피그마 협업 캔버스",
+  "category_id": "CAT-07",
+  "reference_ids": [
+    "S01",
+    "S05",
+    "S11"
+  ],
+  "motion_track_ids": [
+    "M11"
+  ],
+  "pattern_ids": [
+    "P60",
+    "P11",
+    "P41",
+    "P07",
+    "P58"
+  ],
+  "design_dna": {
+    "chrome_style": "bento_rounded",
+    "header_layout": "pill-badge-header",
+    "card_style": "soft-bento-pill",
+    "corner_radius_pt": 12,
+    "border_width_pt": 1.0,
+    "accent_motif": "floating-pill",
+    "grid_system": "capsule-flow",
+    "bg_motif": "soft-mesh"
+  },
+  "bindings": [
+    {
+      "profile_id": "D43",
+      "source_id": "S01",
+      "effective_source_id": "S01",
+      "role": "composition",
+      "publisher": "Microsoft Create",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/",
+      "exact_example_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/infographics",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Services Agreement (Design observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D43 (피그마 협업 캔버스) composition 역할에 대해 S01 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D43",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "relationship_data",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/loess-regression.vg.json",
+      "file_path": "docs/examples/loess-regression.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D43 (피그마 협업 캔버스) relationship_data 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D43",
+      "source_id": "S11",
+      "effective_source_id": "S11",
+      "role": "motion_interaction",
+      "publisher": "GSAP",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://gsap.com/docs/v3/GSAP/Timeline/",
+      "exact_example_url": "dist/Draggable.min.js",
+      "file_path": "dist/Draggable.min.js",
+      "commit_sha": "5e6c35ff8eedea12d4f229129def635277d8b0f2",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "GSAP-Standard-No-Charge (Non-OSI; observe API/exclude from OSI bundle)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D43 (피그마 협업 캔버스) motion_interaction 역할에 대해 S11 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

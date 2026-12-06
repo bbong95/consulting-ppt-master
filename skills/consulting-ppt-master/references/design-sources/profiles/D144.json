@@ -1,0 +1,105 @@
+{
+  "profile_id": "D144",
+  "padded_id": "D144",
+  "name": "Kinetic Data Manifesto",
+  "name_ko": "키네틱 데이터 매니페스토",
+  "category_id": "CAT-24",
+  "reference_ids": [
+    "S04",
+    "S13",
+    "S10"
+  ],
+  "motion_track_ids": [
+    "M01",
+    "M04",
+    "M05"
+  ],
+  "pattern_ids": [
+    "P41",
+    "P31",
+    "P52"
+  ],
+  "design_dna": {
+    "chrome_style": "top_banner",
+    "header_layout": "full-width-band",
+    "card_style": "frosted-inset",
+    "corner_radius_pt": 4,
+    "border_width_pt": 0.75,
+    "accent_motif": "top-hairline",
+    "grid_system": "precision-12-col",
+    "bg_motif": "dark-horizon"
+  },
+  "bindings": [
+    {
+      "profile_id": "D144",
+      "source_id": "S04",
+      "effective_source_id": "S04",
+      "role": "composition",
+      "publisher": "Observable / D3",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://observablehq.com/@d3/-/collection/gallery",
+      "exact_example_url": "docs/d3-dispatch.md",
+      "file_path": "docs/d3-dispatch.md",
+      "commit_sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "ISC",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D144 (키네틱 데이터 매니페스토) composition 역할에 대해 S04 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D144",
+      "source_id": "S13",
+      "effective_source_id": "S13",
+      "role": "relationship_data",
+      "publisher": "iart-ai",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/iart-ai/data-animation-skills",
+      "exact_example_url": "https://github.com/iart-ai/data-animation-skills/blob/6570c0c4fbc9daa8d7ac1f1163a890352344206b/skills/presentation-video/references/sequencing.md",
+      "file_path": "skills/presentation-video/references/sequencing.md",
+      "commit_sha": "6570c0c4fbc9daa8d7ac1f1163a890352344206b",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT-Check (License file recorded)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D144 (키네틱 데이터 매니페스토) relationship_data 역할에 대해 S13 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D144",
+      "source_id": "S10",
+      "effective_source_id": "S10",
+      "role": "motion_interaction",
+      "publisher": "DesignBookmark",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://designbookmark.com/motion",
+      "exact_example_url": "https://designbookmark.com/motion",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "DesignBookmark Motion Guidelines (Observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D144 (키네틱 데이터 매니페스토) motion_interaction 역할에 대해 S10 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

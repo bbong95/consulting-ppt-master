@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D51",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D51",
+      "source_manifest_sha256": "c84eac1cdca7648b25046489a4506810ac805757ffa4172c7553383602c68ca5",
+      "scene_id": "D51-sample-01-hero",
+      "governing_claim_id": "CLM-D51-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D51",
+      "pattern_id": "P16",
+      "archetype": "service_journey",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D51-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D51-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D51-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D51-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D51 환자 중심 케어 및 웰니스 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D51-hero-node-1",
+          "target": "D51-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D51-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 52
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 51
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M19",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D51-hero-node-1",
+          "D51-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D51-hero-title",
+          "D51-hero-node-1",
+          "D51-hero-node-2"
+        ],
+        "text_equivalent": "D51 환자 중심 케어 및 웰니스 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFF5F2",
+          "surface": "#FFFFFF",
+          "ink": "#2B1510",
+          "muted": "#66453E",
+          "line": "#F0CFC5",
+          "accent": "#BE123C",
+          "accent_secondary": "#0F766E",
+          "highlight": "#1D4ED8",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "e747a4b4de715d11cee0fd135ea1d460e02096d20f3eb0bca9083ede14ce6a5a"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D51",
+      "source_manifest_sha256": "c84eac1cdca7648b25046489a4506810ac805757ffa4172c7553383602c68ca5",
+      "scene_id": "D51-sample-02-semantic",
+      "governing_claim_id": "CLM-D51-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D51",
+      "pattern_id": "P60",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D51-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D51-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D51-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D51-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D51 환자 중심 케어 및 웰니스 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D51-relationship-node-1",
+          "target": "D51-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D51-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 52
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 51
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M19",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D51-relationship-node-1",
+          "D51-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D51-relationship-title",
+          "D51-relationship-node-1",
+          "D51-relationship-node-2"
+        ],
+        "text_equivalent": "D51 환자 중심 케어 및 웰니스 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFF5F2",
+          "surface": "#FFFFFF",
+          "ink": "#2B1510",
+          "muted": "#66453E",
+          "line": "#F0CFC5",
+          "accent": "#BE123C",
+          "accent_secondary": "#0F766E",
+          "highlight": "#1D4ED8",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "722091fc001817652915ba6532dd670ff8a7c77dde76491fbfdc2b97ef603f59"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D51",
+      "source_manifest_sha256": "c84eac1cdca7648b25046489a4506810ac805757ffa4172c7553383602c68ca5",
+      "scene_id": "D51-sample-03-evidence",
+      "governing_claim_id": "CLM-D51-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D51",
+      "pattern_id": "P01",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D51-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D51-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D51-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D51-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D51 환자 중심 케어 및 웰니스 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D51-evidence-node-1",
+          "target": "D51-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D51-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 52
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 51
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M24",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D51-evidence-node-1",
+          "D51-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D51-evidence-title",
+          "D51-evidence-node-1",
+          "D51-evidence-node-2"
+        ],
+        "text_equivalent": "D51 환자 중심 케어 및 웰니스 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFF5F2",
+          "surface": "#FFFFFF",
+          "ink": "#2B1510",
+          "muted": "#66453E",
+          "line": "#F0CFC5",
+          "accent": "#BE123C",
+          "accent_secondary": "#0F766E",
+          "highlight": "#1D4ED8",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "560f5c77be3bb80863143daf158fcdd560635f94f985a7720195a3e811e7cedb"
+    }
+  ]
+}

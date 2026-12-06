@@ -1,0 +1,101 @@
+{
+  "profile_id": "D136",
+  "padded_id": "D136",
+  "name": "Quality Evidence Trace",
+  "name_ko": "품질 검사 증적 추적",
+  "category_id": "CAT-23",
+  "reference_ids": [
+    "S38",
+    "S22",
+    "S07"
+  ],
+  "motion_track_ids": [
+    "M28"
+  ],
+  "pattern_ids": [
+    "P42",
+    "P48",
+    "P50"
+  ],
+  "design_dna": {
+    "chrome_style": "floating_header",
+    "header_layout": "left-accent-bar",
+    "card_style": "elevated-flat",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "step-pills",
+    "grid_system": "precision-12-col",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D136",
+      "source_id": "S38",
+      "effective_source_id": "S38",
+      "role": "composition",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS UI Components)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D136 (품질 검사 증적 추적) composition 역할에 대해 S38 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D136",
+      "source_id": "S22",
+      "effective_source_id": "S22",
+      "role": "relationship_data",
+      "publisher": "Publications Office of the EU",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "exact_example_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (Publications Office of the EU)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D136 (품질 검사 증적 추적) relationship_data 역할에 대해 S22 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D136",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "motion_interaction",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D136 (품질 검사 증적 추적) motion_interaction 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

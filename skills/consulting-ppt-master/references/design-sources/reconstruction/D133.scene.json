@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D133",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D133",
+      "source_manifest_sha256": "35df86314a02d0dd6ae6a820c8f905b004a168620653266d26a3ab9b451f56af",
+      "scene_id": "D133-sample-01-hero",
+      "governing_claim_id": "CLM-D133-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S19",
+        "S06",
+        "S22"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D133",
+      "pattern_id": "P46",
+      "archetype": "evm_sla_scorecard",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D133-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D133-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D133-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D133-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D133 경영진 PMO 통제 보드 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D133-hero-node-1",
+          "target": "D133-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D133-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 54
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 43
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D133-hero-node-1",
+          "D133-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D133-hero-title",
+          "D133-hero-node-1",
+          "D133-hero-node-2"
+        ],
+        "text_equivalent": "D133 경영진 PMO 통제 보드 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F5F7FA",
+          "surface": "#EBEDF2",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#1E3A8A",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "3d9d862b885e949868b47dcc0f5165de8e9c31e9ba93bbd9d48564f3ecfdd3a1"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D133",
+      "source_manifest_sha256": "35df86314a02d0dd6ae6a820c8f905b004a168620653266d26a3ab9b451f56af",
+      "scene_id": "D133-sample-02-semantic",
+      "governing_claim_id": "CLM-D133-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S19",
+        "S06",
+        "S22"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D133",
+      "pattern_id": "P45",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D133-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D133-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D133-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D133-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D133 경영진 PMO 통제 보드 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D133-relationship-node-1",
+          "target": "D133-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D133-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 54
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 43
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M28",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D133-relationship-node-1",
+          "D133-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D133-relationship-title",
+          "D133-relationship-node-1",
+          "D133-relationship-node-2"
+        ],
+        "text_equivalent": "D133 경영진 PMO 통제 보드 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F5F7FA",
+          "surface": "#EBEDF2",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#1E3A8A",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "a48b83f8660d77ccfdff9fa598a3d2f6edf2e95bd990cc71e143784cb03b0874"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D133",
+      "source_manifest_sha256": "35df86314a02d0dd6ae6a820c8f905b004a168620653266d26a3ab9b451f56af",
+      "scene_id": "D133-sample-03-evidence",
+      "governing_claim_id": "CLM-D133-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S19",
+        "S06",
+        "S22"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D133",
+      "pattern_id": "P48",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D133-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D133-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D133-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D133-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D133 경영진 PMO 통제 보드 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D133-evidence-node-1",
+          "target": "D133-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D133-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 54
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 43
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M10",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D133-evidence-node-1",
+          "D133-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D133-evidence-title",
+          "D133-evidence-node-1",
+          "D133-evidence-node-2"
+        ],
+        "text_equivalent": "D133 경영진 PMO 통제 보드 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F5F7FA",
+          "surface": "#EBEDF2",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#1E3A8A",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "28409a8d57683cf26e9f01c63397ef408cb28bac8d3087e118587fa4a5cb7ad0"
+    }
+  ]
+}

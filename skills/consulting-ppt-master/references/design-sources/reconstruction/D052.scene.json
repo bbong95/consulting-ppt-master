@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D52",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D52",
+      "source_manifest_sha256": "b2b745b37672439ebfaa8cea02b9a0d2b6c30187b03c4f6530c50c6d6b7fb727",
+      "scene_id": "D52-sample-01-hero",
+      "governing_claim_id": "CLM-D52-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D52",
+      "pattern_id": "P39",
+      "archetype": "architecture",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D52-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D52-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D52-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D52-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D52 자동차 엔지니어링 정밀 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D52-hero-node-1",
+          "target": "D52-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D52-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 53
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 52
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M20",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D52-hero-node-1",
+          "D52-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D52-hero-title",
+          "D52-hero-node-1",
+          "D52-hero-node-2"
+        ],
+        "text_equivalent": "D52 자동차 엔지니어링 정밀 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F4F4EF",
+          "surface": "#FFFFFF",
+          "ink": "#14171A",
+          "muted": "#4B525A",
+          "line": "#C8CAC0",
+          "accent": "#1C69D4",
+          "accent_secondary": "#0F766E",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "5403516faa3464c200dafdb20728aa3997a92f11f1347f5c8df4774ff3f900dd"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D52",
+      "source_manifest_sha256": "b2b745b37672439ebfaa8cea02b9a0d2b6c30187b03c4f6530c50c6d6b7fb727",
+      "scene_id": "D52-sample-02-semantic",
+      "governing_claim_id": "CLM-D52-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D52",
+      "pattern_id": "P21",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D52-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D52-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D52-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D52-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D52 자동차 엔지니어링 정밀 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D52-relationship-node-1",
+          "target": "D52-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D52-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 53
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 52
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M20",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D52-relationship-node-1",
+          "D52-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D52-relationship-title",
+          "D52-relationship-node-1",
+          "D52-relationship-node-2"
+        ],
+        "text_equivalent": "D52 자동차 엔지니어링 정밀 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F4F4EF",
+          "surface": "#FFFFFF",
+          "ink": "#14171A",
+          "muted": "#4B525A",
+          "line": "#C8CAC0",
+          "accent": "#1C69D4",
+          "accent_secondary": "#0F766E",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "0aec257f0800957bb3d7ccf24f63c61a29c2db5de9e1adff775ac8a3ffbf8b19"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D52",
+      "source_manifest_sha256": "b2b745b37672439ebfaa8cea02b9a0d2b6c30187b03c4f6530c50c6d6b7fb727",
+      "scene_id": "D52-sample-03-evidence",
+      "governing_claim_id": "CLM-D52-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D52",
+      "pattern_id": "P22",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D52-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D52-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D52-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D52-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D52 자동차 엔지니어링 정밀 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D52-evidence-node-1",
+          "target": "D52-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D52-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 53
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 52
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M25",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D52-evidence-node-1",
+          "D52-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D52-evidence-title",
+          "D52-evidence-node-1",
+          "D52-evidence-node-2"
+        ],
+        "text_equivalent": "D52 자동차 엔지니어링 정밀 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F4F4EF",
+          "surface": "#FFFFFF",
+          "ink": "#14171A",
+          "muted": "#4B525A",
+          "line": "#C8CAC0",
+          "accent": "#1C69D4",
+          "accent_secondary": "#0F766E",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "4e9251e3a2e732335a5b5c9be393aa983f330a9d3a3175643bac3b2fc69068d7"
+    }
+  ]
+}

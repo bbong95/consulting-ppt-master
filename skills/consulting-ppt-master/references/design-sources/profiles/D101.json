@@ -1,0 +1,102 @@
+{
+  "profile_id": "D101",
+  "padded_id": "D101",
+  "name": "Public Governance Network",
+  "name_ko": "공공 거버넌스 네트워크",
+  "category_id": "CAT-17",
+  "reference_ids": [
+    "S21",
+    "S07",
+    "S04"
+  ],
+  "motion_track_ids": [
+    "M15"
+  ],
+  "pattern_ids": [
+    "P26",
+    "P27",
+    "P24"
+  ],
+  "design_dna": {
+    "chrome_style": "split_panel",
+    "header_layout": "left-accent-bar",
+    "card_style": "elevated-flat",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "step-pills",
+    "grid_system": "matrix-2x2",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D101",
+      "source_id": "S21",
+      "effective_source_id": "S21",
+      "role": "composition",
+      "publisher": "MOLEG (국가법령정보센터)",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://www.law.go.kr/",
+      "exact_example_url": "https://www.law.go.kr/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Public Statute Data (MOLEG / korean-law-node)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D101 (공공 거버넌스 네트워크) composition 역할에 대해 S21 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D101",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "relationship_data",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D101 (공공 거버넌스 네트워크) relationship_data 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D101",
+      "source_id": "S04",
+      "effective_source_id": "S04",
+      "role": "motion_interaction",
+      "publisher": "Observable / D3",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://observablehq.com/@d3/-/collection/gallery",
+      "exact_example_url": "docs/d3-delaunay/voronoi.md",
+      "file_path": "docs/d3-delaunay/voronoi.md",
+      "commit_sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "ISC",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D101 (공공 거버넌스 네트워크) motion_interaction 역할에 대해 S04 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

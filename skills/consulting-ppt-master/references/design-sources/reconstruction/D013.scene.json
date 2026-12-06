@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D13",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D13",
+      "source_manifest_sha256": "6df4ff5cf4a15126a6497175861c6f92c90ec5fba0bcedba357b2074c75d13dd",
+      "scene_id": "D13-sample-01-hero",
+      "governing_claim_id": "CLM-D13-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D13",
+      "pattern_id": "P13",
+      "archetype": "architecture",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D13-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D13-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D13-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D13-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D13 디지털 플랫폼 정부 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D13-hero-node-1",
+          "target": "D13-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D13-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 54
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 43
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M13",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D13-hero-node-1",
+          "D13-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D13-hero-title",
+          "D13-hero-node-1",
+          "D13-hero-node-2"
+        ],
+        "text_equivalent": "D13 디지털 플랫폼 정부 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#E8F1F4",
+          "surface": "#FAFDFD",
+          "ink": "#0E2A38",
+          "muted": "#3B5563",
+          "line": "#C2D9E0",
+          "accent": "#0E5A7A",
+          "accent_secondary": "#15803D",
+          "highlight": "#C2410C",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "509ba9ac661bf1267073c811d1f320bd1abf6c5de17fa9c2bc5dc770f537cc9e"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D13",
+      "source_manifest_sha256": "6df4ff5cf4a15126a6497175861c6f92c90ec5fba0bcedba357b2074c75d13dd",
+      "scene_id": "D13-sample-02-semantic",
+      "governing_claim_id": "CLM-D13-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D13",
+      "pattern_id": "P15",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D13-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D13-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D13-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D13-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D13 디지털 플랫폼 정부 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D13-relationship-node-1",
+          "target": "D13-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D13-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 54
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 43
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M13",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D13-relationship-node-1",
+          "D13-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D13-relationship-title",
+          "D13-relationship-node-1",
+          "D13-relationship-node-2"
+        ],
+        "text_equivalent": "D13 디지털 플랫폼 정부 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#E8F1F4",
+          "surface": "#FAFDFD",
+          "ink": "#0E2A38",
+          "muted": "#3B5563",
+          "line": "#C2D9E0",
+          "accent": "#0E5A7A",
+          "accent_secondary": "#15803D",
+          "highlight": "#C2410C",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "949c48b3ca5bb5dc39940ae36481f47b6e55d0978172bdccd3a1902cd9fb0035"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D13",
+      "source_manifest_sha256": "6df4ff5cf4a15126a6497175861c6f92c90ec5fba0bcedba357b2074c75d13dd",
+      "scene_id": "D13-sample-03-evidence",
+      "governing_claim_id": "CLM-D13-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D13",
+      "pattern_id": "P21",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D13-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D13-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D13-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D13-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D13 디지털 플랫폼 정부 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D13-evidence-node-1",
+          "target": "D13-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D13-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 54
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 43
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M18",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D13-evidence-node-1",
+          "D13-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D13-evidence-title",
+          "D13-evidence-node-1",
+          "D13-evidence-node-2"
+        ],
+        "text_equivalent": "D13 디지털 플랫폼 정부 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#E8F1F4",
+          "surface": "#FAFDFD",
+          "ink": "#0E2A38",
+          "muted": "#3B5563",
+          "line": "#C2D9E0",
+          "accent": "#0E5A7A",
+          "accent_secondary": "#15803D",
+          "highlight": "#C2410C",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "2df6f8aadf80381f4bca3ed1075c86c811f99c16c68d44b8fa97195c9d77695b"
+    }
+  ]
+}

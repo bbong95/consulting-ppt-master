@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D86",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D86",
+      "source_manifest_sha256": "c6b0b03a2845d2507527349cf4888c35772d2d20652b291239b3fc2557ebf07c",
+      "scene_id": "D86-sample-01-hero",
+      "governing_claim_id": "CLM-D86-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S19",
+        "S06",
+        "S04"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D86",
+      "pattern_id": "P36",
+      "archetype": "evm_sla_scorecard",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D86-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D86-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D86-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D86-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D86 SOC 위협 관제실 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D86-hero-node-1",
+          "target": "D86-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D86-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 47
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 56
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D86-hero-node-1",
+          "D86-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D86-hero-title",
+          "D86-hero-node-1",
+          "D86-hero-node-2"
+        ],
+        "text_equivalent": "D86 SOC 위협 관제실 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#111827",
+          "surface": "#1F2A3F",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#FBBF24",
+          "accent_secondary": "#34D399",
+          "highlight": "#F472B6",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "93fcfe546561bbf88ff0705fd311e8ace044a3a59287712471f9b4b216089500"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D86",
+      "source_manifest_sha256": "c6b0b03a2845d2507527349cf4888c35772d2d20652b291239b3fc2557ebf07c",
+      "scene_id": "D86-sample-02-semantic",
+      "governing_claim_id": "CLM-D86-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S19",
+        "S06",
+        "S04"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D86",
+      "pattern_id": "P37",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D86-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D86-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D86-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D86-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D86 SOC 위협 관제실 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D86-relationship-node-1",
+          "target": "D86-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D86-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 47
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 56
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M06",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D86-relationship-node-1",
+          "D86-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D86-relationship-title",
+          "D86-relationship-node-1",
+          "D86-relationship-node-2"
+        ],
+        "text_equivalent": "D86 SOC 위협 관제실 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#111827",
+          "surface": "#1F2A3F",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#FBBF24",
+          "accent_secondary": "#34D399",
+          "highlight": "#F472B6",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "91baa438cf38e5f50ad86ae073124b60e7df6cf5ee152044b7af3cb57a12524e"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D86",
+      "source_manifest_sha256": "c6b0b03a2845d2507527349cf4888c35772d2d20652b291239b3fc2557ebf07c",
+      "scene_id": "D86-sample-03-evidence",
+      "governing_claim_id": "CLM-D86-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S19",
+        "S06",
+        "S04"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D86",
+      "pattern_id": "P46",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D86-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D86-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D86-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D86-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D86 SOC 위협 관제실 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D86-evidence-node-1",
+          "target": "D86-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D86-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 47
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 56
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M27",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D86-evidence-node-1",
+          "D86-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D86-evidence-title",
+          "D86-evidence-node-1",
+          "D86-evidence-node-2"
+        ],
+        "text_equivalent": "D86 SOC 위협 관제실 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#111827",
+          "surface": "#1F2A3F",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#FBBF24",
+          "accent_secondary": "#34D399",
+          "highlight": "#F472B6",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "e3c30253c9a6321f706c850f1a9d71d85c81d8ad7d015613b2112a1a1ae0a111"
+    }
+  ]
+}

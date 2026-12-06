@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D45",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D45",
+      "source_manifest_sha256": "a7c96665cc175f3476f647527ce266c27e165480aca0f7002ed349a2c5945827",
+      "scene_id": "D45-sample-01-hero",
+      "governing_claim_id": "CLM-D45-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D45",
+      "pattern_id": "P12",
+      "archetype": "service_journey",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D45-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D45-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D45-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D45-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D45 인터컴 고객 경험 SaaS (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D45-hero-node-1",
+          "target": "D45-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D45-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 46
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 45
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M13",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D45-hero-node-1",
+          "D45-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D45-hero-title",
+          "D45-hero-node-1",
+          "D45-hero-node-2"
+        ],
+        "text_equivalent": "D45 인터컴 고객 경험 SaaS hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EDF6FF",
+          "surface": "#FFFFFF",
+          "ink": "#0E2238",
+          "muted": "#415A75",
+          "line": "#C7DFF5",
+          "accent": "#0369A1",
+          "accent_secondary": "#0F766E",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "d83a6e10b730b414e682e9c360a3c9a7cb8759c66c90293ba2bad0aab452c647"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D45",
+      "source_manifest_sha256": "a7c96665cc175f3476f647527ce266c27e165480aca0f7002ed349a2c5945827",
+      "scene_id": "D45-sample-02-semantic",
+      "governing_claim_id": "CLM-D45-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D45",
+      "pattern_id": "P15",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D45-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D45-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D45-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D45-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D45 인터컴 고객 경험 SaaS (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D45-relationship-node-1",
+          "target": "D45-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D45-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 46
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 45
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M13",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D45-relationship-node-1",
+          "D45-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D45-relationship-title",
+          "D45-relationship-node-1",
+          "D45-relationship-node-2"
+        ],
+        "text_equivalent": "D45 인터컴 고객 경험 SaaS relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EDF6FF",
+          "surface": "#FFFFFF",
+          "ink": "#0E2238",
+          "muted": "#415A75",
+          "line": "#C7DFF5",
+          "accent": "#0369A1",
+          "accent_secondary": "#0F766E",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "457fb3512607ef96003d7085a7b0449658739b3b7da5ce437abde7bdc09992e0"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D45",
+      "source_manifest_sha256": "a7c96665cc175f3476f647527ce266c27e165480aca0f7002ed349a2c5945827",
+      "scene_id": "D45-sample-03-evidence",
+      "governing_claim_id": "CLM-D45-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D45",
+      "pattern_id": "P16",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D45-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D45-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D45-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D45-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D45 인터컴 고객 경험 SaaS (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D45-evidence-node-1",
+          "target": "D45-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D45-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 46
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 45
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M18",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D45-evidence-node-1",
+          "D45-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D45-evidence-title",
+          "D45-evidence-node-1",
+          "D45-evidence-node-2"
+        ],
+        "text_equivalent": "D45 인터컴 고객 경험 SaaS evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EDF6FF",
+          "surface": "#FFFFFF",
+          "ink": "#0E2238",
+          "muted": "#415A75",
+          "line": "#C7DFF5",
+          "accent": "#0369A1",
+          "accent_secondary": "#0F766E",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "529365c38fcacce920e39739493327f8f4fc844065b22ca3fd14cedeec8e03b2"
+    }
+  ]
+}

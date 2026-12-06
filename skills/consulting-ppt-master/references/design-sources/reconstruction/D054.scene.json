@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D54",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D54",
+      "source_manifest_sha256": "b82c06c0d29a2a34f137441b5631f3e5d67fd485740d64205b04ba14bd1b2c13",
+      "scene_id": "D54-sample-01-hero",
+      "governing_claim_id": "CLM-D54-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D54",
+      "pattern_id": "P12",
+      "archetype": "architecture",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D54-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D54-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D54-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D54-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D54 스마트 팩토리 인더스트리얼 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D54-hero-node-1",
+          "target": "D54-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D54-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 55
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 54
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M22",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D54-hero-node-1",
+          "D54-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D54-hero-title",
+          "D54-hero-node-1",
+          "D54-hero-node-2"
+        ],
+        "text_equivalent": "D54 스마트 팩토리 인더스트리얼 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#ECEBE6",
+          "surface": "#F7F6F2",
+          "ink": "#141413",
+          "muted": "#4A4945",
+          "line": "#B8B5AA",
+          "accent": "#B33A09",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#141413",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "c49133f8833befaed63dec311f8413ff0cf6825cb0697f83ebe78b3d26842f68"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D54",
+      "source_manifest_sha256": "b82c06c0d29a2a34f137441b5631f3e5d67fd485740d64205b04ba14bd1b2c13",
+      "scene_id": "D54-sample-02-semantic",
+      "governing_claim_id": "CLM-D54-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D54",
+      "pattern_id": "P48",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D54-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D54-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D54-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D54-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D54 스마트 팩토리 인더스트리얼 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D54-relationship-node-1",
+          "target": "D54-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D54-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 55
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 54
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M22",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D54-relationship-node-1",
+          "D54-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D54-relationship-title",
+          "D54-relationship-node-1",
+          "D54-relationship-node-2"
+        ],
+        "text_equivalent": "D54 스마트 팩토리 인더스트리얼 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#ECEBE6",
+          "surface": "#F7F6F2",
+          "ink": "#141413",
+          "muted": "#4A4945",
+          "line": "#B8B5AA",
+          "accent": "#B33A09",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#141413",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "eff3731e9066d7af1614a08755466ce8d9ece5af8601696f10c28d6d63aa405a"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D54",
+      "source_manifest_sha256": "b82c06c0d29a2a34f137441b5631f3e5d67fd485740d64205b04ba14bd1b2c13",
+      "scene_id": "D54-sample-03-evidence",
+      "governing_claim_id": "CLM-D54-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D54",
+      "pattern_id": "P21",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D54-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D54-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D54-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D54-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D54 스마트 팩토리 인더스트리얼 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D54-evidence-node-1",
+          "target": "D54-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D54-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 55
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 54
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M27",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D54-evidence-node-1",
+          "D54-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D54-evidence-title",
+          "D54-evidence-node-1",
+          "D54-evidence-node-2"
+        ],
+        "text_equivalent": "D54 스마트 팩토리 인더스트리얼 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#ECEBE6",
+          "surface": "#F7F6F2",
+          "ink": "#141413",
+          "muted": "#4A4945",
+          "line": "#B8B5AA",
+          "accent": "#B33A09",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#141413",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "147e3c1d3822a4e46140f274d2d77f16d66c4a7a2769d3ae5219bdf3fe5b6fda"
+    }
+  ]
+}

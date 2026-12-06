@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D10",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D10",
+      "source_manifest_sha256": "128eca556d351308ab8bfa62024e0f6d37972ea487a5d5a1043ce1c37de81aed",
+      "scene_id": "D10-sample-01-hero",
+      "governing_claim_id": "CLM-D10-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D10",
+      "pattern_id": "P59",
+      "archetype": "cover",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D10-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D10-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D10-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D10-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D10 시네마틱 키노트 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D10-hero-node-1",
+          "target": "D10-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D10-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 51
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 40
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M10",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D10-hero-node-1",
+          "D10-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D10-hero-title",
+          "D10-hero-node-1",
+          "D10-hero-node-2"
+        ],
+        "text_equivalent": "D10 시네마틱 키노트 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0B1528",
+          "surface": "#162544",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#2A3F66",
+          "accent": "#60A5FA",
+          "accent_secondary": "#F59E0B",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "e35b8869608076dc8c323956eaa911e75ed26feef29fc2ae5a8da6f11586984b"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D10",
+      "source_manifest_sha256": "128eca556d351308ab8bfa62024e0f6d37972ea487a5d5a1043ce1c37de81aed",
+      "scene_id": "D10-sample-02-semantic",
+      "governing_claim_id": "CLM-D10-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D10",
+      "pattern_id": "P02",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D10-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D10-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D10-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D10-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D10 시네마틱 키노트 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D10-relationship-node-1",
+          "target": "D10-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D10-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 51
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 40
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M10",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D10-relationship-node-1",
+          "D10-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D10-relationship-title",
+          "D10-relationship-node-1",
+          "D10-relationship-node-2"
+        ],
+        "text_equivalent": "D10 시네마틱 키노트 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0B1528",
+          "surface": "#162544",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#2A3F66",
+          "accent": "#60A5FA",
+          "accent_secondary": "#F59E0B",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "2cd5b024f753e539889f17f5b4a686c776f752d54570230cc9474b6d719e23ca"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D10",
+      "source_manifest_sha256": "128eca556d351308ab8bfa62024e0f6d37972ea487a5d5a1043ce1c37de81aed",
+      "scene_id": "D10-sample-03-evidence",
+      "governing_claim_id": "CLM-D10-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D10",
+      "pattern_id": "P09",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D10-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D10-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D10-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D10-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D10 시네마틱 키노트 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D10-evidence-node-1",
+          "target": "D10-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D10-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 51
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 40
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M15",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D10-evidence-node-1",
+          "D10-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D10-evidence-title",
+          "D10-evidence-node-1",
+          "D10-evidence-node-2"
+        ],
+        "text_equivalent": "D10 시네마틱 키노트 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0B1528",
+          "surface": "#162544",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#2A3F66",
+          "accent": "#60A5FA",
+          "accent_secondary": "#F59E0B",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "bcdc884ca85321daed7ab9104c03318f4a6993d4dc7ab0abebcb5e8b33551099"
+    }
+  ]
+}

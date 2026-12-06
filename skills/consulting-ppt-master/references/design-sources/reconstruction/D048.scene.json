@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D48",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D48",
+      "source_manifest_sha256": "b8c035c68cbbe2e05939abb02dd4dbd3e55246471f87458e12a3fefd264c0b33",
+      "scene_id": "D48-sample-01-hero",
+      "governing_claim_id": "CLM-D48-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D48",
+      "pattern_id": "P21",
+      "archetype": "architecture",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D48-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D48-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D48-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D48-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D48 바이오 제약 분자 연구 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D48-hero-node-1",
+          "target": "D48-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D48-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 49
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 48
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M16",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D48-hero-node-1",
+          "D48-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D48-hero-title",
+          "D48-hero-node-1",
+          "D48-hero-node-2"
+        ],
+        "text_equivalent": "D48 바이오 제약 분자 연구 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EFF9F6",
+          "surface": "#FFFFFF",
+          "ink": "#0B2923",
+          "muted": "#3C5D56",
+          "line": "#C2E4DA",
+          "accent": "#0B7268",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "b7500c70d2a1cc2e43a2178ec4f8548afbf299018b6f9cf6f3ba5473c8827822"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D48",
+      "source_manifest_sha256": "b8c035c68cbbe2e05939abb02dd4dbd3e55246471f87458e12a3fefd264c0b33",
+      "scene_id": "D48-sample-02-semantic",
+      "governing_claim_id": "CLM-D48-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D48",
+      "pattern_id": "P01",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D48-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D48-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D48-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D48-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D48 바이오 제약 분자 연구 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D48-relationship-node-1",
+          "target": "D48-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D48-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 49
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 48
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M16",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D48-relationship-node-1",
+          "D48-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D48-relationship-title",
+          "D48-relationship-node-1",
+          "D48-relationship-node-2"
+        ],
+        "text_equivalent": "D48 바이오 제약 분자 연구 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EFF9F6",
+          "surface": "#FFFFFF",
+          "ink": "#0B2923",
+          "muted": "#3C5D56",
+          "line": "#C2E4DA",
+          "accent": "#0B7268",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "038729cc4235a5fb02729a1440ac39efc63b363e221f48535d203b12d837a549"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D48",
+      "source_manifest_sha256": "b8c035c68cbbe2e05939abb02dd4dbd3e55246471f87458e12a3fefd264c0b33",
+      "scene_id": "D48-sample-03-evidence",
+      "governing_claim_id": "CLM-D48-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D48",
+      "pattern_id": "P31",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D48-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D48-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D48-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D48-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D48 바이오 제약 분자 연구 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D48-evidence-node-1",
+          "target": "D48-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D48-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 49
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 48
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M21",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D48-evidence-node-1",
+          "D48-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D48-evidence-title",
+          "D48-evidence-node-1",
+          "D48-evidence-node-2"
+        ],
+        "text_equivalent": "D48 바이오 제약 분자 연구 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EFF9F6",
+          "surface": "#FFFFFF",
+          "ink": "#0B2923",
+          "muted": "#3C5D56",
+          "line": "#C2E4DA",
+          "accent": "#0B7268",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "7918abc37e902fd5bae3bc38c02e7b5869fe24c64b88fc94c0fbd67882840eb3"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "profile_id": "D75",
+  "padded_id": "D075",
+  "name": "Public Architecture Transition",
+  "name_ko": "공공 아키텍처 전환",
+  "category_id": "CAT-13",
+  "reference_ids": [
+    "S14",
+    "S15",
+    "S07"
+  ],
+  "motion_track_ids": [
+    "M30",
+    "M21"
+  ],
+  "pattern_ids": [
+    "P22",
+    "P24",
+    "P16"
+  ],
+  "design_dna": {
+    "chrome_style": "clean_glass",
+    "header_layout": "left-accent-bar",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "rail-left-3-9",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D75",
+      "source_id": "S14",
+      "effective_source_id": "S14",
+      "role": "composition",
+      "publisher": "AWS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://aws.amazon.com/architecture/icons/",
+      "exact_example_url": "https://aws.amazon.com/architecture/well-architected/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "AWS Architecture Icons Trademark Guidelines (Brand-neutral default)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D75 (공공 아키텍처 전환) composition 역할에 대해 S14 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D75",
+      "source_id": "S15",
+      "effective_source_id": "S15",
+      "role": "relationship_data",
+      "publisher": "Microsoft Azure",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "exact_example_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Azure Icon Terms (Brand-neutral default)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D75 (공공 아키텍처 전환) relationship_data 역할에 대해 S15 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D75",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "motion_interaction",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/basic-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D75 (공공 아키텍처 전환) motion_interaction 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

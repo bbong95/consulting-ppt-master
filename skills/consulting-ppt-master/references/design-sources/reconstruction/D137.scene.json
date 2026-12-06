@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D137",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D137",
+      "source_manifest_sha256": "10a05193d6cde2613d06981f39f22cb7696782c79d25417170d70bf165ca6360",
+      "scene_id": "D137-sample-01-hero",
+      "governing_claim_id": "CLM-D137-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S19",
+        "S06",
+        "S05"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D137",
+      "pattern_id": "P36",
+      "archetype": "evm_sla_scorecard",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D137-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D137-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D137-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D137-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D137 서비스 수준 ITO 운영 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D137-hero-node-1",
+          "target": "D137-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D137-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 58
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 47
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M06",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D137-hero-node-1",
+          "D137-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D137-hero-title",
+          "D137-hero-node-1",
+          "D137-hero-node-2"
+        ],
+        "text_equivalent": "D137 서비스 수준 ITO 운영 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0E1D2C",
+          "surface": "#1C2F44",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#38BDF8",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "3f840feda57c3b2d75bb2a581907f7810ab5960d207a5d0523352b76a0ee7724"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D137",
+      "source_manifest_sha256": "10a05193d6cde2613d06981f39f22cb7696782c79d25417170d70bf165ca6360",
+      "scene_id": "D137-sample-02-semantic",
+      "governing_claim_id": "CLM-D137-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S19",
+        "S06",
+        "S05"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D137",
+      "pattern_id": "P46",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D137-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D137-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D137-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D137-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D137 서비스 수준 ITO 운영 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D137-relationship-node-1",
+          "target": "D137-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D137-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 58
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 47
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D137-relationship-node-1",
+          "D137-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D137-relationship-title",
+          "D137-relationship-node-1",
+          "D137-relationship-node-2"
+        ],
+        "text_equivalent": "D137 서비스 수준 ITO 운영 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0E1D2C",
+          "surface": "#1C2F44",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#38BDF8",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "5c47aa71d18b28f721a2e15ba865e52b5a426b14b144781d706dd587c12248e9"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D137",
+      "source_manifest_sha256": "10a05193d6cde2613d06981f39f22cb7696782c79d25417170d70bf165ca6360",
+      "scene_id": "D137-sample-03-evidence",
+      "governing_claim_id": "CLM-D137-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S19",
+        "S06",
+        "S05"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D137",
+      "pattern_id": "P49",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D137-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D137-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D137-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D137-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D137 서비스 수준 ITO 운영 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D137-evidence-node-1",
+          "target": "D137-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D137-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 58
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 47
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M14",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D137-evidence-node-1",
+          "D137-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D137-evidence-title",
+          "D137-evidence-node-1",
+          "D137-evidence-node-2"
+        ],
+        "text_equivalent": "D137 서비스 수준 ITO 운영 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0E1D2C",
+          "surface": "#1C2F44",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#38BDF8",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "13109cd394ed23b65fd49f6057d1b1fed881e99a49dffdcec55dce0dcd438b56"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "profile_id": "D30",
+  "padded_id": "D030",
+  "name": "Institutional Private Bank",
+  "name_ko": "기관 프라이빗 뱅킹",
+  "category_id": "CAT-05",
+  "reference_ids": [
+    "S22",
+    "S23",
+    "S06"
+  ],
+  "motion_track_ids": [
+    "M30"
+  ],
+  "pattern_ids": [
+    "P44",
+    "P45",
+    "P02",
+    "P54",
+    "P31"
+  ],
+  "design_dna": {
+    "chrome_style": "financial_ledger",
+    "header_layout": "double-rule-ledger",
+    "card_style": "ledger-ruled",
+    "corner_radius_pt": 0,
+    "border_width_pt": 1.0,
+    "accent_motif": "double-ledger-line",
+    "grid_system": "swiss-3col",
+    "bg_motif": "ledger-tint"
+  },
+  "bindings": [
+    {
+      "profile_id": "D30",
+      "source_id": "S22",
+      "effective_source_id": "S22",
+      "role": "composition",
+      "publisher": "Publications Office of the EU",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "exact_example_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (Publications Office of the EU)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D30 (기관 프라이빗 뱅킹) composition 역할에 대해 S22 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D30",
+      "source_id": "S23",
+      "effective_source_id": "S23",
+      "role": "relationship_data",
+      "publisher": "KOSIS",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://kosis.kr/visual/dataVisualExp/explain.do",
+      "exact_example_url": "https://kosis.kr/visual/dataVisualExp/explain.do",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (Statistics Korea KOSIS)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D30 (기관 프라이빗 뱅킹) relationship_data 역할에 대해 S23 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D30",
+      "source_id": "S06",
+      "effective_source_id": "S06",
+      "role": "motion_interaction",
+      "publisher": "Apache ECharts",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/apache/echarts-examples",
+      "exact_example_url": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/bar-race-country.ts",
+      "file_path": "public/examples/ts/bar-race-country.ts",
+      "commit_sha": "88ca004030e999073a15303e5fe32462b8fefae2",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "Apache-2.0",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D30 (기관 프라이빗 뱅킹) motion_interaction 역할에 대해 S06 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

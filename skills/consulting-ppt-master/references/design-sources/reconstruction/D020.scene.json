@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D20",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D20",
+      "source_manifest_sha256": "1c4b5c7a26dbe68b4fd2f5fce7dcc4376f197b2720e2707ede794abdf0f644bf",
+      "scene_id": "D20-sample-01-hero",
+      "governing_claim_id": "CLM-D20-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D20",
+      "pattern_id": "P20",
+      "archetype": "architecture",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D20-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D20-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D20-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D20-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D20 버셀 모노리스 엣지 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D20-hero-node-1",
+          "target": "D20-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D20-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 61
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M20",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D20-hero-node-1",
+          "D20-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D20-hero-title",
+          "D20-hero-node-1",
+          "D20-hero-node-2"
+        ],
+        "text_equivalent": "D20 버셀 모노리스 엣지 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F2F4F8",
+          "surface": "#FFFFFF",
+          "ink": "#111318",
+          "muted": "#4B5563",
+          "line": "#D1D5DB",
+          "accent": "#1E1B4B",
+          "accent_secondary": "#0E7490",
+          "highlight": "#BE185D",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "3ace71fc5bcb53355290e42842d480ad149dabf9fcceda6f6cede19b3c6fea06"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D20",
+      "source_manifest_sha256": "1c4b5c7a26dbe68b4fd2f5fce7dcc4376f197b2720e2707ede794abdf0f644bf",
+      "scene_id": "D20-sample-02-semantic",
+      "governing_claim_id": "CLM-D20-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D20",
+      "pattern_id": "P21",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D20-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D20-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D20-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D20-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D20 버셀 모노리스 엣지 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D20-relationship-node-1",
+          "target": "D20-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D20-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 61
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M20",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D20-relationship-node-1",
+          "D20-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D20-relationship-title",
+          "D20-relationship-node-1",
+          "D20-relationship-node-2"
+        ],
+        "text_equivalent": "D20 버셀 모노리스 엣지 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F2F4F8",
+          "surface": "#FFFFFF",
+          "ink": "#111318",
+          "muted": "#4B5563",
+          "line": "#D1D5DB",
+          "accent": "#1E1B4B",
+          "accent_secondary": "#0E7490",
+          "highlight": "#BE185D",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "f81f8dae4873a322938fef8e8f408579c305d9c88710758af07e7dd1db866b04"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D20",
+      "source_manifest_sha256": "1c4b5c7a26dbe68b4fd2f5fce7dcc4376f197b2720e2707ede794abdf0f644bf",
+      "scene_id": "D20-sample-03-evidence",
+      "governing_claim_id": "CLM-D20-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D20",
+      "pattern_id": "P22",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D20-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D20-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D20-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D20-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D20 버셀 모노리스 엣지 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D20-evidence-node-1",
+          "target": "D20-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D20-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 61
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M25",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D20-evidence-node-1",
+          "D20-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D20-evidence-title",
+          "D20-evidence-node-1",
+          "D20-evidence-node-2"
+        ],
+        "text_equivalent": "D20 버셀 모노리스 엣지 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F2F4F8",
+          "surface": "#FFFFFF",
+          "ink": "#111318",
+          "muted": "#4B5563",
+          "line": "#D1D5DB",
+          "accent": "#1E1B4B",
+          "accent_secondary": "#0E7490",
+          "highlight": "#BE185D",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "7dcaa53aa7c61a0e2e048272d6d43aae0398d3f07b9f1071c60541ce6e83719c"
+    }
+  ]
+}

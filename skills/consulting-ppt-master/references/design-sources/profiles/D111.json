@@ -1,0 +1,103 @@
+{
+  "profile_id": "D111",
+  "padded_id": "D111",
+  "name": "Clinical Evidence Board",
+  "name_ko": "임상 근거 보드",
+  "category_id": "CAT-19",
+  "reference_ids": [
+    "S27",
+    "S24",
+    "S05"
+  ],
+  "motion_track_ids": [
+    "M12",
+    "M13"
+  ],
+  "pattern_ids": [
+    "P38",
+    "P43",
+    "P36"
+  ],
+  "design_dna": {
+    "chrome_style": "left_stripe",
+    "header_layout": "left-accent-bar",
+    "card_style": "elevated-flat",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "step-pills",
+    "grid_system": "asymmetric-8-4",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D111",
+      "source_id": "S27",
+      "effective_source_id": "S27",
+      "role": "composition",
+      "publisher": "Cochrane",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.cochrane.org/ko/authors/handbooks-and-manuals/style-manual/tables-and-figures/figures",
+      "exact_example_url": "https://www.cochrane.org/ko/authors/handbooks-and-manuals/style-manual/tables-and-figures/figures",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Cochrane Handbook Style Rules (Observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D111 (임상 근거 보드) composition 역할에 대해 S27 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D111",
+      "source_id": "S24",
+      "effective_source_id": "S24",
+      "role": "relationship_data",
+      "publisher": "WHO",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.who.int/about/datadot/data-design-language",
+      "exact_example_url": "https://data.who.int/about/datadot/data-design-language",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY-NC-SA 3.0 IGO (Design pattern observation only)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D111 (임상 근거 보드) relationship_data 역할에 대해 S24 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D111",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "motion_interaction",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/global-development.vg.json",
+      "file_path": "docs/examples/global-development.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D111 (임상 근거 보드) motion_interaction 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

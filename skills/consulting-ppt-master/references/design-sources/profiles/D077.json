@@ -1,0 +1,102 @@
+{
+  "profile_id": "D77",
+  "padded_id": "D077",
+  "name": "RFP Evidence Compass",
+  "name_ko": "제안 평가 증빙 나침반",
+  "category_id": "CAT-13",
+  "reference_ids": [
+    "S38",
+    "S05",
+    "S22"
+  ],
+  "motion_track_ids": [
+    "M28"
+  ],
+  "pattern_ids": [
+    "P42",
+    "P44",
+    "P48"
+  ],
+  "design_dna": {
+    "chrome_style": "top_banner",
+    "header_layout": "left-accent-bar",
+    "card_style": "outline-accent",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "grid-crosshair",
+    "grid_system": "matrix-2x2",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D77",
+      "source_id": "S38",
+      "effective_source_id": "S38",
+      "role": "composition",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS UI Components)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D77 (제안 평가 증빙 나침반) composition 역할에 대해 S38 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D77",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "relationship_data",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/treemap.vg.json",
+      "file_path": "docs/examples/treemap.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D77 (제안 평가 증빙 나침반) relationship_data 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D77",
+      "source_id": "S22",
+      "effective_source_id": "S22",
+      "role": "motion_interaction",
+      "publisher": "Publications Office of the EU",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "exact_example_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (Publications Office of the EU)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D77 (제안 평가 증빙 나침반) motion_interaction 역할에 대해 S22 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "profile_id": "D139",
+  "padded_id": "D139",
+  "name": "Museum Editorial Gallery",
+  "name_ko": "뮤지엄 에디토리얼 갤러리",
+  "category_id": "CAT-24",
+  "reference_ids": [
+    "S35",
+    "S36",
+    "S01"
+  ],
+  "motion_track_ids": [
+    "M03",
+    "M02"
+  ],
+  "pattern_ids": [
+    "P53",
+    "P55",
+    "P59"
+  ],
+  "design_dna": {
+    "chrome_style": "capsule_nav",
+    "header_layout": "left-accent-bar",
+    "card_style": "frosted-inset",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "top-hairline",
+    "grid_system": "rail-left-3-9",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D139",
+      "source_id": "S35",
+      "effective_source_id": "S35",
+      "role": "composition",
+      "publisher": "The Met Museum",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://www.metmuseum.org/hubs/open-access",
+      "exact_example_url": "MetObjects.csv",
+      "file_path": "MetObjects.csv",
+      "commit_sha": "edaffe3e7c98210368be25e6e6be89c1e0776e37",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "CC0-1.0 (Met Open Access via official GitHub repo)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D139 (뮤지엄 에디토리얼 갤러리) composition 역할에 대해 S35 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D139",
+      "source_id": "S36",
+      "effective_source_id": "S36",
+      "role": "relationship_data",
+      "publisher": "Smithsonian",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://www.si.edu/openaccess",
+      "exact_example_url": "metadata/info.txt",
+      "file_path": "metadata/info.txt",
+      "commit_sha": "c2ac3e2a671755e03e1ec439ad7b9b0020636281",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 403,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "CC0-1.0 (Smithsonian Open Access via official GitHub repo)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D139 (뮤지엄 에디토리얼 갤러리) relationship_data 역할에 대해 S36 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D139",
+      "source_id": "S01",
+      "effective_source_id": "S01",
+      "role": "motion_interaction",
+      "publisher": "Microsoft Create",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/",
+      "exact_example_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/business",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Services Agreement (Design observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D139 (뮤지엄 에디토리얼 갤러리) motion_interaction 역할에 대해 S01 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

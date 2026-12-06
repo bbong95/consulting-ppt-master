@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D61",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D61",
+      "source_manifest_sha256": "ed3ac0c41b13dc8d8c9616c9e4391365a50960c7a83b814f01dc47facdd2ff59",
+      "scene_id": "D61-sample-01-hero",
+      "governing_claim_id": "CLM-D61-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D61",
+      "pattern_id": "P33",
+      "archetype": "data_kpi",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D61-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D61-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D61-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D61-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D61 리테일 프로모션 캠페인 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D61-hero-node-1",
+          "target": "D61-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D61-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 62
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 31
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D61-hero-node-1",
+          "D61-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D61-hero-title",
+          "D61-hero-node-1",
+          "D61-hero-node-2"
+        ],
+        "text_equivalent": "D61 리테일 프로모션 캠페인 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EEF5F0",
+          "surface": "#FFFFFF",
+          "ink": "#102418",
+          "muted": "#3E5948",
+          "line": "#C5DBC9",
+          "accent": "#047857",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "c9aba16d46961c1f003301800bd3087585aa14d09c5220f3c26fcada6ea53ff6"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D61",
+      "source_manifest_sha256": "ed3ac0c41b13dc8d8c9616c9e4391365a50960c7a83b814f01dc47facdd2ff59",
+      "scene_id": "D61-sample-02-semantic",
+      "governing_claim_id": "CLM-D61-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D61",
+      "pattern_id": "P35",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D61-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D61-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D61-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D61-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D61 리테일 프로모션 캠페인 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D61-relationship-node-1",
+          "target": "D61-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D61-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 62
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 31
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D61-relationship-node-1",
+          "D61-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D61-relationship-title",
+          "D61-relationship-node-1",
+          "D61-relationship-node-2"
+        ],
+        "text_equivalent": "D61 리테일 프로모션 캠페인 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EEF5F0",
+          "surface": "#FFFFFF",
+          "ink": "#102418",
+          "muted": "#3E5948",
+          "line": "#C5DBC9",
+          "accent": "#047857",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "bb94f9a2b912a08df8ede59a18e268a0780e40d5c91ac5a11d465494b4df0f79"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D61",
+      "source_manifest_sha256": "ed3ac0c41b13dc8d8c9616c9e4391365a50960c7a83b814f01dc47facdd2ff59",
+      "scene_id": "D61-sample-03-evidence",
+      "governing_claim_id": "CLM-D61-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D61",
+      "pattern_id": "P31",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D61-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D61-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D61-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D61-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D61 리테일 프로모션 캠페인 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D61-evidence-node-1",
+          "target": "D61-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D61-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 62
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 31
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M02",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D61-evidence-node-1",
+          "D61-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D61-evidence-title",
+          "D61-evidence-node-1",
+          "D61-evidence-node-2"
+        ],
+        "text_equivalent": "D61 리테일 프로모션 캠페인 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EEF5F0",
+          "surface": "#FFFFFF",
+          "ink": "#102418",
+          "muted": "#3E5948",
+          "line": "#C5DBC9",
+          "accent": "#047857",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "bab1b8816f90f43e40dc2011317bd2df1a590d4f9170376b6bcd8a9bacf58ebc"
+    }
+  ]
+}

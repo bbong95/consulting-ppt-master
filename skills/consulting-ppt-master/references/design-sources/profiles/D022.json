@@ -1,0 +1,104 @@
+{
+  "profile_id": "D22",
+  "padded_id": "D022",
+  "name": "Mintlify Docs Architecture",
+  "name_ko": "민트리파이 기술 문서 체계",
+  "category_id": "CAT-03",
+  "reference_ids": [
+    "S07",
+    "S04",
+    "S10"
+  ],
+  "motion_track_ids": [
+    "M22"
+  ],
+  "pattern_ids": [
+    "P21",
+    "P42",
+    "P54",
+    "P22",
+    "P26"
+  ],
+  "design_dna": {
+    "chrome_style": "blueprint_grid",
+    "header_layout": "tech-coordinate-bar",
+    "card_style": "wireframe-node",
+    "corner_radius_pt": 2,
+    "border_width_pt": 1.25,
+    "accent_motif": "crosshair-grid",
+    "grid_system": "asymmetric-8-4",
+    "bg_motif": "technical-dotgrid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D22",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "composition",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/complex-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D22 (민트리파이 기술 문서 체계) composition 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D22",
+      "source_id": "S04",
+      "effective_source_id": "S04",
+      "role": "relationship_data",
+      "publisher": "Observable / D3",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://observablehq.com/@d3/-/collection/gallery",
+      "exact_example_url": "docs/d3-delaunay/voronoi.md",
+      "file_path": "docs/d3-delaunay/voronoi.md",
+      "commit_sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "ISC",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D22 (민트리파이 기술 문서 체계) relationship_data 역할에 대해 S04 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D22",
+      "source_id": "S10",
+      "effective_source_id": "S10",
+      "role": "motion_interaction",
+      "publisher": "DesignBookmark",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://designbookmark.com/motion",
+      "exact_example_url": "https://designbookmark.com/motion",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "DesignBookmark Motion Guidelines (Observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D22 (민트리파이 기술 문서 체계) motion_interaction 역할에 대해 S10 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

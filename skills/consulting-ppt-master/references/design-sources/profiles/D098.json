@@ -1,0 +1,102 @@
+{
+  "profile_id": "D98",
+  "padded_id": "D098",
+  "name": "Policy Impact Map",
+  "name_ko": "정책 영향 논리지도",
+  "category_id": "CAT-17",
+  "reference_ids": [
+    "S22",
+    "S07",
+    "S05"
+  ],
+  "motion_track_ids": [
+    "M16"
+  ],
+  "pattern_ids": [
+    "P16",
+    "P26",
+    "P09"
+  ],
+  "design_dna": {
+    "chrome_style": "technical_frame",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "vertical-rule",
+    "grid_system": "split-6-6",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D98",
+      "source_id": "S22",
+      "effective_source_id": "S22",
+      "role": "composition",
+      "publisher": "Publications Office of the EU",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "exact_example_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (Publications Office of the EU)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D98 (정책 영향 논리지도) composition 역할에 대해 S22 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D98",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "relationship_data",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D98 (정책 영향 논리지도) relationship_data 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D98",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "motion_interaction",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/density-heatmaps.vg.json",
+      "file_path": "docs/examples/density-heatmaps.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D98 (정책 영향 논리지도) motion_interaction 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

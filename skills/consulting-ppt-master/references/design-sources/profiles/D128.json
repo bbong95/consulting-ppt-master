@@ -1,0 +1,101 @@
+{
+  "profile_id": "D128",
+  "padded_id": "D128",
+  "name": "Service Blueprint Editorial",
+  "name_ko": "서비스 블루프린트 에디토리얼",
+  "category_id": "CAT-22",
+  "reference_ids": [
+    "S33",
+    "S07",
+    "S38"
+  ],
+  "motion_track_ids": [
+    "M20"
+  ],
+  "pattern_ids": [
+    "P20",
+    "P28",
+    "P21"
+  ],
+  "design_dna": {
+    "chrome_style": "capsule_nav",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "vertical-rule",
+    "grid_system": "precision-12-col",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D128",
+      "source_id": "S33",
+      "effective_source_id": "S33",
+      "role": "composition",
+      "publisher": "Design Council",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+      "exact_example_url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Design Council Double Diamond (Design methodology observation)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D128 (서비스 블루프린트 에디토리얼) composition 역할에 대해 S33 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D128",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "relationship_data",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D128 (서비스 블루프린트 에디토리얼) relationship_data 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D128",
+      "source_id": "S38",
+      "effective_source_id": "S38",
+      "role": "motion_interaction",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS UI Components)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D128 (서비스 블루프린트 에디토리얼) motion_interaction 역할에 대해 S38 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

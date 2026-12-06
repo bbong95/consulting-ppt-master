@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D88",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D88",
+      "source_manifest_sha256": "ce0a5c743d5c2c3a209306c4c03250dcfd0e9a07009b37e1243a3182e730fa46",
+      "scene_id": "D88-sample-01-hero",
+      "governing_claim_id": "CLM-D88-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S18",
+        "S05",
+        "S03"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D88",
+      "pattern_id": "P37",
+      "archetype": "raid_matrix_2x2",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D88-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D88-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D88-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D88-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D88 사이버 위험 통제 매트릭스 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D88-hero-node-1",
+          "target": "D88-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D88-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 49
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 58
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M14",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D88-hero-node-1",
+          "D88-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D88-hero-title",
+          "D88-hero-node-1",
+          "D88-hero-node-2"
+        ],
+        "text_equivalent": "D88 사이버 위험 통제 매트릭스 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFFFFF",
+          "surface": "#F1F5F9",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#AF5109",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "68815305ecc247e736e1b9bddc49c6556d8ca503e33594daab9bf64bec6bd793"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D88",
+      "source_manifest_sha256": "ce0a5c743d5c2c3a209306c4c03250dcfd0e9a07009b37e1243a3182e730fa46",
+      "scene_id": "D88-sample-02-semantic",
+      "governing_claim_id": "CLM-D88-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S18",
+        "S05",
+        "S03"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D88",
+      "pattern_id": "P44",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D88-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D88-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D88-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D88-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D88 사이버 위험 통제 매트릭스 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D88-relationship-node-1",
+          "target": "D88-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D88-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 49
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 58
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M14",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D88-relationship-node-1",
+          "D88-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D88-relationship-title",
+          "D88-relationship-node-1",
+          "D88-relationship-node-2"
+        ],
+        "text_equivalent": "D88 사이버 위험 통제 매트릭스 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFFFFF",
+          "surface": "#F1F5F9",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#AF5109",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "c8b4e7bef452becc18d1795772b5d41b8a57e3075890fb78dc7455d70cb68827"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D88",
+      "source_manifest_sha256": "ce0a5c743d5c2c3a209306c4c03250dcfd0e9a07009b37e1243a3182e730fa46",
+      "scene_id": "D88-sample-03-evidence",
+      "governing_claim_id": "CLM-D88-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S18",
+        "S05",
+        "S03"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D88",
+      "pattern_id": "P47",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D88-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D88-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D88-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D88-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D88 사이버 위험 통제 매트릭스 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D88-evidence-node-1",
+          "target": "D88-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D88-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 49
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 58
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D88-evidence-node-1",
+          "D88-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D88-evidence-title",
+          "D88-evidence-node-1",
+          "D88-evidence-node-2"
+        ],
+        "text_equivalent": "D88 사이버 위험 통제 매트릭스 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFFFFF",
+          "surface": "#F1F5F9",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#AF5109",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "e3a816c66883b697b7845a3f6d3fed3b5b8798546f40fc7515f71283911eb33b"
+    }
+  ]
+}

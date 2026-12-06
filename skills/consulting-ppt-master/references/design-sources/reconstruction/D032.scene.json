@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D32",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D32",
+      "source_manifest_sha256": "2fb992798d4036d66592800e13c4064993bded26892c3599b9fef2f02a5d6ba7",
+      "scene_id": "D32-sample-01-hero",
+      "governing_claim_id": "CLM-D32-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D32",
+      "pattern_id": "P35",
+      "archetype": "data_kpi",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D32-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D32-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D32-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D32-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D32 레볼루트 글로벌 자본시장 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D32-hero-node-1",
+          "target": "D32-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D32-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 73
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 32
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M32",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D32-hero-node-1",
+          "D32-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D32-hero-title",
+          "D32-hero-node-1",
+          "D32-hero-node-2"
+        ],
+        "text_equivalent": "D32 레볼루트 글로벌 자본시장 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#240E16",
+          "surface": "#361622",
+          "ink": "#FFF1F2",
+          "muted": "#FECDD3",
+          "line": "#592437",
+          "accent": "#FB7185",
+          "accent_secondary": "#FDE047",
+          "highlight": "#38BDF8",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "2425c9da12e4d272a4892e518b5793e42d182b491aed00d2d379472e6c5baf62"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D32",
+      "source_manifest_sha256": "2fb992798d4036d66592800e13c4064993bded26892c3599b9fef2f02a5d6ba7",
+      "scene_id": "D32-sample-02-semantic",
+      "governing_claim_id": "CLM-D32-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D32",
+      "pattern_id": "P31",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D32-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D32-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D32-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D32-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D32 레볼루트 글로벌 자본시장 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D32-relationship-node-1",
+          "target": "D32-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D32-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 73
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 32
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M32",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D32-relationship-node-1",
+          "D32-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D32-relationship-title",
+          "D32-relationship-node-1",
+          "D32-relationship-node-2"
+        ],
+        "text_equivalent": "D32 레볼루트 글로벌 자본시장 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#240E16",
+          "surface": "#361622",
+          "ink": "#FFF1F2",
+          "muted": "#FECDD3",
+          "line": "#592437",
+          "accent": "#FB7185",
+          "accent_secondary": "#FDE047",
+          "highlight": "#38BDF8",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "228c7a50c0044a57dbd5a9590f12a0250653ca3391cb6d4d789214130c3c86f5"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D32",
+      "source_manifest_sha256": "2fb992798d4036d66592800e13c4064993bded26892c3599b9fef2f02a5d6ba7",
+      "scene_id": "D32-sample-03-evidence",
+      "governing_claim_id": "CLM-D32-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D32",
+      "pattern_id": "P32",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D32-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D32-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D32-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D32-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D32 레볼루트 글로벌 자본시장 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D32-evidence-node-1",
+          "target": "D32-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D32-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 73
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 32
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M05",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D32-evidence-node-1",
+          "D32-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D32-evidence-title",
+          "D32-evidence-node-1",
+          "D32-evidence-node-2"
+        ],
+        "text_equivalent": "D32 레볼루트 글로벌 자본시장 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#240E16",
+          "surface": "#361622",
+          "ink": "#FFF1F2",
+          "muted": "#FECDD3",
+          "line": "#592437",
+          "accent": "#FB7185",
+          "accent_secondary": "#FDE047",
+          "highlight": "#38BDF8",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "8726dc0a66b370f04b40375777fd77ec34f75b4aeaa7fffb92133d9bba718e9f"
+    }
+  ]
+}

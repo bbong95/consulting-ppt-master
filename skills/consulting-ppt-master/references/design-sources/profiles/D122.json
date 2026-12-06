@@ -1,0 +1,104 @@
+{
+  "profile_id": "D122",
+  "padded_id": "D122",
+  "name": "Scenario Valuation Lab",
+  "name_ko": "시나리오 가치평가 실험실",
+  "category_id": "CAT-21",
+  "reference_ids": [
+    "S32",
+    "S04",
+    "S05"
+  ],
+  "motion_track_ids": [
+    "M31",
+    "M14"
+  ],
+  "pattern_ids": [
+    "P37",
+    "P45",
+    "P27"
+  ],
+  "design_dna": {
+    "chrome_style": "left_stripe",
+    "header_layout": "left-accent-bar",
+    "card_style": "outline-accent",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "grid-crosshair",
+    "grid_system": "split-6-6",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D122",
+      "source_id": "S32",
+      "effective_source_id": "S32",
+      "role": "composition",
+      "publisher": "FinOps Foundation",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://www.finops.org/framework/capabilities/forecasting/",
+      "exact_example_url": "https://www.finops.org/framework/capabilities/forecasting/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (FinOps Foundation Framework)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D122 (시나리오 가치평가 실험실) composition 역할에 대해 S32 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D122",
+      "source_id": "S04",
+      "effective_source_id": "S04",
+      "role": "relationship_data",
+      "publisher": "Observable / D3",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://observablehq.com/@d3/-/collection/gallery",
+      "exact_example_url": "docs/d3-array/bisect.md",
+      "file_path": "docs/d3-array/bisect.md",
+      "commit_sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "ISC",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D122 (시나리오 가치평가 실험실) relationship_data 역할에 대해 S04 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D122",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "motion_interaction",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/loess-regression.vg.json",
+      "file_path": "docs/examples/loess-regression.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D122 (시나리오 가치평가 실험실) motion_interaction 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

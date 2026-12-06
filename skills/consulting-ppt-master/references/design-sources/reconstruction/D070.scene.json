@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D70",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D70",
+      "source_manifest_sha256": "1bc4e4ca9caa23111a9ebec703e7ea0f4754786c5e07c58b8ff4afb0554453ae",
+      "scene_id": "D70-sample-01-hero",
+      "governing_claim_id": "CLM-D70-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D70",
+      "pattern_id": "P44",
+      "archetype": "cover",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D70-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D70-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D70-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D70-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D70 택타일 스큐어모픽 프로 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D70-hero-node-1",
+          "target": "D70-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D70-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 71
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 40
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M06",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D70-hero-node-1",
+          "D70-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D70-hero-title",
+          "D70-hero-node-1",
+          "D70-hero-node-2"
+        ],
+        "text_equivalent": "D70 택타일 스큐어모픽 프로 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F2F5EE",
+          "surface": "#FFFFFF",
+          "ink": "#172116",
+          "muted": "#485746",
+          "line": "#CCD4C4",
+          "accent": "#2D6A4F",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "892ab5dc5107a4f28305fae1f31e4292b67e68ed703b702b2036931dcb491247"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D70",
+      "source_manifest_sha256": "1bc4e4ca9caa23111a9ebec703e7ea0f4754786c5e07c58b8ff4afb0554453ae",
+      "scene_id": "D70-sample-02-semantic",
+      "governing_claim_id": "CLM-D70-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D70",
+      "pattern_id": "P45",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D70-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D70-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D70-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D70-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D70 택타일 스큐어모픽 프로 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D70-relationship-node-1",
+          "target": "D70-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D70-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 71
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 40
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M06",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D70-relationship-node-1",
+          "D70-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D70-relationship-title",
+          "D70-relationship-node-1",
+          "D70-relationship-node-2"
+        ],
+        "text_equivalent": "D70 택타일 스큐어모픽 프로 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F2F5EE",
+          "surface": "#FFFFFF",
+          "ink": "#172116",
+          "muted": "#485746",
+          "line": "#CCD4C4",
+          "accent": "#2D6A4F",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "1d73ab991a787df08b41c41458404dfd27da9393e2999149dfbbd80ef41717d1"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D70",
+      "source_manifest_sha256": "1bc4e4ca9caa23111a9ebec703e7ea0f4754786c5e07c58b8ff4afb0554453ae",
+      "scene_id": "D70-sample-03-evidence",
+      "governing_claim_id": "CLM-D70-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D70",
+      "pattern_id": "P59",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D70-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D70-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D70-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D70-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D70 택타일 스큐어모픽 프로 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D70-evidence-node-1",
+          "target": "D70-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D70-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 71
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 40
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M11",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D70-evidence-node-1",
+          "D70-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D70-evidence-title",
+          "D70-evidence-node-1",
+          "D70-evidence-node-2"
+        ],
+        "text_equivalent": "D70 택타일 스큐어모픽 프로 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F2F5EE",
+          "surface": "#FFFFFF",
+          "ink": "#172116",
+          "muted": "#485746",
+          "line": "#CCD4C4",
+          "accent": "#2D6A4F",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "a1604746e4fa69cf4439bfa877108c6dd64d45df9461e3f71e8e9738fbee6095"
+    }
+  ]
+}

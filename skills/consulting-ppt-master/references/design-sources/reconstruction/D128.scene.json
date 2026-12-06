@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D128",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D128",
+      "source_manifest_sha256": "075d30fa8352ad7ded03fe93ff333e2e56c83fa45f75637538a85613bc8e46fb",
+      "scene_id": "D128-sample-01-hero",
+      "governing_claim_id": "CLM-D128-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S33",
+        "S07",
+        "S38"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D128",
+      "pattern_id": "P20",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D128-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D128-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D128-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D128-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D128 서비스 블루프린트 에디토리얼 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D128-hero-node-1",
+          "target": "D128-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D128-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 49
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 38
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M20",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D128-hero-node-1",
+          "D128-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D128-hero-title",
+          "D128-hero-node-1",
+          "D128-hero-node-2"
+        ],
+        "text_equivalent": "D128 서비스 블루프린트 에디토리얼 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F0F9FF",
+          "surface": "#E6EFF7",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#0369A1",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "24dfb4e35f44fa1f4abf77fa3999f10f7a8b6be1e1ca8827a03f3c2bc1de2ab7"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D128",
+      "source_manifest_sha256": "075d30fa8352ad7ded03fe93ff333e2e56c83fa45f75637538a85613bc8e46fb",
+      "scene_id": "D128-sample-02-semantic",
+      "governing_claim_id": "CLM-D128-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S33",
+        "S07",
+        "S38"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D128",
+      "pattern_id": "P28",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D128-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D128-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D128-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D128-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D128 서비스 블루프린트 에디토리얼 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D128-relationship-node-1",
+          "target": "D128-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D128-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 49
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 38
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M20",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D128-relationship-node-1",
+          "D128-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D128-relationship-title",
+          "D128-relationship-node-1",
+          "D128-relationship-node-2"
+        ],
+        "text_equivalent": "D128 서비스 블루프린트 에디토리얼 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F0F9FF",
+          "surface": "#E6EFF7",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#0369A1",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "744971738fb618f1c0f2ca6cfa7826b8fd6ec74cf9a6b5f1ca30f04212e23d72"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D128",
+      "source_manifest_sha256": "075d30fa8352ad7ded03fe93ff333e2e56c83fa45f75637538a85613bc8e46fb",
+      "scene_id": "D128-sample-03-evidence",
+      "governing_claim_id": "CLM-D128-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S33",
+        "S07",
+        "S38"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D128",
+      "pattern_id": "P21",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D128-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D128-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D128-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D128-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D128 서비스 블루프린트 에디토리얼 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D128-evidence-node-1",
+          "target": "D128-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D128-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 49
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 38
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M05",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D128-evidence-node-1",
+          "D128-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D128-evidence-title",
+          "D128-evidence-node-1",
+          "D128-evidence-node-2"
+        ],
+        "text_equivalent": "D128 서비스 블루프린트 에디토리얼 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F0F9FF",
+          "surface": "#E6EFF7",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#0369A1",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "cfffe82eb2ab5dd7d2d0254897410a7afa8c9cada7f0d212de8bf180f6c7cdfb"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "profile_id": "D130",
+  "padded_id": "D130",
+  "name": "Design System Blueprint",
+  "name_ko": "디자인 시스템 블루프린트",
+  "category_id": "CAT-22",
+  "reference_ids": [
+    "S02",
+    "S34",
+    "S38"
+  ],
+  "motion_track_ids": [
+    "M16"
+  ],
+  "pattern_ids": [
+    "P07",
+    "P21",
+    "P57"
+  ],
+  "design_dna": {
+    "chrome_style": "precision_grid",
+    "header_layout": "left-accent-bar",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "split-6-6",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D130",
+      "source_id": "S02",
+      "effective_source_id": "S02",
+      "role": "composition",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/outline/outline_05.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/outline/outline_02.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS Design System Guidelines)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D130 (디자인 시스템 블루프린트) composition 역할에 대해 S02 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D130",
+      "source_id": "S34",
+      "effective_source_id": "S34",
+      "role": "relationship_data",
+      "publisher": "Microsoft Fluent 2",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://fluent2.microsoft.design/get-started/design",
+      "exact_example_url": "https://fluent2.microsoft.design/get-started/design",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "MIT (Microsoft Fluent 2 Design System)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D130 (디자인 시스템 블루프린트) relationship_data 역할에 대해 S34 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D130",
+      "source_id": "S38",
+      "effective_source_id": "S38",
+      "role": "motion_interaction",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS UI Components)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D130 (디자인 시스템 블루프린트) motion_interaction 역할에 대해 S38 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}
