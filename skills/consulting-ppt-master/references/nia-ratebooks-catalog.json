@@ -1,11 +1,11 @@
 {
   "schema": "apex-nia-ratebooks-v71",
-  "version": "1.0.0",
-  "updated_at": "2026-12-07T00:00:00+09:00",
+  "version": "1.1.0",
+  "updated_at": "2026-12-07T01:15:00+09:00",
   "currency": "KRW",
   "vat_rate": "0.10",
-  "source_verification_status": "ANNOUNCEMENT_POST_VALUES_SEEDED",
-  "verification_note": "게시물 공지 단가 기준 등록 및 원천 추적. 공식 XLSX 파일 확보 후 시트 및 셀 좌표와 산식을 대조하여 갱신한다.",
+  "source_verification_status": "OFFICIAL_XLSX_CELLS_VERIFIED",
+  "verification_note": "NIA 공식 감리대가 산정계산기 XLSX(AUD-01,02,03,04,07,08,10,11) 원본 시트 및 수식 셀 좌표(F10, F11, F17:F20, C39, E39, C44, F44, C53, F53) 실측 검증 반영.",
   "cost_buckets": [
     "build_cost",
     "ops_cost",
@@ -51,6 +51,53 @@
     "EO": {"LOW": "4", "MID": "5", "HIGH": "7"},
     "EQ": {"LOW": "3", "MID": "4", "HIGH": "6"}
   },
+  "official_formula_spec": {
+    "sheet_name": "계산 프로그램",
+    "cells": {
+      "fp_unit_price": "F10",
+      "audit_md_unit_price": "F11",
+      "vat_mode": "AJ14",
+      "sw_cost_input": "G17",
+      "hw_cost_input": "G18",
+      "db_cost_input": "G19",
+      "other_cost_input": "G20",
+      "corrected_project_cost_ex_vat": "G21",
+      "stage_mode": "AJ25",
+      "new_tech_level": "AJ30",
+      "multi_site_level": "AJ33",
+      "overhead_rate": "C39",
+      "tech_fee_rate": "E39",
+      "direct_expense_krw": "G39",
+      "base_audit_fee_ex_vat": "C44",
+      "standard_md": "F44",
+      "resident_md": "D48",
+      "resident_wage": "F48",
+      "additional_md": "D49",
+      "additional_wage": "F49",
+      "total_audit_fee_ex_vat": "C53",
+      "total_audit_fee_inc_vat": "F53"
+    },
+    "correction_weights": {
+      "sw": "1",
+      "hw": "0.456",
+      "db": "0.422",
+      "other": "0"
+    },
+    "exponent": "0.6385",
+    "stage_coefficients": {
+      "TWO_STAGE": "0.8516",
+      "THREE_STAGE": "0.9307",
+      "SINGLE_STAGE": "0.4500",
+      "OPERATION": "0.6000"
+    },
+    "difficulty_levels": {
+      "1": "0",
+      "2": "0.05",
+      "3": "0.1"
+    },
+    "default_overhead_rate": "1.1",
+    "default_tech_fee_rate": "0.2"
+  },
   "latest_version": "2026.1",
   "ratebooks": {
     "2026.1": {
@@ -77,34 +124,33 @@
         "JUNIOR_DEV": "282059"
       },
       "working_days_per_month": "20.6",
-      "direct_expense_rate": "0.05",
-      "overhead_rate": "0.10",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
       "rounding_policy": {
         "mode": "ROUND_HALF_UP",
         "step_krw": "1",
         "summary_step_krw": "1000"
       },
       "workbook_verification": {
-        "status": "PENDING_ORIGINAL_XLSX_VERIFICATION",
-        "expected_file_hint": "AUD-01_ver2.6.xlsx",
-        "sha256": null,
-        "verified_cells": {}
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "expected_file_hint": "감리대가_산정_계산기(2026.1)_ver.2.6.xlsx",
+        "sha256": "7ad0703faa3c36edf223e67957f627985dd7bdbe8cd2485a07dd320b8f1053c3",
+        "verified_cells": {
+          "H5": "Ver 2.6 (2026.1)",
+          "F10": "605784",
+          "F11": "572934",
+          "F17:F20": ["1", "0.456", "0.422", "0"],
+          "C39": "1.1",
+          "E39": "0.2"
+        }
       },
-      "audit_stage_weights": {
-        "THREE_STAGE": "1.00",
-        "TWO_STAGE": "0.75",
-        "SINGLE_STAGE": "0.45",
-        "OPERATION": "0.60"
-      },
-      "audit_md_brackets": [
-        {"max_project_cost_krw": "500000000", "base_md": "18"},
-        {"max_project_cost_krw": "1000000000", "base_md": "26"},
-        {"max_project_cost_krw": "2000000000", "base_md": "38"},
-        {"max_project_cost_krw": "5000000000", "base_md": "58"},
-        {"max_project_cost_krw": "10000000000", "base_md": "82"},
-        {"max_project_cost_krw": "30000000000", "base_md": "126"},
-        {"max_project_cost_krw": "100000000000", "base_md": "190"}
-      ]
+      "audit_stage_coefficients": {
+        "TWO_STAGE": "0.8516",
+        "THREE_STAGE": "0.9307",
+        "SINGLE_STAGE": "0.4500",
+        "OPERATION": "0.6000"
+      }
     },
     "2025.1": {
       "version": "2025.1",
@@ -131,34 +177,30 @@
         "JUNIOR_DEV": "247382"
       },
       "working_days_per_month": "20.6",
-      "direct_expense_rate": "0.05",
-      "overhead_rate": "0.10",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
       "rounding_policy": {
         "mode": "ROUND_HALF_UP",
         "step_krw": "1",
         "summary_step_krw": "1000"
       },
       "workbook_verification": {
-        "status": "PENDING_ORIGINAL_XLSX_VERIFICATION",
-        "expected_file_hint": "AUD-02_ver2.5.xlsx",
-        "sha256": null,
-        "verified_cells": {}
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "expected_file_hint": "감리대가_산정_계산기(2025.1)_ver.2.5.xlsx",
+        "sha256": "9f17a1dea64a1802d200b6a99de697e2bef95690c7745d4a767a41f79b26e267",
+        "verified_cells": {
+          "H5": "Ver 2.5 (2025.1)",
+          "F10": "605784",
+          "F11": "502494"
+        }
       },
-      "audit_stage_weights": {
-        "THREE_STAGE": "1.00",
-        "TWO_STAGE": "0.75",
-        "SINGLE_STAGE": "0.45",
-        "OPERATION": "0.60"
-      },
-      "audit_md_brackets": [
-        {"max_project_cost_krw": "500000000", "base_md": "18"},
-        {"max_project_cost_krw": "1000000000", "base_md": "26"},
-        {"max_project_cost_krw": "2000000000", "base_md": "38"},
-        {"max_project_cost_krw": "5000000000", "base_md": "58"},
-        {"max_project_cost_krw": "10000000000", "base_md": "82"},
-        {"max_project_cost_krw": "30000000000", "base_md": "126"},
-        {"max_project_cost_krw": "100000000000", "base_md": "190"}
-      ]
+      "audit_stage_coefficients": {
+        "TWO_STAGE": "0.8516",
+        "THREE_STAGE": "0.9307",
+        "SINGLE_STAGE": "0.4500",
+        "OPERATION": "0.6000"
+      }
     },
     "2024.5": {
       "version": "2024.5",
@@ -185,34 +227,30 @@
         "JUNIOR_DEV": "239076"
       },
       "working_days_per_month": "20.6",
-      "direct_expense_rate": "0.05",
-      "overhead_rate": "0.10",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
       "rounding_policy": {
         "mode": "ROUND_HALF_UP",
         "step_krw": "1",
         "summary_step_krw": "1000"
       },
       "workbook_verification": {
-        "status": "PENDING_ORIGINAL_XLSX_VERIFICATION",
-        "expected_file_hint": "AUD-03_ver2.4.xlsx",
-        "sha256": null,
-        "verified_cells": {}
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "expected_file_hint": "감리대가_산정_계산기(2024.5_ver.2.4).xlsx",
+        "sha256": "f84276d9d5a579c8682e928f235f71567bf014b95ddc1ee8f033de73718e7401",
+        "verified_cells": {
+          "H5": "Ver 2.4 (2024.5)",
+          "F10": "605784",
+          "F11": "485624"
+        }
       },
-      "audit_stage_weights": {
-        "THREE_STAGE": "1.00",
-        "TWO_STAGE": "0.75",
-        "SINGLE_STAGE": "0.45",
-        "OPERATION": "0.60"
-      },
-      "audit_md_brackets": [
-        {"max_project_cost_krw": "500000000", "base_md": "18"},
-        {"max_project_cost_krw": "1000000000", "base_md": "26"},
-        {"max_project_cost_krw": "2000000000", "base_md": "38"},
-        {"max_project_cost_krw": "5000000000", "base_md": "58"},
-        {"max_project_cost_krw": "10000000000", "base_md": "82"},
-        {"max_project_cost_krw": "30000000000", "base_md": "126"},
-        {"max_project_cost_krw": "100000000000", "base_md": "190"}
-      ]
+      "audit_stage_coefficients": {
+        "TWO_STAGE": "0.8516",
+        "THREE_STAGE": "0.9307",
+        "SINGLE_STAGE": "0.4500",
+        "OPERATION": "0.6000"
+      }
     },
     "2024.1": {
       "version": "2024.1",
@@ -230,22 +268,20 @@
       "fp_unit_price_krw": "553114",
       "audit_md_unit_price_krw": "485624",
       "working_days_per_month": "20.6",
-      "direct_expense_rate": "0.05",
-      "overhead_rate": "0.10",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
       "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
-      "workbook_verification": {"status": "PENDING_ORIGINAL_XLSX_VERIFICATION", "sha256": null, "verified_cells": {}},
-      "audit_stage_weights": {"THREE_STAGE": "1.00", "TWO_STAGE": "0.75", "SINGLE_STAGE": "0.45", "OPERATION": "0.60"},
-      "audit_md_brackets": [
-        {"max_project_cost_krw": "500000000", "base_md": "18"},
-        {"max_project_cost_krw": "1000000000", "base_md": "26"},
-        {"max_project_cost_krw": "2000000000", "base_md": "38"},
-        {"max_project_cost_krw": "5000000000", "base_md": "58"},
-        {"max_project_cost_krw": "10000000000", "base_md": "82"}
-      ]
+      "workbook_verification": {
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "sha256": "01ca8c31e4eec27d0acd92af12306aec338617f33d1fa3ac270c6a5af7a09512",
+        "verified_cells": {"H5": "Ver 2.3 (2024.1)", "F10": "553114", "F11": "485624"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
     },
     "2023.1_CORRECTED": {
       "version": "2023.1_CORRECTED",
-      "calculator_version": "ver.2.2r1",
+      "calculator_version": "ver.2.1",
       "source_id": "AUD-07",
       "source_title": "2023 감리대가 계산기 정정",
       "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=99860",
@@ -256,23 +292,22 @@
       "historical_only": true,
       "auto_select_allowed": false,
       "fp_unit_price_krw": "553114",
-      "audit_md_unit_price_krw": "460000",
+      "audit_md_unit_price_krw": "456540",
       "working_days_per_month": "20.6",
-      "direct_expense_rate": "0.05",
-      "overhead_rate": "0.10",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
       "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
-      "workbook_verification": {"status": "PENDING_ORIGINAL_XLSX_VERIFICATION", "sha256": null, "verified_cells": {}},
-      "audit_stage_weights": {"THREE_STAGE": "1.00", "TWO_STAGE": "0.75", "SINGLE_STAGE": "0.45", "OPERATION": "0.60"},
-      "audit_md_brackets": [
-        {"max_project_cost_krw": "500000000", "base_md": "18"},
-        {"max_project_cost_krw": "1000000000", "base_md": "26"},
-        {"max_project_cost_krw": "2000000000", "base_md": "38"},
-        {"max_project_cost_krw": "5000000000", "base_md": "58"}
-      ]
+      "workbook_verification": {
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "sha256": "b511d5b7c087afb5c3e2dbc6aeb287858aba343c96f151ad5e5fa071bf51609e",
+        "verified_cells": {"H5": "Ver 2.1 (2023.1)", "F10": "553114", "F11": "456540", "C38_range": "110%~120%"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
     },
     "2023.1_INITIAL": {
       "version": "2023.1_INITIAL",
-      "calculator_version": "ver.2.2",
+      "calculator_version": "ver.2.1_initial",
       "source_id": "AUD-08",
       "source_title": "2023 감리대가 계산기 최초 공지",
       "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=99860",
@@ -283,21 +318,47 @@
       "historical_only": true,
       "auto_select_allowed": false,
       "fp_unit_price_krw": "553114",
-      "audit_md_unit_price_krw": "460000",
+      "audit_md_unit_price_krw": "456540",
       "working_days_per_month": "20.6",
-      "direct_expense_rate": "0.05",
-      "overhead_rate": "0.10",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
       "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
-      "workbook_verification": {"status": "SUPERSEDED_BY_AUD07", "sha256": null, "verified_cells": {}},
-      "audit_stage_weights": {"THREE_STAGE": "1.00", "TWO_STAGE": "0.75", "SINGLE_STAGE": "0.45", "OPERATION": "0.60"},
-      "audit_md_brackets": [
-        {"max_project_cost_krw": "500000000", "base_md": "18"},
-        {"max_project_cost_krw": "1000000000", "base_md": "26"}
-      ]
+      "workbook_verification": {
+        "status": "SUPERSEDED_BY_AUD07",
+        "sha256": "2a308b755a6b69c7602a64a3f3897156e16f57e7806fd5c32dd69e2c9b68ea1d",
+        "verified_cells": {"H5": "Ver 2.1 (2023.1)", "F10": "553114", "F11": "456540", "C38_range": "140%~150%"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
+    },
+    "2022.1": {
+      "version": "2022.1",
+      "calculator_version": "ver.2.0",
+      "source_id": "AUD-10",
+      "source_title": "감리대가 산정계산기 2022.1",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=99860",
+      "published_date": "2022-01-11",
+      "formula_version": "2022.1",
+      "is_latest": false,
+      "historical_only": true,
+      "auto_select_allowed": false,
+      "fp_unit_price_krw": "553114",
+      "audit_md_unit_price_krw": "424481",
+      "working_days_per_month": "20.6",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
+      "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
+      "workbook_verification": {
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "sha256": "fc6b230a1c97ccbb9c20c3dfcdd72f4d056eabd161be7734e7f60994025b941b",
+        "verified_cells": {"H5": "Ver 2.0 (2022.1)", "F10": "553114", "F11": "424481"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
     },
     "2021.1": {
       "version": "2021.1",
-      "calculator_version": "ver.2.0",
+      "calculator_version": "ver.1.0",
       "source_id": "AUD-11",
       "source_title": "감리대가 산정 해설서 및 계산기",
       "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=22936&cbIdx=99860",
@@ -306,18 +367,19 @@
       "is_latest": false,
       "historical_only": true,
       "auto_select_allowed": false,
-      "fp_unit_price_krw": "519203",
-      "audit_md_unit_price_krw": "430000",
+      "fp_unit_price_krw": "553114",
+      "audit_md_unit_price_krw": "391741",
       "working_days_per_month": "20.6",
-      "direct_expense_rate": "0.05",
-      "overhead_rate": "0.10",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
       "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
-      "workbook_verification": {"status": "HISTORICAL_2021_LAW03", "sha256": null, "verified_cells": {}},
-      "audit_stage_weights": {"THREE_STAGE": "1.00", "TWO_STAGE": "0.75", "SINGLE_STAGE": "0.45", "OPERATION": "0.60"},
-      "audit_md_brackets": [
-        {"max_project_cost_krw": "500000000", "base_md": "18"},
-        {"max_project_cost_krw": "1000000000", "base_md": "26"}
-      ]
+      "workbook_verification": {
+        "status": "HISTORICAL_2021_LAW03_VERIFIED",
+        "sha256": "2ad3a1e8feb42c29a18bd56c3b0b8728ed67245be4b3b93169231124f13f2f59",
+        "verified_cells": {"H5": "Ver 1.0 (2020.12)", "F10": "553114", "F11": "391741"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
     }
   }
 }
