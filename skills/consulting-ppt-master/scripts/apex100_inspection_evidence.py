@@ -663,8 +663,10 @@ def capture_original(
         elif isinstance(page_or_sheet, int):
             pno = page_or_sheet
         else:
-            m = re.search(r'(\d+)', str(page_or_sheet))
-            pno = int(m.group(1)) if m else 1
+            m = re.fullmatch(r'(?:page:)?([1-9]\d*)', str(page_or_sheet).strip())
+            if not m:
+                raise ValueError('Invalid PDF page selector')
+            pno = int(m.group(1))
         with fitz.open(p) as doc:
             if pno < 1 or pno > len(doc):
                 raise ValueError(f'PDF page {pno} out of range 1..{len(doc)} for {p.name}')
@@ -709,7 +711,7 @@ def capture_original(
             filtered = [
                 u for u in units
                 if str(u.get('page_or_sheet', '')) == sel
-                or str(u.get('locator', '')).startswith(sel)
+                or str(u.get('locator', '')) == sel
                 or (sel.isdigit() and str(u.get('page_or_sheet', '')) in (sel, f'slide:{sel}', f'para:{sel}', f'line:{sel}'))
             ]
             # For xlsx/xlsm, support 1-based sheet index
@@ -724,8 +726,9 @@ def capture_original(
                     target_sh = sheets[idx]
                     filtered = [u for u in units if u.get('page_or_sheet') == target_sh]
                     selector_label = target_sh
-            if filtered:
-                units = filtered
+            if not filtered:
+                raise ValueError(f'Invalid or empty evidence selector: {sel}')
+            units = filtered
 
         for u in units:
             txt = str(u.get('text') or '').strip()
@@ -737,7 +740,7 @@ def capture_original(
 
         _render_text_card_png(
             png_path,
-            title=_strip_dots(f'원본 증적 캡처 | {p.name} ({selector_label})'),
+            title=_strip_dots(f'텍스트 재구성 (원본 화면 아님) | {p.name} ({selector_label})'),
             subtitle=f'Source SHA-256: {source_hash[:24]}... | Format: {ext} | Macro Executed: False',
             lines=extracted_lines or ['(추출된 텍스트 없음 - 시각 검토 필요)'],
         )
@@ -763,6 +766,8 @@ def capture_original(
         'redaction_audit_log': redaction_audit_log,
         'security_notes': security_notes,
         'captured_at': _utc_now(),
+        'capture_kind': 'ORIGINAL_PDF_PIXELS' if ext == '.pdf' else 'DERIVED_TEXT_CARD',
+        'original_visual_evidence': ext == '.pdf' and not patterns,
         'status': 'CAPTURED_REVIEW_REQUIRED',
         'original_file_untouched': True,
     }
