@@ -345,19 +345,20 @@ def main(argv: list[str] | None = None) -> int:
             for fp in sorted(pkg_dir.rglob(ext)):
                 zres = safe_inspect_zip(fp)
                 zip_results.append({'path': str(fp), **zres})
+                detail = '; '.join(f'{f.get("code")}:{f.get("detail")}' for f in zres.get('findings', [])) or 'Safe OOXML ZIP'
                 records.append(make_evidence_record(
+                    run_id='cli-verify',
                     gate_id=f'security.zip.{fp.name}',
-                    namespace='security',
                     status='PASS' if zres.get('safe') else 'FAIL',
-                    artifact_path=fp,
-                    detail='; '.join(zres.get('findings', [])) or 'Safe OOXML ZIP',
+                    artifact_refs=[{'path': str(fp), 'sha256': sha256_file(fp)}],
+                    observations=[detail],
                 ))
         if not records:
             records.append(make_evidence_record(
+                run_id='cli-verify',
                 gate_id='security.zip.none',
-                namespace='security',
                 status='UNVERIFIED',
-                detail=f'No OOXML artifacts found in {pkg_dir}',
+                observations=[f'No OOXML artifacts found in {pkg_dir}'],
             ))
         verdict = evaluate_release_eligibility(records)
         report = {'schema': 'apex-release-verify-v71', 'dir': str(pkg_dir), 'zip_checks': zip_results, 'verdict': verdict}
