@@ -14,5 +14,8 @@ dist/
 PROPOSAL_KNOWLEDGE_BASE/
 runs/
 reference-cache/
+workspace/standards/
+consulting-ppt-master-v6.zip
+*.local.json
 *.ttf
 *.otf
