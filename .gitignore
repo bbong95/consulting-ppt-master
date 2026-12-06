@@ -12,5 +12,7 @@ internal-selected/
 .verify*/
 dist/
 PROPOSAL_KNOWLEDGE_BASE/
+runs/
+reference-cache/
 *.ttf
 *.otf

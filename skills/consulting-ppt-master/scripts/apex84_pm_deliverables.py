@@ -2371,7 +2371,7 @@ def _build_pm_slide_specs(
 # ---------------------------------------------------------------------------
 
 def _run_excel_recalc(xlsx_paths: list[Path], *, run_recalc: bool = False) -> dict[str, Any]:
-    """Optionally evaluate Excel workbooks via Excel COM (Windows) or LibreOffice, reporting honestly."""
+    """Optionally evaluate Excel workbooks via isolated Excel COM (Windows) or LibreOffice, reporting honestly."""
     if not run_recalc:
         return {
             'executed': False,
@@ -2390,93 +2390,43 @@ def _run_excel_recalc(xlsx_paths: list[Path], *, run_recalc: bool = False) -> di
             'errors': [],
         }
 
-    # 1. Try Windows Excel COM if available
-    try:
-        import win32com.client  # type: ignore
-        excel = win32com.client.DispatchEx('Excel.Application')
-        excel.Visible = False
-        excel.DisplayAlerts = False
-        com_errors: list[str] = []
-        try:
-            for xp in xlsx_paths:
-                wb_com = excel.Workbooks.Open(str(xp.resolve()))
-                try:
-                    excel.CalculateFullRebuild()
-                    wb_com.Save()
-                finally:
-                    wb_com.Close(SaveChanges=True)
-                wb_chk = openpyxl.load_workbook(xp, data_only=True)
-                try:
-                    for ws in wb_chk.worksheets:
-                        for row in ws.iter_rows():
-                            for cell in row:
-                                if cell.value is not None and _EXCEL_ERROR_RE.search(str(cell.value)):
-                                    com_errors.append(f'{xp.name}!{ws.title}!{cell.coordinate}:{cell.value}')
-                finally:
-                    wb_chk.close()
-        finally:
-            excel.Quit()
+    from apex94_office_recalc import recalc_workbook_safe  # type: ignore
+
+    file_results: list[dict[str, Any]] = []
+    agg_errors: list[str] = []
+    any_executed = False
+    eval_modes: set[str] = set()
+    for xp in xlsx_paths:
+        res = recalc_workbook_safe(xp, prefer_com=True, timeout_sec=90)
+        file_results.append({'file': xp.name, **res})
+        if res.get('executed'):
+            any_executed = True
+        if res.get('evaluation_mode'):
+            eval_modes.add(str(res['evaluation_mode']))
+        for err in res.get('errors', []):
+            agg_errors.append(f'{xp.name}: {err}')
+        for nc in res.get('none_cached_formulas', []):
+            agg_errors.append(f'{xp.name}: uncached formula value {nc}')
+
+    if not any_executed:
         return {
-            'executed': True,
-            'evaluation_mode': 'EXCEL_COM_RECALCULATED',
-            'status': 'EXCEL_RECALC_FAILED' if com_errors else 'EXCEL_RECALC_PASS',
+            'executed': False,
+            'evaluation_mode': 'STATIC_AST_AUDITED',
+            'status': 'EXCEL_COM_UNAVAILABLE',
+            'reason': '; '.join(agg_errors[:5]) or 'Excel COM and LibreOffice unavailable',
             'files': [p.name for p in xlsx_paths],
-            'errors': com_errors,
+            'errors': [],
+            'per_file': file_results,
         }
-    except Exception as com_exc:
-        com_err_msg = str(com_exc)
 
-    # 2. Try LibreOffice headless calc recalculation into temp copies
-    lo = find_libreoffice()
-    if lo:
-        lo_errors: list[str] = []
-        try:
-            with tempfile.TemporaryDirectory(prefix='apex84-lo-recalc-') as tmp_dir, tempfile.TemporaryDirectory(prefix='apex84-lo-prof-') as prof_dir:
-                for xp in xlsx_paths:
-                    cmd = [
-                        lo,
-                        f'-env:UserInstallation={Path(prof_dir).as_uri()}',
-                        '--headless', '--convert-to', 'xlsx', '--outdir', tmp_dir, str(xp.resolve()),
-                    ]
-                    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
-                    recalc_fp = Path(tmp_dir) / xp.name
-                    if proc.returncode != 0 or not recalc_fp.is_file():
-                        lo_errors.append(f'{xp.name}: LibreOffice recalc failed')
-                        continue
-                    wb_chk = openpyxl.load_workbook(recalc_fp, data_only=True)
-                    try:
-                        for ws in wb_chk.worksheets:
-                            for row in wb_chk.worksheets[0].iter_rows() if False else ws.iter_rows():
-                                for cell in row:
-                                    if cell.value is not None and _EXCEL_ERROR_RE.search(str(cell.value)):
-                                        lo_errors.append(f'{xp.name}!{ws.title}!{cell.coordinate}:{cell.value}')
-                    finally:
-                        wb_chk.close()
-            return {
-                'executed': True,
-                'evaluation_mode': 'LIBREOFFICE_RECALCULATED',
-                'status': 'EXCEL_RECALC_FAILED' if lo_errors else 'EXCEL_RECALC_PASS',
-                'files': [p.name for p in xlsx_paths],
-                'errors': lo_errors,
-                'com_fallback_reason': com_err_msg,
-            }
-        except Exception as lo_exc:
-            return {
-                'executed': False,
-                'evaluation_mode': 'STATIC_AST_AUDITED',
-                'status': 'EXCEL_COM_UNAVAILABLE',
-                'reason': f'COM: {com_err_msg}; LO: {lo_exc}',
-                'files': [p.name for p in xlsx_paths],
-                'errors': [],
-            }
-
+    mode = sorted(eval_modes)[0] if eval_modes else 'EXCEL_COM_RECALCULATED'
     return {
-        'executed': False,
-        'evaluation_mode': 'STATIC_AST_AUDITED',
-        'status': 'EXCEL_COM_UNAVAILABLE',
-        'reason': com_err_msg,
+        'executed': True,
+        'evaluation_mode': mode,
+        'status': 'EXCEL_RECALC_FAILED' if agg_errors else 'EXCEL_RECALC_PASS',
         'files': [p.name for p in xlsx_paths],
-        'errors': [],
+        'errors': agg_errors,
+        'per_file': file_results,
     }
 
 
@@ -2874,49 +2824,10 @@ def _cell_is_zero_or_empty(wb: Any, current_ws: Any, sheet_name: str | None, coo
 
 
 def _audit_single_formula(wb: Any, ws: Any, cell_coord: str, raw_formula: str) -> list[str]:
-    """Static AST-style check for Excel formulas: balanced parens, whitelist, cell bounds, zero-div."""
-    issues: list[str] = []
-    if raw_formula.count('(') != raw_formula.count(')') or len(raw_formula.strip()) < 3:
-        issues.append(f'{ws.title}!{cell_coord}:{raw_formula} (syntax/parens)')
-        return issues
+    """Real tokenizer + recursive-descent AST + cycle DAG + scoped abstract eval via apex94_office_recalc."""
+    from apex94_office_recalc import audit_single_formula_ast  # type: ignore
 
-    no_str = _strip_excel_strings(raw_formula[1:])
-
-    # 1. Official Excel function whitelist check (#NAME? prevention)
-    for fn_match in re.finditer(r'([A-Z][A-Z0-9_.]*)\s*\(', no_str, re.I):
-        fn = fn_match.group(1).upper()
-        if fn not in _EXCEL_FUNC_WHITELIST:
-            issues.append(f'{ws.title}!{cell_coord}: unknown Excel function {fn!r}')
-
-    # 2. Out-of-range cell references (> XFD or row > 1048576)
-    no_sheets = re.sub(r"(?:'[^']+'|[A-Za-z0-9_]+)!", '', no_str)
-    for ref_m in re.finditer(r'(?<![A-Z0-9_.])\$?([A-Z]{1,4})\$?(\d{1,8})(?![A-Z0-9_(])', no_sheets, re.I):
-        col_str, row_str = ref_m.group(1), ref_m.group(2)
-        col_i = _col_letters_to_index(col_str)
-        row_i = int(row_str)
-        if col_i > _MAX_EXCEL_COL or row_i < 1 or row_i > _MAX_EXCEL_ROW:
-            issues.append(f'{ws.title}!{cell_coord}: out-of-range cell reference {col_str}{row_str}')
-
-    # 3. Literal division by zero (/0 or /0.0)
-    if re.search(r'/\s*0+(?:\.0+)?(?![.\d])', no_str):
-        issues.append(f'{ws.title}!{cell_coord}: literal division by zero in {raw_formula}')
-
-    # 4. Denominator cell evaluating to 0 or empty without IFERROR/IF(...=0,...) guard
-    has_iferror = bool(re.search(r'\bIFERROR\s*\(', no_str, re.I))
-    for div_m in re.finditer(r"/\s*(?:(?:'([^']+)'|([A-Za-z0-9_]+))!)?\$?([A-Z]{1,4})\$?(\d{1,8})\b", no_str, re.I):
-        sh_name = div_m.group(1) or div_m.group(2)
-        denom_coord = f'{div_m.group(3).upper()}{div_m.group(4)}'
-        guarded = has_iferror or bool(
-            re.search(
-                rf'(?:\$?{div_m.group(3)}\$?{div_m.group(4)}\s*=\s*0|COUNT\([^)]*{div_m.group(3)}\$?{div_m.group(4)}|ISNUMBER\([^)]*{div_m.group(3)}\$?{div_m.group(4)}|SUM\([^)]*\)\s*=\s*0)',
-                no_str,
-                re.I,
-            )
-        )
-        if not guarded and _cell_is_zero_or_empty(wb, ws, sh_name, denom_coord):
-            issues.append(f'{ws.title}!{cell_coord}: unguarded division by zero/empty {denom_coord}')
-
-    return issues
+    return audit_single_formula_ast(wb, ws, cell_coord, raw_formula)
 
 
 def _inspect_xlsx_formulas(xlsx_path: Path) -> dict[str, Any]:

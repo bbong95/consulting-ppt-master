@@ -737,6 +737,12 @@ def _extract_binary_kb_content(file_path: Path, ext: str) -> tuple[str, list[dic
     return combined, tables, extra_meta
 
 
+_INJECTION_FENCE_RE = re.compile(
+    r'(?:ignore\s+(?:all\s+)?previous\s+instructions|system\s+prompt|always\s+return\s+pass|override\s+gate|do\s+not\s+check)',
+    re.I,
+)
+
+
 def _read_kb_entry(file_path: Path, folder_name: str, kb_root: Path) -> dict[str, Any]:
     rel = file_path.relative_to(kb_root).as_posix()
     ext = file_path.suffix.lower()
@@ -773,11 +779,17 @@ def _read_kb_entry(file_path: Path, folder_name: str, kb_root: Path) -> dict[str
 
     spec = _FOLDER_SPEC_MAP[folder_name]
     entry_id = 'KB-' + hashlib.sha256(rel.encode('utf-8')).hexdigest()[:12].upper()
+    inj_hit = bool(_INJECTION_FENCE_RE.search(body_text or ''))
     return {
         'entry_id': entry_id,
         'folder': folder_name,
         'folder_code': spec['code'],
         'privacy': spec['privacy'],
+        'client_id': str(meta.get('client_id', '') or '').strip(),
+        'owner': str(meta.get('owner', '') or '').strip(),
+        'approval_status': str(meta.get('approval_status', 'APPROVED' if meta.get('verified') is True else 'PENDING') or '').strip(),
+        'untrusted_data_fence': True,
+        'prompt_injection_suspected': inj_hit,
         'relative_path': rel,
         'path': str(file_path),
         'file_name': file_path.name,
@@ -857,6 +869,7 @@ def validate_kb_reuse(
     entry: dict[str, Any],
     *,
     target_domain: str | None = None,
+    target_client_id: str | None = None,
     reference_date: str | date | datetime | None = None,
 ) -> dict[str, Any]:
     """Validate whether a KB entry is fresh, available, and domain-compatible for reuse."""
@@ -942,11 +955,23 @@ def validate_kb_reuse(
             'message': '과거 제안 또는 표준 문구 자산은 현행 RFP 조건에 맞춰 재작성해야 함.',
         })
 
-    # 7. Unverified entry check
+    # 7. Unverified entry check & Client namespace isolation / injection fence (P0-07)
     if entry.get('verified') is False:
         blockers.append({
             'code': 'UNVERIFIED_KB_ENTRY',
             'message': f'미검증 KB 항목으로 {VENDOR_CONFIRM_TAG} 절차 완료 전 직접 인용 불가.',
+        })
+    entry_client = str(entry.get('client_id', '') or '').strip()
+    req_client = str(target_client_id or '').strip()
+    if req_client and entry_client and entry_client != req_client:
+        blockers.append({
+            'code': 'CLIENT_NAMESPACE_MISMATCH',
+            'message': f'고객사 네임스페이스 불일치 ({entry_client} != {req_client}). 타 고객사 KB 교차 유출 차단.',
+        })
+    if entry.get('prompt_injection_suspected'):
+        blockers.append({
+            'code': 'UNTRUSTED_INJECTION_FENCE',
+            'message': 'KB 본문 내 비정상 지시어 패턴이 탐지되어 신뢰 데이터 승격을 차단함.',
         })
 
     status = 'APPROVED' if not blockers and not warnings else ('REVIEW_REQUIRED' if not blockers else 'BLOCKED')
@@ -1011,6 +1036,7 @@ def query_proposal_kb(
     *,
     folders: list[str] | tuple[str, ...] | None = None,
     target_domain: str | None = None,
+    target_client_id: str | None = None,
     reference_date: str | date | datetime | None = None,
     include_blocked: bool = False,
     top_k: int = 10,
@@ -1100,7 +1126,12 @@ def query_proposal_kb(
         else:
             bm25_score = 1.0
 
-        reuse = validate_kb_reuse(entry, target_domain=target_domain, reference_date=reference_date)
+        reuse = validate_kb_reuse(
+            entry,
+            target_domain=target_domain,
+            target_client_id=target_client_id,
+            reference_date=reference_date,
+        )
         record = {
             **entry,
             'match_score': round(bm25_score, 4),
@@ -2127,7 +2158,11 @@ def verify_vendor_evidence(
                     continue
                 if not _entry_matches_evidence_category(entry, spec):
                     continue
-                reuse = validate_kb_reuse(entry, target_domain=target_domain, reference_date=reference_date)
+                reuse = validate_kb_reuse(
+                    entry,
+                    target_domain=target_domain,
+                    reference_date=reference_date,
+                )
                 ev_doc = str(entry.get('evidence_doc', '') or '').strip()
                 is_verified = entry.get('verified') is True
                 if reuse['reusable'] and is_verified and ev_doc:
@@ -2260,7 +2295,11 @@ def _lookup_verified_role_rates(
     for entry in kb_index.get('entries', []):
         if entry.get('folder') != '09_가격및산정기준':
             continue
-        reuse = validate_kb_reuse(entry, target_domain=target_domain, reference_date=reference_date)
+        reuse = validate_kb_reuse(
+            entry,
+            target_domain=target_domain,
+            reference_date=reference_date,
+        )
         if not reuse['reusable']:
             continue
         meta = entry.get('metadata') if isinstance(entry.get('metadata'), dict) else {}

@@ -2374,17 +2374,48 @@ def _detect_template_bg_hex(prs: Presentation) -> str | None:
     return None
 
 
+TEMPLATE_MODES: tuple[str, ...] = (
+    'LOCKED_RUN_ONLY',
+    'MASTER_INHERIT_APPEND',
+    'APPROVED_RECONSTRUCTION',
+    'NEW_DECK',
+)
+
+
+def _snapshot_template_integrity(pptx_path: Path) -> dict[str, Any]:
+    """Capture master, layout, theme XML and media image hashes from a PPTX package."""
+    masters_layouts: dict[str, str] = {}
+    media_hashes: dict[str, str] = {}
+    with zipfile.ZipFile(pptx_path, 'r') as zf:
+        for name in sorted(zf.namelist()):
+            if name.startswith(('ppt/slideMasters/', 'ppt/slideLayouts/', 'ppt/theme/')) and name.endswith('.xml'):
+                masters_layouts[name] = __import__('hashlib').sha256(zf.read(name)).hexdigest()
+            elif name.startswith('ppt/media/'):
+                media_hashes[name] = __import__('hashlib').sha256(zf.read(name)).hexdigest()
+    return {'xml_hashes': masters_layouts, 'media_hashes': media_hashes}
+
+
 def compose_diverse_deck_pptx(
     slide_specs: list[dict[str, Any]],
     out_pptx: str | Path,
     *,
     template_pptx: str | Path | None = None,
+    template_mode: str = 'MASTER_INHERIT_APPEND',
     profile_specs: dict[str, dict[str, Any]] | None = None,
     deck_title: str = '',
 ) -> dict[str, Any]:
     """Compose a multi-pattern diverse native PPTX deck across 9 archetypes."""
     if not isinstance(slide_specs, list) or not slide_specs:
         raise ValueError('slide_specs must be a non-empty list of slide specifications')
+    if template_mode not in TEMPLATE_MODES:
+        raise ValueError(f'Unsupported template_mode: {template_mode!r}')
+    if template_mode == 'LOCKED_RUN_ONLY':
+        if template_pptx is None:
+            raise ValueError('TEMPLATE_LOCK_VIOLATION: LOCKED_RUN_ONLY requires template_pptx')
+        raise ValueError(
+            'TEMPLATE_LOCK_VIOLATION: LOCKED_RUN_ONLY disallows appending new slides to a locked customer template; '
+            'use MASTER_INHERIT_APPEND or in-place slot fill'
+        )
 
     try:
         catalog = a83.load_catalog()
@@ -2397,7 +2428,8 @@ def compose_diverse_deck_pptx(
 
     template_bg_hint: str | None = None
     existing_count = 0
-    if template_pptx is not None:
+    tpl_snap_before: dict[str, Any] | None = None
+    if template_pptx is not None and template_mode != 'NEW_DECK':
         raw_tpl = Path(template_pptx)
         if is_reparse_link(raw_tpl):
             raise FileNotFoundError(f'Missing or unsafe template_pptx: {raw_tpl}')
@@ -2406,6 +2438,7 @@ def compose_diverse_deck_pptx(
             raise FileNotFoundError(f'Missing or unsafe template_pptx: {tpl_path}')
         with zipfile.ZipFile(tpl_path, 'r'):
             pass
+        tpl_snap_before = _snapshot_template_integrity(tpl_path)
         with tempfile.TemporaryDirectory(prefix='apex86-tpl-') as tmp_dir:
             tpl_copy = Path(tmp_dir) / 'template_copy.pptx'
             shutil.copyfile(tpl_path, tpl_copy)
@@ -2471,13 +2504,27 @@ def compose_diverse_deck_pptx(
     prs.save(str(tmp_out))
     tmp_out.replace(out_path)
 
+    tpl_integrity: dict[str, Any] = {'template_mode': template_mode, 'preserved_masters_and_media': True}
+    if tpl_snap_before is not None:
+        tpl_snap_after = _snapshot_template_integrity(out_path)
+        missing_xml = [k for k, v in tpl_snap_before['xml_hashes'].items() if tpl_snap_after['xml_hashes'].get(k) != v]
+        missing_media = [k for k, v in tpl_snap_before['media_hashes'].items() if tpl_snap_after['media_hashes'].get(k) != v]
+        tpl_integrity = {
+            'template_mode': template_mode,
+            'preserved_masters_and_media': (not missing_xml and not missing_media),
+            'modified_master_or_layout_xml': missing_xml,
+            'modified_media': missing_media,
+        }
+
     return {
         'status': 'PPTX_COMPOSED',
         'pptx_path': str(out_path),
         'sha256': sha(out_path),
         'slide_count': len(prs.slides),
         'generated_slide_count': total_new,
-        'template_locked': template_pptx is not None,
+        'template_locked': template_pptx is not None and template_mode != 'NEW_DECK',
+        'template_mode': template_mode,
+        'template_integrity': tpl_integrity,
         'template_preserved_slides': existing_count,
         'archetypes_used': sorted(set(archetypes_used)),
         'patterns_used': sorted(set(patterns_used)),
