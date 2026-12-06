@@ -1348,6 +1348,15 @@ def _detect_garbled_text(text: str) -> dict[str, Any]:
     }
 
 
+def _count_pypdf_pages(pdf_path: Path) -> int | None:
+    """Return physical page count via optional pypdf when installed, else None."""
+    try:
+        import pypdf
+        return len(pypdf.PdfReader(str(pdf_path)).pages)
+    except ImportError:
+        return None
+
+
 def recover_garbled_pdf_pages(
     pdf_path: str | Path,
     out_dir: str | Path | None = None,
@@ -1358,7 +1367,6 @@ def recover_garbled_pdf_pages(
 ) -> dict[str, Any]:
     """Detect garbled CID/PUA pages in PDF, render PNGs, run Korean/English OCR if available, and reconcile page counts."""
     import fitz
-    import pypdf
 
     p = Path(pdf_path)
     if not p.is_file():
@@ -1368,8 +1376,7 @@ def recover_garbled_pdf_pages(
     fitz_doc = fitz.open(p)
     try:
         fitz_pages = len(fitz_doc)
-        pypdf_reader = pypdf.PdfReader(str(p))
-        pypdf_pages = len(pypdf_reader.pages)
+        pypdf_pages = _count_pypdf_pages(p)
 
         render_dir = Path(out_dir) if out_dir else None
         if render_dir:
@@ -1445,7 +1452,7 @@ def recover_garbled_pdf_pages(
     reconciliation = {
         'fitz_physical_pages': fitz_pages,
         'pypdf_physical_pages': pypdf_pages,
-        'parser_counts_match': fitz_pages == pypdf_pages,
+        'parser_counts_match': (fitz_pages == pypdf_pages) if pypdf_pages is not None else None,
         'empty_page_count': len(empty_pages),
         'empty_pages': empty_pages,
         'non_empty_pages': non_empty_count,
@@ -1941,12 +1948,11 @@ def verify_local_standards(
 
         if ext == '.pdf' and magic == 'pdf':
             import fitz
-            import pypdf
 
             doc = fitz.open(p)
             try:
                 fitz_pages = len(doc)
-                py_pages = len(pypdf.PdfReader(str(p)).pages)
+                py_pages = _count_pypdf_pages(p)
                 empty_pages: list[int] = []
                 garbled_pages: list[int] = []
                 for idx, page in enumerate(doc, 1):
@@ -1969,7 +1975,7 @@ def verify_local_standards(
                 'format': 'PDF',
                 'fitz_physical_pages': fitz_pages,
                 'pypdf_physical_pages': py_pages,
-                'parser_counts_match': fitz_pages == py_pages,
+                'parser_counts_match': (fitz_pages == py_pages) if py_pages is not None else None,
                 'empty_page_count': len(empty_pages),
                 'empty_pages': empty_pages,
                 'trailing_blank_page': trailing_blank,

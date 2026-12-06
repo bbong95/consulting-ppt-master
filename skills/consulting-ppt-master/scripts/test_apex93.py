@@ -8,6 +8,7 @@ from pathlib import Path
 from pptx import Presentation
 from pptx.util import Inches
 
+from apex_platform import find_libreoffice
 import apex93_render_critic as a93
 
 
@@ -52,7 +53,8 @@ class Apex93RenderCriticTests(unittest.TestCase):
                 invalidation_log=inv_log,
                 prior_qa_sha256='0' * 64,
             )
-            self.assertEqual(res['status'], 'VISUAL_RENDER_VERIFIED', res)
+            expected_status = 'VISUAL_RENDER_VERIFIED' if find_libreoffice() else 'STATIC_ONLY_UNVERIFIED'
+            self.assertEqual(res['status'], expected_status, res)
             self.assertTrue(inv_log.is_file())
             self.assertIn('Source PPTX hash changed', inv_log.read_text(encoding='utf-8'))
 
