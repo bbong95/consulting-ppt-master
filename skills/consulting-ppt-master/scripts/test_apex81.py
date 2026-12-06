@@ -5,10 +5,17 @@ import json
 import socket
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
+import docx
+import fitz
+import openpyxl
+import pptx
+
 from apex56_integrity import DOTS
+from apex58_hancom import HP, HS
 from apex81_proposal_kb_builder import (
     EVIDENCE_CATEGORIES,
     KB_FOLDERS,
@@ -18,6 +25,7 @@ from apex81_proposal_kb_builder import (
     TECHNICAL_DOMAINS,
     VENDOR_CONFIRM_TAG,
     ExternalReferenceRegistry,
+    attach_law_verification,
     audit_kb_security,
     build_cost_resource_plan,
     build_methodology_plan,
@@ -29,6 +37,7 @@ from apex81_proposal_kb_builder import (
     validate_kb_reuse,
     verify_vendor_evidence,
 )
+from test_apex57 import fixture as hwp_fixture
 
 
 def _write_lf(path: Path, text: str) -> None:
@@ -534,6 +543,410 @@ class TestApex81ProposalKbBuilder(unittest.TestCase):
         self.assertEqual(len(tech['kb_grounded_capabilities']), 2)
         folders = {x['folder'] for x in tech['kb_grounded_capabilities']}
         self.assertEqual(folders, {'04_기술역량', '02_수행실적'})
+
+    def test_25_read_kb_entry_extracts_real_text_tables_from_pdf_hwpx_hwp_with_sidecar(self) -> None:
+        kb_dir = self.root / 'PROPOSAL_KNOWLEDGE_BASE'
+        init_proposal_kb(kb_dir)
+
+        # PDF with text + drawn table + <filename>.meta.json sidecar
+        pdf_path = kb_dir / '02_수행실적' / 'dr_reference.pdf'
+        doc = fitz.open()
+        page = doc.new_page()
+        page.insert_text((40, 40), '공공기관 재해복구 센터 구축 완료 보고', fontname='korea')
+        rows = [['사업명', '복구목표'], ['차세대 DR 구축', 'RTO 90분 달성']]
+        for r_i, row in enumerate(rows):
+            for c_i, val in enumerate(row):
+                rect = fitz.Rect(40 + c_i * 180, 70 + r_i * 30, 40 + (c_i + 1) * 180, 70 + (r_i + 1) * 30)
+                page.draw_rect(rect)
+                page.insert_text((rect.x0 + 4, rect.y0 + 20), val, fontname='korea')
+        doc.save(pdf_path)
+        doc.close()
+        _write_lf(
+            kb_dir / '02_수행실적' / 'dr_reference.pdf.meta.json',
+            json.dumps({
+                'title': '공공 DR 구축 실적증명',
+                'domain': 'DR_BCP',
+                'effective_date': '2026-06-01',
+                'expiry_date': '2028-06-01',
+                'verified': True,
+                'evidence_doc': 'dr_reference.pdf',
+                'tags': ['재해복구', 'DR'],
+            }, ensure_ascii=False),
+        )
+
+        # HWPX with table + <stem>.meta.json sidecar
+        hwpx_path = kb_dir / '04_기술역량' / 'sync_spec.hwpx'
+        body = (
+            f'<hs:sec xmlns:hs="{HS}" xmlns:hp="{HP}">'
+            '<hp:p><hp:run><hp:t>실시간 스토리지 복제 솔루션 규격</hp:t></hp:run></hp:p>'
+            '<hp:p><hp:run><hp:tbl rowCnt="1" colCnt="2">'
+            '<hp:tr>'
+            '<hp:tc><hp:subList><hp:p><hp:run><hp:t>복제지연</hp:t></hp:run></hp:p></hp:subList><hp:cellAddr rowAddr="0" colAddr="0"/><hp:cellSpan rowSpan="1" colSpan="1"/></hp:tc>'
+            '<hp:tc><hp:subList><hp:p><hp:run><hp:t>RPO 5분 이내</hp:t></hp:run></hp:p></hp:subList><hp:cellAddr rowAddr="0" colAddr="1"/><hp:cellSpan rowSpan="1" colSpan="1"/></hp:tc>'
+            '</hp:tr>'
+            '</hp:tbl></hp:run></hp:p>'
+            '</hs:sec>'
+        )
+        with zipfile.ZipFile(hwpx_path, 'w') as z:
+            z.writestr('mimetype', 'application/hwp+zip')
+            z.writestr('Contents/content.hpf', '<package><manifest><item id="s0" href="Contents/section0.xml"/></manifest><spine><itemref idref="s0"/></spine></package>')
+            z.writestr('Contents/section0.xml', body)
+        _write_lf(
+            kb_dir / '04_기술역량' / 'sync_spec.meta.json',
+            json.dumps({
+                'title': '실시간 복제 솔루션 사양서',
+                'domain': 'DR_BCP',
+                'effective_date': '2026-08-01',
+                'expiry_date': '2028-08-01',
+                'verified': True,
+                'evidence_doc': 'sync_spec.hwpx',
+            }, ensure_ascii=False),
+        )
+
+        # HWP binary
+        hwp_path = kb_dir / '05_수행방법론' / 'dr_method.hwp'
+        hwp_path.write_bytes(hwp_fixture('모의훈련 표준 절차 및 점검표'))
+
+        idx = index_proposal_kb(kb_dir)
+        # Sidecar .meta.json files must NOT be double-counted as separate entries
+        self.assertEqual(idx['entry_count'], 3)
+        by_name = {e['file_name']: e for e in idx['entries']}
+
+        pdf_entry = by_name['dr_reference.pdf']
+        self.assertIn('공공기관 재해복구 센터 구축 완료 보고', pdf_entry['text'])
+        self.assertIn('RTO 90분 달성', pdf_entry['text'])
+        self.assertTrue(pdf_entry['tables'])
+        self.assertTrue(pdf_entry['verified'])
+        self.assertEqual(pdf_entry['domain'], 'DR_BCP')
+
+        hwpx_entry = by_name['sync_spec.hwpx']
+        self.assertIn('실시간 스토리지 복제 솔루션 규격', hwpx_entry['text'])
+        self.assertIn('RPO 5분 이내', hwpx_entry['text'])
+        self.assertTrue(hwpx_entry['tables'])
+        self.assertTrue(hwpx_entry['verified'])
+
+        hwp_entry = by_name['dr_method.hwp']
+        self.assertIn('모의훈련 표준 절차', hwp_entry['text'])
+        self.assertFalse(hwp_entry['verified'])
+
+    def test_26_read_kb_entry_extracts_real_text_tables_from_docx_xlsx_pptx(self) -> None:
+        kb_dir = self.root / 'PROPOSAL_KNOWLEDGE_BASE'
+        init_proposal_kb(kb_dir)
+
+        # DOCX
+        docx_path = kb_dir / '10_인증및증빙' / 'isms_cert.docx'
+        doc = docx.Document()
+        doc.sections[0].header.paragraphs[0].text = '공식 인증 증빙 문서'
+        doc.add_paragraph('ISMS-P 정보보호 및 개인정보보호 관리체계 인증 보유')
+        tbl = doc.add_table(rows=2, cols=2)
+        tbl.cell(0, 0).text = '인증범위'
+        tbl.cell(0, 1).text = '인증번호'
+        tbl.cell(1, 0).text = '클라우드 대국민 포털'
+        tbl.cell(1, 1).text = 'ISMS-P-2026-001'
+        doc.save(docx_path)
+        _write_lf(
+            kb_dir / '10_인증및증빙' / 'isms_cert.docx.meta.json',
+            json.dumps({
+                'title': 'ISMS-P 인증서 사본',
+                'domain': 'ALL',
+                'category': 'certifications_patents',
+                'effective_date': '2026-01-01',
+                'expiry_date': '2028-12-31',
+                'verified': True,
+                'evidence_doc': 'isms_cert.docx',
+            }, ensure_ascii=False),
+        )
+
+        # XLSX
+        xlsx_path = kb_dir / '09_가격및산정기준' / 'std_rates.xlsx'
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = '등급별단가'
+        ws.append(['등급', '월단가'])
+        ws.append(['특급기술자', 11000000])
+        wb.save(xlsx_path)
+        _write_lf(
+            kb_dir / '09_가격및산정기준' / 'std_rates.meta.json',
+            json.dumps({
+                'title': '2026 표준 투입 단가표',
+                'domain': 'ALL',
+                'effective_date': '2026-10-01',
+                'expiry_date': '2027-06-30',
+                'verified': True,
+                'evidence_doc': 'std_rates.xlsx',
+                'role': 'PM',
+                'unit_price': 11000000,
+            }, ensure_ascii=False),
+        )
+
+        # PPTX
+        pptx_path = kb_dir / '07_표준아키텍처' / 'cloud_ref.pptx'
+        prs = pptx.Presentation()
+        slide = prs.slides.add_slide(prs.slide_layouts[5])
+        slide.shapes.title.text = 'CSAP 클라우드 랜딩존 표준 구조'
+        tbl_shape = slide.shapes.add_table(2, 2, 100000, 1000000, 5000000, 1200000)
+        tbl_shape.table.cell(0, 0).text = '계층'
+        tbl_shape.table.cell(0, 1).text = '구성요소'
+        tbl_shape.table.cell(1, 0).text = '네트워크'
+        tbl_shape.table.cell(1, 1).text = 'IaaS 허브스포크 VPC'
+        slide.notes_slide.notes_text_frame.text = 'PaaS 컨테이너 오케스트레이션 연계 포함'
+        prs.save(pptx_path)
+        _write_lf(
+            kb_dir / '07_표준아키텍처' / 'cloud_ref.pptx.meta.json',
+            json.dumps({
+                'title': '클라우드 랜딩존 참조 아키텍처',
+                'domain': 'CLOUD_MIGRATION',
+                'effective_date': '2026-09-01',
+                'expiry_date': '2027-09-01',
+                'verified': True,
+                'evidence_doc': 'cloud_ref.pptx',
+            }, ensure_ascii=False),
+        )
+
+        idx = index_proposal_kb(kb_dir)
+        self.assertEqual(idx['entry_count'], 3)
+        by_name = {e['file_name']: e for e in idx['entries']}
+
+        self.assertIn('ISMS-P-2026-001', by_name['isms_cert.docx']['text'])
+        self.assertTrue(by_name['isms_cert.docx']['tables'])
+        self.assertIn('특급기술자', by_name['std_rates.xlsx']['text'])
+        self.assertTrue(by_name['std_rates.xlsx']['tables'])
+        self.assertIn('CSAP 클라우드 랜딩존 표준 구조', by_name['cloud_ref.pptx']['text'])
+        self.assertIn('IaaS 허브스포크 VPC', by_name['cloud_ref.pptx']['text'])
+        self.assertIn('PaaS 컨테이너', by_name['cloud_ref.pptx']['text'])
+        self.assertTrue(by_name['cloud_ref.pptx']['tables'])
+
+        ev = verify_vendor_evidence(_sample_rfp('DR_BCP'), kb_index=idx, reference_date='2026-12-05')
+        verified_cats = {x['category'] for x in ev['verified_evidence_list']}
+        self.assertIn('인증서 및 특허', verified_cats)
+        self.assertIn('확정 견적', verified_cats)
+
+    def test_27_read_kb_entry_binary_without_sidecar_stays_unverified(self) -> None:
+        kb_dir = self.root / 'PROPOSAL_KNOWLEDGE_BASE'
+        init_proposal_kb(kb_dir)
+        pdf_path = kb_dir / '02_수행실적' / 'unverified_claim.pdf'
+        doc = fitz.open()
+        page = doc.new_page()
+        page.insert_text((40, 60), '유사 사업 수행실적 12건 보유', fontname='korea')
+        doc.save(pdf_path)
+        doc.close()
+
+        idx = index_proposal_kb(kb_dir)
+        entry = idx['entries'][0]
+        self.assertIn('수행실적 12건 보유', entry['text'])
+        self.assertFalse(entry['verified'])
+        ev = verify_vendor_evidence(_sample_rfp('DR_BCP'), kb_index=idx, reference_date='2026-12-05')
+        self.assertEqual(ev['summary']['verified_count'], 0)
+
+    def test_28_query_proposal_kb_korean_domain_synonym_expansion(self) -> None:
+        kb_dir = self.root / 'PROPOSAL_KNOWLEDGE_BASE'
+        init_proposal_kb(kb_dir)
+
+        docs = [
+            ('07_표준아키텍처', 'dr_entry.md', 'DR 및 BCP 전략', 'DR_BCP', 'RTO 1시간 및 RPO 10분 목표 아키텍처'),
+            ('07_표준아키텍처', 'cloud_entry.md', 'Cloud CSAP 전환', 'CLOUD_MIGRATION', 'IaaS 및 PaaS 기반 공공 클라우드 전환'),
+            ('06_사업관리', 'ito_entry.md', 'ITO 운영 SLA 관리', 'ALL', 'ITSM 프로세스 기반 SLA 준수 체계'),
+            ('06_사업관리', 'qa_entry.md', '전자정부 QA 점검', 'ALL', '단계별 QA 품질 점검 및 산출물 검증'),
+            ('04_기술역량', 'ai_entry.md', 'LLM MLOps 플랫폼', 'AI_DATA', 'LLM 서빙 및 MLOps 자동화 파이프라인'),
+        ]
+        for folder, fname, title, dom, body in docs:
+            _write_lf(
+                kb_dir / folder / fname,
+                f'---\ntitle: "{title}"\ndomain: {dom}\neffective_date: 2026-10-01\nexpiry_date: 2027-10-01\nverified: true\n---\n{body}\n',
+            )
+        idx = index_proposal_kb(kb_dir)
+
+        cases = [
+            ('재해복구', 'DR_BCP', 'DR 및 BCP 전략'),
+            ('클라우드', 'CLOUD_MIGRATION', 'Cloud CSAP 전환'),
+            ('유지보수', None, 'ITO 운영 SLA 관리'),
+            ('감리', None, '전자정부 QA 점검'),
+            ('인공지능', 'AI_DATA', 'LLM MLOps 플랫폼'),
+            ('DR', 'DR_BCP', 'DR 및 BCP 전략'),
+        ]
+        for query, dom, expected_title in cases:
+            with self.subTest(query=query):
+                res = query_proposal_kb(idx, query, target_domain=dom, reference_date='2026-12-05')
+                self.assertGreaterEqual(res['total_matched'], 1, f'expected match for {query!r}')
+                titles = [r['title'] for r in res['results']]
+                self.assertIn(expected_title, titles)
+
+    def test_29_query_proposal_kb_bm25_idf_and_length_normalization(self) -> None:
+        kb_dir = self.root / 'PROPOSAL_KNOWLEDGE_BASE'
+        init_proposal_kb(kb_dir)
+
+        _write_lf(
+            kb_dir / '07_표준아키텍처' / 'a_concise.md',
+            '---\ntitle: "클라우드 표준 가이드"\ndomain: CLOUD_MIGRATION\neffective_date: 2026-10-01\nexpiry_date: 2027-10-01\nverified: true\n---\n클라우드 전환 핵심 아키텍처\n',
+        )
+        filler = ' '.join([f'일반문서항목{i}' for i in range(120)])
+        _write_lf(
+            kb_dir / '07_표준아키텍처' / 'b_verbose.md',
+            f'---\ntitle: "일반 인프라 운영 참고서"\ndomain: CLOUD_MIGRATION\neffective_date: 2026-10-01\nexpiry_date: 2027-10-01\nverified: true\n---\n{filler} 클라우드 관련 단편 언급\n',
+        )
+        _write_lf(
+            kb_dir / '07_표준아키텍처' / 'c_rare_idf.md',
+            '---\ntitle: "클라우드 랜딩존 설계"\ndomain: CLOUD_MIGRATION\neffective_date: 2026-10-01\nexpiry_date: 2027-10-01\nverified: true\n---\n클라우드 랜딩존 계정 거버넌스\n',
+        )
+        idx = index_proposal_kb(kb_dir)
+
+        q1 = query_proposal_kb(idx, '클라우드', target_domain='CLOUD_MIGRATION', reference_date='2026-12-05')
+        self.assertGreater(q1['results'][0]['match_score'], q1['results'][-1]['match_score'])
+        self.assertEqual(q1['results'][-1]['file_name'], 'b_verbose.md')
+
+        q2 = query_proposal_kb(idx, '클라우드 랜딩존', target_domain='CLOUD_MIGRATION', reference_date='2026-12-05')
+        self.assertEqual(q2['results'][0]['file_name'], 'c_rare_idf.md')
+
+    def test_30_query_proposal_kb_short_ascii_word_boundary_safety(self) -> None:
+        kb_dir = self.root / 'PROPOSAL_KNOWLEDGE_BASE'
+        init_proposal_kb(kb_dir)
+        _write_lf(
+            kb_dir / '04_기술역량' / 'unrelated_domain.md',
+            '---\ntitle: "Domain Email Gateway"\ndomain: ALL\neffective_date: 2026-10-01\nexpiry_date: 2027-10-01\nverified: true\n---\nHandles domain routing and email filtering only.\n',
+        )
+        idx = index_proposal_kb(kb_dir)
+        res = query_proposal_kb(idx, '인공지능', reference_date='2026-12-05')
+        self.assertEqual(res['total_matched'], 0)
+
+    def test_31_attach_law_verification_on_registry_preserves_unverified(self) -> None:
+        reg = ExternalReferenceRegistry()
+        reg.register(
+            'EXT-LAW-01',
+            title='전자정부법 클라우드 우선 이용 규정',
+            url='https://www.law.go.kr',
+            effective_date='[시행일 확인 필요]',
+            version='[현행 법령 확인 필요]',
+            issuer='행정안전부',
+            verification_status='UNVERIFIED_NEEDS_CONFIRMATION',
+        )
+        reg.register(
+            'EXT-STD-02',
+            title='공공기관 정보시스템 감리 기준',
+            url='https://www.mois.go.kr',
+            effective_date='[고시일 확인 필요]',
+            version='[고시 버전 확인 필요]',
+            issuer='행정안전부',
+            verification_status='UNVERIFIED_NEEDS_CONFIRMATION',
+        )
+
+        updated = reg.attach_law_verification(
+            'EXT-LAW-01',
+            law_name='전자정부법',
+            effective_date='2025-07-08',
+            article='제54조의2',
+            source_url='https://www.law.go.kr/법령/전자정부법',
+            verified_at='2026-12-06T01:00:00Z',
+        )
+        self.assertEqual(updated['verification_status'], 'VERIFIED_OFFICIAL_LAW')
+        self.assertEqual(updated['verification_source'], 'korean-law-node')
+        self.assertEqual(updated['law_name'], '전자정부법')
+        self.assertEqual(updated['article'], '제54조의2')
+        self.assertEqual(updated['effective_date'], '2025-07-08')
+        self.assertEqual(reg.get('EXT-STD-02')['verification_status'], 'UNVERIFIED_NEEDS_CONFIRMATION')
+
+    def test_32_attach_law_verification_helper_dict_list_and_validation(self) -> None:
+        tech = build_technical_proposal(_sample_rfp('CLOUD_MIGRATION'))
+        ext_dict = tech['external_references']
+        target_id = ext_dict['references'][0]['ref_id']
+        res_dict = attach_law_verification(
+            ext_dict,
+            target_id,
+            law_name='클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률',
+            effective_date='2025-01-31',
+            article='제20조',
+            source_url='https://www.law.go.kr/법령/클라우드컴퓨팅법',
+            verified_at='2026-12-06',
+        )
+        self.assertEqual(res_dict['verification_status'], 'VERIFIED_OFFICIAL_LAW')
+        self.assertEqual(ext_dict['references'][0]['verification_status'], 'VERIFIED_OFFICIAL_LAW')
+
+        ref_list: list[dict] = []
+        created = attach_law_verification(
+            ref_list,
+            'EXT-LAW-NEW',
+            law_name='개인정보 보호법',
+            effective_date='2025-03-13',
+            article='제29조',
+            source_url='https://www.law.go.kr/법령/개인정보보호법',
+            verified_at='2026-12-06',
+        )
+        self.assertEqual(created['verification_status'], 'VERIFIED_OFFICIAL_LAW')
+        self.assertEqual(len(ref_list), 1)
+
+        reg = ExternalReferenceRegistry()
+        with self.assertRaises(ValueError):
+            attach_law_verification(
+                reg,
+                'BAD-URL',
+                law_name='전자정부법',
+                effective_date='2025-07-08',
+                article='제1조',
+                source_url='ftp://law.go.kr',
+                verified_at='2026-12-06',
+            )
+        with self.assertRaises(ValueError):
+            attach_law_verification(
+                reg,
+                'BAD-DATE',
+                law_name='전자정부법',
+                effective_date='[미확인]',
+                article='제1조',
+                source_url='https://www.law.go.kr',
+                verified_at='2026-12-06',
+            )
+
+    def test_33_audit_kb_security_detects_pii_in_binary_docx_entry(self) -> None:
+        kb_dir = self.root / 'PROPOSAL_KNOWLEDGE_BASE'
+        init_proposal_kb(kb_dir)
+        staff_docx = kb_dir / '03_전문인력' / 'staff_profile.docx'
+        doc = docx.Document()
+        doc.add_paragraph('성명: 김투입, 주민등록번호: 900101-1234567')
+        doc.save(staff_docx)
+
+        audit = audit_kb_security(kb_dir, reference_date='2026-12-05')
+        self.assertEqual(audit['status'], 'BLOCKED')
+        self.assertTrue(any('주민등록번호' in e for e in audit['errors']))
+
+    def test_34_zero_middle_dots_offline_and_lf_no_bom_hygiene_v7(self) -> None:
+        with patch.object(socket, 'create_connection', side_effect=AssertionError('network call forbidden')):
+            kb_dir = self.root / 'PROPOSAL_KNOWLEDGE_BASE'
+            init_proposal_kb(kb_dir)
+            docx_path = kb_dir / '04_기술역량' / 'ai_platform.docx'
+            doc = docx.Document()
+            doc.add_paragraph('AI 및 LLM 기반 RAG MLOps 운영 체계')
+            doc.save(docx_path)
+            _write_lf(
+                kb_dir / '04_기술역량' / 'ai_platform.docx.meta.json',
+                json.dumps({
+                    'title': '인공지능 RAG 플랫폼',
+                    'domain': 'AI_DATA',
+                    'effective_date': '2026-10-01',
+                    'expiry_date': '2027-10-01',
+                    'verified': True,
+                    'evidence_doc': 'ai_platform.docx',
+                }, ensure_ascii=False),
+            )
+            idx = index_proposal_kb(kb_dir)
+            q = query_proposal_kb(idx, '인공지능', target_domain='AI_DATA', reference_date='2026-12-05')
+            self.assertEqual(q['total_matched'], 1)
+            reg = ExternalReferenceRegistry()
+            law = attach_law_verification(
+                reg,
+                'EXT-LAW-AI',
+                law_name='인공지능 발전과 신뢰 기반 조성 등에 관한 기본법',
+                effective_date='2026-01-22',
+                article='제31조',
+                source_url='https://www.law.go.kr/법령/인공지능기본법',
+                verified_at='2026-12-06',
+            )
+            for s in _collect_strings({'q': q, 'law': law}):
+                self.assertEqual([c for c in DOTS if c in s], [], f'prohibited middle dot in: {s!r}')
+
+        scripts_dir = Path(__file__).resolve().parent
+        for fname in ('apex81_proposal_kb_builder.py', 'test_apex81.py'):
+            raw = (scripts_dir / fname).read_bytes()
+            self.assertFalse(raw.startswith(b'\xef\xbb\xbf'), f'{fname} must not have UTF-8 BOM')
+            self.assertNotIn(b'\r\n', raw, f'{fname} must use LF line endings only')
 
 
 if __name__ == '__main__':

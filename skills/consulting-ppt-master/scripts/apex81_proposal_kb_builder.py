@@ -5,10 +5,13 @@ Offline-deterministic; zero network calls; zero middle dots in generated Korean 
 """
 from __future__ import annotations
 
+import collections
 import hashlib
 import json
+import math
 import os
 import re
+import zipfile
 from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -27,6 +30,7 @@ __all__ = [
     'METHODOLOGY_TYPES',
     'EVIDENCE_CATEGORIES',
     'ExternalReferenceRegistry',
+    'attach_law_verification',
     'init_proposal_kb',
     'index_proposal_kb',
     'query_proposal_kb',
@@ -521,11 +525,224 @@ def _resolve_kb_root(base_dir: str | Path) -> Path:
     return root
 
 
+def _load_sidecar_meta(file_path: Path) -> dict[str, Any]:
+    """Load optional sidecar metadata (<filename>.meta.json or <stem>.meta.json)."""
+    candidates = (
+        file_path.parent / f'{file_path.name}.meta.json',
+        file_path.parent / f'{file_path.stem}.meta.json',
+    )
+    for cand in candidates:
+        if cand.is_file():
+            try:
+                loaded = json.loads(cand.read_text(encoding='utf-8-sig'))
+                if isinstance(loaded, dict):
+                    return loaded
+            except Exception as exc:
+                return {'sidecar_parse_error': str(exc)}
+    return {}
+
+
+def _extract_binary_kb_content(file_path: Path, ext: str) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
+    """Extract real text and tables from PDF/HWP/HWPX/DOCX/XLSX/PPTX KB documents."""
+    text_parts: list[str] = []
+    tables: list[dict[str, Any]] = []
+    extra_meta: dict[str, Any] = {}
+
+    try:
+        if ext == '.pdf':
+            import fitz
+
+            with fitz.open(file_path) as doc:
+                if doc.needs_pass:
+                    extra_meta['parse_error'] = 'protected PDF requires authorized extraction'
+                    return file_path.stem, tables, extra_meta
+                for page_no, page in enumerate(doc, 1):
+                    page_txt = (page.get_text('text') or '').strip()
+                    if page_txt:
+                        text_parts.append(page_txt)
+                    drawings = page.get_drawings()
+                    if drawings and hasattr(page, 'find_tables'):
+                        for t_idx, tbl in enumerate(page.find_tables(paths=drawings).tables, 1):
+                            raw_rows = [['' if c is None else str(c).strip() for c in r] for r in tbl.extract()]
+                            if raw_rows:
+                                tables.append({
+                                    'locator': f'page:{page_no}:table:{t_idx}',
+                                    'headers': raw_rows[0],
+                                    'rows': raw_rows[1:] if len(raw_rows) > 1 else [],
+                                    'raw_rows': raw_rows,
+                                })
+                                for row in raw_rows:
+                                    joined = ' | '.join(c for c in row if c)
+                                    if joined:
+                                        text_parts.append(joined)
+        elif ext in ('.hwp', '.hwpx'):
+            from apex58_hancom import extract as hancom_extract
+
+            raw_units = hancom_extract(file_path)
+            table_cells: dict[str, dict[tuple[int, int], str]] = collections.defaultdict(dict)
+            table_locs: list[str] = []
+            for u in raw_units:
+                kind = u.get('kind', '')
+                details = u.get('details', {}) if isinstance(u.get('details'), dict) else {}
+                loc = str(u.get('locator', ''))
+                txt = str(u.get('text', '')).strip()
+                if kind == 'table':
+                    if loc not in table_locs:
+                        table_locs.append(loc)
+                    continue
+                if kind != 'text' or not txt:
+                    continue
+                tbl_loc = details.get('table')
+                if tbl_loc and details.get('row') is not None and details.get('col') is not None:
+                    r_no = int(details['row'])
+                    c_no = int(details['col'])
+                    prev = table_cells[tbl_loc].get((r_no, c_no), '')
+                    table_cells[tbl_loc][(r_no, c_no)] = (prev + ' ' + txt).strip() if prev else txt
+                else:
+                    text_parts.append(txt)
+            for tbl_loc in table_locs:
+                cells = table_cells.get(tbl_loc, {})
+                if not cells:
+                    continue
+                max_r = max((r for r, _ in cells), default=0) + 1
+                max_c = max((c for _, c in cells), default=0) + 1
+                raw_rows = [[cells.get((r, c), '') for c in range(max_c)] for r in range(max_r)]
+                tables.append({
+                    'locator': tbl_loc,
+                    'headers': raw_rows[0],
+                    'rows': raw_rows[1:] if len(raw_rows) > 1 else [],
+                    'raw_rows': raw_rows,
+                })
+                for row in raw_rows:
+                    joined = ' | '.join(c for c in row if c)
+                    if joined:
+                        text_parts.append(joined)
+        elif ext == '.docx':
+            import docx
+            from docx.table import Table
+            from docx.text.paragraph import Paragraph
+
+            doc = docx.Document(str(file_path))
+            t_idx = 0
+            for child in doc.element.body:
+                lname = child.tag.rsplit('}', 1)[-1]
+                if lname == 'p':
+                    txt = (Paragraph(child, doc).text or '').strip()
+                    if txt:
+                        text_parts.append(txt)
+                elif lname == 'tbl':
+                    t_idx += 1
+                    tbl = Table(child, doc)
+                    raw_rows: list[list[str]] = []
+                    for row in tbl.rows:
+                        cells_txt: list[str] = []
+                        uniq_txt: list[str] = []
+                        seen_tc: set[int] = set()
+                        for cell in row.cells:
+                            ct = re.sub(r'\s+', ' ', cell.text or '').strip()
+                            cells_txt.append(ct)
+                            if id(cell._tc) not in seen_tc:
+                                seen_tc.add(id(cell._tc))
+                                if ct:
+                                    uniq_txt.append(ct)
+                        if any(cells_txt):
+                            raw_rows.append(cells_txt)
+                            joined = ' | '.join(uniq_txt)
+                            if joined:
+                                text_parts.append(joined)
+                    if raw_rows:
+                        tables.append({
+                            'locator': f'docx:table:{t_idx}',
+                            'headers': raw_rows[0],
+                            'rows': raw_rows[1:] if len(raw_rows) > 1 else [],
+                            'raw_rows': raw_rows,
+                        })
+            for sec in doc.sections:
+                for hf in (sec.header, sec.footer):
+                    if hf is None:
+                        continue
+                    for p in hf.paragraphs:
+                        t = (p.text or '').strip()
+                        if t and t not in text_parts:
+                            text_parts.append(t)
+        elif ext in ('.xlsx', '.xlsm'):
+            import openpyxl
+
+            with zipfile.ZipFile(file_path) as _:
+                pass
+            wb = openpyxl.load_workbook(file_path, read_only=True, data_only=False, keep_links=False)
+            try:
+                for ws in wb:
+                    text_parts.append(ws.title)
+                    raw_rows: list[list[str]] = []
+                    for row in ws.iter_rows(values_only=True):
+                        vals = ['' if v is None else str(v).strip() for v in row]
+                        if not any(vals):
+                            continue
+                        raw_rows.append(vals)
+                        joined = ' | '.join(v for v in vals if v)
+                        if joined:
+                            text_parts.append(joined)
+                    if raw_rows:
+                        tables.append({
+                            'locator': f'{ws.title}!table',
+                            'headers': raw_rows[0],
+                            'rows': raw_rows[1:] if len(raw_rows) > 1 else [],
+                            'raw_rows': raw_rows,
+                        })
+            finally:
+                wb.close()
+        elif ext == '.pptx':
+            import pptx
+
+            prs = pptx.Presentation(str(file_path))
+            for s_idx, slide in enumerate(prs.slides, 1):
+                for sh_idx, shape in enumerate(slide.shapes, 1):
+                    if getattr(shape, 'has_text_frame', False):
+                        for para in shape.text_frame.paragraphs:
+                            pt = (para.text or '').strip()
+                            if pt:
+                                text_parts.append(pt)
+                    if getattr(shape, 'has_table', False):
+                        raw_rows = [
+                            [re.sub(r'\s+', ' ', cell.text or '').strip() for cell in row.cells]
+                            for row in shape.table.rows
+                        ]
+                        if raw_rows:
+                            tables.append({
+                                'locator': f'slide:{s_idx}:table:{sh_idx}',
+                                'headers': raw_rows[0],
+                                'rows': raw_rows[1:] if len(raw_rows) > 1 else [],
+                                'raw_rows': raw_rows,
+                            })
+                            for row in raw_rows:
+                                joined = ' | '.join(c for c in row if c)
+                                if joined:
+                                    text_parts.append(joined)
+                if getattr(slide, 'has_notes_slide', False) and slide.notes_slide.notes_text_frame:
+                    nt = (slide.notes_slide.notes_text_frame.text or '').strip()
+                    if nt:
+                        text_parts.append(nt)
+        else:
+            extra_meta['binary_asset'] = True
+            return file_path.stem, tables, extra_meta
+    except Exception as exc:
+        extra_meta['parse_error'] = str(exc)
+        return file_path.stem, tables, extra_meta
+
+    combined = '\n'.join(p for p in text_parts if p).strip()
+    if not combined:
+        extra_meta['empty_extracted_text'] = True
+        combined = file_path.stem
+    return combined, tables, extra_meta
+
+
 def _read_kb_entry(file_path: Path, folder_name: str, kb_root: Path) -> dict[str, Any]:
     rel = file_path.relative_to(kb_root).as_posix()
     ext = file_path.suffix.lower()
     meta: dict[str, Any] = {}
     body_text = ''
+    extracted_tables: list[dict[str, Any]] = []
 
     if ext == '.json':
         try:
@@ -543,9 +760,16 @@ def _read_kb_entry(file_path: Path, folder_name: str, kb_root: Path) -> dict[str
         raw_text = file_path.read_text(encoding='utf-8-sig', errors='replace')
         meta, body = _parse_frontmatter(raw_text)
         body_text = body.strip() or raw_text.strip()
+    elif ext in ('.pdf', '.hwp', '.hwpx', '.docx', '.xlsx', '.xlsm', '.pptx'):
+        body_text, extracted_tables, bin_meta = _extract_binary_kb_content(file_path, ext)
+        meta = dict(bin_meta)
     else:
         meta = {'binary_asset': True}
         body_text = file_path.stem
+
+    sidecar = _load_sidecar_meta(file_path)
+    if sidecar:
+        meta.update(sidecar)
 
     spec = _FOLDER_SPEC_MAP[folder_name]
     entry_id = 'KB-' + hashlib.sha256(rel.encode('utf-8')).hexdigest()[:12].upper()
@@ -572,6 +796,7 @@ def _read_kb_entry(file_path: Path, folder_name: str, kb_root: Path) -> dict[str
         'role': meta.get('role', ''),
         'category': meta.get('category', ''),
         'tags': meta.get('tags', []),
+        'tables': extracted_tables,
         'metadata': meta,
         'text': body_text,
     }
@@ -607,7 +832,7 @@ def index_proposal_kb(base_dir: str | Path) -> dict[str, Any]:
         for p in sorted(fdir.rglob('*')):
             if not p.is_file():
                 continue
-            if p.name in ('README.md', '.gitignore', 'kb_manifest.json'):
+            if p.name in ('README.md', '.gitignore', 'kb_manifest.json') or p.name.endswith('.meta.json'):
                 continue
             entry = _read_kb_entry(p, fname, kb_root)
             entries.append(entry)
@@ -738,6 +963,48 @@ def validate_kb_reuse(
     }
 
 
+_DOMAIN_SYNONYM_GROUPS: tuple[frozenset[str], ...] = (
+    frozenset({'재해복구', 'dr', 'bcp', 'rto', 'rpo', '업무연속성', '재난복구'}),
+    frozenset({'클라우드', 'cloud', 'csap', 'iaas', 'paas', 'saas', '랜딩존', '클라우드전환'}),
+    frozenset({'유지보수', '유지관리', 'ito', 'sla', 'itsm', '운영관리'}),
+    frozenset({'감리', '전자정부', 'qa', '품질보증', '감리대응'}),
+    frozenset({'인공지능', 'ai', 'llm', 'mlops', 'rag', '생성형ai'}),
+)
+
+
+def _synonym_group_for(token: str) -> set[str]:
+    t = token.casefold()
+    expanded: set[str] = {t}
+    for grp in _DOMAIN_SYNONYM_GROUPS:
+        if t in grp:
+            expanded.update(grp)
+        else:
+            for term in grp:
+                if len(term) >= 2 and term.isascii() is False and term in t:
+                    expanded.update(grp)
+                    break
+    return expanded
+
+
+def _term_hits_in_doc(term: str, doc_tokens: list[str], doc_lower: str) -> int:
+    exact = sum(1 for dt in doc_tokens if dt == term)
+    if exact > 0:
+        return exact
+    if term.isascii():
+        return len(re.findall(rf'(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])', doc_lower))
+    return doc_lower.count(term)
+
+
+def _entry_searchable_text(entry: dict[str, Any]) -> str:
+    return ' '.join([
+        str(entry.get('title', '')),
+        str(entry.get('domain', '')),
+        str(entry.get('category', '')),
+        ' '.join(str(t) for t in entry.get('tags', []) if t),
+        str(entry.get('text', '')),
+    ])
+
+
 def query_proposal_kb(
     kb_index: dict[str, Any],
     query: str,
@@ -748,31 +1015,96 @@ def query_proposal_kb(
     include_blocked: bool = False,
     top_k: int = 10,
 ) -> dict[str, Any]:
-    """Query indexed KB entries with automatic freshness, availability, and domain validation."""
-    q_tokens = set(_tokenize(query))
+    """Query indexed KB entries using domain synonym expansion, BM25 relevance scoring, and reuse validation."""
+    entries = list(kb_index.get('entries', []))
+    q_tokens = _tokenize(query)
+    unique_q_tokens = list(dict.fromkeys(q_tokens))
+    concept_groups: list[tuple[str, set[str]]] = [
+        (qt, _synonym_group_for(qt)) for qt in unique_q_tokens
+    ]
+    expanded_terms = sorted({syn for _, syns in concept_groups for syn in syns})
+
+    # Precompute corpus token lists & BM25 statistics
+    corpus_docs: list[tuple[dict[str, Any], list[str], str, list[str], str]] = []
+    for entry in entries:
+        searchable = _entry_searchable_text(entry)
+        title_str = str(entry.get('title', ''))
+        doc_tokens = _tokenize(searchable)
+        title_tokens = _tokenize(title_str)
+        corpus_docs.append((entry, doc_tokens, searchable.casefold(), title_tokens, title_str.casefold()))
+
+    n_docs = max(1, len(corpus_docs))
+    avgdl = sum(len(dt) for _, dt, _, _, _ in corpus_docs) / n_docs if corpus_docs else 1.0
+    avgdl = max(1.0, avgdl)
+    k1 = 1.5
+    b = 0.75
+
+    # Document frequency per query concept (exact or synonym hit)
+    concept_dfs: list[int] = []
+    for qt, syns in concept_groups:
+        df = 0
+        for _, doc_tokens, doc_lower, _, _ in corpus_docs:
+            if any(_term_hits_in_doc(s, doc_tokens, doc_lower) > 0 for s in syns):
+                df += 1
+        concept_dfs.append(df)
+
     folder_filter = set(folders) if folders else None
     matched: list[dict[str, Any]] = []
     blocked: list[dict[str, Any]] = []
+    norm_q = norm(query)
 
-    for entry in kb_index.get('entries', []):
+    for entry, doc_tokens, doc_lower, title_tokens, title_lower in corpus_docs:
         if folder_filter and entry.get('folder') not in folder_filter:
             continue
-        searchable = ' '.join([
-            str(entry.get('title', '')),
-            str(entry.get('domain', '')),
-            ' '.join(str(t) for t in entry.get('tags', []) if t),
-            str(entry.get('text', '')),
-        ])
-        e_tokens = set(_tokenize(searchable))
-        overlap = len(q_tokens & e_tokens) if q_tokens else 1
-        if q_tokens and overlap == 0 and norm(query) not in norm(searchable):
-            continue
+
+        dl = max(1, len(doc_tokens))
+        bm25_score = 0.0
+        concept_hits = 0
+        matched_terms: list[str] = []
+
+        if unique_q_tokens:
+            for (qt, syns), df in zip(concept_groups, concept_dfs):
+                exact_tf = _term_hits_in_doc(qt, doc_tokens, doc_lower)
+                syn_tf = 0
+                for syn in syns:
+                    if syn == qt:
+                        continue
+                    hits = _term_hits_in_doc(syn, doc_tokens, doc_lower)
+                    if hits > 0:
+                        syn_tf += hits
+                        if syn not in matched_terms:
+                            matched_terms.append(syn)
+                if exact_tf > 0 and qt not in matched_terms:
+                    matched_terms.append(qt)
+
+                effective_tf = float(exact_tf) + (0.8 * float(syn_tf))
+                if effective_tf > 0:
+                    concept_hits += 1
+                    idf = math.log(1.0 + (n_docs - df + 0.5) / (df + 0.5))
+                    tf_norm = (effective_tf * (k1 + 1.0)) / (effective_tf + k1 * (1.0 - b + b * (dl / avgdl)))
+                    bm25_score += idf * tf_norm
+
+                # Title boost for exact or synonym match in title
+                if _term_hits_in_doc(qt, title_tokens, title_lower) > 0:
+                    bm25_score += 0.6
+                elif any(_term_hits_in_doc(s, title_tokens, title_lower) > 0 for s in syns):
+                    bm25_score += 0.35
+
+            phrase_hit = bool(norm_q and norm_q in norm(_entry_searchable_text(entry)))
+            if concept_hits == 0 and not phrase_hit:
+                continue
+            if norm_q and norm_q in norm(str(entry.get('title', ''))):
+                bm25_score += 1.5
+            elif phrase_hit and bm25_score == 0.0:
+                bm25_score = 0.5
+        else:
+            bm25_score = 1.0
 
         reuse = validate_kb_reuse(entry, target_domain=target_domain, reference_date=reference_date)
-        score = overlap * 10 + (5 if norm(query) and norm(query) in norm(entry.get('title', '')) else 0)
         record = {
             **entry,
-            'match_score': score,
+            'match_score': round(bm25_score, 4),
+            'matched_terms': matched_terms,
             'reuse_validation': reuse,
         }
         if reuse['reusable']:
@@ -787,6 +1119,7 @@ def query_proposal_kb(
     return {
         'schema': 'apex-proposal-kb-query-v1',
         'query': query,
+        'expanded_terms': expanded_terms,
         'target_domain': _normalize_domain_token(target_domain) or None,
         'results': matched[:max(1, top_k)],
         'blocked_results': blocked,
@@ -982,7 +1315,7 @@ class ExternalReferenceRegistry:
         self._refs: dict[str, dict[str, Any]] = {}
         if initial:
             for item in initial:
-                self.register(
+                rec = self.register(
                     str(item['ref_id']),
                     title=str(item['title']),
                     url=str(item['url']),
@@ -993,6 +1326,9 @@ class ExternalReferenceRegistry:
                     summary=_strip_dots(str(item.get('summary', ''))),
                     verification_status=str(item.get('verification_status', 'VERIFIED_OFFICIAL_STANDARD')),
                 )
+                for extra_k in ('law_name', 'article', 'source_url', 'verified_at', 'verification_source', 'law_verification'):
+                    if extra_k in item:
+                        self._refs[rec['ref_id']][extra_k] = item[extra_k]
 
     def register(
         self,
@@ -1028,6 +1364,70 @@ class ExternalReferenceRegistry:
         self._refs[rid] = record
         return dict(record)
 
+    def attach_law_verification(
+        self,
+        ref_id: str,
+        *,
+        law_name: str,
+        effective_date: str,
+        article: str,
+        source_url: str,
+        verified_at: str,
+    ) -> dict[str, Any]:
+        """Bind a verified korean-law-node MCP record onto an external reference entry."""
+        rid = str(ref_id or '').strip()
+        clean_law = _strip_dots(str(law_name or '').strip())
+        clean_eff = str(effective_date or '').strip()
+        clean_art = _strip_dots(str(article or '').strip())
+        clean_url = str(source_url or '').strip()
+        clean_ver = str(verified_at or '').strip()
+
+        if not rid or not clean_law or not clean_eff or not clean_art or not clean_url or not clean_ver:
+            raise ValueError('attach_law_verification requires ref_id, law_name, effective_date, article, source_url, and verified_at')
+        if not re.match(r'^https?://', clean_url, re.I):
+            raise ValueError(f'official law source_url must begin with http:// or https://: {clean_url!r}')
+        if _parse_date(clean_eff) is None:
+            raise ValueError(f'effective_date must be a valid YYYY-MM-DD date: {clean_eff!r}')
+        if _parse_date(clean_ver) is None:
+            raise ValueError(f'verified_at must be a valid ISO date/timestamp: {clean_ver!r}')
+
+        verification_payload = {
+            'law_name': clean_law,
+            'effective_date': clean_eff,
+            'article': clean_art,
+            'source_url': clean_url,
+            'verified_at': clean_ver,
+            'provider': 'korean-law-node',
+        }
+        existing = self._refs.get(rid)
+        if existing is None:
+            record = self.register(
+                rid,
+                title=clean_law,
+                url=clean_url,
+                effective_date=clean_eff,
+                version=f'시행 {clean_eff}',
+                issuer='법제처 국가법령정보센터',
+                category='OFFICIAL_LAW',
+                summary=f'{clean_law} {clean_art}',
+                verification_status='VERIFIED_OFFICIAL_LAW',
+            )
+            existing = self._refs[rid]
+        else:
+            existing['url'] = clean_url
+            existing['effective_date'] = clean_eff
+            if str(existing.get('version', '')).startswith('['):
+                existing['version'] = f'시행 {clean_eff}'
+            existing['verification_status'] = 'VERIFIED_OFFICIAL_LAW'
+
+        existing['law_name'] = clean_law
+        existing['article'] = clean_art
+        existing['source_url'] = clean_url
+        existing['verified_at'] = clean_ver
+        existing['verification_source'] = 'korean-law-node'
+        existing['law_verification'] = verification_payload
+        return dict(existing)
+
     def get(self, ref_id: str) -> dict[str, Any] | None:
         item = self._refs.get(ref_id)
         return dict(item) if item is not None else None
@@ -1042,6 +1442,91 @@ class ExternalReferenceRegistry:
             'source_layer': 'EXTERNAL_OFFICIAL_STANDARD',
             'references': self.list_references(),
         }
+
+
+def attach_law_verification(
+    registry_or_refs: ExternalReferenceRegistry | dict[str, Any] | list[dict[str, Any]],
+    ref_id: str,
+    *,
+    law_name: str,
+    effective_date: str,
+    article: str,
+    source_url: str,
+    verified_at: str,
+) -> dict[str, Any]:
+    """Attach a live korean-law-node verification record to a Registry, external_references dict, or ref list."""
+    if isinstance(registry_or_refs, ExternalReferenceRegistry):
+        return registry_or_refs.attach_law_verification(
+            ref_id,
+            law_name=law_name,
+            effective_date=effective_date,
+            article=article,
+            source_url=source_url,
+            verified_at=verified_at,
+        )
+
+    rid = str(ref_id or '').strip()
+    clean_law = _strip_dots(str(law_name or '').strip())
+    clean_eff = str(effective_date or '').strip()
+    clean_art = _strip_dots(str(article or '').strip())
+    clean_url = str(source_url or '').strip()
+    clean_ver = str(verified_at or '').strip()
+    if not rid or not clean_law or not clean_eff or not clean_art or not clean_url or not clean_ver:
+        raise ValueError('attach_law_verification requires ref_id, law_name, effective_date, article, source_url, and verified_at')
+    if not re.match(r'^https?://', clean_url, re.I):
+        raise ValueError(f'official law source_url must begin with http:// or https://: {clean_url!r}')
+    if _parse_date(clean_eff) is None:
+        raise ValueError(f'effective_date must be a valid YYYY-MM-DD date: {clean_eff!r}')
+    if _parse_date(clean_ver) is None:
+        raise ValueError(f'verified_at must be a valid ISO date/timestamp: {clean_ver!r}')
+
+    if isinstance(registry_or_refs, dict) and isinstance(registry_or_refs.get('references'), list):
+        ref_list = registry_or_refs['references']
+        container_dict: dict[str, Any] | None = registry_or_refs
+    elif isinstance(registry_or_refs, list):
+        ref_list = registry_or_refs
+        container_dict = None
+    else:
+        raise TypeError('registry_or_refs must be ExternalReferenceRegistry, dict with references, or list of reference dicts')
+
+    target: dict[str, Any] | None = next((r for r in ref_list if isinstance(r, dict) and str(r.get('ref_id', '')).strip() == rid), None)
+    if target is None:
+        target = {
+            'ref_id': rid,
+            'title': clean_law,
+            'url': clean_url,
+            'effective_date': clean_eff,
+            'version': f'시행 {clean_eff}',
+            'issuer': '법제처 국가법령정보센터',
+            'category': 'OFFICIAL_LAW',
+            'summary': f'{clean_law} {clean_art}',
+            'source_layer': 'EXTERNAL_OFFICIAL_STANDARD',
+            'rfp_origin': False,
+        }
+        ref_list.append(target)
+        if container_dict is not None and 'count' in container_dict:
+            container_dict['count'] = len(ref_list)
+    else:
+        target['url'] = clean_url
+        target['effective_date'] = clean_eff
+        if str(target.get('version', '')).startswith('['):
+            target['version'] = f'시행 {clean_eff}'
+
+    target['verification_status'] = 'VERIFIED_OFFICIAL_LAW'
+    target['law_name'] = clean_law
+    target['article'] = clean_art
+    target['source_url'] = clean_url
+    target['verified_at'] = clean_ver
+    target['verification_source'] = 'korean-law-node'
+    target['law_verification'] = {
+        'law_name': clean_law,
+        'effective_date': clean_eff,
+        'article': clean_art,
+        'source_url': clean_url,
+        'verified_at': clean_ver,
+        'provider': 'korean-law-node',
+    }
+    return dict(target)
 
 
 def _default_official_refs_for_domain(domain: str) -> list[dict[str, Any]]:

@@ -1,22 +1,22 @@
 {
   "interface": {
     "displayName": "Consulting PPT Master",
-    "shortDescription": "APEX V6.1.0: 39스킬, 15엔진 RFP제안, 72디자인, 3트랙 PM, 697회귀 PASS",
-    "longDescription": "APEX V6.1.0 Official Release: 39개 스킬 생태계, 40개 모듈 697개 전수 회귀시험(0 실패/0 건너뜀), RFP-to-Proposal 15엔진 10대 산출물(편집형 PPTX, 오프라인 모션 HTML, RTM/평가표, 레드팀, B1~B8 및 G1~G10 게이트), 12개 주제 카테고리 72종 WCAG 2.1 AA 디자인 프로파일, 3트랙 PM 산출물(구축 SI_BUILD, ISP_ISMP, 유지보수 MAINTENANCE_ITO 실수식 엑셀 365개, PPTX, HTML, PM1~PM8), 60종 0경고 및 207/207 수락 완료. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
+    "shortDescription": "APEX V7.0.0: 42스킬, 43모듈 817회귀 PASS, 72 Visual DNA, 3트랙 PM, DOCX/HWPX",
+    "longDescription": "APEX V7.0.0 Official Release: 42개 스킬 생태계, 43개 모듈 817개 전수 회귀시험(0 실패/0 건너뜀), RFP-to-Proposal 다중 파일/포맷 통합 엔진(사전질의서, 5포맷 KB, .docx/.hwpx, 9대 아키타입 PPTX, D3 v7.9.2 HTML, 1:1 스크립트, PM 부속서, 레드팀 HIGH 차단, B1~B10 및 G1~G10 게이트), 12카테고리 72종 True Visual DNA(13 chrome_style, 8쌍 WCAG AA, CVD Delta-E>=15), 3트랙 기준선안전 PM(SI_BUILD, ISP_ISMP, MAINTENANCE_ITO, 정적 수식 AST + Excel COM), 공식 .docx/KS X 6101 .hwpx 발행, 옵트인 무매크로 M365 라이브 오피스 임베드 및 237/237 수락 완료. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
     "category": "Productivity",
     "capabilities": [
       "Interactive"
     ],
     "defaultPrompt": [
-      "APEX V6.1.0: 첨부 RFP를 15개 제안 엔진으로 전수 분석하여 상세 기술제안서(PPTX/MD), 입찰발표 PPTX, 오프라인 모션 HTML, 발표 스크립트, RTM, 평가표, 제안사 확인필요 증빙목록, 예상 Q&A, 레드팀 및 G1~G10/B1~B8 게이트 보고서 10대 산출물을 일괄 생성해.",
-      "APEX V6.1.0: 사업유형(SI_BUILD 구축사업, ISP_ISMP 컨설팅, MAINTENANCE_ITO 유지보수)에 맞는 전 생애주기 PM 산출물 패키지(EVM/RTM/RAID/SLA 실수식 엑셀, 경영진 보고 PPTX, 오프라인 HTML 대시보드)를 생성하고 PM1~PM8 게이트로 검증해.",
-      "APEX V6.1.0: 12개 주제 카테고리 72종 WCAG AA 디자인 프로파일에서 프로젝트 도메인에 최적화된 멀티 프로파일 페어링을 추천하고, 고객 템플릿 잠금 시 승인된 run만 수정하며 Pretendard, 무제한 슬라이드 및 207/207 수락 기준을 준수해."
+      "APEX V7.0.0: 첨부 다중 RFP 번들을 전수 분석하여 상세 기술제안서(PPTX/MD/DOCX/HWPX), 입찰발표 PPTX(9대 아키타입), D3 v7.9.2 오프라인 모션 HTML, 1:1 발표 스크립트, 사전질의서, RTM/평가표, PM 이행계획 부속서, 레드팀 및 G1~G10/B1~B10 게이트 산출물을 일괄 생성해.",
+      "APEX V7.0.0: 사업유형(SI_BUILD, ISP_ISMP, MAINTENANCE_ITO)에 맞는 기준선 안전(PLAN_BASELINE_ONLY) 또는 실적 추적(EXECUTION_TRACKING) PM 산출물 패키지(실수식 .xlsx, 제출용 .docx/.hwpx, PPTX, HTML)를 생성하고 정적 AST 및 PM1~PM8 게이트로 검증해.",
+      "APEX V7.0.0: 12카테고리 72종 Visual DNA 프로파일에서 도메인 최적 페어링을 추천하고, 고객 템플릿 잠금과 Pretendard 서체, M365 무매크로 인터랙티브 임베드 및 237/237 수락 기준을 준수해."
     ],
     "developerName": "봉호 손"
   },
   "name": "consulting-ppt-master",
-  "version": "6.1.0",
-  "description": "APEX V6.1.0 Official Release: 39개 스킬, 40개 모듈 697개 전수 회귀시험 통과, 15엔진 RFP-to-Proposal(10대 산출물, 13폴더 지식베이스, 레드팀, B1~B8 및 G1~G10 게이트), 12카테고리 72종 WCAG AA 디자인 프로파일, 3트랙 사업관리(구축/ISP/유지보수) 산출물 엔진(PM1~PM8), 60종 레이아웃 유사도 경고 0건 및 207/207 수락 기준 완료. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
+  "version": "7.0.0",
+  "description": "APEX V7.0.0 Official Release: 42개 스킬, 43개 모듈 817개 전수 회귀시험 통과, RFP-to-Proposal 다중포맷 번들(사전질의서, 5포맷 KB, 1:1 스크립트, 레드팀 HIGH 차단, B1~B10 및 G1~G10 게이트), 12카테고리 72종 Visual DNA(8쌍 WCAG AA + CVD) 디자인 프로파일, 3트랙 기준선안전 PM 산출물(구축/ISP/유지보수, 정적 수식 AST), 공식 DOCX/KS X 6101 HWPX 발행, 9대 아키타입 PPTX·D3 v7.9.2 HTML 브리지, 무매크로 M365 라이브 오피스 임베드 및 237/237 수락 기준 완료. 본 제품은 한컴의 HWP 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다.",
   "author": {
     "name": "봉호 손",
     "email": "bbong95@gmail.com"
@@ -107,7 +107,18 @@
     "red-team",
     "project-management-deliverables",
     "si-isp-maintenance",
-    "evm-sla"
+    "evm-sla",
+    "visual-dna",
+    "cvd-accessible",
+    "formal-document-publisher",
+    "hwpx",
+    "docx",
+    "visual-render-bridge",
+    "live-office-interactive-embed",
+    "m365-webextension",
+    "prebid-inquiry",
+    "baseline-safe-pm",
+    "excel-formula-ast"
   ],
   "skills": "./skills"
 }

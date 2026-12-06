@@ -1,0 +1,769 @@
+{
+  "schema": "apex-v70-live-fullstack-e2e-v1",
+  "version": "7.0.0",
+  "overall_status": "FULLSTACK_E2E_VERIFIED",
+  "doctor": {
+    "status": "CORE_READY",
+    "python": "3.13.2",
+    "pretendard_available": true,
+    "pretendard_file_count": 14,
+    "libreoffice_available": true,
+    "playwright_chromium_available": true,
+    "windows_com": {
+      "status": "AVAILABLE",
+      "pywin32_available": true,
+      "progids": {
+        "Excel.Application": true,
+        "PowerPoint.Application": true,
+        "HWPFrame.HwpObject": true
+      },
+      "fallback_guidance": "All Windows Office/Hancom COM ProgIDs registered."
+    }
+  },
+  "proposal_e2e": {
+    "bundle_files": [
+      "01_rfp_main.pdf",
+      "02_rfp_security_annex.hwpx",
+      "03_rfp_interface_spec.docx",
+      "04_rfp_sla_appendix.xlsx"
+    ],
+    "cli_returncode": 0,
+    "overall_status": "DRAFT_PENDING_VENDOR_EVIDENCE",
+    "requirement_count": 34,
+    "requirement_ids_sample": [
+      "ACR-001",
+      "ACR-002",
+      "ACR-003",
+      "ACR-004",
+      "CNR-001",
+      "CNR-002",
+      "CNR-003",
+      "CNR-004",
+      "CNR-005",
+      "DAR-001",
+      "DAR-002",
+      "DAR-003",
+      "INR-001",
+      "INR-002",
+      "INR-003",
+      "INT-02",
+      "MAR-001",
+      "MAR-002",
+      "PER-001",
+      "PER-002",
+      "PER-003",
+      "PSR-001",
+      "PSR-002",
+      "PSR-003",
+      "PSR-004",
+      "QUR-001",
+      "QUR-002",
+      "SEC-01",
+      "SFR-001",
+      "SFR-002",
+      "SFR-003",
+      "SFR-004",
+      "SFR-005",
+      "SFR-006"
+    ],
+    "prefixes_detected": [
+      "ACR",
+      "CNR",
+      "DAR",
+      "INR",
+      "INT",
+      "MAR",
+      "PER",
+      "PSR",
+      "QUR",
+      "SEC",
+      "SFR"
+    ],
+    "evaluation_criteria_count": 7,
+    "prebid_inquiry_count": 3,
+    "prebid_files_present": true,
+    "pm_annex": {
+      "mode": "PLAN_BASELINE_ONLY",
+      "project_type": "SI_BUILD",
+      "actuals_provided": false,
+      "file_count": 13
+    },
+    "deliverable_file_count": 30,
+    "pptx": {
+      "proposal_slides": 42,
+      "bid_slides": 44,
+      "presenter_script_slides": 44,
+      "script_1to1_parity": true
+    },
+    "formal_docs": {
+      "hwpx_roundtrip_all_passed": true,
+      "hwpx_files": {
+        "01_detailed_technical_proposal.hwpx": true,
+        "02_executive_summary.hwpx": true,
+        "05_presenter_script.hwpx": true
+      },
+      "docx_all_passed": true,
+      "docx_files": {
+        "01_detailed_technical_proposal.docx": true,
+        "02_executive_summary.docx": true,
+        "05_presenter_script.docx": true,
+        "08_vendor_required_evidence.docx": true,
+        "09_evaluator_predicted_qa.docx": true
+      }
+    },
+    "interactive_office_pptx": {
+      "file": "03_bid_presentation_interactive.pptx",
+      "ok": true,
+      "macro_free": true,
+      "webextension_count": 2,
+      "fallback_image_count": null
+    },
+    "render_qa": {
+      "summary": {
+        "status": "VERIFIED",
+        "executed": true,
+        "render_visual_gate": "VISUAL_RENDER_VERIFIED",
+        "prop_visual_gate": "VISUAL_RENDER_VERIFIED",
+        "browser_3vp_gate": "PLAYWRIGHT_3VP_PASS"
+      },
+      "bid_pptx_audit": {
+        "status": "VISUAL_RENDER_VERIFIED",
+        "page_count": null,
+        "critical_count": 0,
+        "similarity_warnings": 0
+      },
+      "prop_pptx_audit": {
+        "status": "VISUAL_RENDER_VERIFIED",
+        "page_count": null,
+        "critical_count": 0,
+        "similarity_warnings": 0
+      },
+      "html_3viewports": {
+        "status": "PLAYWRIGHT_3VP_PASS",
+        "d3_version": "7.9.2",
+        "viewports": [
+          "1440x900",
+          "1024x768",
+          "390x844"
+        ],
+        "console_errors": 0,
+        "page_errors": 0,
+        "external_requests": 0
+      }
+    },
+    "xlsx_workbooks": {
+      "06_requirement_traceability_matrix.xlsx": {
+        "sheets": [
+          "RTM_Traceability"
+        ],
+        "formula_count": 6,
+        "bytes": 15125
+      },
+      "07_evaluation_mapping_table.xlsx": {
+        "sheets": [
+          "Evaluation_Mapping"
+        ],
+        "formula_count": 6,
+        "bytes": 6878
+      },
+      "11_prebid_inquiry_sheet.xlsx": {
+        "sheets": [
+          "사전질의서"
+        ],
+        "formula_count": 9,
+        "bytes": 6723
+      }
+    },
+    "failed_or_unverified_gates": [],
+    "red_team_summary": {
+      "status": "PASS",
+      "critical_count": 0,
+      "high_count": 0
+    }
+  },
+  "pm_e2e": {
+    "tracks_verified": [
+      "SI_BUILD",
+      "ISP_ISMP",
+      "MAINTENANCE_ITO"
+    ],
+    "modes_verified": [
+      "PLAN_BASELINE_ONLY",
+      "EXECUTION_TRACKING"
+    ],
+    "all_6_runs_passed": true,
+    "total_xlsx_formulas_across_6_runs": 1478,
+    "tracks": {
+      "SI_BUILD": {
+        "PLAN_BASELINE_ONLY": {
+          "cli_returncode": 0,
+          "overall_status": "DRAFT_PENDING_VENDOR_CONFIRMATION",
+          "failed_or_unverified_gates": [],
+          "actuals_provided": false,
+          "evm_summary": {
+            "bac": 140.0,
+            "pv": 140.0,
+            "ev": 0.0,
+            "ac": 0.0,
+            "spi": "BASELINE_ONLY [실적 입력 필요]",
+            "cpi": "BASELINE_ONLY [실적 입력 필요]"
+          },
+          "excel_recalc": "EXCEL_RECALC_PASS",
+          "interactive_office": {
+            "status": "INTERACTIVE_XLSX_VALID",
+            "file": "02_wbs_master_schedule_interactive.xlsx",
+            "ok": true,
+            "macro_free": true
+          },
+          "render_qa": {
+            "pptx_status": "VISUAL_RENDER_VERIFIED",
+            "pptx_pages": null,
+            "html_3vp_status": "PLAYWRIGHT_3VP_PASS",
+            "html_viewports": [
+              "1440x900",
+              "1024x768",
+              "390x844"
+            ],
+            "html_external_requests": 0
+          },
+          "formal_docs": {
+            "docx_count": 8,
+            "hwpx_count": 8,
+            "docx_all_passed": true,
+            "hwpx_all_passed": true
+          },
+          "xlsx_workbooks": {
+            "02_wbs_master_schedule.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path"
+              ],
+              "formula_count": 94,
+              "bytes": 15020
+            },
+            "02_wbs_master_schedule_interactive.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path",
+                "xlhtml_data"
+              ],
+              "formula_count": 94,
+              "bytes": 71103
+            },
+            "03_requirements_traceability_matrix.xlsx": {
+              "sheets": [
+                "RTM",
+                "RTM_Summary"
+              ],
+              "formula_count": 9,
+              "bytes": 11328
+            },
+            "05_raid_risk_issue_register.xlsx": {
+              "sheets": [
+                "RAID_Register",
+                "RAID_Summary"
+              ],
+              "formula_count": 12,
+              "bytes": 11652
+            },
+            "11_interface_icd_and_erd_spec.xlsx": {
+              "sheets": [
+                "ICD_Interfaces",
+                "ERD_Entities",
+                "ICD_ERD_Summary"
+              ],
+              "formula_count": 18,
+              "bytes": 13586
+            },
+            "13_monthly_mm_staffing_plan.xlsx": {
+              "sheets": [
+                "Monthly_MM_Plan",
+                "Cost_Estimation_Guard"
+              ],
+              "formula_count": 26,
+              "bytes": 11782
+            }
+          }
+        },
+        "EXECUTION_TRACKING": {
+          "cli_returncode": 0,
+          "overall_status": "DRAFT_PENDING_VENDOR_CONFIRMATION",
+          "failed_or_unverified_gates": [],
+          "actuals_provided": true,
+          "evm_summary": {
+            "bac": 140.0,
+            "pv": 140.0,
+            "ev": 44.5,
+            "ac": 43.3,
+            "spi": 0.318,
+            "cpi": 1.028
+          },
+          "excel_recalc": "EXCEL_RECALC_PASS",
+          "interactive_office": {
+            "status": "INTERACTIVE_XLSX_VALID",
+            "file": "02_wbs_master_schedule_interactive.xlsx",
+            "ok": true,
+            "macro_free": true
+          },
+          "render_qa": {
+            "pptx_status": "VISUAL_RENDER_VERIFIED",
+            "pptx_pages": null,
+            "html_3vp_status": "PLAYWRIGHT_3VP_PASS",
+            "html_viewports": [
+              "1440x900",
+              "1024x768",
+              "390x844"
+            ],
+            "html_external_requests": 0
+          },
+          "formal_docs": {
+            "docx_count": 8,
+            "hwpx_count": 8,
+            "docx_all_passed": true,
+            "hwpx_all_passed": true
+          },
+          "xlsx_workbooks": {
+            "02_wbs_master_schedule.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path"
+              ],
+              "formula_count": 94,
+              "bytes": 15130
+            },
+            "02_wbs_master_schedule_interactive.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path",
+                "xlhtml_data"
+              ],
+              "formula_count": 94,
+              "bytes": 71115
+            },
+            "03_requirements_traceability_matrix.xlsx": {
+              "sheets": [
+                "RTM",
+                "RTM_Summary"
+              ],
+              "formula_count": 9,
+              "bytes": 11327
+            },
+            "05_raid_risk_issue_register.xlsx": {
+              "sheets": [
+                "RAID_Register",
+                "RAID_Summary"
+              ],
+              "formula_count": 12,
+              "bytes": 11648
+            },
+            "11_interface_icd_and_erd_spec.xlsx": {
+              "sheets": [
+                "ICD_Interfaces",
+                "ERD_Entities",
+                "ICD_ERD_Summary"
+              ],
+              "formula_count": 18,
+              "bytes": 13584
+            },
+            "13_monthly_mm_staffing_plan.xlsx": {
+              "sheets": [
+                "Monthly_MM_Plan",
+                "Cost_Estimation_Guard"
+              ],
+              "formula_count": 26,
+              "bytes": 11778
+            }
+          }
+        }
+      },
+      "ISP_ISMP": {
+        "PLAN_BASELINE_ONLY": {
+          "cli_returncode": 0,
+          "overall_status": "DRAFT_PENDING_VENDOR_CONFIRMATION",
+          "failed_or_unverified_gates": [],
+          "actuals_provided": false,
+          "evm_summary": {
+            "bac": 100.0,
+            "pv": 100.0,
+            "ev": 0.0,
+            "ac": 0.0,
+            "spi": "BASELINE_ONLY [실적 입력 필요]",
+            "cpi": "BASELINE_ONLY [실적 입력 필요]"
+          },
+          "excel_recalc": "EXCEL_RECALC_PASS",
+          "interactive_office": {
+            "status": "INTERACTIVE_XLSX_VALID",
+            "file": "02_isp_wbs_schedule_interactive.xlsx",
+            "ok": true,
+            "macro_free": true
+          },
+          "render_qa": {
+            "pptx_status": "VISUAL_RENDER_VERIFIED",
+            "pptx_pages": null,
+            "html_3vp_status": "PLAYWRIGHT_3VP_PASS",
+            "html_viewports": [
+              "1440x900",
+              "1024x768",
+              "390x844"
+            ],
+            "html_external_requests": 0
+          },
+          "formal_docs": {
+            "docx_count": 5,
+            "hwpx_count": 5,
+            "docx_all_passed": true,
+            "hwpx_all_passed": true
+          },
+          "xlsx_workbooks": {
+            "02_isp_wbs_schedule.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path"
+              ],
+              "formula_count": 78,
+              "bytes": 14602
+            },
+            "02_isp_wbs_schedule_interactive.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path",
+                "xlhtml_data"
+              ],
+              "formula_count": 78,
+              "bytes": 70761
+            },
+            "03_asis_interview_workshop_register.xlsx": {
+              "sheets": [
+                "Interview_Workshop",
+                "Data_Collection",
+                "Survey_Summary"
+              ],
+              "formula_count": 15,
+              "bytes": 12652
+            },
+            "05_initiative_portfolio_priority_matrix.xlsx": {
+              "sheets": [
+                "Weights",
+                "Initiative_Matrix",
+                "Portfolio_Summary"
+              ],
+              "formula_count": 15,
+              "bytes": 13018
+            },
+            "08_isp_raid_qa_checklist.xlsx": {
+              "sheets": [
+                "RAID_Register",
+                "RAID_Summary",
+                "QA_Checklist"
+              ],
+              "formula_count": 16,
+              "bytes": 13124
+            },
+            "09_sw_fp_cost_estimation_framework.xlsx": {
+              "sheets": [
+                "FP_Estimation",
+                "TCO_ROI_5Y"
+              ],
+              "formula_count": 39,
+              "bytes": 12789
+            }
+          }
+        },
+        "EXECUTION_TRACKING": {
+          "cli_returncode": 0,
+          "overall_status": "DRAFT_PENDING_VENDOR_CONFIRMATION",
+          "failed_or_unverified_gates": [],
+          "actuals_provided": true,
+          "evm_summary": {
+            "bac": 100.0,
+            "pv": 100.0,
+            "ev": 37.6,
+            "ac": 36.7,
+            "spi": 0.376,
+            "cpi": 1.025
+          },
+          "excel_recalc": "EXCEL_RECALC_PASS",
+          "interactive_office": {
+            "status": "INTERACTIVE_XLSX_VALID",
+            "file": "02_isp_wbs_schedule_interactive.xlsx",
+            "ok": true,
+            "macro_free": true
+          },
+          "render_qa": {
+            "pptx_status": "VISUAL_RENDER_VERIFIED",
+            "pptx_pages": null,
+            "html_3vp_status": "PLAYWRIGHT_3VP_PASS",
+            "html_viewports": [
+              "1440x900",
+              "1024x768",
+              "390x844"
+            ],
+            "html_external_requests": 0
+          },
+          "formal_docs": {
+            "docx_count": 5,
+            "hwpx_count": 5,
+            "docx_all_passed": true,
+            "hwpx_all_passed": true
+          },
+          "xlsx_workbooks": {
+            "02_isp_wbs_schedule.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path"
+              ],
+              "formula_count": 78,
+              "bytes": 14726
+            },
+            "02_isp_wbs_schedule_interactive.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path",
+                "xlhtml_data"
+              ],
+              "formula_count": 78,
+              "bytes": 70767
+            },
+            "03_asis_interview_workshop_register.xlsx": {
+              "sheets": [
+                "Interview_Workshop",
+                "Data_Collection",
+                "Survey_Summary"
+              ],
+              "formula_count": 15,
+              "bytes": 12676
+            },
+            "05_initiative_portfolio_priority_matrix.xlsx": {
+              "sheets": [
+                "Weights",
+                "Initiative_Matrix",
+                "Portfolio_Summary"
+              ],
+              "formula_count": 15,
+              "bytes": 13019
+            },
+            "08_isp_raid_qa_checklist.xlsx": {
+              "sheets": [
+                "RAID_Register",
+                "RAID_Summary",
+                "QA_Checklist"
+              ],
+              "formula_count": 16,
+              "bytes": 13120
+            },
+            "09_sw_fp_cost_estimation_framework.xlsx": {
+              "sheets": [
+                "FP_Estimation",
+                "TCO_ROI_5Y"
+              ],
+              "formula_count": 39,
+              "bytes": 12788
+            }
+          }
+        }
+      },
+      "MAINTENANCE_ITO": {
+        "PLAN_BASELINE_ONLY": {
+          "cli_returncode": 0,
+          "overall_status": "DRAFT_PENDING_VENDOR_CONFIRMATION",
+          "failed_or_unverified_gates": [],
+          "actuals_provided": false,
+          "evm_summary": {
+            "bac": 110.0,
+            "pv": 110.0,
+            "ev": 0.0,
+            "ac": 0.0,
+            "spi": "BASELINE_ONLY [실적 입력 필요]",
+            "cpi": "BASELINE_ONLY [실적 입력 필요]"
+          },
+          "excel_recalc": "EXCEL_RECALC_PASS",
+          "interactive_office": {
+            "status": "INTERACTIVE_XLSX_VALID",
+            "file": "02_sla_definition_monthly_eval_interactive.xlsx",
+            "ok": true,
+            "macro_free": true
+          },
+          "render_qa": {
+            "pptx_status": "VISUAL_RENDER_VERIFIED",
+            "pptx_pages": null,
+            "html_3vp_status": "PLAYWRIGHT_3VP_PASS",
+            "html_viewports": [
+              "1440x900",
+              "1024x768",
+              "390x844"
+            ],
+            "html_external_requests": 0
+          },
+          "formal_docs": {
+            "docx_count": 7,
+            "hwpx_count": 7,
+            "docx_all_passed": true,
+            "hwpx_all_passed": true
+          },
+          "xlsx_workbooks": {
+            "02_sla_definition_monthly_eval.xlsx": {
+              "sheets": [
+                "SLA_Monthly_Eval",
+                "SLA_Trend_12M"
+              ],
+              "formula_count": 39,
+              "bytes": 12300
+            },
+            "02_sla_definition_monthly_eval_interactive.xlsx": {
+              "sheets": [
+                "SLA_Monthly_Eval",
+                "SLA_Trend_12M",
+                "xlhtml_data"
+              ],
+              "formula_count": 39,
+              "bytes": 68345
+            },
+            "03_itsm_operations_register.xlsx": {
+              "sheets": [
+                "SR_Requests",
+                "Incident_RCA",
+                "Problem_Mgmt",
+                "Change_CAB",
+                "CMDB_Assets",
+                "ITSM_Dashboard"
+              ],
+              "formula_count": 12,
+              "bytes": 16297
+            },
+            "09_ito_raid_wbs_schedule.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path",
+                "RAID_Register",
+                "RAID_Summary"
+              ],
+              "formula_count": 80,
+              "bytes": 17503
+            },
+            "10_eosl_license_capacity_register.xlsx": {
+              "sheets": [
+                "EOSL_License_Register",
+                "Capacity_Trend",
+                "EOSL_Summary"
+              ],
+              "formula_count": 20,
+              "bytes": 13171
+            },
+            "11_monthly_mtbf_mttr_trend.xlsx": {
+              "sheets": [
+                "Monthly_MTBF_MTTR"
+              ],
+              "formula_count": 55,
+              "bytes": 10646
+            }
+          }
+        },
+        "EXECUTION_TRACKING": {
+          "cli_returncode": 0,
+          "overall_status": "DRAFT_PENDING_VENDOR_CONFIRMATION",
+          "failed_or_unverified_gates": [],
+          "actuals_provided": true,
+          "evm_summary": {
+            "bac": 110.0,
+            "pv": 110.0,
+            "ev": 30.0,
+            "ac": 29.5,
+            "spi": 0.273,
+            "cpi": 1.017
+          },
+          "excel_recalc": "EXCEL_RECALC_PASS",
+          "interactive_office": {
+            "status": "INTERACTIVE_XLSX_VALID",
+            "file": "02_sla_definition_monthly_eval_interactive.xlsx",
+            "ok": true,
+            "macro_free": true
+          },
+          "render_qa": {
+            "pptx_status": "VISUAL_RENDER_VERIFIED",
+            "pptx_pages": null,
+            "html_3vp_status": "PLAYWRIGHT_3VP_PASS",
+            "html_viewports": [
+              "1440x900",
+              "1024x768",
+              "390x844"
+            ],
+            "html_external_requests": 0
+          },
+          "formal_docs": {
+            "docx_count": 7,
+            "hwpx_count": 7,
+            "docx_all_passed": true,
+            "hwpx_all_passed": true
+          },
+          "xlsx_workbooks": {
+            "02_sla_definition_monthly_eval.xlsx": {
+              "sheets": [
+                "SLA_Monthly_Eval",
+                "SLA_Trend_12M"
+              ],
+              "formula_count": 39,
+              "bytes": 12317
+            },
+            "02_sla_definition_monthly_eval_interactive.xlsx": {
+              "sheets": [
+                "SLA_Monthly_Eval",
+                "SLA_Trend_12M",
+                "xlhtml_data"
+              ],
+              "formula_count": 39,
+              "bytes": 68356
+            },
+            "03_itsm_operations_register.xlsx": {
+              "sheets": [
+                "SR_Requests",
+                "Incident_RCA",
+                "Problem_Mgmt",
+                "Change_CAB",
+                "CMDB_Assets",
+                "ITSM_Dashboard"
+              ],
+              "formula_count": 12,
+              "bytes": 16298
+            },
+            "09_ito_raid_wbs_schedule.xlsx": {
+              "sheets": [
+                "WBS_Schedule",
+                "EVM_Summary",
+                "Critical_Path",
+                "RAID_Register",
+                "RAID_Summary"
+              ],
+              "formula_count": 80,
+              "bytes": 17590
+            },
+            "10_eosl_license_capacity_register.xlsx": {
+              "sheets": [
+                "EOSL_License_Register",
+                "Capacity_Trend",
+                "EOSL_Summary"
+              ],
+              "formula_count": 20,
+              "bytes": 13167
+            },
+            "11_monthly_mtbf_mttr_trend.xlsx": {
+              "sheets": [
+                "Monthly_MTBF_MTTR"
+              ],
+              "formula_count": 55,
+              "bytes": 10672
+            }
+          }
+        }
+      }
+    }
+  }
+}

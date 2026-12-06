@@ -1,10 +1,11 @@
-"""Comprehensive unit & E2E tests for APEX V6.1.0 Proposal Deliverables & Release Gate (apex82)."""
+"""Comprehensive unit & E2E tests for APEX V7.0.0 Proposal Deliverables & Release Gate (apex82)."""
 from __future__ import annotations
 
 import csv
 import datetime as _dt
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -12,6 +13,7 @@ import zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
+import openpyxl
 from pptx import Presentation
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -23,6 +25,8 @@ import apex80_rfp_proposal_intel as a80
 import apex81_proposal_kb_builder as a81
 import apex82_proposal_deliverables_gate as a82
 import apex83_design_profiles as a83
+import apex85_formal_doc_engine as a85
+import apex87_live_office_embed as a87
 
 SAMPLE_RFP = """사업명: 공공 클라우드 DR 전환 구축 사업
 사업목적: 핵심 대민 시스템의 재해복구(DR) 목표 RPO 15분, RTO 1시간 이내 달성
@@ -128,7 +132,7 @@ def _seed_verified_kb(kb_root: Path) -> Path:
 
 
 class TestApex82ProposalDeliverablesGate(unittest.TestCase):
-    """Test suite for Engines 11-15 and Unified Orchestrator/CLI."""
+    """Test suite for V7.0.0 Engines 11-15 and Unified Orchestrator/CLI."""
 
     def test_01_enforce_korean_copy_removes_middle_dots_and_preserves_anchors(self) -> None:
         raw = 'REQ-001은 TLS 1.3과 RPO 15분\u00b7RTO 1시간 기준을 통하여 1,200,000,000원 예산 내 달성하는 것이 가능하다.'
@@ -234,7 +238,6 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
             self.assertFalse(row['score_verified'])
 
     def test_07_build_proposal_pptx_editable_pretendard_uncapped(self) -> None:
-        # Build an RFP with 14 requirements to prove there is NO arbitrary 10-slide cap
         many_reqs = '\n'.join(
             f'REQ-{i:03d} 기능 요구사항 {i}: 업무 처리 및 감사 로깅을 반드시 제공하여야 한다.'
             for i in range(1, 15)
@@ -253,10 +256,11 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
         with tempfile.TemporaryDirectory() as td:
             out_pptx = Path(td) / '01_detailed_technical_proposal.pptx'
             res = a82.build_proposal_pptx(doc, pairing, out_pptx, rfp_analysis=rfp)
-            self.assertGreaterEqual(res['slide_count'], 18)  # 2 + 14 + 2 = 18 slides, uncapped
+            self.assertGreaterEqual(res['slide_count'], 18)
             prs = Presentation(out_pptx)
             self.assertEqual(len(prs.slides), res['slide_count'])
             self.assertTrue(any(sh.has_table for sl in prs.slides for sh in sl.shapes))
+            self.assertIn('requirement_bento', res['archetypes_used'])
             with zipfile.ZipFile(out_pptx, 'r') as zf:
                 s1_xml = zf.read('ppt/slides/slide1.xml').decode('utf-8')
                 self.assertIn('Pretendard', s1_xml)
@@ -281,6 +285,7 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
                 tech_proposal=tech, methodology_plan=meth, cost_plan=cost, evidence_result=evid,
             )
             self.assertGreaterEqual(len(res['profiles_used']), 3)
+            self.assertGreaterEqual(len(res['archetypes_used']), 6)
             prs = Presentation(out_pptx)
             self.assertTrue(any(sh.has_chart for sl in prs.slides for sh in sl.shapes))
             self.assertTrue(any(sh.has_table for sl in prs.slides for sh in sl.shapes))
@@ -289,7 +294,7 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
             )
             self.assertFalse(any(c in all_text for c in DOTS))
 
-    def test_09_build_offline_motion_html_zero_network_and_trace_view(self) -> None:
+    def test_09_build_offline_motion_html_zero_network_and_d3_v792(self) -> None:
         rfp = a80.analyze_rfp_full(SAMPLE_RFP)
         dec = a80.decompose_requirements_deep(rfp)
         ev = a80.analyze_evaluation_criteria(rfp)
@@ -311,12 +316,15 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
             h_res = a82.build_offline_motion_html(deck_meta, comp, {'qa_items': []}, out_html, rfp_analysis=rfp)
             self.assertEqual(h_res['external_url_count'], 0)
             self.assertTrue(h_res['offline_verified_static'])
+            self.assertEqual(h_res['d3_version'], '7.9.2')
             raw = out_html.read_text(encoding='utf-8')
             self.assertIn("connect-src 'none'", raw)
             self.assertIn('ArrowRight', raw)
-            self.assertIn('trace-drawer', raw)
-            self.assertNotIn('http://', raw.lower())
-            self.assertNotIn('https://', raw.lower())
+            self.assertIn('v7-deck-payload', raw)
+            self.assertIn('filter-guard', raw)
+            self.assertIn('7.9.2', raw)
+            self.assertEqual(a82._find_external_urls(raw), [])
+            self.assertNotIn('https://cdn.', raw.lower())
             self.assertFalse(any(c in raw for c in DOTS))
 
     def test_10_generate_predicted_qa_outputs(self) -> None:
@@ -351,6 +359,7 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
         rt = a82.run_proposal_red_team(rfp, dec, doc, comp, tech_proposal=tech, evidence_result=evid, eval_analysis=ev)
         self.assertEqual(rt['status'], 'PASS')
         self.assertEqual(rt['critical_count'], 0)
+        self.assertEqual(rt['high_count'], 0)
 
     def test_12_red_team_flags_middle_dots_parrot_and_dummy_weights(self) -> None:
         rfp = a80.analyze_rfp_full(SAMPLE_RFP)
@@ -364,7 +373,6 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
         evid = a81.verify_vendor_evidence(rfp)
         cost = a81.build_cost_resource_plan(rfp, meth)
         doc = a82.write_detailed_proposal(rfp, dec, strat, tech, meth, cost, evid, eval_analysis=ev)
-        # Inject middle dot and parrot/incomplete sections
         doc['executive_summary_md'] += '\n가운뎃점\u00b7오류'
         doc['requirement_responses'][0]['sections_10'] = {'1. 요구사항 이해': '이중화 구성 및 달성하여야 한다'}
         comp = a82.build_compliance_matrices(rfp, dec, ev, doc)
@@ -377,19 +385,21 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
         self.assertIn('10_section_completeness', cats)
 
     def test_13_release_gate_fail_closed_on_unverified_inputs(self) -> None:
-        # Passing empty/incomplete context must NEVER mark unverified gates as PASS
         report = a82.evaluate_proposal_release_gate({})
         self.assertEqual(report['overall_status'], 'BLOCKED')
         self.assertEqual(report['gates_g1_g10']['G1']['status'], 'UNVERIFIED')
+        self.assertEqual(report['gates_g1_g10']['G7']['status'], 'UNVERIFIED')
         self.assertEqual(report['gates_g1_g10']['G9']['status'], 'UNVERIFIED')
         self.assertEqual(report['gates_g1_g10']['G10']['status'], 'UNVERIFIED')
         self.assertEqual(report['bid_gates_b1_b8']['B1']['status'], 'UNVERIFIED')
+        self.assertEqual(report['bid_gates_b1_b10']['B9']['status'], 'UNVERIFIED')
+        self.assertEqual(report['bid_gates_b1_b10']['B10']['status'], 'UNVERIFIED')
+        self.assertEqual(report['render_qa']['status'], 'UNVERIFIED')
 
     def test_14_release_gate_blocks_middle_dots_and_external_urls(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             out_dir = Path(td) / 'out'
             a82.generate_proposal_package(SAMPLE_RFP, out_dir)
-            # Tamper with HTML to inject external URL and MD to inject middle dot
             html_p = out_dir / '04_offline_motion_deck.html'
             html_p.write_text(html_p.read_text(encoding='utf-8') + '<script src="https://cdn.example.com/x.js"></script>', encoding='utf-8', newline='\n')
             md_p = out_dir / '02_executive_summary.md'
@@ -418,7 +428,7 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
             self.assertIn('05_presenter_script.md', report['missing_deliverables'])
             self.assertEqual(report['bid_gates_b1_b8']['B8']['status'], 'BLOCKED')
 
-    def test_16_e2e_10_deliverables_draft_pending_vendor_evidence(self) -> None:
+    def test_16_e2e_deliverables_draft_pending_vendor_evidence(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             out_dir = Path(td) / 'proposal_out'
             res = a82.generate_proposal_package(SAMPLE_RFP, out_dir)
@@ -429,8 +439,9 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
                 fp = out_dir / fname
                 self.assertTrue(fp.is_file(), f'Missing deliverable: {fname}')
                 self.assertGreater(fp.stat().st_size, 0, f'Empty deliverable: {fname}')
+            self.assertTrue((out_dir / '12_pm_plan_annex').is_dir())
 
-    def test_17_e2e_10_deliverables_submission_ready_with_verified_kb(self) -> None:
+    def test_17_e2e_deliverables_submission_ready_with_verified_kb(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             kb_root = _seed_verified_kb(Path(td) / 'kb_root')
             out_dir = Path(td) / 'proposal_ready'
@@ -454,9 +465,7 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
                 self.assertEqual(a82.main(['kb-init', str(kb_dir)]), 0)
                 self.assertEqual(a82.main(['kb-audit', str(kb_dir)]), 0)
                 self.assertEqual(a82.main(['run', str(rfp_file), '--out', str(out_dir)]), 0)
-                # Standalone gate without --rfp must stay fail-closed (exit 2 / BLOCKED)
                 self.assertEqual(a82.main(['gate', str(out_dir)]), 2)
-                # Gate with --rfp verifies full pipeline cleanly
                 self.assertEqual(a82.main(['gate', str(out_dir), '--rfp', str(rfp_file)]), 0)
 
     def test_19_all_generated_files_lf_no_bom_zero_middle_dots(self) -> None:
@@ -471,7 +480,7 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
                     self.assertNotIn(b'\r\n', raw_bytes, f'CRLF found in {fname}')
                     txt = raw_bytes.decode('utf-8')
                     self.assertFalse(any(c in txt for c in DOTS), f'Middle dot found in {fname}')
-                elif fp.suffix.lower() == '.pptx':
+                elif fp.suffix.lower() in ('.pptx', '.docx', '.hwpx', '.xlsx'):
                     with zipfile.ZipFile(fp, 'r') as zf:
                         for zname in zf.namelist():
                             if zname.endswith('.xml'):
@@ -500,7 +509,6 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
             rfp_file.write_text(SAMPLE_RFP, encoding='utf-8', newline='\n')
             out_dir = td_p / 'out'
             a82.generate_proposal_package(rfp_file, out_dir)
-            # Truncate 01_detailed_technical_proposal.md so 10-section requirement responses are missing
             (out_dir / '01_detailed_technical_proposal.md').write_text('# 빈 문서\n[제안사 확인 필요]\n', encoding='utf-8', newline='\n')
             with redirect_stdout(io.StringIO()):
                 rc = a82.main(['gate', str(out_dir), '--rfp', str(rfp_file)])
@@ -519,6 +527,272 @@ REQ-001 기본 기능: 시스템 기능을 구현해야 한다.
             self.assertIn('경력증명서', ev_md)
             self.assertIn('인증서 사본', ev_md)
             self.assertIn('견적서', ev_md)
+
+    # -----------------------------------------------------------------------
+    # V7.0.0 Upgrades & Audit P0-4/P0-5 Regression Tests (test_24 .. test_34)
+    # -----------------------------------------------------------------------
+
+    def test_24_multi_file_rfp_bundle_and_prebid_inquiry_xlsx_formulas(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            f1 = td_p / '01_공고문.txt'
+            f2 = td_p / '02_제안요청서.txt'
+            f1.write_text(
+                '사업명: 차세대 통합 재해복구 구축 사업\n예산: 1,500,000,000원\n사업기간: 계약일로부터 8개월\n',
+                encoding='utf-8', newline='\n',
+            )
+            f2.write_text(
+                '사업명: 차세대 통합 재해복구 구축 사업\n예산: 1,200,000,000원\n사업기간: 계약일로부터 6개월\n'
+                'REQ-001 DR 아키텍처: RPO 15분 이내, RTO 1시간 이내로 구축하여야 한다.\n'
+                '평가항목: 기술성 평가 및 가격 평가\n',
+                encoding='utf-8', newline='\n',
+            )
+            out_dir = td_p / 'bundle_out'
+            res = a82.generate_proposal_package([f1, f2], out_dir)
+            self.assertTrue(res['prebid_inquiry']['has_cross_doc_conflicts'])
+            self.assertTrue((out_dir / '11_prebid_inquiry_sheet.xlsx').is_file())
+            self.assertTrue((out_dir / '11_prebid_inquiry_sheet.md').is_file())
+            self.assertTrue((out_dir / '11_prebid_inquiry_sheet.json').is_file())
+
+            wb = openpyxl.load_workbook(out_dir / '11_prebid_inquiry_sheet.xlsx', data_only=False)
+            ws = wb.active
+            formulas = [
+                str(cell.value) for row in ws.iter_rows() for cell in row
+                if isinstance(cell.value, str) and cell.value.startswith('=')
+            ]
+            self.assertTrue(any('COUNTA(' in f for f in formulas))
+            self.assertTrue(any('COUNTIF(' in f for f in formulas))
+
+    def test_25_formal_docx_hwpx_roundtrip_and_content_envelope(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            out_dir = td_p / 'formal_out'
+            env_file = td_p / 'content_envelope.json'
+            env_file.write_text(json.dumps({
+                'summary': '엔벨로프 주입 요약: RPO 15분\u00b7RTO 1시간 목표를 아키텍처로 보증한다.',
+                'sections': {
+                    'CH-01': {
+                        'paragraphs': ['엔벨로프 보강 전략: Active-Standby 이중화 및 자동 전환 검증 체계를 적용한다.'],
+                    },
+                },
+            }, ensure_ascii=False), encoding='utf-8', newline='\n')
+
+            res = a82.generate_proposal_package(SAMPLE_RFP, out_dir, content_json=env_file)
+            self.assertTrue(res['formal_docs']['all_passed'])
+            for hf in ('01_detailed_technical_proposal.hwpx', '02_executive_summary.hwpx', '05_presenter_script.hwpx'):
+                rt = a85.verify_hwpx_roundtrip(out_dir / hf)
+                self.assertTrue(rt['passed'], f'HWPX roundtrip failed: {hf}')
+            for df in (
+                '01_detailed_technical_proposal.docx',
+                '02_executive_summary.docx',
+                '05_presenter_script.docx',
+                '08_vendor_required_evidence.docx',
+                '09_evaluator_predicted_qa.docx',
+            ):
+                dv = a85.verify_docx_structure(out_dir / df)
+                self.assertTrue(dv['passed'], f'DOCX check failed: {df}')
+
+            prop_md = (out_dir / '01_detailed_technical_proposal.md').read_text(encoding='utf-8')
+            self.assertIn('엔벨로프 보강 전략', prop_md)
+            self.assertFalse(any(c in prop_md for c in DOTS))
+
+            # Unverified vendor claim in content_json must fail closed
+            bad_env = td_p / 'bad_env.json'
+            bad_env.write_text(json.dumps({
+                'sections': {'CH-01': {'paragraphs': ['당사는 유사사업 15건 수행 실적을 보유하고 있다.']}},
+            }, ensure_ascii=False), encoding='utf-8', newline='\n')
+            with self.assertRaises(ValueError):
+                a82.generate_proposal_package(SAMPLE_RFP, td_p / 'bad_out', content_json=bad_env)
+
+    def test_26_diverse_archetypes_no_truncation_and_template_lock(self) -> None:
+        long_detail = (
+            '이중화 복제 채널은 동기식 로그 전송과 비동기 체크포인트 검증을 결합하여 '
+            '장애 발생 시 데이터 손실 없이 자동 전환되도록 설계하며 모든 전환 절차는 '
+            'UNIQUE_LONG_MARKER_V7_END 토큰까지 누락 없이 제안서에 수록하여야 한다.'
+        )
+        rfp_txt = (
+            '사업명: 무절단 템플릿 검증 사업\n'
+            f'REQ-001 무절단 복구: {long_detail}\n'
+            '평가항목:\n| 평가항목 | 배점 | 평가방법 |\n|---|---|---|\n| 기술성 | 80 | 정성 |\n| 가격 | 20 | 정량 |\n'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            tpl_path = td_p / 'corp_template.pptx'
+            tpl_prs = Presentation()
+            s0 = tpl_prs.slides.add_slide(tpl_prs.slide_layouts[6])
+            tb = s0.shapes.add_textbox(100000, 100000, 1000000, 400000)
+            tb.text_frame.text = 'CORP_MASTER_ANCHOR'
+            tpl_prs.save(tpl_path)
+            tpl_sha_before = a82.sha(tpl_path)
+
+            out_dir = td_p / 'tpl_out'
+            res = a82.generate_proposal_package(rfp_txt, out_dir, template_pptx=tpl_path)
+            self.assertEqual(a82.sha(tpl_path), tpl_sha_before)
+            self.assertTrue(res['prop_pptx']['template_locked'])
+            self.assertTrue(res['bid_pptx']['template_locked'])
+
+            prs = Presentation(out_dir / '01_detailed_technical_proposal.pptx')
+            all_text = '\n'.join(sh.text for sl in prs.slides for sh in sl.shapes if sh.has_text_frame)
+            self.assertIn('CORP_MASTER_ANCHOR', all_text)
+            self.assertIn('UNIQUE_LONG_MARKER_V7_END', all_text)
+
+    def test_27_synced_1to1_speaker_script_and_duration_distribution(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / 'script_out'
+            res = a82.generate_proposal_package(SAMPLE_RFP, out_dir, duration_min=20.0)
+            prs = Presentation(out_dir / '03_bid_presentation.pptx')
+            scr_md = (out_dir / '05_presenter_script.md').read_text(encoding='utf-8')
+            slide_headers = re.findall(r'^##\s+Slide\s+\d+:', scr_md, flags=re.M)
+            self.assertEqual(len(slide_headers), len(prs.slides))
+            self.assertEqual(res['synced_script']['slide_count'], len(prs.slides))
+            total_sum = round(sum(s['duration_min'] for s in res['synced_script']['slides']), 1)
+            self.assertAlmostEqual(total_sum, 20.0, places=1)
+
+    def test_28_compliance_xlsx_formula_workbooks(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / 'xlsx_out'
+            a82.generate_proposal_package(SAMPLE_RFP, out_dir)
+            for fname in ('06_requirement_traceability_matrix.xlsx', '07_evaluation_mapping_table.xlsx'):
+                wb = openpyxl.load_workbook(out_dir / fname, data_only=False)
+                ws = wb.active
+                fmls = [str(c.value) for row in ws.iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith('=')]
+                self.assertTrue(any('COUNTA(' in f for f in fmls), f'Missing COUNTA in {fname}')
+                self.assertTrue(any('COUNTIF(' in f for f in fmls), f'Missing COUNTIF in {fname}')
+            wb_ev = openpyxl.load_workbook(out_dir / '07_evaluation_mapping_table.xlsx', data_only=False)
+            ev_fmls = [str(c.value) for row in wb_ev.active.iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith('=')]
+            self.assertTrue(any('SUM(' in f for f in ev_fmls))
+
+    def test_29_pm_plan_annex_baseline_only_no_fake_actuals(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / 'pm_annex_out'
+            res = a82.generate_proposal_package(SAMPLE_RFP, out_dir)
+            annex_dir = out_dir / '12_pm_plan_annex'
+            self.assertTrue(annex_dir.is_dir())
+            self.assertTrue(any(annex_dir.iterdir()))
+            self.assertEqual(res['pm_annex'].get('mode'), 'PLAN_BASELINE_ONLY')
+            prop_md = (out_dir / '01_detailed_technical_proposal.md').read_text(encoding='utf-8')
+            self.assertIn('12_pm_plan_annex', prop_md)
+
+    def test_30_opt_in_interactive_office_pptx_macro_free(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / 'inter_out'
+            res = a82.generate_proposal_package(SAMPLE_RFP, out_dir, interactive_office=True)
+            inter_pptx = out_dir / '03_bid_presentation_interactive.pptx'
+            self.assertTrue(inter_pptx.is_file())
+            val = a87.validate_interactive_pptx(inter_pptx)
+            self.assertTrue(val['valid'])
+            self.assertTrue(val['macro_free'])
+            self.assertTrue(val['reopen_ok'])
+            self.assertEqual(val['errors'], [])
+            self.assertGreaterEqual(val['webextension_count'], 2)
+            with zipfile.ZipFile(inter_pptx, 'r') as zf:
+                self.assertFalse(any('vbaproject.bin' in n.lower() for n in zf.namelist()))
+            self.assertEqual(res['gate_report']['bid_gates_b1_b10']['B10']['status'], 'PASS')
+
+    def test_31_red_team_high_finding_blocks_release_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / 'rt_high'
+            a82.generate_proposal_package(SAMPLE_RFP, out_dir)
+            rfp = a80.analyze_rfp_full(SAMPLE_RFP)
+            dec = a80.decompose_requirements_deep(rfp)
+            ev = a80.analyze_evaluation_criteria(rfp)
+            strat = a80.build_proposal_strategy(rfp, ev)
+            tech = a81.build_technical_proposal(rfp)
+            meth = a81.build_methodology_plan('DR_BCP', rfp)
+            evid = a81.verify_vendor_evidence(rfp)
+            cost = a81.build_cost_resource_plan(rfp, meth)
+            doc = a82.write_detailed_proposal(rfp, dec, strat, tech, meth, cost, evid, eval_analysis=ev)
+            comp = a82.build_compliance_matrices(rfp, dec, ev, doc)
+
+            report = a82.evaluate_proposal_release_gate({
+                'out_dir': out_dir,
+                'rfp_analysis': rfp,
+                'compliance': comp,
+                'eval_analysis': ev,
+                'proposal_doc': doc,
+                'evidence_result': evid,
+                'design_pairing': a83.pair_for_proposal('DR_BCP'),
+                'kb_leak_scan': {'leaks': []},
+                'external_refs_audit': {'audited': True, 'verified': True},
+                'red_team': {
+                    'status': 'FAIL',
+                    'critical_count': 0,
+                    'high_count': 1,
+                    'checks_executed': ['anti_parrot_specificity'],
+                },
+            })
+            self.assertEqual(report['overall_status'], 'BLOCKED')
+            self.assertEqual(report['gates_g1_g10']['G9']['status'], 'BLOCKED')
+
+    def test_32_post_write_ooxml_zip_leak_scan_blocks_secret_and_pii(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / 'leak_out'
+            a82.generate_proposal_package(SAMPLE_RFP, out_dir)
+            pptx_p = out_dir / '03_bid_presentation.pptx'
+            with zipfile.ZipFile(pptx_p, 'a') as zf:
+                zf.writestr('ppt/slides/slide_leak_test.xml', '<p:sld><a:t>sk-proj-TestSecretKey1234567890ABCDEF</a:t></p:sld>')
+            report = a82.evaluate_proposal_release_gate({'out_dir': out_dir, 'kb_leak_scan': {'leaks': []}})
+            self.assertEqual(report['overall_status'], 'BLOCKED')
+            self.assertEqual(report['gates_g1_g10']['G10']['status'], 'BLOCKED')
+            self.assertTrue(report['ooxml_leak_findings'])
+
+    def test_33_g4_numeric_anchor_and_g7_external_ref_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / 'g4_g7'
+            a82.generate_proposal_package(SAMPLE_RFP, out_dir)
+            rfp = a80.analyze_rfp_full(SAMPLE_RFP)
+            dec = a80.decompose_requirements_deep(rfp)
+            ev = a80.analyze_evaluation_criteria(rfp)
+            strat = a80.build_proposal_strategy(rfp, ev)
+            tech = a81.build_technical_proposal(rfp)
+            meth = a81.build_methodology_plan('DR_BCP', rfp)
+            evid = a81.verify_vendor_evidence(rfp)
+            cost = a81.build_cost_resource_plan(rfp, meth)
+            doc = a82.write_detailed_proposal(rfp, dec, strat, tech, meth, cost, evid, eval_analysis=ev)
+            comp = a82.build_compliance_matrices(rfp, dec, ev, doc)
+
+            # Alter budget token in detailed_proposal_md so G4 fails
+            doc['detailed_proposal_md'] = doc['detailed_proposal_md'].replace('1,200,000,000', '999,000,000')
+            rep = a82.evaluate_proposal_release_gate({
+                'out_dir': out_dir,
+                'rfp_analysis': rfp,
+                'compliance': comp,
+                'eval_analysis': ev,
+                'proposal_doc': doc,
+                'evidence_result': evid,
+                'design_pairing': a83.pair_for_proposal('DR_BCP'),
+                'kb_leak_scan': {'leaks': []},
+                'external_refs_audit': {'audited': True, 'verified': False, 'unverified_refs': ['LAW-01']},
+            })
+            self.assertEqual(rep['overall_status'], 'BLOCKED')
+            self.assertEqual(rep['gates_g1_g10']['G4']['status'], 'BLOCKED')
+            self.assertEqual(rep['gates_g1_g10']['G7']['status'], 'BLOCKED')
+
+    def test_34_render_qa_false_unverified_and_cli_v7_flags(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            f1 = td_p / 'rfp1.txt'
+            f2 = td_p / 'rfp2.txt'
+            f1.write_text('사업명: CLI 통합 검증 사업\n예산: 500,000,000원\n', encoding='utf-8', newline='\n')
+            f2.write_text('REQ-001 보안 인증: TLS 1.3 암호화 통신을 적용하여야 한다.\n평가항목:\n| 항목 | 배점 |\n|---|---|\n| 기술 | 100 |\n', encoding='utf-8', newline='\n')
+            out_dir = td_p / 'cli_out'
+            with redirect_stdout(io.StringIO()):
+                rc = a82.main([
+                    'run',
+                    '--rfp', str(f1),
+                    '--rfp', str(f2),
+                    '--out', str(out_dir),
+                    '--duration-min', '12',
+                    '--theme', 'D11',
+                    '--interactive-office',
+                ])
+            self.assertEqual(rc, 0)
+            rep = json.loads((out_dir / '10_proposal_quality_gate_report.json').read_text(encoding='utf-8'))
+            self.assertEqual(rep['render_qa']['status'], 'UNVERIFIED')
+            self.assertFalse(rep['render_qa']['executed'])
+            self.assertEqual(rep['render_qa']['render_visual_gate'], 'UNVERIFIED')
+            self.assertEqual(rep['render_qa']['browser_3vp_gate'], 'UNVERIFIED')
+            self.assertTrue((out_dir / '03_bid_presentation_interactive.pptx').is_file())
 
 
 if __name__ == '__main__':

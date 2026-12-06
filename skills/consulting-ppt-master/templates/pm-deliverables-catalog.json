@@ -1,23 +1,28 @@
 {
   "schema": "apex-pm-deliverables-catalog-v1",
-  "version": "6.1.0",
+  "version": "7.0.0",
+  "modes": [
+    "PLAN_BASELINE_ONLY",
+    "EXECUTION_TRACKING"
+  ],
   "standards_baseline": [
     "행정기관 및 공공기관 정보시스템 구축 및 운영 지침",
     "정보시스템 감리 기준",
     "전자정부 사업관리(PMO) 운영 지침",
     "ITSM 및 ISO 20000 서비스 관리 표준",
+    "SW사업 대가산정 가이드 (기능점수 FP 및 투입공수)",
     "PMBOK 7th Edition 사업관리 지식체계"
   ],
   "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
   "gates": {
-    "PM1": "사업유형별 및 단계별 필수 산출물 완결성",
-    "PM2": "WBS 및 선후행 의존성 비순환(DAG)과 주공정(Critical Path) 무결성",
-    "PM3": "엑셀 워크북(.xlsx) 실수식(=SUM, =AVERAGE, =IF, EVM, SLA, 가중점수) 및 수치 무결성",
+    "PM1": "사업유형별 및 단계별 필수 산출물(.md, .docx, .hwpx, .xlsx, .pptx, .html) 완결성",
+    "PM2": "WBS DAG 비순환, 주공정(Critical Path) 및 PLAN_BASELINE_ONLY 무창작 진척률(0%) 통제",
+    "PM3": "엑셀 워크북(.xlsx) 실수식(=SUM, =AVERAGE, =IF, EVM, SLA, FP, EOSL, MTBF/MTTR) 및 선택적 COM 재계산 검증",
     "PM4": "RAID 위험과 완화조치 및 검증수단 연결, 변경요청(CR/CCB/CAB) 추적성",
     "PM5": "RFP 요구사항 및 SLA 지표에서 산출물, RTM, 평가표까지의 양방향 추적성",
-    "PM6": "Zero-Fabrication 준수 및 미확정 제안사 사실 [제안사 확인 필요] 태깅",
-    "PM7": "신규 한국어 텍스트 가운뎃점 0건 및 인코딩(UTF-8 무BOM, LF) 준수",
-    "PM8": "편집형 PPTX(Pretendard), 엑셀 워크북, 오프라인 HTML 대시보드(외부링크 0건) 구조 검증"
+    "PM6": "Zero-Fabrication 준수, 미확정 항목 [제안사 확인 필요] 태깅 및 미수행 감리 [PENDING_AUDIT] 준수",
+    "PM7": "신규 한국어 텍스트(.md, .docx, .hwpx, .xlsx, .pptx, .html) 가운뎃점 0건 및 UTF-8 무BOM, LF 준수",
+    "PM8": "다중 패턴 PPTX(apex86), D3 v7.9.2 오프라인 HTML, DOCX/HWPX 라운드트립 및 정직한 Render QA 검증"
   },
   "project_types": {
     "SI_BUILD": {
@@ -31,8 +36,9 @@
           "filename": "01_project_management_plan.md",
           "title": "사업수행계획서 (PMP)",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["INIT", "ALL"],
-          "description": "사업 범위, 추진 조직 및 R&R, 의사소통, 위험, 품질, 형상, 보안 관리 기준선"
+          "description": "사업 범위, 추진 조직 및 R&R 매트릭스, 의사소통, 위험, 품질, 형상, 보안 관리 기준선 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "SI-02",
@@ -40,7 +46,7 @@
           "title": "WBS 및 마스터 공정표 (Critical Path + EVM)",
           "format": "xlsx",
           "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
-          "description": "선후행 의존성 DAG, 주공정(Critical Path), EVM(PV, EV, AC, SPI, CPI, EAC) 수식 포함"
+          "description": "선후행 의존성 DAG, 주공정(Critical Path), PLAN_BASELINE_ONLY 실적 입력 가드 포함 EVM 수식"
         },
         {
           "id": "SI-03",
@@ -48,15 +54,16 @@
           "title": "요구사항 추적 매트릭스 (RTM)",
           "format": "xlsx",
           "phases": ["INIT", "MID", "FINAL", "ALL"],
-          "description": "요구사항 ID, 원문 출처, 설계, 구현, 테스트, 감리 증적 추적 및 준수율 수식"
+          "description": "RFP 요구사항 ID, 원문 출처, 설계, 구현, 테스트, 감리 증적 추적 및 준수율 수식"
         },
         {
           "id": "SI-04",
           "filename": "04_weekly_monthly_progress_report.md",
           "title": "주간 및 월간 공정 보고서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "MONTHLY", "ALL"],
-          "description": "계획 대비 실적 진척률, EVM SPI/CPI 추이, 주요 공정 이슈 및 차기 계획"
+          "description": "계획 대비 실적 진척률(PLAN_BASELINE_ONLY 분리), EVM SPI/CPI 추이, 주요 공정 이슈 및 차기 계획"
         },
         {
           "id": "SI-05",
@@ -71,56 +78,86 @@
           "filename": "06_change_configuration_register.md",
           "title": "변경 및 형상 관리대장 (CR/CCB)",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "FINAL", "MONTHLY", "ALL"],
-          "description": "변경요청(CR) 영향도 분석, CCB 심의 결과, 형상항목(CI) 기준선 관리"
+          "description": "변경요청(CR) 영향도 분석, CCB 심의 결과, 형상항목(CI) 기준선 관리 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "SI-07",
           "filename": "07_qa_audit_checklist.md",
           "title": "품질보증 및 감리 점검표",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "FINAL", "ALL"],
-          "description": "요구분석, 설계, 종료 단계 감리 점검영역별 증빙 및 시정조치 점검표"
+          "description": "요구분석, 설계, 종료 단계 감리 점검표 (미수행 항목 [PENDING_AUDIT] 및 증빙 필드 명시)"
         },
         {
           "id": "SI-08",
           "filename": "08_test_plan_results_defects.md",
           "title": "통합 및 인수시험 계획, 결과서 및 결함대장",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "FINAL", "ALL"],
-          "description": "단위, 통합, 성능, 보안, 인수시험 계획, 합격 기준 및 결함 추적 대장"
+          "description": "단위, 통합, 성능, 보안, 인수시험 계획, 합격 기준 및 결함 추적 대장 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "SI-09",
           "filename": "09_security_management_checklist.md",
           "title": "보안관리 계획 및 점검표",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["INIT", "MID", "FINAL", "ALL"],
-          "description": "인원, 물리, 문서, 네트워크, 응용보안(시큐어코딩), 개인정보 보호 점검표"
+          "description": "인원, 물리, 문서, 네트워크, 응용보안(시큐어코딩), 개인정보 보호 점검표 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "SI-10",
           "filename": "10_training_handover_warranty_plan.md",
           "title": "교육, 기술이전, 인수인계 및 하자보수 계획서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["FINAL", "ALL"],
-          "description": "사용자/운영자 교육, 기술이전, 운영 인계 및 무상 하자보수 체계"
+          "description": "사용자/운영자 교육, 기술이전, 운영 인계 및 무상 하자보수 체계 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "SI-11",
-          "filename": "pm_report_deck.pptx",
-          "title": "경영진 PM 보고서 (편집형 PPTX)",
-          "format": "pptx",
-          "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
-          "description": "Pretendard 기반 KPI 카드, WBS 막대 공정표, EVM 차트, RAID 요약 PPTX"
+          "filename": "11_interface_icd_and_erd_spec.xlsx",
+          "title": "연계 인터페이스 정의서(ICD) 및 데이터 모델(ERD) 명세서",
+          "format": "xlsx",
+          "phases": ["INIT", "MID", "FINAL", "ALL"],
+          "description": "대내외 연계 ICD 규격, DB 엔티티/테이블 용량 증가 예측 및 보안 암호화 집계 수식"
         },
         {
           "id": "SI-12",
+          "filename": "12_data_migration_cutover_runbook.md",
+          "title": "데이터 이관 및 시스템 전환(Cutover) 실행서",
+          "format": "md",
+          "formats": ["md", "docx", "hwpx"],
+          "phases": ["MID", "FINAL", "ALL"],
+          "description": "T-24h부터 T+24h까지 시간대별 이관, 컷오버, 대사 검증 및 롤백 절차서 (DOCX, HWPX 동시 발행)"
+        },
+        {
+          "id": "SI-13",
+          "filename": "13_monthly_mm_staffing_plan.xlsx",
+          "title": "월별 역할별 투입공수(MM) 및 인력배치표",
+          "format": "xlsx",
+          "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
+          "description": "역할별 월별 투입공수(MM) 매트릭스(=SUM, 비중 수식) 및 미확정 단가 [제안사 확인 필요] 분리"
+        },
+        {
+          "id": "SI-14",
+          "filename": "pm_report_deck.pptx",
+          "title": "경영진 PM 보고서 (다중 패턴 편집형 PPTX)",
+          "format": "pptx",
+          "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
+          "description": "apex86 자동 페이지네이션, Visual DNA, WCAG 준수 차트 및 주공정 타임라인 PPTX"
+        },
+        {
+          "id": "SI-15",
           "filename": "pm_dashboard.html",
-          "title": "오프라인 인터랙티브 PM 대시보드 HTML",
+          "title": "오프라인 인터랙티브 PM 대시보드 HTML (D3 v7.9.2)",
           "format": "html",
           "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
-          "description": "외부 네트워크 요청 0건의 WBS, EVM, RAID, 산출물 탭 기반 HTML 대시보드"
+          "description": "내장 D3 v7.9.2 및 엄격한 CSP(connect-src 'none') 적용 오프라인 PM 대시보드"
         }
       ]
     },
@@ -128,15 +165,16 @@
       "code": "ISP_ISMP",
       "name": "ISP/ISMP 컨설팅사업 (정보화전략계획 및 정보시스템 마스터플랜)",
       "lifecycle_stages": ["착수", "현황분석(As-Is)", "목표모델(To-Be)", "이행계획", "완료"],
-      "standards": ["전자정부 ISP/ISMP 수립 공통 가이드", "범정부 EA(정보기술아키텍처) 프레임워크", "PMBOK"],
+      "standards": ["전자정부 ISP/ISMP 수립 공통 가이드", "범정부 EA(정보기술아키텍처) 프레임워크", "SW사업 대가산정 가이드", "PMBOK"],
       "deliverables": [
         {
           "id": "ISP-01",
           "filename": "01_isp_project_management_plan.md",
           "title": "ISP 사업수행계획서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["INIT", "ALL"],
-          "description": "ISP 5단계 수행체계, 자문위원회 및 실무협의회 거버넌스, 이해관계자 관리계획"
+          "description": "ISP 5단계 수행체계, 자문위원회 및 실무협의회 거버넌스, 이해관계자 관리계획 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ISP-02",
@@ -144,7 +182,7 @@
           "title": "ISP 5단계 WBS 및 일정표",
           "format": "xlsx",
           "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
-          "description": "5단계 ISP WBS, 선후행 의존성, 주공정 및 EVM(PV, EV, AC, SPI, CPI) 수식 포함"
+          "description": "5단계 ISP WBS, 선후행 의존성, 주공정 및 PLAN_BASELINE_ONLY 실적 가드 EVM 수식"
         },
         {
           "id": "ISP-03",
@@ -152,15 +190,16 @@
           "title": "현황조사 인터뷰, 워크숍 및 자료수집 관리대장",
           "format": "xlsx",
           "phases": ["INIT", "MID", "ALL"],
-          "description": "현업 인터뷰, 아키텍처 워크숍, 요청자료 수집 현황 및 완료율 자동집계 수식"
+          "description": "RFP 기반 이해관계자 인터뷰, 아키텍처 워크숍, 요청자료 수집 계획 및 완료율 수식"
         },
         {
           "id": "ISP-04",
           "filename": "04_ba_aa_da_ta_gap_analysis.md",
           "title": "As-Is 및 To-Be 4대 아키텍처 (BA, AA, DA, TA 및 보안) GAP 분석서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "FINAL", "ALL"],
-          "description": "업무(BA), 응용(AA), 데이터(DA), 기술(TA) 및 보안 영역별 현행 대비 목표 GAP 분석"
+          "description": "업무(BA), 응용(AA), 데이터(DA), 기술(TA) 및 보안 영역별 GAP 분석 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ISP-05",
@@ -168,23 +207,25 @@
           "title": "이행과제 포트폴리오 및 우선순위 가중평가 매트릭스",
           "format": "xlsx",
           "phases": ["MID", "FINAL", "ALL"],
-          "description": "전략부합도, 업무효과, 시급성, 기술실현성, 투자적정성 가중점수 및 등급 수식 포함"
+          "description": "RFP 연계 이행과제 포트폴리오 및 5대 평가기준 가중점수, 등급 수식"
         },
         {
           "id": "ISP-06",
           "filename": "06_investment_tco_roi_next_rfp.md",
           "title": "투자소요예산 (TCO, ROI, B-C) 및 차기 본사업 RFP 초안 구조",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["FINAL", "ALL"],
-          "description": "TCO, ROI, B-C 분석 프레임워크(미확정 단가 [제안사 확인 필요]) 및 차기 RFP 초안 구조"
+          "description": "TCO, ROI, B-C 분석 프레임워크(미확정 단가 [제안사 확인 필요]) 및 차기 RFP 초안 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ISP-07",
           "filename": "07_isp_weekly_monthly_report.md",
           "title": "ISP 주간 및 월간 보고서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "MONTHLY", "ALL"],
-          "description": "현황조사 진행률, 아키텍처 도출 현황, 이행과제 합의 사항 및 주요 의사결정 안건"
+          "description": "현황조사 진행률, 아키텍처 도출 현황, 이행과제 합의 사항 및 의사결정 안건 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ISP-08",
@@ -192,31 +233,40 @@
           "title": "ISP RAID 및 품질검수 대장",
           "format": "xlsx",
           "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
-          "description": "컨설팅 위험/이슈 점수 수식, 완화 및 검증 연결, 산출물 품질검수 항목"
+          "description": "컨설팅 위험/이슈 점수 수식, 완화 및 검증 연결, 미수행 검수 PENDING_AUDIT 상태 관리"
         },
         {
           "id": "ISP-09",
           "filename": "08_isp_raid_qa_checklist.md",
           "title": "ISP 품질검수 및 감리 체크리스트",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "FINAL", "ALL"],
-          "description": "ISP/ISMP 단계별 산출물 품질검수 기준 및 감리 대응 점검표"
+          "description": "ISP/ISMP 단계별 산출물 품질검수 기준 및 감리 대응 점검표 ([PENDING_AUDIT], DOCX/HWPX 동시 발행)"
         },
         {
           "id": "ISP-10",
+          "filename": "09_sw_fp_cost_estimation_framework.xlsx",
+          "title": "SW사업 기능점수(FP) 및 5개년 TCO/ROI/B-C 산정 프레임워크",
+          "format": "xlsx",
+          "phases": ["MID", "FINAL", "ALL"],
+          "description": "ILF/EIF/EI/EO/EQ 기능점수 자동 가중치 수식 및 5개년 TCO/ROI/B-C 수식 모델 (미확정 단가 분리)"
+        },
+        {
+          "id": "ISP-11",
           "filename": "pm_report_deck.pptx",
-          "title": "경영진 PM 보고서 (편집형 PPTX)",
+          "title": "경영진 PM 보고서 (다중 패턴 편집형 PPTX)",
           "format": "pptx",
           "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
           "description": "5단계 ISP 공정, 아키텍처 GAP, 이행과제 우선순위, RAID 요약 PPTX"
         },
         {
-          "id": "ISP-11",
+          "id": "ISP-12",
           "filename": "pm_dashboard.html",
-          "title": "오프라인 인터랙티브 PM 대시보드 HTML",
+          "title": "오프라인 인터랙티브 PM 대시보드 HTML (D3 v7.9.2)",
           "format": "html",
           "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
-          "description": "외부 네트워크 요청 0건의 ISP WBS, EVM, RAID, 포트폴리오 HTML 대시보드"
+          "description": "내장 D3 v7.9.2 및 엄격한 CSP 적용 오프라인 ISP 대시보드"
         }
       ]
     },
@@ -231,8 +281,9 @@
           "filename": "01_ito_operations_plan.md",
           "title": "통합유지관리 사업수행계획서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["INIT", "ALL"],
-          "description": "상시 운영조직, 24x365 관제, L1/L2/L3 지원체계, 인수인계 및 SLA 운영 거버넌스"
+          "description": "상시 운영조직, 24x365 관제, L1/L2/L3 지원체계, 인수인계 및 SLA 거버넌스 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ITO-02",
@@ -240,15 +291,16 @@
           "title": "SLA 정의서 및 월간 SLA 평가표",
           "format": "xlsx",
           "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
-          "description": "가동률, MTTA, MTTR, SR 적기처리율, 보안, 예방점검 가중 자동계산 수식 포함"
+          "description": "RFP 추출 SLA 목표 반영 및 PLAN_BASELINE_ONLY 실측 대기 수식 포함 월간 평가표"
         },
         {
           "id": "ITO-03",
           "filename": "02_sla_definition_monthly_eval.md",
           "title": "SLA 정의서 및 평가 기준서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["INIT", "MONTHLY", "FINAL", "ALL"],
-          "description": "SLA 지표 산출식, 측정 제외 기준, 등급 및 패널티 기준([제안사 확인 필요] 분리)"
+          "description": "SLA 지표 산출식, 측정 제외 기준, 등급 및 패널티 기준 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ITO-04",
@@ -256,47 +308,52 @@
           "title": "ITSM 운영 관리대장 (SR, 장애/RCA, 문제, 변경/CAB, CMDB)",
           "format": "xlsx",
           "phases": ["MID", "MONTHLY", "FINAL", "ALL"],
-          "description": "서비스요청, 장애 및 RCA, 문제, 변경 및 CAB, 자산 CMDB 통합 관리 및 집계 수식"
+          "description": "서비스요청, 장애/RCA, 문제, 변경/CAB, 자산 CMDB 통합 관리 및 집계 수식"
         },
         {
           "id": "ITO-05",
           "filename": "04_preventive_maintenance_checklist.md",
           "title": "일, 주, 월, 분기 정기 예방점검 체크리스트",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "MONTHLY", "ALL"],
-          "description": "주기별 서버, DB, 미들웨어, 네트워크, 보안, 배치 작업 예방점검표"
+          "description": "주기별 서버, DB, 미들웨어, 네트워크, 보안, 배치 작업 예방점검표 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ITO-06",
           "filename": "05_incident_escalation_drill_report.md",
           "title": "장애대응, 에스컬레이션 및 모의훈련 결과서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "FINAL", "ALL"],
-          "description": "장애 등급별 통보 및 복구 SOP, 에스컬레이션 매트릭스, 모의훈련 점검 결과서"
+          "description": "장애 등급별 통보 및 복구 SOP, 에스컬레이션 매트릭스, 모의훈련 결과서 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ITO-07",
           "filename": "06_periodic_operations_report.md",
           "title": "월간, 분기 및 연간 운영실적 보고서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MONTHLY", "FINAL", "ALL"],
-          "description": "SLA 종합 달성도, SR/장애/변경 처리 실적, 용량 및 개선 계획 보고서"
+          "description": "SLA 달성도(미측정 시 BASELINE_ONLY), SR/장애/변경 추이 및 개선 계획 보고서 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ITO-08",
           "filename": "07_security_backup_checklist.md",
           "title": "보안 및 백업 점검표",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["MID", "MONTHLY", "FINAL", "ALL"],
-          "description": "계정 및 권한 검토, 취약점 패치, 백업 소산 및 복구 테스트 점검표"
+          "description": "계정 및 권한 검토, 취약점 패치, 백업 소산 및 복구 테스트 점검표 ([PENDING_AUDIT], DOCX/HWPX 동시 발행)"
         },
         {
           "id": "ITO-09",
           "filename": "08_transition_handover_certificate.md",
           "title": "인수인계 계획서 및 완료확인서",
           "format": "md",
+          "formats": ["md", "docx", "hwpx"],
           "phases": ["INIT", "FINAL", "ALL"],
-          "description": "Transition-In/Out 인계 항목, 산출물 확인 및 운영 인수인계 완료확인서"
+          "description": "Transition-In/Out 인계 항목, 산출물 확인 및 운영 인수인계 완료확인서 (DOCX, HWPX 동시 발행)"
         },
         {
           "id": "ITO-10",
@@ -308,19 +365,35 @@
         },
         {
           "id": "ITO-11",
+          "filename": "10_eosl_license_capacity_register.xlsx",
+          "title": "EOSL, 라이선스 만료 및 자원 용량 추이 관리대장",
+          "format": "xlsx",
+          "phases": ["INIT", "MID", "MONTHLY", "FINAL", "ALL"],
+          "description": "HW/SW EOSL 만료 D-Day(=IF) 경보 및 CPU/메모리/디스크 용량 추이 수식 워크북"
+        },
+        {
+          "id": "ITO-12",
+          "filename": "11_monthly_mtbf_mttr_trend.xlsx",
+          "title": "월간 장애 MTBF 및 MTTR 추이 분석표",
+          "format": "xlsx",
+          "phases": ["MID", "MONTHLY", "FINAL", "ALL"],
+          "description": "월간 가동률, 평균무고장시간(MTBF), 평균복구시간(MTTR) 자동 집계 수식 모델"
+        },
+        {
+          "id": "ITO-13",
           "filename": "pm_report_deck.pptx",
-          "title": "경영진 PM 보고서 (편집형 PPTX)",
+          "title": "경영진 PM 보고서 (다중 패턴 편집형 PPTX)",
           "format": "pptx",
           "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
           "description": "SLA 종합 성과, ITSM 처리 추이, 운영 WBS 및 RAID 요약 PPTX"
         },
         {
-          "id": "ITO-12",
+          "id": "ITO-14",
           "filename": "pm_dashboard.html",
-          "title": "오프라인 인터랙티브 PM 대시보드 HTML",
+          "title": "오프라인 인터랙티브 PM 대시보드 HTML (D3 v7.9.2)",
           "format": "html",
           "phases": ["INIT", "MID", "FINAL", "MONTHLY", "ALL"],
-          "description": "외부 네트워크 요청 0건의 SLA, ITSM, WBS, RAID 탭 기반 HTML 대시보드"
+          "description": "내장 D3 v7.9.2 및 엄격한 CSP 적용 오프라인 ITO 대시보드"
         }
       ]
     }

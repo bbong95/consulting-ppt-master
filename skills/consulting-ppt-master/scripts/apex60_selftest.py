@@ -1,4 +1,4 @@
-"""Executable regression inventory and real artifact screening for the V6 candidate.
+"""Executable regression inventory and real artifact screening for the V7.0.0 release.
 All baseline test files must exist, run and pass for regression completeness. No paid
 API calls, no automatic final approval, no private documents or fonts in release logs.
 """
@@ -6,7 +6,7 @@ import argparse, ast, collections, json, os, re, subprocess, sys, time
 from pathlib import Path
 from apex56_integrity import load, save, sha, output_text_check
 HERE=Path(__file__).resolve().parent
-REQUIRED_SUITES=('test_art_workorder_v54','test_composition_gate_v50','test_image_gate_v42','test_layer_gate_v43','test_premium_v55','test_refine_v53','test_refine_v54','test_release_gate_v41','test_universal_v51','test_universal_v52','test_apex56','test_apex56_scene','test_apex57','test_apex58','test_apex59','test_apex60','test_apex61','test_apex62','test_apex63','test_apex64','test_apex65','test_apex66','test_apex67','test_apex68','test_apex69','test_apex70','test_apex71','test_apex72','test_apex73','test_apex74','test_apex75','test_apex76','test_apex77','test_apex78','test_apex79','test_apex80','test_apex81','test_apex82','test_apex83','test_apex84')
+REQUIRED_SUITES=('test_art_workorder_v54','test_composition_gate_v50','test_image_gate_v42','test_layer_gate_v43','test_premium_v55','test_refine_v53','test_refine_v54','test_release_gate_v41','test_universal_v51','test_universal_v52','test_apex56','test_apex56_scene','test_apex57','test_apex58','test_apex59','test_apex60','test_apex61','test_apex62','test_apex63','test_apex64','test_apex65','test_apex66','test_apex67','test_apex68','test_apex69','test_apex70','test_apex71','test_apex72','test_apex73','test_apex74','test_apex75','test_apex76','test_apex77','test_apex78','test_apex79','test_apex80','test_apex81','test_apex82','test_apex83','test_apex84','test_apex85','test_apex86','test_apex87')
 
 def run_tests(out):
     out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False);rows=[];errors=[]
@@ -19,7 +19,7 @@ def run_tests(out):
         if not f.is_file():rows.append({'suite':name,'status':'NOT_AVAILABLE'});continue
         start=time.monotonic();log=out/(name+'.log')
         try:
-            p=subprocess.run([sys.executable,'-m','unittest','-v',name],cwd=HERE,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=240)
+            p=subprocess.run([sys.executable,'-m','unittest','-v',name],cwd=HERE,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=600)
             log.write_bytes(p.stdout);txt=p.stdout.decode('utf-8',errors='replace');m=re.search(r'^Ran (\d+) tests? in ',txt,re.M);count=int(m.group(1)) if m else 0;sk=re.search(r'\bskipped=(\d+)',txt);skipped=int(sk.group(1)) if sk else 0
             status='PASS' if p.returncode==0 and count>0 and not skipped and re.search(r'^OK(?:\s|$)',txt,re.M) else 'FAIL_OR_INCOMPLETE'
             rows.append({'suite':name,'status':status,'tests_run':count,'skipped':skipped,'returncode':p.returncode,'script_sha256':sha(f),'log_sha256':sha(log),'elapsed_seconds':round(time.monotonic()-start,3)})

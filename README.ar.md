@@ -1,33 +1,39 @@
 <div dir="rtl">
 
-# Consulting PPT Master V6.1.0 (APEX Autonomous Studio)
+# Consulting PPT Master V7.0.0 (Sovereign Proposal, PM & Visual Studio)
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | **العربية** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
-[![Release v6.1.0](https://img.shields.io/badge/Release-v6.1.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.1.0)
-[![Skills 39](https://img.shields.io/badge/Skills-39%20Unified-1F883D)](#منظومة-المهارات-الموحدة-39-مهارة)
-[![Tests 697/697](https://img.shields.io/badge/Tests-697%2F697%20PASS-1F883D)](skills/consulting-ppt-master/references/v61-official-selftest.json)
-[![Acceptance 207/207](https://img.shields.io/badge/Acceptance-207%2F207%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v61-acceptance-checklist.md)
-[![Design Matrix 72 Profiles](https://img.shields.io/badge/Design%20Matrix-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#مصفوفة-التصميم-المصنفة-12-فئة-72-ملفًا)
+[![Release v7.0.0](https://img.shields.io/badge/Release-v7.0.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
+[![Skills 42](https://img.shields.io/badge/Skills-42%20Unified-1F883D)](#منظومة-المهارات-الموحدة-42-مهارة)
+[![Tests 817/817](https://img.shields.io/badge/Tests-817%2F817%20PASS-1F883D)](skills/consulting-ppt-master/references/v70-official-selftest.json)
+[![Acceptance 237/237](https://img.shields.io/badge/Acceptance-237%2F237%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v70-acceptance-checklist.md)
+[![Design Matrix 72 Visual DNA](https://img.shields.io/badge/Visual%20DNA-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#مصفوفة-التصميم-المصنفة-12-فئة-72-ملفًا)
 
-> **الإصدار الرسمي `v6.1.0`** — إطار عمل هندسي متعدد النماذج اللغوية (`39` مهارة موحدة) يجمع بين إنتاج العروض الاستشارية، وهندسة مقترحات المناقصات (`RFP-to-Proposal`)، ومخرجات إدارة المشاريع (`PM`). يضيف إلى استوديو V6.0.0 القابل للتعديل وHTML غير المتصل بالإنترنت **حزمة مقترحات RFP بـ 15 محركًا (`apex80`–`apex82`)**، و**مصفوفة تصميم من 12 فئة و72 ملفًا متوافقًا مع WCAG 2.1 AA (`apex83`)**، و**محرك مخرجات إدارة المشاريع ثلاثي المسارات (`apex84`: `SI_BUILD`، `ISP_ISMP`، `MAINTENANCE_ITO`)** بمصنفات Excel حية بالصيغ وعروض PPTX ولوحات HTML دون إنترنت.
+> **الإصدار الرسمي `v7.0.0`** — منصة **Sovereign Proposal, PM & Visual Studio** متعددة النماذج اللغوية (`42` مهارة موحدة، `43` حزمة اختبار انحداري، `817` اختبارًا، `237` بند قبول). توسع V6.1.0 بمحرك RFP متعدد الملفات وتنسيق `.docx` واستفسارات ما قبل العطاء وقاعدة معرفة 5 صيغ وبوابات `B1`–`B10` / `G1`–`G10` (`apex80`–`apex82`)، ومصفوفة **True Visual DNA من 12 فئة / 72 ملفًا** مع 8 أزواج WCAG 2.1 AA وفصل CVD (`apex83`)، ومحرك **PM آمن لخط الأساس** مع مدقق AST لصيغ Excel (`apex84`)، وناشر **`.docx` وKS X 6101 `.hwpx` وPDF** (`apex85`)، وجسر **9 أنماط بصرية مع D3 `7.9.2` دون شبكة** (`apex86`)، وتضمين **Office تفاعلي دون وحدات ماكرو لـ M365** (`apex87`)، وأمر التشخيص `apex_cli.py doctor`.
 >
-> 📖 **أدلة الاستخدام المفصلة**: [الدليل الإنجليزي (English User Guide)](docs/USER_GUIDE.md) | [الدليل الكوري المفصل (한국어)](docs/USER_GUIDE.ko.md) — البداية السريعة في 5 دقائق، أوامر الجملة الواحدة لمقترحات RFP وإدارة المشاريع، مرجع `apex_cli.py` الكامل (12 أمرًا)، وبوابات `G1`–`G10` و`B1`–`B8` و`PM1`–`PM8`.
+> 📖 **أدلة الاستخدام المفصلة**: [الدليل الإنجليزي (English User Guide)](docs/USER_GUIDE.md) | [الدليل الكوري المفصل (한국어)](docs/USER_GUIDE.ko.md) — البداية السريعة في 5 دقائق، أوامر الجملة الواحدة، مرجع `apex_cli.py` الكامل (16 أمرًا)، وبوابات `G1`–`G10` و`B1`–`B10` و`PM1`–`PM8`.
 
 ---
 
-## أبرز إضافات الإصدار V6.1.0
+## أبرز إضافات الإصدار V7.0.0
 
-1. **حزمة RFP-to-Proposal المتكاملة بـ 15 محركًا (`apex80`، `apex81`، `apex82`)**:
-   - **التحليل الجنائي لـ 9 مجالات في RFP**: استخراج النص والجداول والهوامش والملاحق عبر 9 مجالات كاملة مع فصل الثغرات والتعارضات والغموض.
-   - **التفكيك الذري ومنع التكرار الحرفي**: تفكيك المتطلبات إلى شروط فرعية `SUB-*` مع مخطط استجابة من **10 أقسام** وكاشف منع النسخ الحرفي (`detect_rfp_parrot`).
-   - **حماية الأوزان الحقيقية ومنع التلفيق (`Zero-Fabrication`)**: استخدام أوزان التقييم الفعلية فقط (`UNSPECIFIED_IN_RFP` عند غيابها) وفصل الإثباتات غير المؤكدة بوسم `[제안사 확인 필요]`.
-   - **قاعدة معرفة المقترحات من 13 مجلدًا (`PROPOSAL_KNOWLEDGE_BASE/`)**: إدارة الصلاحية والمجال (`validate_kb_reuse`) وحماية `.gitignore` وفحص تسرب البيانات الشخصية (`scan_public_repo_leak`).
-   - **فحص الفريق الأحمر وبوابات الإطلاق (`G1`–`G10` + `B1`–`B8`)**: أمر واحد (`python apex_cli.py proposal run <rfp> --out <dir>`) يولّد **10 مخرجات كاملة (16 ملفًا)** بحكم صارم Fail-Closed.
-2. **مصفوفة التصميم بـ 12 فئة و72 ملفًا (`apex83_design_profiles.py`)**:
-   - تغطي `CAT-01`..`CAT-12` و`D01`..`D72` بتحقق **72 / 72 WCAG 2.1 AA >= 4.5:1** (`0` فشل)، مع توافق كامل مع `D01`..`D10`، وإقران متعدد الملفات (`pair-for-proposal`) وتصدير `DESIGN.md`.
-3. **محرك مخرجات إدارة المشاريع ثلاثي المسارات (`apex84_pm_deliverables.py`، `project-management-deliverables`)**:
-   - يغطي دورة الحياة الكاملة لمشاريع **البناء (`SI_BUILD`)** و**الاستشارات (`ISP_ISMP`)** و**الصيانة والتشغيل (`MAINTENANCE_ITO`)** عبر مصنفات Excel بصيغ حقيقية (`365` صيغة معتمدة دون أخطاء: WBS/EVM SPI وCPI، RTM، RAID، مصفوفة أولويات ISP، سجل ITSM من 6 أوراق، بطاقة SLA الموزونة)، وعرض `pm_report_deck.pptx` بخط Pretendard، ولوحة `pm_dashboard.html` دون شبكة، وبوابة `PM1`–`PM8`.
+1. **محرك RFP-to-Proposal متعدد الملفات (`apex80`، `apex81`، `apex82`)**:
+   - **حزمة RFP متعددة الملفات وتنسيق `.docx` (`analyze_rfp_bundle`)**: تحليل `.pdf` و`.hwp` و`.hwpx` و`.docx` و`.xlsx` و`.md` و`.txt` مع دمج جداول PDF متعددة الصفحات وتحذير PDF الممسوح ضوئيًا (`ocr_required`) وكشف التعارضات بين المستندات (`cross_doc_conflicts`).
+   - **22+ بادئة حكومية ومطابقة هرمية التقييم (`P0-1`–`P0-3`)**: كشف `CNR`/`ACR`/`PSR` وأكثر من 22 بادئة مع مطابقة الملخص/التفاصيل وفرض حدود الصفحات ووقت العرض.
+   - **استفسارات ما قبل العطاء وقاعدة معرفة 5 صيغ ونص 1:1 وبوابات (`B1`–`B10` + `G1`–`G10`)**: توليد `11_prebid_inquiry_sheet.{xlsx,md,json}`، وفهرسة 5 صيغ مع BM25 ومؤشر `korean-law-node`، ومزامنة `05_presenter_script` 1:1 مع شرائح `03_bid_presentation.pptx`، وإلحاق `12_pm_plan_annex/`، وحظر Red Team لدرجة `HIGH` (`G9`) وفحص تسرب أجزاء OOXML ZIP بعد الكتابة (`G10`).
+2. **مصفوفة True Visual DNA (12 فئة / 72 ملفًا) (`apex83_design_profiles.py`)**:
+   - `design-profiles-catalog.json` (`apex-design-profiles-v70`) بـ `72` خلفية فريدة، `67` لون تمييز، `13` نمط `chrome_style`، `8` أنظمة `grid_system`، `14` نمط `elevation`، `13` اقتران خطوط Pretendard، `0` تكرار، والتحقق من 8 أزواج WCAG 2.1 AA وفصل CVD (`Delta-E >= 15.0`).
+3. **ناشر المستندات الرسمية (`apex85_formal_doc_engine.py`, `formal-document-publisher`)**:
+   - توليد **`.hwpx` (KS X 6101)** ببايثون نقي مع تحقق دائري عبر `apex58_hancom.extract`، و**`.docx`** تنفيذي، و**`.pdf`** عبر LibreOffice بحالة صادقة، ودمج LLM via `apply_content_envelope`.
+4. **جسر العرض البصري ذو 9 أنماط (`apex86_visual_bridge.py`, `visual-render-bridge`)**:
+   - بناء 9 أنماط PPTX أصلية مع تقسيم تلقائي وقفل قوالب العملاء (`--template`)، وHTML دون شبكة بـ **D3 `7.9.2`** مع ثيم وحركة مخصصة لكل شريحة وفحص LibreOffice + Playwright لـ 3 مقاسات شاشة.
+5. **محرك إدارة المشاريع ثلاثي المسارات الآمن لخط الأساس (`apex84_pm_deliverables.py`)**:
+   - فصل `PLAN_BASELINE_ONLY` (الافتراضي: `ev=0.0`، `ac=0.0`، ومنع `[PASS]` الثابت لصالح `[PENDING_AUDIT]`) عن `EXECUTION_TRACKING` (`--actuals`). يتضمن مخرجات `.docx`/`.hwpx`/`.xlsx` متعمقة ومدقق AST ثابت لصيغ Excel + `--excel-recalc`.
+6. **تضمين Office تفاعلي دون ماكرو (`apex87_live_office_embed.py`, `live-office-interactive-embed`)**:
+   - تضمين M365 `we:webextension` (`fa000000210`) + `mc:AlternateContent` + صور PNG احتياطية دون أي وحدات ماكرو VBA أو `<iframe>` أو روابط خارجية، مع حارس تقسيم Excel (`+ > 8000`) وفحص `defusedxml`، وودجات 3D Stack وGoalSeek، وتوافق LTSC الاختياري وفق إسناد MIT لـ `Krocean/*`.
+7. **واجهة CLI موحدة بـ 16 أمرًا فرعيًا وأمر `doctor` (`apex_cli.py`)**:
+   - إضافة `doc` و`visual` و`live-office` و`doctor`.
 
 ---
 
@@ -37,30 +43,30 @@
 
 ```mermaid
 flowchart LR
-    A["Source Docs (RFP / HWPX / PDF / XLSX) + Proposal KB"] --> B["9-Domain RFP Forensics & Atomic SUB-* (apex56 / apex75 / apex80 / apex81)"]
-    B --> C["Storyline, 72-Profile Matrix & 39 Skills (apex83)"]
-    C --> D["Constraint Layout & 60-Pattern Diversity (apex76)"]
-    D --> E["10-Deliverable Proposal Package (apex82: PPTX / HTML / RTM / Red Team)"]
-    D --> F["3-Track PM Deliverables (apex84: SI / ISP / ITO Excel + PPTX + HTML)"]
-    E --> G["Fail-Closed Gates: G1-G10 + B1-B8 + PM1-PM8 + Vision Critic (apex79)"]
+    A["Multi-File RFP (.pdf/.hwpx/.docx/.xlsx) + 5-Format KB"] --> B["RFP Forensics, Pre-Bid Sheet & BM25/Law Hook (apex80 / apex81)"]
+    B --> C["72-Profile Visual DNA & 42 Skills (apex83)"]
+    C --> D["9-Archetype PPTX + D3 v7.9.2 HTML (apex86) & Formal .docx/.hwpx (apex85)"]
+    D --> E["Proposal Package + 1:1 Script + PM Annex (apex82) & 3-Track PM (apex84)"]
+    E --> F["Opt-In Macro-Free M365 Embed (apex87)"]
+    E --> G["Fail-Closed Gates: G1-G10 + B1-B10 + PM1-PM8 + OOXML ZIP Scan"]
     F --> G
-    G --> H["Release-Approved Deliverables + CycloneDX 1.5 SBOM"]
+    G --> H["Release-Approved Deliverables + 237/237 Register + SBOM"]
 ```
 
 </div>
 
 ---
 
-## ملخص الاعتماد الرسمي للإصدار V6.1.0
+## ملخص الاعتماد الرسمي للإصدار V7.0.0
 
 | ركيزة التحقق | النطاق والنتائج الفعلية | مستند الإثبات |
 |---|---|---|
-| **Pillar A — الاختبارات الانحدارية (40 حزمة)** (`apex60_selftest.py`) | **`40 / 40` حزمة، `697 / 697` اختبار PASS** (`0` فشل، `0` تخطي؛ `586` أساس V6.0.0 + `111` جديد: `test_apex80` 21، `test_apex81` 24، `test_apex82` 23، `test_apex83` 18، `test_apex84` 25) | [v61-official-selftest.json](skills/consulting-ppt-master/references/v61-official-selftest.json) |
-| **Pillar B — تدقيق مصفوفة التصميم (12 فئة / 72 ملفًا)** (`apex83_design_profiles.py`) | **`12 / 12` فئة (`CAT-01`..`CAT-12`)، `72 / 72` ملف (`D01`..`D72`)**، نجاح `72 / 72` في WCAG 2.1 AA >= 4.5:1 (`0` إخفاق تباين) | [v61-design-profiles-audit.json](skills/consulting-ppt-master/references/v61-design-profiles-audit.json) |
-| **Pillar C — اختبار E2E لمقترحات RFP** (`apex82_proposal_deliverables_gate.py`) | **`10` مخرجات (`16` ملفًا)**، عروض Pretendard قابلة للتعديل (`01_detailed` 9 شرائح / 77 شكلًا، `03_bid` 8 شرائح / 85 شكلًا)، HTML دون روابط خارجية، Red Team `CRITICAL 0 / HIGH 0`، نجاح جميع بوابات `G1`–`G10` و`B1`–`B8` (`DRAFT_PENDING_VENDOR_EVIDENCE`، فصل 7 عناصر `[제안사 확인 필요]`) | [v61-proposal-e2e.json](skills/consulting-ppt-master/references/v61-proposal-e2e.json) |
-| **Pillar D — اختبار E2E لإدارة المشاريع (3 مسارات)** (`apex84_pm_deliverables.py`) | **`all_tracks_valid: true`**، **`365` صيغة Excel حية** (`0` أخطاء): `SI_BUILD` (15 ملفًا / 115 صيغة)، `ISP_ISMP` (14 ملفًا / 119 صيغة)، `MAINTENANCE_ITO` (15 ملفًا / 131 صيغة)، عروض PPTX من 5 شرائح، HTML دون شبكة، نجاح `PM1`–`PM8` | [v61-pm-deliverables-e2e.json](skills/consulting-ppt-master/references/v61-pm-deliverables-e2e.json) |
-| **Pillar E — الحفاظ على خط أساس V6.0.0** (`apex76` / `apex79`) | تنوع بصري 60 شريحة `PASS_ZERO_SIMILARITY` (`min_distance = 11`، تحذيرات `0`) + اختبار ذهبي حي `FULL_LIVE_E2E_PASS` + سلامة ملفات PPTX التجريبية الأصلية الـ 4 | [v60-60slide-diversity.json](skills/consulting-ppt-master/references/v60-60slide-diversity.json) \| [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) |
-| **Pillar F — سجل القبول الرسمي (207 بنود)** (`apex64_acceptance.py`) | **إغلاق `207 / 207` بندًا بالكامل** (`182` من V6.0.0 + `V61-001`..`V61-025`؛ `VERIFIED_SCOPE: 191`، `RESOLVED_SCREEN: 16`، `formal_release_eligible: true`، `errors: []`، المخطط `v10`) | [v61-acceptance-checklist.md](skills/consulting-ppt-master/references/v61-acceptance-checklist.md) \| [v61-official-release-audit.md](skills/consulting-ppt-master/references/v61-official-release-audit.md) |
+| **Pillar A — الاختبارات الانحدارية (43 حزمة)** (`apex60_selftest.py`) | **`43 / 43` حزمة، `817 / 817` اختبار PASS** (`0` فشل، `0` تخطي؛ `586` أساس V6.0.0 + `231` عبر `test_apex80`..`test_apex87`) | [v70-official-selftest.json](skills/consulting-ppt-master/references/v70-official-selftest.json) |
+| **Pillar B — تدقيق Visual DNA (12 فئة / 72 ملفًا)** (`apex83_design_profiles.py`) | **`12 / 12` فئة، `72 / 72` ملفًا**: `72` خلفية فريدة، `67` لون تمييز، `13` `chrome_style`، `8` `grid_system`، `14` `elevation`، `13` اقتران خطوط، `0` فشل WCAG/CVD؛ عروض HTML (`178,157` بايت) وPPTX (`91,079` بايت) | [v70-design-profiles-audit.json](skills/consulting-ppt-master/references/v70-design-profiles-audit.json) |
+| **Pillar C — اختبار E2E لمقترح RFP متعدد الملفات** (`apex82`–`apex87`) | حزمة 4 صيغ، `34` متطلبًا / `11` بادئة، `7` معايير تقييم، `3` استفسارات، `30` ملفًا + `12_pm_plan_annex/` (`13` ملفًا)، PPTX (`42` و`44` شريحة) `VISUAL_RENDER_VERIFIED`، HTML `PLAYWRIGHT_3VP_PASS`، `.docx` `5/5`، `.hwpx` `3/3`، Red Team `critical 0 / high 0`، `failed_or_unverified_gates: []` | [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
+| **Pillar D — اختبار E2E لإدارة المشاريع (3 مسارات × وضعين)** (`apex84_pm_deliverables.py`) | **`all_6_runs_passed: true`** (`SI_BUILD` / `ISP_ISMP` / `MAINTENANCE_ITO` في `PLAN_BASELINE_ONLY` و`EXECUTION_TRACKING`)، **`1,478` صيغة Excel** (`EXCEL_RECALC_PASS` للجميع)، `INTERACTIVE_XLSX_VALID`، `VISUAL_RENDER_VERIFIED` PPTX، `PLAYWRIGHT_3VP_PASS` HTML | [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
+| **Pillar E — خط أساس V6.0.0 وفحص `doctor`** (`apex76` / `apex79` / `apex_cli.py`) | تنوع 60 شريحة `PASS_ZERO_SIMILARITY` + E2E ذهبي + `doctor` `CORE_READY` (`Python 3.13.2`، Pretendard `14`، LibreOffice `26.2.2.2`، Playwright، Windows COM) + 4 ملفات PPTX أصلية سليمة | [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) \| [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
+| **Pillar F — سجل القبول الرسمي (237 بندًا)** (`apex64_acceptance.py`) | **إغلاق `237 / 237` بندًا بالكامل** (`182` V6.0.0 + `25` V6.1.0 + `30` V7.0.0؛ `VERIFIED_SCOPE: 221`، `RESOLVED_SCREEN: 16`، `formal_release_eligible: true`، `errors: []`) | [v70-acceptance-checklist.md](skills/consulting-ppt-master/references/v70-acceptance-checklist.md) \| [v70-official-release-audit.md](skills/consulting-ppt-master/references/v70-official-release-audit.md) |
 
 ---
 
@@ -68,7 +74,7 @@ flowchart LR
 
 ## مصفوفة التصميم المصنفة (12 فئة / 72 ملفًا)
 
-جميع الملفات الـ 72 في [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) معتمدة وفق WCAG 2.1 AA (>= 4.5:1).
+جميع الملفات الـ 72 في [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) (`apex-design-profiles-v70`) معتمدة وفق 8 أزواج WCAG 2.1 AA وفصل CVD (`Delta-E >= 15.0`).
 
 | معرف الفئة | الفئة الموضوعية | النطاق | العدد | الاستخدام الرئيسي |
 |---|---|---|---|---|
@@ -92,58 +98,44 @@ flowchart LR
 <div dir="ltr">
 
 ```bash
-# التثبيت والتحقق (39 مهارة، 72 ملف تصميم، سجل 207/207)
 git clone https://github.com/bbong95/consulting-ppt-master.git
 cd consulting-ppt-master
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt && python -m playwright install chromium
+
+# 1. التشخيص وسلامة المستودع وسجل 237/237 و43 حزمة (817 اختبارًا)
+python apex_cli.py doctor
 python ci/check_source.py --require-original
-
-# 1. حزمة مقترح RFP من 10 مخرجات (16 ملفًا) وفحص قاعدة المعرفة
-python apex_cli.py proposal kb-init ./PROPOSAL_KNOWLEDGE_BASE
-python apex_cli.py proposal kb-audit ./PROPOSAL_KNOWLEDGE_BASE
-python apex_cli.py proposal run ./rfp.md --out ./out_proposal
-python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.md
-
-# 2. مصفوفة 12 فئة / 72 ملف تصميم
-python apex_cli.py profiles categories
-python apex_cli.py profiles list --category CAT-02
-python apex_cli.py profiles recommend public_cloud --top-k 5
-python apex_cli.py profiles pair-for-proposal public_cloud --rfp-title "Public Cloud DR"
-python apex_cli.py profiles validate
-python apex_cli.py profiles export-design-md D11 --output DESIGN.md
-
-# 3. مخرجات إدارة المشاريع ثلاثية المسارات وبوابات PM1-PM8
-python apex_cli.py pm catalog
-python apex_cli.py pm run --type SI_BUILD --out ./out_pm_si --rfp ./rfp.md
-python apex_cli.py pm run --type ISP_ISMP --out ./out_pm_isp
-python apex_cli.py pm run --type MAINTENANCE_ITO --out ./out_pm_ito
-python apex_cli.py pm validate ./out_pm_si
-
-# 4. التحقق من سجل القبول (207/207) والاختبارات الانحدارية (40 حزمة / 697 اختبارًا)
-python apex_cli.py accept skills/consulting-ppt-master/references/v61-acceptance-checklist.json --out .verify/acceptance.json
+python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json
 python apex_cli.py selftest --out .verify/selftest
+
+# 2. حزمة مقترح RFP متعدد الملفات وبوابات B1-B10 + G1-G10
+python apex_cli.py proposal run --rfp ./notice.pdf --rfp ./rfp.hwpx --rfp ./sow.docx --out ./out_proposal --render-qa --interactive-office
+python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.hwpx
+
+# 3. مصفوفة Visual DNA (72 ملفًا) ومخرجات PM الآمنة لخط الأساس
+python apex_cli.py profiles validate
+python apex_cli.py profiles showcase --out-dir ./out_profiles
+python apex_cli.py pm run --type SI_BUILD --out ./out_pm_si --excel-recalc --render-qa --interactive-office
+
+# 4. المستندات الرسمية (.docx/.hwpx) وجسر العرض البصري وتضمين M365 دون ماكرو
+python apex_cli.py doc build --demo --out-dir ./out_doc --stem formal_report --formats md,docx,hwpx
+python apex_cli.py visual compose-pptx ./specs.json --out-pptx ./out_visual.pptx
+python apex_cli.py live-office showcase-widgets --out-dir ./out_live
 ```
 
 </div>
 
-### أوامر الجملة الواحدة باللغة الطبيعية
-
-1. **مقترح مناقصة كامل في جملة واحدة**:
-   > *"`@consulting-ppt-master` حلّل ملف RFP المرفق وأنشئ حزمة المقترح الكاملة من 10 مخرجات مع فحص Red Team وبوابات `B1`–`B8` و`G1`–`G10`."*
-2. **حزمة مخرجات إدارة المشاريع في جملة واحدة**:
-   > *"`@project-management-deliverables` أنشئ حزمة مخرجات إدارة المشاريع لدورة الحياة الكاملة (`SI_BUILD` أو `ISP_ISMP` أو `MAINTENANCE_ITO`) بمصنفات Excel حية بالصيغ وعرض PPTX ولوحة HTML مع التحقق من `PM1`–`PM8`."*
-
 ---
 
-<a id="منظومة-المهارات-الموحدة-39-مهارة"></a>
+<a id="منظومة-المهارات-الموحدة-42-مهارة"></a>
 
-## منظومة المهارات الموحدة (39 مهارة)
+## منظومة المهارات الموحدة (42 مهارة)
 
 | الفئة | المهارات المشمولة (`skills/*/SKILL.md`) |
 |---|---|
 | **التنسيق والنواة الأساسية** (3) | `consulting-ppt-master`, `apex-execution-core`, `source-storyboard` |
-| **مقترحات RFP وقاعدة المعرفة والتصميم وإدارة المشاريع (V6.1.0)** (4) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables` |
+| **RFP وKB والتصميم وPM والوثائق الرسمية وجسر العرض وتضمين Office (V6.1–V7.0)** (7) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables`, `formal-document-publisher`, `visual-render-bridge`, `live-office-interactive-embed` |
 | **السرد وصياغة المحتوى** (3) | `presentation-narrative`, `apex-korean-copywriting`, `source-style-adapter` |
 | **التوجيه الفني والأنظمة البصرية** (9) | `creative-director`, `apex-art-director`, `apex-art-direction-studio`, `studio-art-direction`, `apex-composition-director`, `apex-editorial-refinement`, `design-diversity-engine`, `visual-pattern-engine`, `apex-visual-engineering` |
 | **الإنفوجرافيك والمخططات والرسوم البيانية** (8) | `apex-infographic-first`, `apex-layered-infographic`, `apex-image-art-director`, `architecture-visualizer`, `chart-craft-director`, `data-storytelling`, `diagram-design`, `native-vector-engine` |
@@ -152,21 +144,22 @@ python apex_cli.py selftest --out .verify/selftest
 
 ---
 
-## وحدات المحرك V6.0.0–V6.1.0 (`skills/consulting-ppt-master/scripts/`)
+## وحدات المحرك V6.0.0–V7.0.0 (`skills/consulting-ppt-master/scripts/`)
 
 | الوحدة | المسؤولية الرئيسية |
 |---|---|
-| `apex74`–`apex79` | ربط Excel، تحليل المصادر العميق، التخطيط المقيد لـ 60 شريحة، HTML عبر `file://`، Pretendard / Office COM، مراجعة Vision Critic وSBOM |
-| `apex80_rfp_proposal_intel.py` | **محركات V6.1.0 (1–5)**: تحليل RFP عبر 9 مجالات، تفكيك `SUB-*`، مخطط 10 أقسام، منع النسخ الحرفي، حراسة الأوزان، ومنع التلفيق |
-| `apex81_proposal_kb_builder.py` | **محركات V6.1.0 (6–10)**: قاعدة معرفة 13 مجلدًا، تحقق الصلاحية، فاحص تسرب PII، التصميم التقني لـ 6 مجالات، والمنهجية والتكاليف |
-| `apex82_proposal_deliverables_gate.py` | **محركات V6.1.0 (11–15)**: حزمة 10 مخرجات (16 ملفًا)، PPTX قابل للتعديل، HTML دون شبكة، أسئلة متوقعة، Red Team وبوابات `B1`–`B8` + `G1`–`G10` |
-| `apex83_design_profiles.py` | **مدير ملفات التصميم V6.1.0**: مصفوفة 12 فئة / 72 ملفًا WCAG 2.1 AA، الإقران المتعدد، وتصدير `DESIGN.md` و`studio_theme` |
-| `apex84_pm_deliverables.py` | **محرك إدارة المشاريع V6.1.0**: مخرجات `SI_BUILD` / `ISP_ISMP` / `MAINTENANCE_ITO`، Excel بصيغ حية، Pretendard PPTX، HTML دون شبكة وبوابات `PM1`–`PM8` |
+| `apex74`–`apex79` | ربط Excel، تحليل المصادر، التخطيط المقيد لـ 60 شريحة، HTML عبر `file://`، Pretendard / Office COM، مراجعة Vision Critic وSBOM |
+| `apex80`–`apex82` | حزمة RFP متعددة الملفات وتنسيق `.docx`، استفسارات ما قبل العطاء، قاعدة معرفة 5 صيغ، نص 1:1، ملحق PM، فحص OOXML ZIP، بوابات `B1`–`B10` + `G1`–`G10` |
+| `apex83_design_profiles.py` | مصفوفة 12 فئة / 72 ملفًا True Visual DNA و8 أزواج WCAG AA وفصل CVD |
+| `apex84_pm_deliverables.py` | محرك PM ثلاثي المسارات الآمن لخط الأساس (`PLAN_BASELINE_ONLY` مقابل `EXECUTION_TRACKING`) ومدقق AST لصيغ Excel |
+| `apex85_formal_doc_engine.py` | ناشر `.hwpx` (KS X 6101) و`.docx` و`.pdf` ودمج `apply_content_envelope` |
+| `apex86_visual_bridge.py` | PPTX بـ 9 أنماط أصلية (13 `chrome_style`، تقسيم تلقائي، قفل القوالب) وD3 `7.9.2` HTML |
+| `apex87_live_office_embed.py` | تضمين M365 `we:webextension` دون ماكرو، ودجات 3D Stack وGoalSeek، وتوافق LTSC (إسناد MIT لـ `Krocean/*`) |
 
 ---
 
 ## الوثائق والمراجع
 
-[دليل الاستخدام (EN)](docs/USER_GUIDE.md) | [دليل الاستخدام (KO)](docs/USER_GUIDE.ko.md) | [عقد V6.1.0](skills/consulting-ppt-master/references/v61-contract.md) | [تقرير تدقيق V6.1.0](skills/consulting-ppt-master/references/v61-official-release-audit.md) | [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) | [AGENTS.md](AGENTS.md) | [CLAUDE.md](CLAUDE.md) | [GEMINI.md](GEMINI.md) | [الإصدار الرسمي `v6.1.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.1.0)
+[دليل الاستخدام (EN)](docs/USER_GUIDE.md) | [دليل الاستخدام (KO)](docs/USER_GUIDE.ko.md) | [عقد V7.0.0](skills/consulting-ppt-master/references/v70-contract.md) | [تقرير تدقيق V7.0.0](skills/consulting-ppt-master/references/v70-official-release-audit.md) | [سجل المراجع الخارجية](skills/consulting-ppt-master/references/external-reference-register.md) | [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) | [AGENTS.md](AGENTS.md) | [CLAUDE.md](CLAUDE.md) | [GEMINI.md](GEMINI.md) | [الإصدار الرسمي `v7.0.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
 
 </div>

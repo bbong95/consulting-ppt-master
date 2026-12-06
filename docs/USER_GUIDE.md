@@ -1,11 +1,11 @@
-# Consulting PPT Master V6.1.0 — Everyday User Guide
+# Consulting PPT Master V7.0.0 — Everyday User Guide
 
 [한국어](USER_GUIDE.ko.md) | **English** | [English README](../README.md) | [한국어 README](../README.ko.md) | [Install Guide](INSTALL.md)
 
 > **No coding experience required!**
-> Drop your everyday documents (RFP, HWPX, PDF, Excel, Word, or a draft PPT) into a folder and ask your AI assistant in plain language. Consulting PPT Master V6.1.0 builds **fully editable PowerPoint slides (`.pptx`)**, **10-deliverable RFP bid proposal packages**, **3-track lifecycle Project Management deliverables (live Excel formulas + PPTX + HTML)**, and **zero-network interactive web decks (`.html`)** using **72 WCAG AA design profiles** across **12 topic categories** while automatically auditing numbers, layouts, and brand templates.
+> Drop your everyday documents (multi-file RFP bundles across `.pdf`, `.hwpx`, `.docx`, `.xlsx`, or a draft `.pptx`) into a folder and ask your AI assistant in plain language. Consulting PPT Master V7.0.0 builds **9-archetype editable PowerPoint decks (`.pptx`)**, **submission-grade Word (`.docx`) and pure-Python KS X 6101 Hancom (`.hwpx`) documents**, **12-deliverable RFP bid packages** (including pre-bid inquiries, 1:1 synced scripts, and baseline-safe PM annexes), **3-track Project Management deliverables (AST-audited Excel formulas + `.docx`/`.hwpx` + PPTX + HTML)**, **zero-network D3 `7.9.2` HTML decks**, and **opt-in macro-free M365 live interactive Office embeds** using **72 WCAG AA + CVD True Visual DNA profiles** across **12 topic categories**.
 
-![Consulting PPT Master V6.1.0 4-Step Workflow](images/01-workflow-overview-en.png)
+![Consulting PPT Master V7.0.0 4-Step Workflow](images/01-workflow-overview-en.png)
 
 ---
 
@@ -13,12 +13,12 @@
 
 | What You Want to Do | Jump Straight To |
 |---|---|
-| **Turn an RFP into a 10-deliverable bid proposal in 1 sentence** | [Scenario A: 1-Sentence RFP-to-Proposal Package](#scenario-a-1-sentence-rfp-to-proposal-10-deliverable-package) |
-| **Generate SI / ISP / Maintenance PM deliverables (Excel + PPTX + HTML)** | [Scenario B: 3-Track Project Management Deliverables](#scenario-b-3-track-lifecycle-pm-deliverables) |
-| **Pick from 12 topic categories / 72 WCAG AA design profiles** | [12-Category / 72-Profile Design Matrix](#12-category-72-profile-design-matrix) |
+| **Turn a multi-file RFP bundle into a 12-part bid proposal in 1 sentence** | [Scenario A: 1-Sentence Multi-File RFP-to-Proposal Package](#scenario-a-1-sentence-rfp-to-proposal-10-deliverable-package) |
+| **Generate baseline-safe SI / ISP / Maintenance PM deliverables (`.xlsx` + `.docx`/`.hwpx` + PPTX + HTML)** | [Scenario B: 3-Track Project Management Deliverables](#scenario-b-3-track-lifecycle-pm-deliverables) |
+| **Pick from 12 topic categories / 72 Visual DNA profiles (WCAG AA + CVD)** | [12-Category / 72-Profile Visual DNA Matrix](#12-category-72-profile-design-matrix) |
 | **Update a company template safely without moving logos or headers** | [Scenario D: Locked Company Template Update](#scenario-d-safely-updating-a-locked-company-template) |
 | **Fix text overlaps and upgrade screenshot charts in an existing PPT** | [Scenario E: Audit & Upgrade an Existing Draft PPT](#scenario-e-polishing--upgrading-an-existing-ppt-draft) |
-| **Run CLI automation (`apex_cli.py`) or inspect `G1`–`G10` / `B1`–`B8` / `PM1`–`PM8` gates** | [Appendix: Developer & Auditor Reference](#appendix-developer--auditor-reference) |
+| **Run CLI automation (`apex_cli.py`, 16 subcommands) or inspect `G1`–`G10` / `B1`–`B10` / `PM1`–`PM8` gates** | [Appendix: Developer & Auditor Reference](#appendix-developer--auditor-reference) |
 
 ---
 
@@ -26,19 +26,19 @@
 
 ## What You Actually Get (Visual Showcase)
 
-### 1. Fully Editable Native PowerPoint Slides (`.pptx`)
+### 1. 9-Archetype Editable PowerPoint Slides (`.pptx`) & Formal `.docx` / `.hwpx`
 
-Nothing is baked into flat images unless you ask for background art. Open the generated `.pptx` in PowerPoint and every headline, table, architecture block, roadmap milestone, and chart bar remains **100% editable**.
+Nothing is baked into flat images unless you ask for background art. V7.0.0 composes 9 native consulting slide archetypes (`cover_executive`, `strategy_pillars`, `architecture_layered`, `requirement_bento`, `evaluation_split_chart`, `wbs_gantt_timeline`, `evm_sla_scorecard`, `raid_matrix_2x2`, `evidence_guard_split`) across `13` `chrome_style` geometries with auto-pagination, alongside submission-grade `.docx` and KS X 6101 `.hwpx` documents.
 
 ![Editable Native PPTX Output Examples](images/02-sample-pptx-slides.png)
 
-> **What to notice**: From the dark editorial cover (top-left) to the waterfall variance chart (top-right), dual-site DR architecture diagram (bottom-left), and 4-phase roadmap (bottom-right), each slide chooses the right visual structure automatically.
+> **What to notice**: Every headline, table, architecture block, roadmap milestone, Gantt bar, and OOXML chart remains **100% editable** inside PowerPoint, while formal `.docx` and `.hwpx` editions share the same verified facts and `[제안사 확인 필요]` boundaries.
 
 ---
 
-### 2. Automatic Anti-Repetition Across 60 Proven Slide Patterns
+### 2. Automatic Anti-Repetition Across 60 Proven Slide Patterns & 72 Visual DNA Profiles
 
-When every slide looks like another bullet list, audiences tune out. Consulting PPT Master selects cleanly across 60 consulting-grade structures (Service Blueprints, Dual-Site Topologies, Donut Breakdowns, Decision Trees, Gantt Charts, KPI Bentos) with zero repetitive pattern warnings.
+When every slide looks like another bullet list, audiences tune out. Consulting PPT Master selects cleanly across 60 consulting structures (`P01`–`P60`) and pairs `visual_dna` tokens (`72` unique backgrounds, `13` `chrome_style` geometries, `8` `grid_system` layouts, `13` Pretendard font pairings) with zero repetitive layout warnings.
 
 ![60-Pattern Anti-Repetition Gallery Sample](images/03-pattern-gallery-preview.png)
 
@@ -48,13 +48,13 @@ When every slide looks like another bullet list, audiences tune out. Consulting 
 
 When creating hero cover or To-Be vision slides, background artwork is rendered without baked-in text so headlines, callouts, and labels sit cleanly on top as editable PowerPoint text boxes.
 
-![V6.1.0 Hero Infographics Showcase](images/04-hero-visuals-showcase.png)
+![V7.0.0 Hero Infographics Showcase](images/04-hero-visuals-showcase.png)
 
 ---
 
-### 4. Zero-Network Interactive HTML Decks & PM Dashboards (`file://` Double-Click Ready)
+### 4. Zero-Network D3 `7.9.2` HTML Decks & Opt-In Macro-Free Live Office Widgets
 
-Even on conference-room PCs without PowerPoint or internet access, opening the `.html` deliverable (`04_offline_motion_deck.html` or `pm_dashboard.html`) in Chrome or Edge launches responsive interactive slides or live PM dashboards with **0 external network requests**.
+Even on conference-room PCs without PowerPoint or internet access, opening `04_offline_motion_deck.html` or `pm_dashboard.html` in Chrome/Edge launches responsive interactive slides with per-slide dynamic `palette`/`visual_dna` CSS variables, 9 archetype motion classes (`motion-*`), and **0 external network requests**. When `--interactive-office` is enabled, V7.0.0 also emits macro-free M365 `we:webextension` (`fa000000210`) `.pptx`/`.xlsx` files (`0` VBA macros, `0` `<iframe>`, HiDPI PNG fallback) featuring 3D Paper-Stack and What-If GoalSeek widgets.
 
 ![Offline Interactive HTML Deck Preview](images/05-interactive-html-desktop.png)
 
@@ -62,9 +62,9 @@ Even on conference-room PCs without PowerPoint or internet access, opening the `
 
 <a id="12-category-72-profile-design-matrix"></a>
 
-## 12-Category / 72-Profile Design Matrix (`D01`–`D72`)
+## 12-Category / 72-Profile Visual DNA Matrix (`D01`–`D72`)
 
-V6.1.0 expands the visual system to **72 WCAG 2.1 AA (>= 4.5:1) verified design profiles** organized by industry and presentation topic (`design-profiles-catalog.json`). The engine can automatically combine complementary profiles across cover, strategy, architecture, data/cost, and program management slides (`pair-for-proposal`).
+V7.0.0 upgrades all **72 profiles** in [design-profiles-catalog.json](../skills/consulting-ppt-master/references/design-profiles-catalog.json) (`apex-design-profiles-v70`) with distinct `visual_dna` geometries, **8-pair WCAG 2.1 AA >= 4.5:1** contrast (including `accent_on_bg`, `accent_on_surface`, `on_accent`, `on_highlight`), and **CVD separation (`Delta-E >= 15.0`)**.
 
 | Category ID | Topic Category | Profiles | Best For |
 |---|---|---|---|
@@ -100,11 +100,12 @@ Set-Location consulting-ppt-master
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 
-# 3) Verify everything is healthy (39 skills, 72 profiles, 207/207 register -> "0 issue(s)")
+# 3) Verify repository & environment (42 skills, 72 Visual DNA profiles, 237/237 register -> "0 issue(s)")
 python ci/check_source.py --require-original
+python apex_cli.py doctor
 ```
 
-**Link all 39 skills globally to your AI assistants on Windows:**
+**Link all 42 skills globally to your AI assistants on Windows:**
 ```powershell
 $ssot = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force -Path $ssot | Out-Null
@@ -127,11 +128,12 @@ Get-ChildItem ".\skills" -Directory | ForEach-Object {
 **Want a 10-second preview right now?** Run any of these quick commands:
 
 ```powershell
-# Preview offline interactive HTML deck
-python apex_cli.py runtime-v6 showcase --out-html .verify/my-first-deck.html --verify-dir .verify/my-first-qa
+# Run V7.0.0 preflight environment doctor
+python apex_cli.py doctor
 
-# Validate all 72 WCAG AA design profiles
+# Validate all 72 Visual DNA profiles & generate interactive showcase
 python apex_cli.py profiles validate
+python apex_cli.py profiles showcase --out-dir .verify/profiles_showcase
 
 # Inspect 3-track PM deliverables catalog
 python apex_cli.py pm catalog
@@ -152,12 +154,12 @@ Simply asking *"Make me a nice 20-slide PPT"* forces the AI to guess which numbe
 Paste this into your AI chat and fill in the brackets:
 
 ```text
-Please build deliverables using consulting-ppt-master V6.1.0.
+Please build deliverables using consulting-ppt-master V7.0.0.
 
-1. Source files to use: (e.g., rfp.hwpx, budget.xlsx, specs.pdf, or PROPOSAL_KNOWLEDGE_BASE/)
-2. Deliverable mode: (10-Deliverable RFP Proposal / 3-Track PM Deliverables [SI_BUILD|ISP_ISMP|MAINTENANCE_ITO] / Executive Deck / Locked Template Update / Audit)
-3. Design category or template rules: (e.g., pair CAT-02 + CAT-03 WCAG AA profiles, or keep corp-template.pptx locked)
-4. Audience / length / slide rules: (e.g., Public Evaluation Committee / follow RFP TOC strictly with no artificial slide cap)
+1. Source files to use: (e.g., notice.pdf + rfp.hwpx + spec.docx + sla.xlsx, or PROPOSAL_KNOWLEDGE_BASE/)
+2. Deliverable mode: (Multi-File RFP Proposal / 3-Track PM Deliverables [SI_BUILD|ISP_ISMP|MAINTENANCE_ITO; PLAN_BASELINE_ONLY|EXECUTION_TRACKING] / Formal DOCX+HWPX / Locked Template / Audit)
+3. Design category or template rules: (e.g., pair CAT-02 + CAT-03 Visual DNA profiles, or keep corp-template.pptx locked)
+4. Audience / length / interactive options: (e.g., Public Evaluation Committee / follow RFP TOC & time limits / --render-qa / --interactive-office)
 5. Output folder: (e.g., out/proposal_pkg or out/pm_si)
 ```
 
@@ -167,51 +169,54 @@ Please build deliverables using consulting-ppt-master V6.1.0.
 
 <a id="scenario-a-1-sentence-rfp-to-proposal-10-deliverable-package"></a>
 
-### Scenario A: 1-Sentence RFP-to-Proposal 10-Deliverable Package (NEW in V6.1.0)
+### Scenario A: 1-Sentence Multi-File RFP-to-Proposal Package (Upgraded in V7.0.0)
 
 **What to say (1-sentence UX):**
 ```text
-@consulting-ppt-master Analyze the attached RFP and build a complete submission-ready bid proposal package.
+@consulting-ppt-master Analyze the attached RFP bundle and build a complete submission-ready V7.0.0 bid proposal package.
 ```
 
-**What you receive automatically (10 deliverables / 16 files):**
-1. `01_detailed_technical_proposal.pptx` (+ `.md`) — 10-section response blueprint per requirement, Anti-Parrot checked
-2. `02_executive_summary.md` — evaluator & executive summary tied to real RFP weights
-3. `03_bid_presentation.pptx` — editable Pretendard oral pitch deck with multi-profile design pairing
-4. `04_offline_motion_deck.html` — zero-network interactive presentation (`file://` ready)
-5. `05_presenter_script.md` — timed speaker script
-6. `06_requirement_traceability_matrix.csv` (+ `.json`) — atomic `SUB-*` bidirectional traceability
-7. `07_evaluation_mapping_table.csv` (+ `.json`) — real RFP criteria & score mapping (`UNSPECIFIED_IN_RFP` if absent)
-8. `08_vendor_required_evidence.md` (+ `.json`) — every unverified vendor proof separated as `[제안사 확인 필요]`
-9. `09_evaluator_predicted_qa.md` (+ `.json`) — predicted committee Q&A
-10. `10_proposal_quality_gate_report.json` (+ `.md`) — Red Team + Fail-Closed `B1`–`B8` & `G1`–`G10` gate verdict
+**What you receive automatically (12-part package):**
+1. `01_detailed_technical_proposal.{pptx,md,docx,hwpx}` — 9-archetype PPTX + submission `.docx`/`.hwpx` with 10-section response blueprint per requirement & Anti-Parrot defense
+2. `02_executive_summary.{md,docx,hwpx}` — evaluator & executive summary tied to real RFP weights
+3. `03_bid_presentation.pptx` (+ optional `03_bid_presentation_interactive.pptx` via `--interactive-office`) — 9-archetype oral pitch deck with 72-profile Visual DNA pairing
+4. `04_offline_motion_deck.html` — vendored D3 `7.9.2` zero-network interactive deck (`file://` ready, per-slide dynamic palette & motion choreography)
+5. `05_presenter_script.{md,docx,hwpx}` — 1:1 slide-synced speaker script proportional to `--duration-min`
+6. `06_requirement_traceability_matrix.{csv,json,xlsx}` — atomic `SUB-*` bidirectional traceability with live Excel formulas
+7. `07_evaluation_mapping_table.{csv,json,xlsx}` — real RFP criteria & score reconciliation (`UNSPECIFIED_IN_RFP` if absent, `is_subtotal` deduplicated)
+8. `08_vendor_required_evidence.{md,json,docx}` — every unverified vendor proof separated as `[제안사 확인 필요]`
+9. `09_evaluator_predicted_qa.{md,json,docx}` — predicted committee Q&A
+10. `10_proposal_quality_gate_report.{json,md}` — Red Team (`CRITICAL` & `HIGH` blocking) + Fail-Closed `B1`–`B10` & `G1`–`G10` gate verdict + post-write OOXML ZIP leak scan
+11. `11_prebid_inquiry_sheet.{xlsx,md,json}` — pre-bid clarification questions generated from omissions, `cross_doc_conflicts`, and ambiguities
+12. `12_pm_plan_annex/` — `PLAN_BASELINE_ONLY` baseline-safe PM execution plan annex linked to Chapter 4
 
 ---
 
 <a id="scenario-b-3-track-lifecycle-pm-deliverables"></a>
 
-### Scenario B: 3-Track Lifecycle PM Deliverables (NEW in V6.1.0)
+### Scenario B: 3-Track Baseline-Safe & Execution-Tracked PM Deliverables (Upgraded in V7.0.0)
 
 **What to say (1-sentence UX):**
 ```text
-@project-management-deliverables Generate the full lifecycle PM deliverables package for this SI_BUILD (or ISP_ISMP / MAINTENANCE_ITO) project and validate PM1-PM8 quality gates.
+@project-management-deliverables Generate the baseline-safe PM deliverables package for this SI_BUILD (or ISP_ISMP / MAINTENANCE_ITO) project with .docx/.hwpx/formula .xlsx and validate PM1-PM8 quality gates.
 ```
 
-**What you receive by project track:**
-- **`SI_BUILD` (System Build / Next-Gen / DR — 15 files, 115 live Excel formulas)**: PMP, WBS Master Schedule with Critical Path & EVM (`PV/EV/AC/SPI/CPI/EAC`) formulas, RTM Excel, Weekly/Monthly Report, RAID Excel, Change/Config Register, QA & Audit Checklist, Test Plan/Defects, Security Checklist, Training/Handover/Warranty Plan, `pm_report_deck.pptx`, and offline `pm_dashboard.html`.
-- **`ISP_ISMP` (Consulting Masterplan — 14 files, 119 live Excel formulas)**: ISP PMP, 5-Phase ISP WBS/EVM Excel, As-Is Interview/Workshop Excel, 4-Architecture (`BA/AA/DA/TA` + Security) GAP Analysis, Weighted Initiative Portfolio Priority Matrix Excel, Investment TCO/ROI & Next RFP Draft, Progress Report, RAID/QA Excel, `pm_report_deck.pptx`, and offline `pm_dashboard.html`.
-- **`MAINTENANCE_ITO` (Operations & Maintenance — 15 files, 131 live Excel formulas)**: ITO Operations Plan, Weighted Monthly SLA Evaluation Excel, 6-Sheet ITSM Register (`SR`, `Incident+RCA`, `Problem`, `Change+CAB`, `CMDB`, `ITSM_Dashboard`), Preventive Maintenance Checklist, Incident Drill Report, Periodic Operations Report, Security/Backup Checklist, Transition Handover Certificate, ITO WBS/RAID Excel, `pm_report_deck.pptx`, and offline `pm_dashboard.html`.
+**What you receive by project track (all with `PLAN_BASELINE_ONLY` default, `[PENDING_AUDIT]` enforcement, `.docx`/`.hwpx` companions, static Excel AST formula checks, `pm_report_deck.pptx`, and offline `pm_dashboard.html`):**
+- **`SI_BUILD` (System Build / Next-Gen / DR)**: PMP, WBS Master Schedule + Critical Path + EVM (`PV/EV/AC/SPI/CPI/EAC`) formulas, RTM Excel, Weekly/Monthly Report, RAID Excel, Change/Config Register, QA & Audit Checklist (`[PENDING_AUDIT]`), Test Plan/Defects, Security Checklist, Training/Handover/Warranty Plan, **`11_interface_icd_and_erd_spec.xlsx`**, **`12_data_migration_cutover_runbook`**, **`13_monthly_mm_staffing_plan.xlsx`**, `pm_report_deck.pptx`, and `pm_dashboard.html`.
+- **`ISP_ISMP` (Consulting Masterplan)**: ISP PMP, 5-Phase ISP WBS/EVM Excel, As-Is Interview/Workshop Excel, 4-Architecture (`BA/AA/DA/TA` + Security) GAP Analysis, Weighted Initiative Portfolio Priority Matrix Excel, **`09_sw_fp_cost_estimation_framework.xlsx`** (SW Function Point + 5-Year TCO/ROI), Progress Report, RAID/QA Excel, `pm_report_deck.pptx`, and `pm_dashboard.html`.
+- **`MAINTENANCE_ITO` (Operations & Maintenance)**: ITO Operations Plan, Weighted Monthly SLA Evaluation Excel, 6-Sheet ITSM Register (`SR`, `Incident+RCA`, `Problem`, `Change+CAB`, `CMDB`, `ITSM_Dashboard`), Preventive Maintenance Checklist, Incident Drill Report, Periodic Operations Report, Security/Backup Checklist, Transition Handover Certificate, ITO WBS/RAID Excel, **`10_eosl_license_capacity_register.xlsx`**, **`11_monthly_mtbf_mttr_trend.xlsx`**, `pm_report_deck.pptx`, and `pm_dashboard.html`.
+- *Note*: Switch to `EXECUTION_TRACKING` only when supplying verified `--actuals <json>`; otherwise `PLAN_BASELINE_ONLY` keeps `ev=0.0`, `ac=0.0`, and `spi="BASELINE_ONLY [실적 입력 필요]"`.
 
 ---
 
-### Scenario C: Executive / Board Strategy Briefing with 72-Profile Pairing
+### Scenario C: Executive / Board Strategy Briefing with Visual DNA Pairing
 
 **What to say:**
 ```text
-Use consulting-ppt-master and design-profile-director (CAT-01 + CAT-05) on quarterly-results.xlsx and board-notes.md to produce an 18-slide Q4 board briefing.
+Use consulting-ppt-master, design-profile-director (CAT-01 + CAT-05 Visual DNA), and visual-render-bridge on quarterly-results.xlsx and board-notes.md to produce an 18-slide Q4 board briefing.
 - Put one crisp takeaway headline ("governing message") at the top of every slide backed by verified numbers and Excel-bound charts.
-- Verify WCAG 2.1 AA contrast (>= 4.5:1) and zero repetitive layout warnings.
-- Add likely executive Q&A talking points into Speaker Notes for each key slide.
+- Verify 8-pair WCAG 2.1 AA contrast (>= 4.5:1), CVD separation, and zero repetitive layout warnings.
+- Emit formal .docx/.hwpx executive summaries alongside the PPTX and D3 v7.9.2 HTML deck.
 ```
 
 ---
@@ -239,37 +244,35 @@ Never overwrite corp-template.pptx; write output only to a copy at out/q4-update
 Please inspect draft-deck.pptx and clean it up:
 1. First list any overlapping shapes, clipped text boxes, alignment issues, or low-contrast text.
 2. Automatically repair the layout collisions and save to out/polished-deck.pptx.
-3. Replace the static screenshot charts on slides 6, 9, and 14 with real editable PowerPoint charts driven by data.xlsx.
+3. Replace the static screenshot charts on slides 6, 9, and 14 with real editable PowerPoint charts driven by data.xlsx, then run LibreOffice render QA.
 ```
 
 ---
 
-### Scenario F: Private Proposal Knowledge Base Setup & Security Audit
+### Scenario F: 5-Format Private Proposal Knowledge Base & Law Hook Audit
 
 **What to say:**
 ```text
-Use proposal-knowledge-base to initialize a 13-folder PROPOSAL_KNOWLEDGE_BASE/ outside Git tracking, verify .gitignore protection, and run kb-audit to ensure no expired certifications, stale pricing, or PII leaks exist.
+Use proposal-knowledge-base to initialize a 13-folder PROPOSAL_KNOWLEDGE_BASE/ outside Git tracking, index .pdf/.hwpx/.docx/.xlsx/.pptx assets with .meta.json sidecars, verify .gitignore protection, and run kb-audit to ensure no expired certifications, stale pricing, or PII leaks exist.
 ```
 
 ---
 
-### Scenario G: Air-Gapped / Conference-Room Offline HTML Deck (`file://`)
+### Scenario G: Air-Gapped Offline HTML Deck & Opt-In Macro-Free M365 Office Embed
 
 **What to say:**
 ```text
-Build an offline interactive HTML presentation (out/conference-deck.html) from the materials in this folder so it opens via file:// in Chrome without internet access.
-- Do not rely on any external CDN URLs; bundle everything needed locally.
-- Enable keyboard arrow navigation and Presenter Mode with speaker notes.
+Build an offline D3 v7.9.2 interactive HTML presentation (out/conference-deck.html) and an opt-in macro-free M365 interactive PowerPoint (out/conference-interactive.pptx) with 0 VBA macros, 0 <iframe> tags, and 0 external URLs, verified via Playwright 3-viewport QA.
 ```
 
 ---
 
 ## Step 4 — How to Review & Request Follow-Up Edits (5-Point Checklist)
 
-1. **Click inside PowerPoint & Excel**: Confirm slide text/shapes remain editable and Excel KPI/EVM/SLA cells contain real formulas (`=SUM`, `=IF`, `=ROUND`, zero `#DIV/0!`/`#REF!`).
-2. **Check `[제안사 확인 필요]` separation**: Review `08_vendor_required_evidence.md` and supply official company certificates/pricing before final submission.
-3. **Verify zero-fabrication traceability**: Spot-check requirements and scores against `06_requirement_traceability_matrix.csv` and `07_evaluation_mapping_table.csv`.
-4. **Test the offline `.html` file**: Double-click `04_offline_motion_deck.html` or `pm_dashboard.html` in Chrome/Edge with Wi-Fi disabled.
+1. **Click inside PowerPoint, Word, Hancom & Excel**: Confirm `.pptx` shapes/charts remain editable, `.docx`/`.hwpx` render cleanly, and `.xlsx` cells contain AST-audited formulas (`=SUM`, `=IF`, `=ROUND`, zero `#DIV/0!`/`#REF!`).
+2. **Check `[제안사 확인 필요]` & `PLAN_BASELINE_ONLY` separation**: Review `08_vendor_required_evidence.md`/`.docx` and confirm PM baseline files have zero fabricated SPI/CPI or `[PASS]` placeholders.
+3. **Verify zero-fabrication traceability & pre-bid sheet**: Spot-check `06_requirement_traceability_matrix.xlsx`, `07_evaluation_mapping_table.xlsx`, and `11_prebid_inquiry_sheet.xlsx`.
+4. **Test offline `.html` & optional `_interactive.pptx`**: Double-click `04_offline_motion_deck.html` or `pm_dashboard.html` in Chrome/Edge offline (`0` external requests).
 5. **Confirm original template & KB safety**: Verify your locked corporate `.pptx` stayed untouched and `PROPOSAL_KNOWLEDGE_BASE/` remains untracked by Git.
 
 ---
@@ -277,22 +280,22 @@ Build an offline interactive HTML presentation (out/conference-deck.html) from t
 ## Step 5 — Everyday FAQ
 
 **Q1. Do I need to know Python or coding to use this?**
-- **No.** Once set up (locally or linked into Claude Code / Codex / Antigravity / Gemini CLI / Cursor / Windsurf), you can run full RFP proposals or PM deliverables with a single plain-language sentence.
+- **No.** Once set up (or linked into Claude Code / Codex / Antigravity / Gemini CLI / Cursor / Windsurf), you can run multi-file RFP proposals, `.docx`/`.hwpx` publishing, or 3-track PM deliverables with a single plain-language sentence.
 
 **Q2. Do I need paid OpenAI or Gemini API keys?**
-- **No.** RFP parsing, 10-deliverable proposal packaging, 72-profile pairing, 3-track PM deliverables (Excel/PPTX/HTML), offline HTML compilation, and all `40` regression suites (`697` tests) run 100% offline with zero paid API keys.
+- **No.** Multi-file RFP parsing, 12-part proposal packaging, `.docx`/`.hwpx` building, 72-profile Visual DNA pairing, 3-track PM deliverables, macro-free M365 Office embedding, D3 `7.9.2` HTML compilation, and all `43` regression suites (`817` tests) run 100% offline with zero paid API keys.
 
 **Q3. Will my private company references, resumes, or pricing leak to GitHub?**
-- **No.** `PROPOSAL_KNOWLEDGE_BASE/` is listed in `.gitignore`, and `apex_cli.py proposal kb-audit` runs `scan_public_repo_leak` to detect unredacted pricing, Korean resident IDs, phone numbers, personal emails, and secrets.
+- **No.** `PROPOSAL_KNOWLEDGE_BASE/` is gitignored, `kb-audit` runs `scan_public_repo_leak`, and V7.0.0 `G10` runs a post-write leak scan across all generated files **including internal OOXML ZIP XML parts** (`.pptx`/`.docx`/`.hwpx`/`.xlsx`).
 
-**Q4. Can the AI fabricate company references, certifications, or fake RFP scoring weights?**
-- **No.** `apex80` enforces `UNSPECIFIED_IN_RFP` when weights are absent, blocks RFP parroting (`detect_rfp_parrot`), and tags all unverified vendor claims across 7 fact domains with `[제안사 확인 필요]` so Fail-Closed gates return `DRAFT_PENDING_VENDOR_EVIDENCE` until verified proofs are attached.
+**Q4. Can the AI fabricate company references, fake RFP scoring weights, or fake PM progress?**
+- **No.** `apex80` enforces `UNSPECIFIED_IN_RFP` when weights are absent and blocks RFP parroting; `apex82` tags unverified vendor claims as `[제안사 확인 필요]` and blocks both `CRITICAL` and `HIGH` Red Team issues; `apex84` defaults to `PLAN_BASELINE_ONLY` (`ev=0.0`, `ac=0.0`) and enforces `[PENDING_AUDIT]` instead of hardcoded `[PASS]`.
 
-**Q5. Is there a limit on slide count for huge RFPs?**
-- **No.** V6.1.0 prioritizes the RFP's mandated table of contents, explicitly bans arbitrary slide caps (e.g., 20-slide limits), and separates detailed technical proposals, oral pitch decks, and evidence checklists.
+**Q5. Does the live interactive Office embed use VBA macros or iframes?**
+- **No.** `apex87_live_office_embed.py` is opt-in (`--interactive-office`) and generates macro-free M365 `we:webextension` (`fa000000210`) + `mc:AlternateContent` + HiDPI PNG fallbacks (`0` `vbaProject.bin`, `0` `<iframe>`, `0` external URLs). Optional LTSC job manifests (`MACRO_OPT_IN_EXTERNAL_ONLY`) are emitted for external user execution only.
 
 **Q6. Does it work on macOS and Linux?**
-- **Yes.** RFP proposal generation, 72-profile validation, 3-track PM Excel/PPTX/HTML generation, LibreOffice rendering, and Playwright browser QA all run natively on Windows, macOS, and Linux. (Only Microsoft Office COM & Hancom Office 2024 checks run exclusively on Windows.)
+- **Yes.** Multi-file RFP generation, pure-Python `.docx`/`.hwpx` building & round-trip checks, 72-profile Visual DNA validation, 3-track PM generation + static Excel AST checks, LibreOffice PDF rendering, and Playwright browser QA all run natively on Windows, macOS, and Linux. Run `python apex_cli.py doctor` to see exact tool availability and fallbacks on your machine.
 
 ---
 
@@ -301,15 +304,19 @@ Build an offline interactive HTML presentation (out/conference-deck.html) from t
 ## Appendix: Developer & Auditor Reference
 
 <details>
-<summary><b>1) Full 12-Subcommand <code>apex_cli.py</code> Reference (Expand)</b></summary>
+<summary><b>1) Full 16-Subcommand <code>apex_cli.py</code> Reference (Expand)</b></summary>
 
 | Subcommand | Exact Command | Purpose |
 |---|---|---|
-| `proposal` | `python apex_cli.py proposal run rfp.md --out out_prop`<br>`python apex_cli.py proposal gate out_prop --rfp rfp.md`<br>`python apex_cli.py proposal kb-init PROPOSAL_KNOWLEDGE_BASE`<br>`python apex_cli.py proposal kb-audit PROPOSAL_KNOWLEDGE_BASE` | 15-Engine RFP-to-Proposal 10-deliverable package (16 files), 13-folder KB, Red Team & `B1`–`B8` + `G1`–`G10` gate |
-| `profiles` | `python apex_cli.py profiles categories`<br>`python apex_cli.py profiles list --category CAT-02`<br>`python apex_cli.py profiles recommend public_cloud --top-k 5`<br>`python apex_cli.py profiles pair-for-proposal public_cloud`<br>`python apex_cli.py profiles validate`<br>`python apex_cli.py profiles export-design-md D11 --output DESIGN.md` | 12-Category / 72-Profile WCAG 2.1 AA Design Matrix (`design-profiles-catalog.json`) |
-| `pm` | `python apex_cli.py pm catalog`<br>`python apex_cli.py pm run --type SI_BUILD --out out_si --rfp rfp.md`<br>`python apex_cli.py pm run --type ISP_ISMP --out out_isp`<br>`python apex_cli.py pm run --type MAINTENANCE_ITO --out out_ito`<br>`python apex_cli.py pm validate out_si` | 3-Track Lifecycle PM Deliverables (live Excel formulas, Pretendard PPTX, offline HTML & `PM1`–`PM8` gate) |
-| `selftest` | `python apex_cli.py selftest --out .verify/selftest` | Run all **40** regression suites (**697** tests) |
-| `accept` | `python apex_cli.py accept skills/consulting-ppt-master/references/v61-acceptance-checklist.json --out .verify/acceptance.json` | Validate **207 / 207** SHA-256 acceptance register (`schema v10`) |
+| `doctor` | `python apex_cli.py doctor` | Inspect Python, 13 core packages, vendored JS, Pretendard, LibreOffice, Playwright Chromium & Windows COM readiness |
+| `proposal` | `python apex_cli.py proposal run --rfp a.pdf --rfp b.hwpx --out out_prop --render-qa --interactive-office`<br>`python apex_cli.py proposal gate out_prop --rfp b.hwpx`<br>`python apex_cli.py proposal kb-init PROPOSAL_KNOWLEDGE_BASE`<br>`python apex_cli.py proposal kb-audit PROPOSAL_KNOWLEDGE_BASE` | Multi-file RFP-to-Proposal package (`.docx`/`.hwpx`, 9-archetype PPTX, D3 v7.9.2 HTML, 1:1 script, pre-bid `.xlsx`, PM annex, Red Team & `B1`–`B10` + `G1`–`G10` gate) |
+| `profiles` | `python apex_cli.py profiles categories`<br>`python apex_cli.py profiles list --category CAT-02`<br>`python apex_cli.py profiles recommend public_cloud --top-k 5`<br>`python apex_cli.py profiles pair-for-proposal public_cloud`<br>`python apex_cli.py profiles validate`<br>`python apex_cli.py profiles showcase --out-dir out_prof`<br>`python apex_cli.py profiles export-design-md D11 --output DESIGN.md` | 12-Category / 72-Profile Visual DNA (`design-profiles-catalog.json`, 8-pair WCAG AA + CVD `Delta-E >= 15.0`) |
+| `pm` | `python apex_cli.py pm catalog`<br>`python apex_cli.py pm run --type SI_BUILD --out out_si --rfp rfp.hwpx --excel-recalc --render-qa`<br>`python apex_cli.py pm run --type ISP_ISMP --out out_isp`<br>`python apex_cli.py pm run --type MAINTENANCE_ITO --out out_ito`<br>`python apex_cli.py pm validate out_si` | 3-Track Baseline-Safe & Execution-Tracked PM Deliverables (static AST + Excel COM, `.docx`/`.hwpx`, PPTX, HTML & `PM1`–`PM8`) |
+| `doc` | `python apex_cli.py doc build --demo --out-dir out_doc --stem report --formats md,docx,hwpx`<br>`python apex_cli.py doc validate-hwpx out_doc/report.hwpx`<br>`python apex_cli.py doc validate-docx out_doc/report.docx` | Pure-Python KS X 6101 `.hwpx` (+ `apex58_hancom` round-trip), executive `.docx`, LibreOffice `.pdf` & `apply_content_envelope` |
+| `visual` | `python apex_cli.py visual compose-pptx specs.json --out-pptx out.pptx`<br>`python apex_cli.py visual audit-pptx out.pptx --out-dir qa_out`<br>`python apex_cli.py visual build-html payload.json --out-html out.html --mode proposal`<br>`python apex_cli.py visual verify-html out.html --out-dir vp_out` | 9-archetype PPTX (`13` `chrome_style` geometries, `--template` lock), D3 `7.9.2` HTML & LibreOffice/Playwright QA |
+| `live-office` | `python apex_cli.py live-office showcase-widgets --out-dir out_live`<br>`python apex_cli.py live-office embed-pptx --spec deck.json --out-pptx out.pptx`<br>`python apex_cli.py live-office embed-xlsx --base-xlsx model.xlsx --widget-html w.html --out-xlsx out.xlsx`<br>`python apex_cli.py live-office validate --path out.pptx`<br>`python apex_cli.py live-office emit-ltsc-job --slides-dir html --out-dir ltsc --mode pphtml` | Opt-in macro-free M365 `we:webextension` (`fa000000210`) embed, 3D Stack & GoalSeek widgets, LTSC manifests |
+| `selftest` | `python apex_cli.py selftest --out .verify/selftest` | Run all **43** regression suites (**817** tests) |
+| `accept` | `python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json` | Validate **237 / 237** SHA-256 acceptance register (`apex-v7-acceptance-register-v1`) |
 | `runtime-v6` | `python apex_cli.py runtime-v6 showcase --out-html .verify/deck.html --verify-dir .verify/browser_qa`<br>`python apex_cli.py runtime-v6 verify .verify/deck.html --out-dir .verify/verify_report` | Compile & verify offline D3 v7.9.2 + Three.js r187 HTML via `file://` across 3 viewports |
 | `prepare` | `python apex_cli.py prepare brief.json --report .verify/prepare_report.json` | Preflight & infographic workorder |
 | `build` | `python apex_cli.py build brief.json --out .verify/candidates --report .verify/build_report.json` | Candidate slide generation |
@@ -321,42 +328,44 @@ Build an offline interactive HTML presentation (out/conference-deck.html) from t
 </details>
 
 <details>
-<summary><b>2) Quality Gates: G1–G10, Bid Gates B1–B8 &amp; PM Gates PM1–PM8 (Expand)</b></summary>
+<summary><b>2) Quality Gates: G1–G10, Bid Gates B1–B10 &amp; PM Gates PM1–PM8 (Expand)</b></summary>
 
-### Core V6.0.0 Cross-Gates (`G1`–`G10`)
+### Core Cross-Gates (`G1`–`G10`, with V7.0.0 Fail-Closed Upgrades)
 | Gate | Focus |
 |---|---|
 | **G1** | Source/ZIP integrity, locked template byte parity & 100% bidirectional requirement traceability |
-| **G2** | Bidirectional source traceability (`SRC-ID`, SHA-256) & text/copy integrity |
+| **G2** | Bidirectional source traceability (`SRC-ID`, SHA-256) & zero-middle-dot copy integrity |
 | **G3** | Native PPTX editability, Excel-bound `chart1.xml` parity & real RFP scoring integrity |
-| **G4** | Cost/numeric consistency, copywriting quality (zero decorative middle dots) & speaker notes |
-| **G5** | Pretendard OOXML font binding, overflow, overlap & contrast verification |
-| **G6** | 60-pattern diversity (`PASS_ZERO_SIMILARITY`), native editable PPTX structure & WCAG contrast |
-| **G7** | Live/host image provenance (`model`, SHA-256, pHash) & external reference separation |
-| **G8** | Layer separation & zero-network offline HTML (`0` external links) |
-| **G9** | Composition balance & independent Red Team (`CRITICAL: 0`) |
-| **G10** | Security/SBOM, 3-viewport `file://` QA, Vision Critic & zero KB/PII leaks |
+| **G4** | Numeric anchor cross-check against RFP tokens, copywriting quality & 1:1 synced speaker script |
+| **G5** | Pretendard OOXML font binding across `a:latin`/`a:ea`/`a:cs`, overflow, overlap & 8-pair WCAG contrast |
+| **G6** | 60-pattern diversity (`PASS_ZERO_SIMILARITY`), 9-archetype PPTX structure & quantitative profile diversity |
+| **G7** | Image provenance & Fail-Closed `external_refs_audit` verification (`korean-law-node` separation) |
+| **G8** | Layer separation & zero-network D3 v7.9.2 offline HTML (`0` external links, `connect-src 'none'`) |
+| **G9** | Composition balance & independent Red Team blocking BOTH `CRITICAL > 0` AND `HIGH > 0` |
+| **G10** | Security/SBOM, 3-viewport `file://` QA, Vision Critic & post-write OOXML ZIP leak scan before SHA-256 binding |
 
-### V6.1.0 Bid Release Gates (`B1`–`B8`)
-- **B1**: 9-domain RFP forensic parsing across body, tables, footnotes, and annexes + `SUB-*` traceability
+### V7.0.0 Bid Release Gates (`B1`–`B10`)
+- **B1**: Multi-file & `.docx` RFP forensic parsing (`analyze_rfp_bundle`, scanned PDF warning, 22+ prefixes, summary/detail reconciliation)
 - **B2**: 10-section response blueprint per requirement + Anti-Parrot defense
-- **B3**: Real RFP evaluation criteria & zero fabricated weights (`UNSPECIFIED_IN_RFP`)
-- **B4**: RFP-mandated TOC priority, unlimited slide architecture & deliverable role separation
+- **B3**: Strict eval table boundary, merged hierarchy, `is_subtotal` deduplication & real weight reconciliation (`UNSPECIFIED_IN_RFP`)
+- **B4**: RFP-mandated TOC priority, `max_pages` / `max_presentation_minutes` compliance & deliverable separation
 - **B5**: Professional Korean copywriting & zero middle dots in newly written Korean prose
-- **B6**: Zero-Fabrication (`[제안사 확인 필요]`) separation across 7 vendor fact domains + KB security
-- **B7**: Multi-profile WCAG 2.1 AA design pairing (`CAT-01`..`CAT-12`, `D01`..`D72`)
-- **B8**: Complete 10-deliverable package (16 files) consistency & Red Team pass
+- **B6**: Zero-Fabrication (`[제안사 확인 필요]`) across 7 vendor fact domains + 5-format KB security/BM25
+- **B7**: 12-category / 72-profile Visual DNA WCAG AA (`on_accent`/`on_highlight`/`accent`) & CVD pairing
+- **B8**: Complete package consistency, Red Team (`CRITICAL=0`, `HIGH=0`) & honest `render_qa.status`
+- **B9**: Formal `.docx`/`.hwpx` round-trip verification (`apex58_hancom.extract`), 1:1 speaker script parity & `11_prebid_inquiry_sheet`
+- **B10**: `12_pm_plan_annex/` (`PLAN_BASELINE_ONLY`), static Excel formula AST check & optional `apex87` macro-free M365 validation
 - **Verdicts**: `SUBMISSION_READY` | `DRAFT_PENDING_VENDOR_EVIDENCE` | `BLOCKED`
 
-### V6.1.0 PM Deliverables Gates (`PM1`–`PM8`)
-- **PM1**: Required lifecycle deliverable completeness per track (`SI_BUILD` / `ISP_ISMP` / `MAINTENANCE_ITO`)
+### V7.0.0 PM Deliverables Gates (`PM1`–`PM8`)
+- **PM1**: Required lifecycle deliverable completeness per track (`SI_BUILD` / `ISP_ISMP` / `MAINTENANCE_ITO`) incl. `.docx`/`.hwpx` & deep workbooks
 - **PM2**: WBS predecessor DAG acyclic (`0` cycles) & Critical Path computed
-- **PM3**: Live Excel formulas present (`=SUM`, `=IF`, `=ROUND`, etc.) & `0` error cells (`#DIV/0!`, `#REF!`)
+- **PM3**: Static Excel formula AST audit (`_EXCEL_FUNC_WHITELIST`, range/division-by-zero checks) & `--excel-recalc` (`0` error cells)
 - **PM4**: RAID mitigation/verification linkage & CR/CCB/CAB traceability
 - **PM5**: RFP/SLA bidirectional traceability into RTM, WBS, and SLA scorecards
-- **PM6**: Zero-Fabrication (`[제안사 확인 필요]` on unconfirmed pricing, staffing, references, certifications)
+- **PM6**: `PLAN_BASELINE_ONLY` zero fake SPI/CPI/progress + `[PENDING_AUDIT]` (zero hardcoded `[PASS]`) + `[제안사 확인 필요]`
 - **PM7**: Zero middle dots in newly written Korean text + UTF-8 no-BOM + LF line endings
-- **PM8**: Editable Pretendard `pm_report_deck.pptx`, valid `.xlsx`, and zero-network `pm_dashboard.html`
+- **PM8**: Editable Pretendard `pm_report_deck.pptx`, valid `.xlsx` (plus optional macro-free `_interactive.xlsx`), and zero-network `pm_dashboard.html`
 - **Verdicts**: `DELIVERY_READY` | `DRAFT_PENDING_VENDOR_CONFIRMATION` | `BLOCKED`
 
 </details>
@@ -364,8 +373,9 @@ Build an offline interactive HTML presentation (out/conference-deck.html) from t
 <details>
 <summary><b>3) Troubleshooting &amp; Host Integration Paths (Expand)</b></summary>
 
+- **Quick Environment Diagnosis**: Run `python apex_cli.py doctor`
 - **Windows SHA-256 mismatch**: Ensure `.gitattributes` (`* text=auto eol=lf`) is active and run `git add --renormalize .`
-- **PDF & Excel dependencies**: Use `requirements.txt` pinned `PyMuPDF>=1.24,<2.0` and `openpyxl>=3.1.2,<4.0`
+- **PDF & Excel dependencies**: Verified with `requirements.txt` (`PyMuPDF>=1.24,<2.0`, `openpyxl>=3.1.2,<4.0`, `python-docx`, `defusedxml`) and `pip check`
 - **Host Configs**: Antigravity (`~/.agents/skills/`), Claude Code ([CLAUDE.md](../CLAUDE.md)), Codex ([AGENTS.md](../AGENTS.md), [.codex-plugin/plugin.json](../.codex-plugin/plugin.json)), Gemini CLI ([GEMINI.md](../GEMINI.md)), Cursor ([.cursor/rules/consulting-ppt-master.mdc](../.cursor/rules/consulting-ppt-master.mdc)), Windsurf ([.windsurf/rules/consulting-ppt-master.md](../.windsurf/rules/consulting-ppt-master.md))
 
 </details>
@@ -374,4 +384,4 @@ Build an offline interactive HTML presentation (out/conference-deck.html) from t
 
 ### Related Documentation
 - [English README](../README.md) | [한국어 README](../README.ko.md) | [한국어 사용 설명서](USER_GUIDE.ko.md) | [Install Guide](INSTALL.md)
-- [V6.1.0 Contract](../skills/consulting-ppt-master/references/v61-contract.md) | [Official V6.1.0 Audit Report](../skills/consulting-ppt-master/references/v61-official-release-audit.md) | [Host Integrations](../adapters/README.md)
+- [V7.0.0 Contract](../skills/consulting-ppt-master/references/v70-contract.md) | [Official V7.0.0 Audit Report](../skills/consulting-ppt-master/references/v70-official-release-audit.md) | [External Reference Register](../skills/consulting-ppt-master/references/external-reference-register.md) | [Host Integrations](../adapters/README.md)

@@ -1,6 +1,6 @@
 {
-  "schema": "apex-design-profiles-v61",
-  "version": "6.1.0",
+  "schema": "apex-design-profiles-v70",
+  "version": "7.0.0",
   "status": "제안 기본값; 승인 마스터 또는 사용자 지정 우선. 공식 KT CI 인증 아님.",
   "palette": {
     "red": "#FF0000",
@@ -263,10 +263,12 @@
         "surface": "#F4F5F7",
         "ink": "#101D35",
         "muted": "#475569",
-        "line": "#D8DFE8",
+        "line": "#CBD5E1",
         "accent": "#2563EB",
         "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "highlight": "#D97706",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#0B1220"
       },
       "typography": {
         "heading_font": "Pretendard",
@@ -277,12 +279,13 @@
         "body_pt": 15,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
+        "grid_columns": 8,
         "elevation": "flat-hairline",
-        "border_style": "1px solid hairline",
+        "border_style": "0.75pt rounded-2pt clean-hairline",
         "chart_style": "mckinsey",
         "dos": [
           "비대칭 8:4 화면 분할로 핵심 판단을 좌측에 배치",
@@ -297,7 +300,24 @@
         "elite-design-profiles.json#D01",
         "flint-theme:mckinsey",
         "editorial-tech"
-      ]
+      ],
+      "recommended_patterns": [
+        "P02",
+        "P03",
+        "P41",
+        "P58",
+        "P60"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "clean-hairline",
+        "corner_radius_pt": 2,
+        "border_width_pt": 0.75,
+        "accent_motif": "vertical-rule",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "clean-canvas"
+      }
     },
     {
       "id": "D02",
@@ -330,14 +350,16 @@
         "비교검토"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F4F5F7",
-        "ink": "#20242C",
-        "muted": "#4B5563",
-        "line": "#D8DFE8",
+        "bg": "#FDFDFE",
+        "surface": "#F1F4F9",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#CBD5E1",
         "accent": "#101D35",
-        "accent_secondary": "#2563EB",
-        "highlight": "#0F766E"
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#0F766E",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
         "heading_font": "Pretendard",
@@ -347,13 +369,14 @@
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "semibold",
-        "tracking": "-0.015em"
+        "heading_weight": "bold",
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
         "elevation": "flat-hairline",
-        "border_style": "1px solid hairline",
+        "border_style": "0.75pt rounded-2pt clean-hairline",
         "chart_style": "economist",
         "dos": [
           "12열 그리드 기준선과 균일한 행 높이로 가독성 확보",
@@ -368,7 +391,25 @@
         "elite-design-profiles.json#D02",
         "flint-theme:economist",
         "framed-grid-layout"
-      ]
+      ],
+      "recommended_patterns": [
+        "P01",
+        "P04",
+        "P08",
+        "P10",
+        "P42",
+        "P43"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "clean-hairline",
+        "corner_radius_pt": 2,
+        "border_width_pt": 0.75,
+        "accent_motif": "vertical-rule",
+        "grid_system": "12-col",
+        "bg_motif": "clean-canvas"
+      }
     },
     {
       "id": "D03",
@@ -405,13 +446,15 @@
         "surface": "#1C304D",
         "ink": "#F8FAFC",
         "muted": "#CBD5E1",
-        "line": "#334E73",
+        "line": "#334155",
         "accent": "#38BDF8",
-        "accent_secondary": "#2DD4BF",
-        "highlight": "#F59E0B"
+        "accent_secondary": "#F59E0B",
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Inter, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -419,12 +462,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
+        "grid_columns": 6,
         "elevation": "high-contrast-card",
-        "border_style": "1px solid slate",
+        "border_style": "1.0pt rounded-4pt clean-hairline",
         "chart_style": "powerbi",
         "dos": [
           "딥 네이비 배경 위에 고대비 핵심 지표와 위험 경보 분리",
@@ -439,7 +483,23 @@
         "elite-design-profiles.json#D03",
         "flint-theme:powerbi",
         "dark-blue-contrasting-clean"
-      ]
+      ],
+      "recommended_patterns": [
+        "P23",
+        "P29",
+        "P46",
+        "P24"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "clean-hairline",
+        "corner_radius_pt": 4,
+        "border_width_pt": 1.0,
+        "accent_motif": "vertical-rule",
+        "grid_system": "split-50-50",
+        "bg_motif": "clean-canvas"
+      }
     },
     {
       "id": "D04",
@@ -472,17 +532,19 @@
         "시스템연계"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F1F5F9",
+        "bg": "#FAFBFD",
+        "surface": "#EEF2F7",
         "ink": "#0F172A",
         "muted": "#475569",
         "line": "#CBD5E1",
-        "accent": "#2563EB",
+        "accent": "#1E40AF",
         "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Inter, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -490,12 +552,13 @@
         "body_pt": 13,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
         "elevation": "flat-hairline",
-        "border_style": "1px solid technical",
+        "border_style": "1.0pt rounded-2pt clean-hairline",
         "chart_style": "swiss",
         "dos": [
           "계층과 기능 경계를 직교 배선과 일관된 포트 정렬로 표현",
@@ -510,7 +573,24 @@
         "elite-design-profiles.json#D04",
         "flint-theme:swiss",
         "light-mode-paper-technical"
-      ]
+      ],
+      "recommended_patterns": [
+        "P21",
+        "P22",
+        "P26",
+        "P27",
+        "P28"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "clean-hairline",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.0,
+        "accent_motif": "vertical-rule",
+        "grid_system": "12-col",
+        "bg_motif": "subtle-ruled"
+      }
     },
     {
       "id": "D05",
@@ -543,17 +623,19 @@
         "비용분석"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F4F5F7",
-        "ink": "#111827",
-        "muted": "#4B5563",
-        "line": "#D1D5DB",
-        "accent": "#2563EB",
-        "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "bg": "#F9FAFC",
+        "surface": "#EFF3F8",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#D0D7E2",
+        "accent": "#0F766E",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#C2410C",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Inter, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -561,12 +643,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
         "elevation": "flat-hairline",
-        "border_style": "1px solid axis",
+        "border_style": "0.75pt rounded-2pt clean-hairline",
         "chart_style": "datawrapper",
         "dos": [
           "차트 계열에 직접 데이터 라벨을 붙여 범례 시선 이동 최소화",
@@ -581,7 +664,24 @@
         "elite-design-profiles.json#D05",
         "flint-theme:datawrapper",
         "modern-minimalist"
-      ]
+      ],
+      "recommended_patterns": [
+        "P31",
+        "P32",
+        "P34",
+        "P36",
+        "P40"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "clean-hairline",
+        "corner_radius_pt": 2,
+        "border_width_pt": 0.75,
+        "accent_motif": "vertical-rule",
+        "grid_system": "12-col",
+        "bg_motif": "clean-canvas"
+      }
     },
     {
       "id": "D06",
@@ -615,13 +715,15 @@
       ],
       "palette": {
         "bg": "#F8FAFC",
-        "surface": "#EEF2F7",
-        "ink": "#101D35",
+        "surface": "#EBF1F8",
+        "ink": "#0F172A",
         "muted": "#475569",
         "line": "#CBD5E1",
         "accent": "#1D4ED8",
-        "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "accent_secondary": "#0D9488",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
         "heading_font": "Pretendard",
@@ -632,12 +734,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
+        "grid_columns": 4,
         "elevation": "subtle-shadow",
-        "border_style": "1px solid slate",
+        "border_style": "1.0pt rounded-4pt clean-hairline",
         "chart_style": "material",
         "dos": [
           "물리 및 논리 존을 편집형 입체 블록과 명시적 범례로 구성",
@@ -652,7 +755,23 @@
         "elite-design-profiles.json#D06",
         "flint-theme:material",
         "technical-wireframe-info-layout"
-      ]
+      ],
+      "recommended_patterns": [
+        "P25",
+        "P30",
+        "P24",
+        "P22"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "clean-hairline",
+        "corner_radius_pt": 4,
+        "border_width_pt": 1.0,
+        "accent_motif": "vertical-rule",
+        "grid_system": "bento-modular",
+        "bg_motif": "clean-canvas"
+      }
     },
     {
       "id": "D07",
@@ -687,12 +806,14 @@
       "palette": {
         "bg": "#FAF9F6",
         "surface": "#F1EFEA",
-        "ink": "#18181B",
-        "muted": "#52525B",
-        "line": "#D6D3CD",
-        "accent": "#1D4ED8",
+        "ink": "#141824",
+        "muted": "#4B5563",
+        "line": "#DDD8CE",
+        "accent": "#1E3A8A",
         "accent_secondary": "#0F766E",
-        "highlight": "#B45309"
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
         "heading_font": "Pretendard",
@@ -703,12 +824,13 @@
         "body_pt": 15,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.025em"
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
+        "grid_columns": 8,
         "elevation": "flat-hairline",
-        "border_style": "1px solid warm-line",
+        "border_style": "0.75pt rounded-2pt clean-hairline",
         "chart_style": "nyt",
         "dos": [
           "슬라이드 상단에 대형 판단 문장을 두고 3단계 서사로 전개",
@@ -723,7 +845,24 @@
         "elite-design-profiles.json#D07",
         "flint-theme:nyt",
         "clean-minimal-beige-light-mode"
-      ]
+      ],
+      "recommended_patterns": [
+        "P06",
+        "P09",
+        "P11",
+        "P16",
+        "P52"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "clean-hairline",
+        "corner_radius_pt": 2,
+        "border_width_pt": 0.75,
+        "accent_motif": "vertical-rule",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "paper-grain"
+      }
     },
     {
       "id": "D08",
@@ -756,17 +895,19 @@
         "제안특장점"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F3F4F6",
+        "bg": "#F6F7FA",
+        "surface": "#FFFFFF",
         "ink": "#111827",
         "muted": "#4B5563",
-        "line": "#E5E7EB",
-        "accent": "#2563EB",
+        "line": "#E2E6EE",
+        "accent": "#0369A1",
         "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Plus Jakarta Sans, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -774,12 +915,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
+        "grid_columns": 4,
         "elevation": "subtle-shadow",
-        "border_style": "1px solid neutral",
+        "border_style": "1.0pt rounded-6pt soft-bento-pill",
         "chart_style": "apple",
         "dos": [
           "정보 비중과 우선순위에 비례하여 벤토 모듈 면적을 차등 배분",
@@ -794,7 +936,24 @@
         "elite-design-profiles.json#D08",
         "flint-theme:apple",
         "nested-container-clean-agency"
-      ]
+      ],
+      "recommended_patterns": [
+        "P07",
+        "P17",
+        "P56",
+        "P58",
+        "P60"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "soft-bento-pill",
+        "corner_radius_pt": 6,
+        "border_width_pt": 1.0,
+        "accent_motif": "vertical-rule",
+        "grid_system": "bento-modular",
+        "bg_motif": "clean-canvas"
+      }
     },
     {
       "id": "D09",
@@ -827,14 +986,16 @@
         "조직구성"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F4F6F9",
+        "bg": "#FBFBFD",
+        "surface": "#F2F5F9",
         "ink": "#101D35",
         "muted": "#475569",
-        "line": "#D8DFE8",
-        "accent": "#2563EB",
-        "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "line": "#D5DCE6",
+        "accent": "#0D7A6F",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#C2410C",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
         "heading_font": "Pretendard",
@@ -844,13 +1005,14 @@
         "governing_pt": 20,
         "body_pt": 13,
         "caption_pt": 10,
-        "heading_weight": "semibold",
-        "tracking": "-0.015em"
+        "heading_weight": "bold",
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
         "elevation": "flat-hairline",
-        "border_style": "1px solid grid",
+        "border_style": "0.75pt rounded-2pt clean-hairline",
         "chart_style": "powerbi-light",
         "dos": [
           "추진 트랙과 마일스톤 게이트 그리고 RACI 책임을 분리 배치",
@@ -865,7 +1027,24 @@
         "elite-design-profiles.json#D09",
         "flint-theme:powerbi-light",
         "split-layout-technical"
-      ]
+      ],
+      "recommended_patterns": [
+        "P51",
+        "P53",
+        "P54",
+        "P55",
+        "P57"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "clean-hairline",
+        "corner_radius_pt": 2,
+        "border_width_pt": 0.75,
+        "accent_motif": "vertical-rule",
+        "grid_system": "12-col",
+        "bg_motif": "subtle-ruled"
+      }
     },
     {
       "id": "D10",
@@ -898,17 +1077,19 @@
         "결언"
       ],
       "palette": {
-        "bg": "#101D35",
-        "surface": "#1C304D",
-        "ink": "#FFFFFF",
+        "bg": "#0B1528",
+        "surface": "#162544",
+        "ink": "#F8FAFC",
         "muted": "#CBD5E1",
-        "line": "#334155",
-        "accent": "#38BDF8",
+        "line": "#2A3F66",
+        "accent": "#60A5FA",
         "accent_secondary": "#F59E0B",
-        "highlight": "#EF4444"
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Inter, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 44,
@@ -916,12 +1097,13 @@
         "body_pt": 16,
         "caption_pt": 11,
         "heading_weight": "bold",
-        "tracking": "-0.03em"
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
+        "grid_columns": 6,
         "elevation": "high-contrast-card",
-        "border_style": "none",
+        "border_style": "1.0pt rounded-4pt clean-hairline",
         "chart_style": "bbc",
         "dos": [
           "표지와 간지는 제목과 핵심 부제 2줄 이내로 압축",
@@ -936,7 +1118,23 @@
         "elite-design-profiles.json#D10",
         "flint-theme:bbc",
         "ocean-depths"
-      ]
+      ],
+      "recommended_patterns": [
+        "P59",
+        "P02",
+        "P09",
+        "P60"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_bar",
+        "header_layout": "left-accent-bar",
+        "card_style": "clean-hairline",
+        "corner_radius_pt": 4,
+        "border_width_pt": 1.0,
+        "accent_motif": "vertical-rule",
+        "grid_system": "split-50-50",
+        "bg_motif": "clean-canvas"
+      }
     },
     {
       "id": "D11",
@@ -969,30 +1167,33 @@
         "제안요약"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F4F6FA",
-        "ink": "#0F2342",
-        "muted": "#475569",
-        "line": "#CBD5E1",
-        "accent": "#0F4C81",
-        "accent_secondary": "#0F766E",
-        "highlight": "#C2410C"
+        "bg": "#FAF8F3",
+        "surface": "#F0ECE1",
+        "ink": "#0A2540",
+        "muted": "#435160",
+        "line": "#D6CFC0",
+        "accent": "#0A3D62",
+        "accent_secondary": "#1B6B63",
+        "highlight": "#B91C1C",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Sans KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "D2Coding",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid gov-blue",
+        "elevation": "official-banded",
+        "border_style": "1.25pt rounded-2pt bordered-official",
         "chart_style": "economist",
         "dos": [
           "공공 발주처 평가항목 번호와 대응 핵심을 상단에 명확히 고정",
@@ -1007,7 +1208,24 @@
         "awesome-design-md:ibm",
         "theme-factory:ocean-depths",
         "flint-theme:economist"
-      ]
+      ],
+      "recommended_patterns": [
+        "P50",
+        "P01",
+        "P02",
+        "P03",
+        "P57"
+      ],
+      "visual_dna": {
+        "chrome_style": "institutional_band",
+        "header_layout": "top-full-banner",
+        "card_style": "bordered-official",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.25,
+        "accent_motif": "dual-band",
+        "grid_system": "12-col",
+        "bg_motif": "subtle-ruled"
+      }
     },
     {
       "id": "D12",
@@ -1040,30 +1258,33 @@
         "추적매트릭스"
       ],
       "palette": {
-        "bg": "#F7F7F4",
+        "bg": "#EFF3F7",
         "surface": "#FFFFFF",
-        "ink": "#18181B",
-        "muted": "#52525B",
-        "line": "#D4D4D8",
-        "accent": "#1E3A8A",
-        "accent_secondary": "#047857",
-        "highlight": "#B45309"
+        "ink": "#1F2933",
+        "muted": "#475461",
+        "line": "#CBD5E1",
+        "accent": "#1B6B63",
+        "accent_secondary": "#0A3D62",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Sans KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "D2Coding",
         "title_pt": 26,
         "governing_pt": 19,
         "body_pt": 13,
         "caption_pt": 10,
-        "heading_weight": "semibold",
-        "tracking": "-0.01em"
+        "heading_weight": "bold",
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid crisp-rule",
+        "elevation": "official-banded",
+        "border_style": "1.25pt rounded-2pt bordered-official",
         "chart_style": "swiss",
         "dos": [
           "REQ-ID와 세부 조건 그리고 산출물 위치를 1:1 열 구조로 정렬",
@@ -1078,7 +1299,24 @@
         "skill:framed-grid-layout",
         "skill:light-mode-paper-technical",
         "flint-theme:swiss"
-      ]
+      ],
+      "recommended_patterns": [
+        "P50",
+        "P12",
+        "P57",
+        "P42",
+        "P46"
+      ],
+      "visual_dna": {
+        "chrome_style": "institutional_band",
+        "header_layout": "top-full-banner",
+        "card_style": "bordered-official",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.25,
+        "accent_motif": "dual-band",
+        "grid_system": "12-col",
+        "bg_motif": "subtle-ruled"
+      }
     },
     {
       "id": "D13",
@@ -1110,30 +1348,33 @@
         "대민포털"
       ],
       "palette": {
-        "bg": "#F8FBFF",
-        "surface": "#EDF4FC",
-        "ink": "#0F172A",
-        "muted": "#475569",
-        "line": "#BFDBFE",
-        "accent": "#1D4ED8",
-        "accent_secondary": "#0284C7",
-        "highlight": "#0F766E"
+        "bg": "#E8F1F4",
+        "surface": "#FAFDFD",
+        "ink": "#0E2A38",
+        "muted": "#3B5563",
+        "line": "#C2D9E0",
+        "accent": "#0E5A7A",
+        "accent_secondary": "#15803D",
+        "highlight": "#C2410C",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Sans KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "D2Coding",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid sky-border",
+        "grid_columns": 8,
+        "elevation": "official-banded",
+        "border_style": "1.25pt rounded-3pt bordered-official",
         "chart_style": "datawrapper",
         "dos": [
           "대민 접점 채널과 기관 간 데이터 연계 허브를 상하 계층으로 구분",
@@ -1148,7 +1389,24 @@
         "skill:blue-cloudy-clean-modern",
         "theme-factory:arctic-frost",
         "flint-theme:datawrapper"
-      ]
+      ],
+      "recommended_patterns": [
+        "P13",
+        "P15",
+        "P21",
+        "P16",
+        "P60"
+      ],
+      "visual_dna": {
+        "chrome_style": "institutional_band",
+        "header_layout": "top-full-banner",
+        "card_style": "bordered-official",
+        "corner_radius_pt": 3,
+        "border_width_pt": 1.25,
+        "accent_motif": "dual-band",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "subtle-ruled"
+      }
     },
     {
       "id": "D14",
@@ -1181,30 +1439,33 @@
         "표지"
       ],
       "palette": {
-        "bg": "#0A1320",
-        "surface": "#132238",
-        "ink": "#F1F5F9",
+        "bg": "#1F2933",
+        "surface": "#2A3642",
+        "ink": "#F8FAFC",
         "muted": "#CBD5E1",
-        "line": "#2B4162",
-        "accent": "#38BDF8",
-        "accent_secondary": "#10B981",
-        "highlight": "#F59E0B"
+        "line": "#475569",
+        "accent": "#7DD3FC",
+        "accent_secondary": "#FBBF24",
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Sans KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "D2Coding",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
+        "grid_columns": 6,
         "elevation": "high-contrast-card",
-        "border_style": "1px solid steel-blue",
+        "border_style": "1.5pt rounded-2pt bordered-official",
         "chart_style": "powerbi",
         "dos": [
           "작전 망분리 경계와 이중화 절체 경로를 고대비 선으로 명시",
@@ -1219,7 +1480,24 @@
         "theme-factory:ocean-depths",
         "skill:dark-blue-contrasting-clean",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P59",
+        "P29",
+        "P21",
+        "P09",
+        "P60"
+      ],
+      "visual_dna": {
+        "chrome_style": "institutional_band",
+        "header_layout": "top-full-banner",
+        "card_style": "bordered-official",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.5,
+        "accent_motif": "dual-band",
+        "grid_system": "split-50-50",
+        "bg_motif": "subtle-ruled"
+      }
     },
     {
       "id": "D15",
@@ -1252,30 +1530,33 @@
         "단계별이행"
       ],
       "palette": {
-        "bg": "#F8FAFC",
-        "surface": "#EFF6FF",
-        "ink": "#0F172A",
-        "muted": "#475569",
-        "line": "#CBD5E1",
-        "accent": "#0284C7",
-        "accent_secondary": "#0F766E",
-        "highlight": "#EA580C"
+        "bg": "#EDF3EE",
+        "surface": "#FAFCFA",
+        "ink": "#16261E",
+        "muted": "#41574B",
+        "line": "#C8D9CE",
+        "accent": "#1E6B52",
+        "accent_secondary": "#0A3D62",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Sans KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "D2Coding",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid slate",
+        "grid_columns": 3,
+        "elevation": "official-banded",
+        "border_style": "1.25pt rounded-3pt bordered-official",
         "chart_style": "material",
         "dos": [
           "도시 현장 센서와 통합 플랫폼 그리고 관제센터를 3단 흐름으로 배치",
@@ -1290,7 +1571,24 @@
         "theme-factory:arctic-frost",
         "skill:image-first-grid-layout",
         "flint-theme:material"
-      ]
+      ],
+      "recommended_patterns": [
+        "P25",
+        "P60",
+        "P51",
+        "P30",
+        "P24"
+      ],
+      "visual_dna": {
+        "chrome_style": "institutional_band",
+        "header_layout": "top-full-banner",
+        "card_style": "bordered-official",
+        "corner_radius_pt": 3,
+        "border_width_pt": 1.25,
+        "accent_motif": "dual-band",
+        "grid_system": "swiss-3col",
+        "bg_motif": "subtle-ruled"
+      }
     },
     {
       "id": "D16",
@@ -1323,30 +1621,33 @@
         "수행역량"
       ],
       "palette": {
-        "bg": "#FAF9F5",
+        "bg": "#F5F1E8",
         "surface": "#FFFFFF",
-        "ink": "#1E293B",
-        "muted": "#475569",
-        "line": "#D6D3D1",
-        "accent": "#1D4ED8",
-        "accent_secondary": "#047857",
-        "highlight": "#D97706"
+        "ink": "#1F2933",
+        "muted": "#4B5563",
+        "line": "#D8D1C2",
+        "accent": "#3F5135",
+        "accent_secondary": "#0A3D62",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Sans KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "D2Coding",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid paper-rule",
+        "elevation": "official-banded",
+        "border_style": "1.25pt rounded-2pt bordered-official",
         "chart_style": "bbc",
         "dos": [
           "평가위원의 핵심 질문에 대한 결론과 증적 위치를 첫 화면에 배치",
@@ -1361,7 +1662,24 @@
         "skill:light-mode-paper-technical",
         "flint-theme:bbc",
         "elite-design-profiles.json#D02"
-      ]
+      ],
+      "recommended_patterns": [
+        "P47",
+        "P14",
+        "P48",
+        "P43",
+        "P02"
+      ],
+      "visual_dna": {
+        "chrome_style": "institutional_band",
+        "header_layout": "top-full-banner",
+        "card_style": "bordered-official",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.25,
+        "accent_motif": "dual-band",
+        "grid_system": "12-col",
+        "bg_motif": "subtle-ruled"
+      }
     },
     {
       "id": "D17",
@@ -1394,30 +1712,33 @@
         "표준화방안"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F4F4F4",
-        "ink": "#161616",
-        "muted": "#525252",
-        "line": "#E0E0E0",
-        "accent": "#0F62FE",
-        "accent_secondary": "#007D79",
-        "highlight": "#DA1E28"
+        "bg": "#EEF5FC",
+        "surface": "#FFFFFF",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#C2D7EE",
+        "accent": "#0E7490",
+        "accent_secondary": "#1E40AF",
+        "highlight": "#C2410C",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
+        "heading_font": "IBM Plex Sans KR, Pretendard",
+        "body_font": "IBM Plex Sans KR, Pretendard",
         "mono_font": "IBM Plex Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "heading_weight": "semibold",
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid carbon-gray",
+        "elevation": "wireframe-recessed",
+        "border_style": "1.25pt solid wireframe-node",
         "chart_style": "swiss",
         "dos": [
           "엄격한 직각 모듈과 코발트 블루 포인트로 엔터프라이즈 신뢰성 구축",
@@ -1432,7 +1753,24 @@
         "awesome-design-md:ibm",
         "flint-theme:swiss",
         "skill:framed-grid-layout"
-      ]
+      ],
+      "recommended_patterns": [
+        "P05",
+        "P21",
+        "P22",
+        "P01",
+        "P43"
+      ],
+      "visual_dna": {
+        "chrome_style": "blueprint_grid",
+        "header_layout": "tech-coordinate-bar",
+        "card_style": "wireframe-node",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.25,
+        "accent_motif": "crosshair-grid",
+        "grid_system": "12-col",
+        "bg_motif": "technical-dotgrid"
+      }
     },
     {
       "id": "D18",
@@ -1465,30 +1803,33 @@
         "표지"
       ],
       "palette": {
-        "bg": "#08090A",
-        "surface": "#13151A",
-        "ink": "#F7F8F8",
-        "muted": "#9CA3AF",
-        "line": "#262932",
-        "accent": "#5E6AD2",
-        "accent_secondary": "#7170FF",
-        "highlight": "#22C55E"
+        "bg": "#0B0F17",
+        "surface": "#141B29",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#28354D",
+        "accent": "#818CF8",
+        "accent_secondary": "#34D399",
+        "highlight": "#FBBF24",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "IBM Plex Sans KR, Pretendard",
+        "body_font": "IBM Plex Sans KR, Pretendard",
+        "mono_font": "IBM Plex Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "semibold",
-        "tracking": "-0.02em"
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "layered-glass",
-        "border_style": "gradient-border",
+        "grid_columns": 16,
+        "elevation": "wireframe-recessed",
+        "border_style": "1.25pt rounded-2pt wireframe-node",
         "chart_style": "powerbi",
         "dos": [
           "딥 블랙 캔버스에 미세한 경계선으로 개발 파이프라인 단계 분리",
@@ -1503,7 +1844,24 @@
         "awesome-design-md:linear.app",
         "skill:framed-tech-dark-border-gradient",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P18",
+        "P20",
+        "P21",
+        "P59",
+        "P11"
+      ],
+      "visual_dna": {
+        "chrome_style": "blueprint_grid",
+        "header_layout": "tech-coordinate-bar",
+        "card_style": "wireframe-node",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.25,
+        "accent_motif": "crosshair-grid",
+        "grid_system": "cockpit-4tile",
+        "bg_motif": "technical-dotgrid"
+      }
     },
     {
       "id": "D19",
@@ -1536,30 +1894,33 @@
         "보안정책"
       ],
       "palette": {
-        "bg": "#0F0F0F",
-        "surface": "#171A1C",
-        "ink": "#FAFAFA",
-        "muted": "#A1A1AA",
-        "line": "#27272A",
+        "bg": "#0D2018",
+        "surface": "#143024",
+        "ink": "#ECFDF5",
+        "muted": "#A7F3D0",
+        "line": "#23523D",
         "accent": "#3ECF8E",
-        "accent_secondary": "#10B981",
-        "highlight": "#F59E0B"
+        "accent_secondary": "#38BDF8",
+        "highlight": "#FBBF24",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "IBM Plex Sans KR, Pretendard",
+        "body_font": "IBM Plex Sans KR, Pretendard",
+        "mono_font": "IBM Plex Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "heading_weight": "semibold",
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid zinc",
+        "grid_columns": 8,
+        "elevation": "wireframe-recessed",
+        "border_style": "1.25pt rounded-2pt wireframe-node",
         "chart_style": "nature",
         "dos": [
           "에메랄드 신호선으로 인증 DB 스토리지 엣지 함수 연계를 직관화",
@@ -1574,7 +1935,24 @@
         "awesome-design-md:supabase",
         "skill:tech-green-dark-mode-modern",
         "flint-theme:nature"
-      ]
+      ],
+      "recommended_patterns": [
+        "P12",
+        "P27",
+        "P21",
+        "P17",
+        "P29"
+      ],
+      "visual_dna": {
+        "chrome_style": "blueprint_grid",
+        "header_layout": "tech-coordinate-bar",
+        "card_style": "wireframe-node",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.25,
+        "accent_motif": "crosshair-grid",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "technical-dotgrid"
+      }
     },
     {
       "id": "D20",
@@ -1607,30 +1985,33 @@
         "기술비교"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F5F5F5",
-        "ink": "#111111",
-        "muted": "#525252",
-        "line": "#E5E5E5",
-        "accent": "#0A72EF",
-        "accent_secondary": "#171717",
-        "highlight": "#DE1D8D"
+        "bg": "#F2F4F8",
+        "surface": "#FFFFFF",
+        "ink": "#111318",
+        "muted": "#4B5563",
+        "line": "#D1D5DB",
+        "accent": "#1E1B4B",
+        "accent_secondary": "#0E7490",
+        "highlight": "#BE185D",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "Geist Mono",
+        "heading_font": "IBM Plex Sans KR, Pretendard",
+        "body_font": "IBM Plex Sans KR, Pretendard",
+        "mono_font": "IBM Plex Mono",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.025em"
+        "heading_weight": "semibold",
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid mono-hairline",
+        "elevation": "wireframe-recessed",
+        "border_style": "1.25pt solid wireframe-node",
         "chart_style": "nyt",
         "dos": [
           "고대비 흑백 기본 구조 위에 핵심 성능 수치만 컬러 포인트 부여",
@@ -1645,7 +2026,24 @@
         "awesome-design-md:vercel",
         "skill:split-layout-technical",
         "flint-theme:nyt"
-      ]
+      ],
+      "recommended_patterns": [
+        "P20",
+        "P21",
+        "P22",
+        "P43",
+        "P01"
+      ],
+      "visual_dna": {
+        "chrome_style": "blueprint_grid",
+        "header_layout": "tech-coordinate-bar",
+        "card_style": "wireframe-node",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.25,
+        "accent_motif": "crosshair-grid",
+        "grid_system": "12-col",
+        "bg_motif": "technical-dotgrid"
+      }
     },
     {
       "id": "D21",
@@ -1678,30 +2076,33 @@
         "네트워크구조"
       ],
       "palette": {
-        "bg": "#15181E",
-        "surface": "#1D2129",
-        "ink": "#F8FAFC",
+        "bg": "#12161F",
+        "surface": "#1C2230",
+        "ink": "#F1F5F9",
         "muted": "#CBD5E1",
-        "line": "#2F3542",
-        "accent": "#14C6CB",
-        "accent_secondary": "#8B5CF6",
-        "highlight": "#FFCF25"
+        "line": "#2F394F",
+        "accent": "#22D3EE",
+        "accent_secondary": "#A78BFA",
+        "highlight": "#FACC15",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "IBM Plex Sans KR, Pretendard",
+        "body_font": "IBM Plex Sans KR, Pretendard",
+        "mono_font": "IBM Plex Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 13,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "heading_weight": "semibold",
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid graphite",
+        "grid_columns": 16,
+        "elevation": "wireframe-recessed",
+        "border_style": "1.5pt solid wireframe-node",
         "chart_style": "material",
         "dos": [
           "프로비저닝 보안 네트워킹 런타임 4단계 파이프라인을 색상별로 매핑",
@@ -1716,7 +2117,24 @@
         "awesome-design-md:hashicorp",
         "awesome-design-md:mongodb",
         "flint-theme:material"
-      ]
+      ],
+      "recommended_patterns": [
+        "P25",
+        "P29",
+        "P21",
+        "P30",
+        "P24"
+      ],
+      "visual_dna": {
+        "chrome_style": "blueprint_grid",
+        "header_layout": "tech-coordinate-bar",
+        "card_style": "wireframe-node",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.5,
+        "accent_motif": "crosshair-grid",
+        "grid_system": "cockpit-4tile",
+        "bg_motif": "technical-dotgrid"
+      }
     },
     {
       "id": "D22",
@@ -1725,7 +2143,7 @@
       "category_id": "CAT-03",
       "category_name": "Enterprise Cloud, DevTools & Infrastructure",
       "category_name_ko": "엔터프라이즈 클라우드 및 개발 인프라",
-      "theme": "light",
+      "theme": "dark",
       "intent": "API 명세 표준화와 개발자 포털 설계의 명료한 문서 구조",
       "composition": "깨끗한 화이트 3단 구조; 민트 강조 바; API 콜아웃",
       "target_domains": [
@@ -1749,30 +2167,33 @@
         "품질관리"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F4FBF8",
-        "ink": "#0D0D0D",
-        "muted": "#4B5563",
-        "line": "#D1FAE5",
-        "accent": "#0FA76E",
-        "accent_secondary": "#0D9488",
-        "highlight": "#C37D0D"
+        "bg": "#1E1B4B",
+        "surface": "#2A2663",
+        "ink": "#F5F3FF",
+        "muted": "#C4B5FD",
+        "line": "#4338CA",
+        "accent": "#2DD4BF",
+        "accent_secondary": "#FBBF24",
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "IBM Plex Sans KR, Pretendard",
+        "body_font": "IBM Plex Sans KR, Pretendard",
+        "mono_font": "IBM Plex Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "semibold",
-        "tracking": "-0.015em"
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid mint-tint",
+        "grid_columns": 8,
+        "elevation": "wireframe-recessed",
+        "border_style": "1.25pt rounded-2pt wireframe-node",
         "chart_style": "datawrapper",
         "dos": [
           "입력 스키마 처리 규칙 응답 포맷을 단계별 콜아웃으로 명확히 구조화",
@@ -1787,7 +2208,24 @@
         "awesome-design-md:mintlify",
         "awesome-design-md:resend",
         "flint-theme:datawrapper"
-      ]
+      ],
+      "recommended_patterns": [
+        "P21",
+        "P42",
+        "P54",
+        "P22",
+        "P26"
+      ],
+      "visual_dna": {
+        "chrome_style": "blueprint_grid",
+        "header_layout": "tech-coordinate-bar",
+        "card_style": "wireframe-node",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.25,
+        "accent_motif": "crosshair-grid",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "technical-dotgrid"
+      }
     },
     {
       "id": "D23",
@@ -1820,30 +2258,33 @@
         "사업이해"
       ],
       "palette": {
-        "bg": "#F5F4ED",
-        "surface": "#ECEAE0",
-        "ink": "#1F1E1B",
-        "muted": "#52504A",
-        "line": "#D6D3C7",
-        "accent": "#B84A27",
+        "bg": "#F6EFE6",
+        "surface": "#ECE2D5",
+        "ink": "#1F1712",
+        "muted": "#5A4B40",
+        "line": "#D7C7B5",
+        "accent": "#9E381A",
         "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "highlight": "#1D4ED8",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Space Grotesk, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Fira Code",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.025em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid warm-sand",
+        "grid_columns": 8,
+        "elevation": "luminous-glass",
+        "border_style": "1.0pt rounded-8pt glow-glass-card",
         "chart_style": "nyt",
         "dos": [
           "인간 검토 루프와 AI 가드레일 경계를 따뜻한 중성 톤으로 명확히 구분",
@@ -1858,7 +2299,24 @@
         "awesome-design-md:claude",
         "skill:clean-minimal-beige-light-mode",
         "flint-theme:nyt"
-      ]
+      ],
+      "recommended_patterns": [
+        "P01",
+        "P02",
+        "P21",
+        "P03",
+        "P04"
+      ],
+      "visual_dna": {
+        "chrome_style": "corner_laser",
+        "header_layout": "laser-corner-header",
+        "card_style": "glow-glass-card",
+        "corner_radius_pt": 8,
+        "border_width_pt": 1.0,
+        "accent_motif": "diagonal-beam",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "radial-glow"
+      }
     },
     {
       "id": "D24",
@@ -1891,30 +2349,33 @@
         "표지"
       ],
       "palette": {
-        "bg": "#000000",
-        "surface": "#121417",
-        "ink": "#FFFFFF",
-        "muted": "#B8C2CC",
-        "line": "#2A2F36",
+        "bg": "#07140E",
+        "surface": "#0E2319",
+        "ink": "#F0FDF4",
+        "muted": "#A7F3D0",
+        "line": "#1F4A35",
         "accent": "#76B900",
-        "accent_secondary": "#A3E635",
-        "highlight": "#F59E0B"
+        "accent_secondary": "#38BDF8",
+        "highlight": "#F472B6",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Space Grotesk, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Fira Code",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.025em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid charcoal",
+        "grid_columns": 16,
+        "elevation": "luminous-glass",
+        "border_style": "1.25pt rounded-6pt glow-glass-card",
         "chart_style": "powerbi",
         "dos": [
           "노드 간 고속 인터커넥트와 병렬 처리 성능을 정량 벤치마크와 함께 제시",
@@ -1929,7 +2390,24 @@
         "awesome-design-md:nvidia",
         "skill:bright-green-tech-system-webgl",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P25",
+        "P31",
+        "P59",
+        "P30",
+        "P24"
+      ],
+      "visual_dna": {
+        "chrome_style": "corner_laser",
+        "header_layout": "laser-corner-header",
+        "card_style": "glow-glass-card",
+        "corner_radius_pt": 6,
+        "border_width_pt": 1.25,
+        "accent_motif": "diagonal-beam",
+        "grid_system": "cockpit-4tile",
+        "bg_motif": "radial-glow"
+      }
     },
     {
       "id": "D25",
@@ -1962,30 +2440,33 @@
         "장별간지"
       ],
       "palette": {
-        "bg": "#07111F",
-        "surface": "#0F1E33",
+        "bg": "#090A10",
+        "surface": "#131726",
         "ink": "#F8FAFC",
         "muted": "#CBD5E1",
-        "line": "#253D5E",
-        "accent": "#3B82F6",
-        "accent_secondary": "#38BDF8",
-        "highlight": "#2DD4BF"
+        "line": "#293250",
+        "accent": "#38BDF8",
+        "accent_secondary": "#FACC15",
+        "highlight": "#F472B6",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Space Grotesk, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Fira Code",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.025em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "layered-glass",
-        "border_style": "gradient-border",
+        "grid_columns": 6,
+        "elevation": "luminous-glass",
+        "border_style": "1.0pt rounded-8pt glow-glass-card",
         "chart_style": "powerbi",
         "dos": [
           "데이터 수집 임베딩 벡터검색 추론 단계를 발광 코발트 축으로 연결",
@@ -2000,7 +2481,24 @@
         "skill:blue-laser-clean-glass-layout",
         "awesome-design-md:x.ai",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P21",
+        "P59",
+        "P17",
+        "P22",
+        "P26"
+      ],
+      "visual_dna": {
+        "chrome_style": "corner_laser",
+        "header_layout": "laser-corner-header",
+        "card_style": "glow-glass-card",
+        "corner_radius_pt": 8,
+        "border_width_pt": 1.0,
+        "accent_motif": "diagonal-beam",
+        "grid_system": "split-50-50",
+        "bg_motif": "radial-glow"
+      }
     },
     {
       "id": "D26",
@@ -2009,7 +2507,7 @@
       "category_id": "CAT-04",
       "category_name": "AI, Deep-Tech & Cybernetic Systems",
       "category_name_ko": "인공지능 딥테크 및 사이버네틱스",
-      "theme": "light",
+      "theme": "dark",
       "intent": "기업 내부 데이터 보안과 도메인 특화 언어모델 통합 설계",
       "composition": "깨끗한 슬레이트 캔버스; 코발트 블루와 에메랄드 경계; 모듈형 구조",
       "target_domains": [
@@ -2033,30 +2531,33 @@
         "추진전략"
       ],
       "palette": {
-        "bg": "#F8FAFC",
-        "surface": "#FFFFFF",
-        "ink": "#0F172A",
-        "muted": "#475569",
-        "line": "#CBD5E1",
-        "accent": "#1863DC",
-        "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "bg": "#120B24",
+        "surface": "#1E143B",
+        "ink": "#F5F3FF",
+        "muted": "#C4B5FD",
+        "line": "#3B2870",
+        "accent": "#A78BFA",
+        "accent_secondary": "#34D399",
+        "highlight": "#FBBF24",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Space Grotesk, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Fira Code",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "-0.025em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid slate",
+        "grid_columns": 4,
+        "elevation": "luminous-glass",
+        "border_style": "1.0pt rounded-8pt glow-glass-card",
         "chart_style": "nature",
         "dos": [
           "사내망 폐쇄환경과 모델 서빙 계층 간 보안 경계를 명확히 도식화",
@@ -2071,7 +2572,24 @@
         "awesome-design-md:cohere",
         "skill:editorial-tech",
         "flint-theme:nature"
-      ]
+      ],
+      "recommended_patterns": [
+        "P14",
+        "P44",
+        "P21",
+        "P29",
+        "P01"
+      ],
+      "visual_dna": {
+        "chrome_style": "corner_laser",
+        "header_layout": "laser-corner-header",
+        "card_style": "glow-glass-card",
+        "corner_radius_pt": 8,
+        "border_width_pt": 1.0,
+        "accent_motif": "diagonal-beam",
+        "grid_system": "bento-modular",
+        "bg_motif": "radial-glow"
+      }
     },
     {
       "id": "D27",
@@ -2104,30 +2622,33 @@
         "추진전략"
       ],
       "palette": {
-        "bg": "#FFFAEB",
-        "surface": "#FFFFFF",
-        "ink": "#1C1917",
-        "muted": "#57534E",
-        "line": "#E7E0CC",
-        "accent": "#C2410C",
-        "accent_secondary": "#B45309",
-        "highlight": "#0F766E"
+        "bg": "#FBF4EC",
+        "surface": "#F4E6D6",
+        "ink": "#23150B",
+        "muted": "#5E4331",
+        "line": "#E2CBB2",
+        "accent": "#B83B0A",
+        "accent_secondary": "#0F766E",
+        "highlight": "#1D4ED8",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Space Grotesk, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Fira Code",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.025em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid amber-sand",
+        "grid_columns": 8,
+        "elevation": "luminous-glass",
+        "border_style": "1.0pt rounded-8pt glow-glass-card",
         "chart_style": "economist",
         "dos": [
           "모델 크기 대비 지연시간과 토큰 비용 효율을 산점도 및 막대 차트로 증명",
@@ -2142,7 +2663,24 @@
         "awesome-design-md:mistral.ai",
         "skill:orange-clean-paper-saas",
         "flint-theme:economist"
-      ]
+      ],
+      "recommended_patterns": [
+        "P05",
+        "P45",
+        "P01",
+        "P43",
+        "P31"
+      ],
+      "visual_dna": {
+        "chrome_style": "corner_laser",
+        "header_layout": "laser-corner-header",
+        "card_style": "glow-glass-card",
+        "corner_radius_pt": 8,
+        "border_width_pt": 1.0,
+        "accent_motif": "diagonal-beam",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "radial-glow"
+      }
     },
     {
       "id": "D28",
@@ -2175,30 +2713,33 @@
         "목표아키텍처"
       ],
       "palette": {
-        "bg": "#0B0D12",
-        "surface": "#131720",
-        "ink": "#F1F5F9",
-        "muted": "#CBD5E1",
-        "line": "#2A3342",
-        "accent": "#38BDF8",
-        "accent_secondary": "#818CF8",
-        "highlight": "#2DD4BF"
+        "bg": "#1C0E24",
+        "surface": "#2B1638",
+        "ink": "#FDF4FF",
+        "muted": "#E9D5FF",
+        "line": "#4C2763",
+        "accent": "#E879F9",
+        "accent_secondary": "#FACC15",
+        "highlight": "#2DD4BF",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Space Grotesk, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Fira Code",
         "title_pt": 26,
         "governing_pt": 19,
         "body_pt": 13,
         "caption_pt": 10,
-        "heading_weight": "semibold",
-        "tracking": "-0.015em"
+        "heading_weight": "bold",
+        "tracking": "-0.025em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "bracketed-corner",
+        "elevation": "wireframe-recessed",
+        "border_style": "1.5pt solid wireframe-node",
         "chart_style": "swiss",
         "dos": [
           "컴포넌트 분해 구조와 진단 포인트를 짧은 지시선 라벨로 연결",
@@ -2213,7 +2754,24 @@
         "skill:technical-wireframe-info-layout",
         "skill:dither-laser-dark-mode",
         "flint-theme:swiss"
-      ]
+      ],
+      "recommended_patterns": [
+        "P18",
+        "P20",
+        "P21",
+        "P25",
+        "P36"
+      ],
+      "visual_dna": {
+        "chrome_style": "corner_laser",
+        "header_layout": "laser-corner-header",
+        "card_style": "wireframe-node",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.5,
+        "accent_motif": "diagonal-beam",
+        "grid_system": "12-col",
+        "bg_motif": "radial-glow"
+      }
     },
     {
       "id": "D29",
@@ -2246,17 +2804,19 @@
         "제안요약"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F6F9FC",
-        "ink": "#061B31",
-        "muted": "#425466",
-        "line": "#E3E8EE",
+        "bg": "#F4F5F7",
+        "surface": "#FFFFFF",
+        "ink": "#0F172A",
+        "muted": "#475569",
+        "line": "#D1D8E0",
         "accent": "#533AFD",
-        "accent_secondary": "#0A72EF",
-        "highlight": "#0F766E"
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -2264,12 +2824,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid cool-gray",
+        "elevation": "ledger-ruled",
+        "border_style": "1.0pt rounded-2pt ledger-ruled",
         "chart_style": "mckinsey",
         "dos": [
           "승인 매입 정산 대사 단계를 단방향 상태 전이와 원장 검증으로 도식화",
@@ -2284,7 +2845,24 @@
         "awesome-design-md:stripe",
         "flint-theme:mckinsey",
         "elite-design-profiles.json#D01"
-      ]
+      ],
+      "recommended_patterns": [
+        "P21",
+        "P02",
+        "P01",
+        "P22",
+        "P26"
+      ],
+      "visual_dna": {
+        "chrome_style": "financial_ledger",
+        "header_layout": "double-rule-ledger",
+        "card_style": "ledger-ruled",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.0,
+        "accent_motif": "double-ledger-line",
+        "grid_system": "12-col",
+        "bg_motif": "ledger-tint"
+      }
     },
     {
       "id": "D30",
@@ -2317,17 +2895,19 @@
         "재무성과"
       ],
       "palette": {
-        "bg": "#FAF9F6",
-        "surface": "#F2F0EA",
-        "ink": "#163300",
-        "muted": "#4A5D3F",
-        "line": "#D9D6CC",
+        "bg": "#FBF9F2",
+        "surface": "#F2EDE0",
+        "ink": "#142019",
+        "muted": "#4A564E",
+        "line": "#D8D0BE",
         "accent": "#1B4332",
-        "accent_secondary": "#0F766E",
-        "highlight": "#B45309"
+        "accent_secondary": "#9A3412",
+        "highlight": "#1D4ED8",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 30,
@@ -2335,12 +2915,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid stone-rule",
+        "grid_columns": 3,
+        "elevation": "ledger-ruled",
+        "border_style": "1.0pt solid ledger-ruled",
         "chart_style": "economist",
         "dos": [
           "수익률 위험 한도 자본비율 지표를 보수적이고 엄격한 표와 추세선으로 구성",
@@ -2355,7 +2936,24 @@
         "theme-factory:forest-canopy",
         "awesome-design-md:wise",
         "flint-theme:economist"
-      ]
+      ],
+      "recommended_patterns": [
+        "P44",
+        "P45",
+        "P02",
+        "P54",
+        "P31"
+      ],
+      "visual_dna": {
+        "chrome_style": "financial_ledger",
+        "header_layout": "double-rule-ledger",
+        "card_style": "ledger-ruled",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.0,
+        "accent_motif": "double-ledger-line",
+        "grid_system": "swiss-3col",
+        "bg_motif": "ledger-tint"
+      }
     },
     {
       "id": "D31",
@@ -2388,17 +2986,19 @@
         "규제준수"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#EEF0F3",
-        "ink": "#0A0B0D",
-        "muted": "#4B5563",
-        "line": "#D8DEE6",
+        "bg": "#F2F4F0",
+        "surface": "#FFFFFF",
+        "ink": "#161B16",
+        "muted": "#4C574C",
+        "line": "#CFD6CC",
         "accent": "#0052FF",
-        "accent_secondary": "#1E40AF",
-        "highlight": "#047857"
+        "accent_secondary": "#15803D",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -2406,12 +3006,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid cool-border",
+        "elevation": "ledger-ruled",
+        "border_style": "1.0pt rounded-2pt ledger-ruled",
         "chart_style": "datawrapper",
         "dos": [
           "키 관리 콜드월렛 승인 다중서명 절차를 직관적인 단계별 흐름으로 제시",
@@ -2426,7 +3027,24 @@
         "awesome-design-md:coinbase",
         "flint-theme:datawrapper",
         "elite-design-profiles.json#D05"
-      ]
+      ],
+      "recommended_patterns": [
+        "P31",
+        "P21",
+        "P50",
+        "P32",
+        "P33"
+      ],
+      "visual_dna": {
+        "chrome_style": "financial_ledger",
+        "header_layout": "double-rule-ledger",
+        "card_style": "ledger-ruled",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.0,
+        "accent_motif": "double-ledger-line",
+        "grid_system": "12-col",
+        "bg_motif": "ledger-tint"
+      }
     },
     {
       "id": "D32",
@@ -2459,17 +3077,19 @@
         "표지"
       ],
       "palette": {
-        "bg": "#101114",
-        "surface": "#191C1F",
-        "ink": "#FFFFFF",
-        "muted": "#B8C0CC",
-        "line": "#2C3038",
-        "accent": "#6366F1",
-        "accent_secondary": "#10B981",
-        "highlight": "#F59E0B"
+        "bg": "#240E16",
+        "surface": "#361622",
+        "ink": "#FFF1F2",
+        "muted": "#FECDD3",
+        "line": "#592437",
+        "accent": "#FB7185",
+        "accent_secondary": "#FDE047",
+        "highlight": "#38BDF8",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -2477,12 +3097,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid dark-slate",
+        "grid_columns": 6,
+        "elevation": "ledger-ruled",
+        "border_style": "1.25pt rounded-2pt ledger-ruled",
         "chart_style": "powerbi",
         "dos": [
           "실시간 환전 유동성과 다통화 정산 구조를 직관적 KPI 타일로 구성",
@@ -2497,7 +3118,24 @@
         "awesome-design-md:revolut",
         "awesome-design-md:kraken",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P35",
+        "P31",
+        "P32",
+        "P11",
+        "P59"
+      ],
+      "visual_dna": {
+        "chrome_style": "financial_ledger",
+        "header_layout": "double-rule-ledger",
+        "card_style": "ledger-ruled",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.25,
+        "accent_motif": "double-ledger-line",
+        "grid_system": "split-50-50",
+        "bg_motif": "ledger-tint"
+      }
     },
     {
       "id": "D33",
@@ -2506,7 +3144,7 @@
       "category_id": "CAT-05",
       "category_name": "Finance, Banking, Fintech & IR",
       "category_name_ko": "금융 은행 핀테크 및 투자자 IR",
-      "theme": "light",
+      "theme": "dark",
       "intent": "투명한 수수료 구조와 국가 간 실시간 송금 비용 비교",
       "composition": "클린 민트 화이트; 딥 포레스트 잉크; 투명 수수료 비교표",
       "target_domains": [
@@ -2530,17 +3168,19 @@
         "대안비교"
       ],
       "palette": {
-        "bg": "#F7FAF3",
-        "surface": "#EAF4E0",
-        "ink": "#163300",
-        "muted": "#3F5929",
-        "line": "#C5D9B2",
-        "accent": "#054D28",
-        "accent_secondary": "#15803D",
-        "highlight": "#B45309"
+        "bg": "#0C1F17",
+        "surface": "#143326",
+        "ink": "#ECFDF5",
+        "muted": "#A7F3D0",
+        "line": "#22543F",
+        "accent": "#6EE7B7",
+        "accent_secondary": "#FDE047",
+        "highlight": "#38BDF8",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -2548,12 +3188,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid sage-line",
+        "elevation": "ledger-ruled",
+        "border_style": "1.0pt solid ledger-ruled",
         "chart_style": "bbc",
         "dos": [
           "기존 방식 대비 절감 비용과 처리 시간 단축을 덤벨 차트와 워터폴로 시각화",
@@ -2568,7 +3209,24 @@
         "awesome-design-md:wise",
         "flint-theme:bbc",
         "theme-factory:forest-canopy"
-      ]
+      ],
+      "recommended_patterns": [
+        "P33",
+        "P39",
+        "P43",
+        "P34",
+        "P31"
+      ],
+      "visual_dna": {
+        "chrome_style": "financial_ledger",
+        "header_layout": "double-rule-ledger",
+        "card_style": "ledger-ruled",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.0,
+        "accent_motif": "double-ledger-line",
+        "grid_system": "12-col",
+        "bg_motif": "ledger-tint"
+      }
     },
     {
       "id": "D34",
@@ -2601,17 +3259,19 @@
         "표지"
       ],
       "palette": {
-        "bg": "#0D1B2A",
-        "surface": "#1B263B",
+        "bg": "#0E162B",
+        "surface": "#182444",
         "ink": "#F8FAFC",
         "muted": "#CBD5E1",
-        "line": "#334155",
-        "accent": "#38BDF8",
-        "accent_secondary": "#F59E0B",
-        "highlight": "#10B981"
+        "line": "#2B3D6B",
+        "accent": "#F59E0B",
+        "accent_secondary": "#60A5FA",
+        "highlight": "#2DD4BF",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 34,
@@ -2619,12 +3279,13 @@
         "body_pt": 15,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.025em"
+        "tracking": "-0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid navy-steel",
+        "grid_columns": 8,
+        "elevation": "ledger-ruled",
+        "border_style": "1.25pt solid ledger-ruled",
         "chart_style": "mckinsey",
         "dos": [
           "매출 성장률과 수익성 개선 추이를 단일 거버닝 메시지와 대형 KPI로 강조",
@@ -2639,7 +3300,24 @@
         "theme-factory:ocean-depths",
         "skill:dark-blue-contrasting-clean",
         "flint-theme:mckinsey"
-      ]
+      ],
+      "recommended_patterns": [
+        "P38",
+        "P49",
+        "P59",
+        "P02",
+        "P34"
+      ],
+      "visual_dna": {
+        "chrome_style": "financial_ledger",
+        "header_layout": "double-rule-ledger",
+        "card_style": "ledger-ruled",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.25,
+        "accent_motif": "double-ledger-line",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "ledger-tint"
+      }
     },
     {
       "id": "D35",
@@ -2672,30 +3350,33 @@
         "문헌분석"
       ],
       "palette": {
-        "bg": "#F5F3ED",
-        "surface": "#EAE6DC",
-        "ink": "#26221E",
-        "muted": "#575049",
-        "line": "#D4CEC1",
+        "bg": "#F5EFE2",
+        "surface": "#EBE2CE",
+        "ink": "#1E1A14",
+        "muted": "#574E41",
+        "line": "#D2C6B0",
         "accent": "#2D5A3C",
-        "accent_secondary": "#8C3B2B",
-        "highlight": "#B45309"
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#9A3412",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Noto Serif KR",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "Georgia, Noto Serif KR, Pretendard",
+        "body_font": "Noto Serif KR, Pretendard",
+        "mono_font": "IBM Plex Mono",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "-0.005em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid archival-rule",
+        "grid_columns": 3,
+        "elevation": "archival-flat",
+        "border_style": "1.0pt rounded-4pt pullquote-frame",
         "chart_style": "nyt",
         "dos": [
           "우측 여백 칼럼에 원문 각주와 참고문헌 인덱스를 정갈하게 정렬",
@@ -2710,7 +3391,24 @@
         "skill:book-serif-index",
         "theme-factory:botanical-garden",
         "flint-theme:nyt"
-      ]
+      ],
+      "recommended_patterns": [
+        "P01",
+        "P04",
+        "P02",
+        "P03",
+        "P07"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_masthead",
+        "header_layout": "newspaper-masthead",
+        "card_style": "pullquote-frame",
+        "corner_radius_pt": 4,
+        "border_width_pt": 1.0,
+        "accent_motif": "serif-drop-rule",
+        "grid_system": "swiss-3col",
+        "bg_motif": "paper-grain"
+      }
     },
     {
       "id": "D36",
@@ -2742,30 +3440,33 @@
         "제안요약"
       ],
       "palette": {
-        "bg": "#FBFBF9",
-        "surface": "#F2F1EC",
-        "ink": "#141414",
-        "muted": "#4A4A48",
-        "line": "#D6D5CE",
+        "bg": "#F7F2EE",
+        "surface": "#EFE7E0",
+        "ink": "#181210",
+        "muted": "#574A44",
+        "line": "#D8CAC0",
         "accent": "#B91C1C",
         "accent_secondary": "#1D4ED8",
-        "highlight": "#0F766E"
+        "highlight": "#0F766E",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "Georgia, Noto Serif KR, Pretendard",
+        "body_font": "Noto Serif KR, Pretendard",
+        "mono_font": "IBM Plex Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.005em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid newsprint",
+        "grid_columns": 3,
+        "elevation": "archival-flat",
+        "border_style": "1.25pt solid pullquote-frame",
         "chart_style": "economist",
         "dos": [
           "상단 붉은 기준선으로 시선을 고정하고 직설적 결론 헤드라인 배치",
@@ -2780,7 +3481,24 @@
         "flint-theme:economist",
         "skill:editorial-tech",
         "elite-design-profiles.json#D01"
-      ]
+      ],
+      "recommended_patterns": [
+        "P05",
+        "P33",
+        "P31",
+        "P43",
+        "P02"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_masthead",
+        "header_layout": "newspaper-masthead",
+        "card_style": "pullquote-frame",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.25,
+        "accent_motif": "serif-drop-rule",
+        "grid_system": "swiss-3col",
+        "bg_motif": "paper-grain"
+      }
     },
     {
       "id": "D37",
@@ -2813,30 +3531,33 @@
         "정량성과"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F3F7FA",
-        "ink": "#0F172A",
-        "muted": "#475569",
-        "line": "#CBD5E1",
-        "accent": "#0F4C81",
-        "accent_secondary": "#0D9488",
-        "highlight": "#D97706"
+        "bg": "#EEF2ED",
+        "surface": "#F8FAF7",
+        "ink": "#152017",
+        "muted": "#465949",
+        "line": "#C8D4C7",
+        "accent": "#166534",
+        "accent_secondary": "#0F4C81",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "Georgia, Noto Serif KR, Pretendard",
+        "body_font": "Noto Serif KR, Pretendard",
+        "mono_font": "IBM Plex Mono",
         "title_pt": 26,
         "governing_pt": 19,
         "body_pt": 13,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.01em"
+        "tracking": "-0.005em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid crisp-gray",
+        "elevation": "archival-flat",
+        "border_style": "1.0pt rounded-4pt pullquote-frame",
         "chart_style": "nature",
         "dos": [
           "실험군 대조군 표본 수와 신뢰구간을 차트 및 표 주석에 정확히 병기",
@@ -2851,7 +3572,24 @@
         "flint-theme:nature",
         "theme-factory:arctic-frost",
         "elite-design-profiles.json#D05"
-      ]
+      ],
+      "recommended_patterns": [
+        "P35",
+        "P37",
+        "P31",
+        "P11",
+        "P43"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_masthead",
+        "header_layout": "newspaper-masthead",
+        "card_style": "pullquote-frame",
+        "corner_radius_pt": 4,
+        "border_width_pt": 1.0,
+        "accent_motif": "serif-drop-rule",
+        "grid_system": "12-col",
+        "bg_motif": "paper-grain"
+      }
     },
     {
       "id": "D38",
@@ -2884,30 +3622,33 @@
         "기술적용방안"
       ],
       "palette": {
-        "bg": "#F5F2EF",
-        "surface": "#FFFFFF",
-        "ink": "#111111",
-        "muted": "#4E4E4E",
-        "line": "#DDD8D2",
-        "accent": "#111111",
-        "accent_secondary": "#2563EB",
-        "highlight": "#B45309"
+        "bg": "#F9F7F1",
+        "surface": "#EFECE2",
+        "ink": "#181612",
+        "muted": "#544F45",
+        "line": "#D6D0C2",
+        "accent": "#334155",
+        "accent_secondary": "#7E22CE",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "Georgia, Noto Serif KR, Pretendard",
+        "body_font": "Noto Serif KR, Pretendard",
+        "mono_font": "IBM Plex Mono",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.025em"
+        "tracking": "-0.005em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid warm-stone",
+        "grid_columns": 8,
+        "elevation": "archival-flat",
+        "border_style": "1.0pt rounded-6pt pullquote-frame",
         "chart_style": "bbc",
         "dos": [
           "단색의 절제된 타이포그래피 위계로 미디어 파형과 처리 흐름을 부각",
@@ -2922,7 +3663,24 @@
         "awesome-design-md:elevenlabs",
         "skill:minimalist-ui",
         "flint-theme:bbc"
-      ]
+      ],
+      "recommended_patterns": [
+        "P01",
+        "P11",
+        "P60",
+        "P03",
+        "P04"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_masthead",
+        "header_layout": "newspaper-masthead",
+        "card_style": "pullquote-frame",
+        "corner_radius_pt": 6,
+        "border_width_pt": 1.0,
+        "accent_motif": "serif-drop-rule",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "paper-grain"
+      }
     },
     {
       "id": "D39",
@@ -2955,30 +3713,33 @@
         "목차"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F4F4F2",
-        "ink": "#111111",
-        "muted": "#525252",
-        "line": "#D4D4D4",
-        "accent": "#DC2626",
-        "accent_secondary": "#111111",
-        "highlight": "#2563EB"
+        "bg": "#F4F3EE",
+        "surface": "#FFFFFF",
+        "ink": "#141413",
+        "muted": "#4E4D47",
+        "line": "#D1CFC5",
+        "accent": "#C81E1E",
+        "accent_secondary": "#141413",
+        "highlight": "#1D4ED8",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
+        "heading_font": "Inter, Pretendard",
+        "body_font": "Inter, Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 32,
         "governing_pt": 22,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.025em"
+        "heading_weight": "extrabold",
+        "tracking": "-0.03em",
+        "title_weight": "extrabold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid ink-rule",
+        "grid_columns": 3,
+        "elevation": "archival-flat",
+        "border_style": "2.0pt solid pullquote-frame",
         "chart_style": "swiss",
         "dos": [
           "01 02 03 번호 지표와 엄격한 좌측 정렬 그리드로 논리 순서를 강제",
@@ -2993,7 +3754,24 @@
         "flint-theme:swiss",
         "skill:agency-grid-layout-minimal",
         "skill:minimalist-ui"
-      ]
+      ],
+      "recommended_patterns": [
+        "P60",
+        "P51",
+        "P42",
+        "P07",
+        "P58"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_masthead",
+        "header_layout": "newspaper-masthead",
+        "card_style": "pullquote-frame",
+        "corner_radius_pt": 0,
+        "border_width_pt": 2.0,
+        "accent_motif": "serif-drop-rule",
+        "grid_system": "swiss-3col",
+        "bg_motif": "paper-grain"
+      }
     },
     {
       "id": "D40",
@@ -3002,7 +3780,7 @@
       "category_id": "CAT-06",
       "category_name": "Editorial, Publishing, Media & Research",
       "category_name_ko": "에디토리얼 출판 미디어 및 연구",
-      "theme": "light",
+      "theme": "dark",
       "intent": "원색 기하학 분할을 통한 강력한 구조적 대비와 범주 분리",
       "composition": "오프화이트 캔버스; 원색 블루 레드 옐로 블록 분할; 굵은 다크 라인",
       "target_domains": [
@@ -3026,30 +3804,33 @@
         "장별간지"
       ],
       "palette": {
-        "bg": "#FAFAFA",
-        "surface": "#F0F0EC",
-        "ink": "#111111",
-        "muted": "#444444",
-        "line": "#1F2937",
-        "accent": "#1D4ED8",
-        "accent_secondary": "#DC2626",
-        "highlight": "#CA8A04"
+        "bg": "#151412",
+        "surface": "#24221E",
+        "ink": "#FAF8F3",
+        "muted": "#D6D0C4",
+        "line": "#474239",
+        "accent": "#FBBF24",
+        "accent_secondary": "#60A5FA",
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
+        "heading_font": "Inter, Pretendard",
+        "body_font": "Inter, Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "heading_weight": "extrabold",
+        "tracking": "-0.03em",
+        "title_weight": "extrabold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "solid-2px",
+        "grid_columns": 6,
+        "elevation": "brutalist-hard-edge",
+        "border_style": "2.0pt solid geometric-block",
         "chart_style": "de-stijl",
         "dos": [
           "직교 구획 안에 핵심 개념 영역을 배치하여 범주 경계를 명확히 분리",
@@ -3064,7 +3845,24 @@
         "flint-theme:de-stijl",
         "skill:framed-grid-layout",
         "elite-design-profiles.json#D08"
-      ]
+      ],
+      "recommended_patterns": [
+        "P60",
+        "P43",
+        "P59",
+        "P07",
+        "P58"
+      ],
+      "visual_dna": {
+        "chrome_style": "editorial_masthead",
+        "header_layout": "newspaper-masthead",
+        "card_style": "geometric-block",
+        "corner_radius_pt": 0,
+        "border_width_pt": 2.0,
+        "accent_motif": "serif-drop-rule",
+        "grid_system": "mondrian-grid",
+        "bg_motif": "paper-grain"
+      }
     },
     {
       "id": "D41",
@@ -3097,30 +3895,33 @@
         "사용자경험"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F6F5F4",
-        "ink": "#31302E",
-        "muted": "#595551",
-        "line": "#E3E1DD",
-        "accent": "#0075DE",
+        "bg": "#F6F1E9",
+        "surface": "#FFFFFF",
+        "ink": "#1F1C18",
+        "muted": "#5C554B",
+        "line": "#E0D7C9",
+        "accent": "#1D5FD6",
         "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Plus Jakarta Sans, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "semibold",
-        "tracking": "-0.015em"
+        "heading_weight": "bold",
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid warm-border",
+        "grid_columns": 4,
+        "elevation": "soft-bento-lift",
+        "border_style": "1.0pt rounded-10pt soft-bento-pill",
         "chart_style": "apple",
         "dos": [
           "문서 블록 데이터베이스 뷰 그리고 협업 권한을 단순한 카드 구조로 제시",
@@ -3135,7 +3936,24 @@
         "awesome-design-md:notion",
         "skill:minimalist-ui",
         "flint-theme:apple"
-      ]
+      ],
+      "recommended_patterns": [
+        "P13",
+        "P48",
+        "P11",
+        "P60",
+        "P02"
+      ],
+      "visual_dna": {
+        "chrome_style": "bento_rounded",
+        "header_layout": "pill-badge-header",
+        "card_style": "soft-bento-pill",
+        "corner_radius_pt": 10,
+        "border_width_pt": 1.0,
+        "accent_motif": "floating-pill",
+        "grid_system": "bento-modular",
+        "bg_motif": "soft-mesh"
+      }
     },
     {
       "id": "D42",
@@ -3168,17 +3986,19 @@
         "데이터활용"
       ],
       "palette": {
-        "bg": "#FDFDF8",
-        "surface": "#EEEFE9",
-        "ink": "#1E1F23",
-        "muted": "#4D4F46",
-        "line": "#D6D8CE",
-        "accent": "#D94600",
+        "bg": "#FFF8F1",
+        "surface": "#FFFFFF",
+        "ink": "#1D1712",
+        "muted": "#5E4F43",
+        "line": "#EAD8C5",
+        "accent": "#C23B00",
         "accent_secondary": "#0F766E",
-        "highlight": "#1D4ED8"
+        "highlight": "#1D4ED8",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Plus Jakarta Sans, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -3186,12 +4006,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid olive-tint",
+        "grid_columns": 4,
+        "elevation": "soft-bento-lift",
+        "border_style": "1.0pt rounded-12pt soft-bento-pill",
         "chart_style": "datawrapper",
         "dos": [
           "전환 퍼널 이탈 지점과 개선 실험 결과를 단일 지표 축 위에 배치",
@@ -3206,7 +4027,24 @@
         "awesome-design-md:posthog",
         "skill:orange-clean-paper-saas",
         "flint-theme:datawrapper"
-      ]
+      ],
+      "recommended_patterns": [
+        "P38",
+        "P39",
+        "P31",
+        "P43",
+        "P11"
+      ],
+      "visual_dna": {
+        "chrome_style": "bento_rounded",
+        "header_layout": "pill-badge-header",
+        "card_style": "soft-bento-pill",
+        "corner_radius_pt": 12,
+        "border_width_pt": 1.0,
+        "accent_motif": "floating-pill",
+        "grid_system": "bento-modular",
+        "bg_motif": "soft-mesh"
+      }
     },
     {
       "id": "D43",
@@ -3239,17 +4077,19 @@
         "디자인표준"
       ],
       "palette": {
-        "bg": "#F8F8FA",
+        "bg": "#F5F2FC",
         "surface": "#FFFFFF",
-        "ink": "#111111",
-        "muted": "#52525B",
-        "line": "#E2E4E9",
-        "accent": "#0D6EFD",
-        "accent_secondary": "#7C3AED",
-        "highlight": "#0F766E"
+        "ink": "#19132B",
+        "muted": "#52486E",
+        "line": "#DDD5F3",
+        "accent": "#6D28D9",
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Plus Jakarta Sans, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -3257,12 +4097,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid canvas-grid",
+        "grid_columns": 4,
+        "elevation": "soft-bento-lift",
+        "border_style": "1.0pt rounded-12pt soft-bento-pill",
         "chart_style": "material",
         "dos": [
           "컴포넌트 토큰 화면 플로우를 중첩 프레임으로 연결하여 재사용성 증명",
@@ -3277,7 +4118,24 @@
         "awesome-design-md:figma",
         "skill:nested-container-clean-agency",
         "flint-theme:material"
-      ]
+      ],
+      "recommended_patterns": [
+        "P60",
+        "P11",
+        "P41",
+        "P07",
+        "P58"
+      ],
+      "visual_dna": {
+        "chrome_style": "bento_rounded",
+        "header_layout": "pill-badge-header",
+        "card_style": "soft-bento-pill",
+        "corner_radius_pt": 12,
+        "border_width_pt": 1.0,
+        "accent_motif": "floating-pill",
+        "grid_system": "capsule-flow",
+        "bg_motif": "soft-mesh"
+      }
     },
     {
       "id": "D44",
@@ -3310,17 +4168,19 @@
         "관리체계"
       ],
       "palette": {
-        "bg": "#07080A",
-        "surface": "#14161B",
-        "ink": "#FFFFFF",
-        "muted": "#A1A7B3",
-        "line": "#272B33",
-        "accent": "#E11D48",
-        "accent_secondary": "#38BDF8",
-        "highlight": "#10B981"
+        "bg": "#141821",
+        "surface": "#1E2433",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#313B52",
+        "accent": "#FB7185",
+        "accent_secondary": "#FDE047",
+        "highlight": "#38BDF8",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Plus Jakarta Sans, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -3328,12 +4188,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "layered-glass",
-        "border_style": "gradient-border",
+        "grid_columns": 4,
+        "elevation": "soft-bento-lift",
+        "border_style": "1.0pt rounded-12pt soft-bento-pill",
         "chart_style": "powerbi",
         "dos": [
           "운영자 단일 콘솔에서 검색 실행 모니터링으로 이어지는 단축 동선 제시",
@@ -3348,7 +4209,24 @@
         "awesome-design-md:raycast",
         "skill:dark-glass-clean-layout",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P14",
+        "P20",
+        "P11",
+        "P54",
+        "P59"
+      ],
+      "visual_dna": {
+        "chrome_style": "bento_rounded",
+        "header_layout": "pill-badge-header",
+        "card_style": "soft-bento-pill",
+        "corner_radius_pt": 12,
+        "border_width_pt": 1.0,
+        "accent_motif": "floating-pill",
+        "grid_system": "bento-modular",
+        "bg_motif": "soft-mesh"
+      }
     },
     {
       "id": "D45",
@@ -3381,17 +4259,19 @@
         "서비스개선"
       ],
       "palette": {
-        "bg": "#FAF9F6",
+        "bg": "#EDF6FF",
         "surface": "#FFFFFF",
-        "ink": "#111111",
-        "muted": "#57534E",
-        "line": "#DEDBD6",
-        "accent": "#C2410C",
+        "ink": "#0E2238",
+        "muted": "#415A75",
+        "line": "#C7DFF5",
+        "accent": "#0369A1",
         "accent_secondary": "#0F766E",
-        "highlight": "#1D4ED8"
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Plus Jakarta Sans, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -3399,12 +4279,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid warm-gray",
+        "grid_columns": 6,
+        "elevation": "soft-bento-lift",
+        "border_style": "1.0pt rounded-14pt soft-bento-pill",
         "chart_style": "apple",
         "dos": [
           "고객 문의 인입부터 AI 분류 상담사 에스컬레이션까지 종단 여정 도식화",
@@ -3419,7 +4300,24 @@
         "awesome-design-md:intercom",
         "awesome-design-md:clay",
         "flint-theme:apple"
-      ]
+      ],
+      "recommended_patterns": [
+        "P12",
+        "P15",
+        "P16",
+        "P01",
+        "P41"
+      ],
+      "visual_dna": {
+        "chrome_style": "bento_rounded",
+        "header_layout": "pill-badge-header",
+        "card_style": "soft-bento-pill",
+        "corner_radius_pt": 14,
+        "border_width_pt": 1.0,
+        "accent_motif": "floating-pill",
+        "grid_system": "split-50-50",
+        "bg_motif": "soft-mesh"
+      }
     },
     {
       "id": "D46",
@@ -3428,7 +4326,7 @@
       "category_id": "CAT-07",
       "category_name": "SaaS, Product & Workspace Design",
       "category_name_ko": "SaaS 프로덕트 및 워크스페이스",
-      "theme": "dark",
+      "theme": "light",
       "intent": "노코드 로우코드 웹 빌더와 컴포넌트 배포 파이프라인 구조",
       "composition": "딥 다크 캔버스; 일렉트릭 블루 및 바이올렛 툴바 포인트",
       "target_domains": [
@@ -3452,17 +4350,19 @@
         "운영편의성"
       ],
       "palette": {
-        "bg": "#080808",
-        "surface": "#14151A",
-        "ink": "#FAFAFA",
-        "muted": "#B4B8C2",
-        "line": "#2A2D36",
-        "accent": "#3B82F6",
-        "accent_secondary": "#8B5CF6",
-        "highlight": "#10B981"
+        "bg": "#F3F4F6",
+        "surface": "#FFFFFF",
+        "ink": "#111827",
+        "muted": "#4B5563",
+        "line": "#D5D9E0",
+        "accent": "#4338CA",
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Plus Jakarta Sans, Pretendard",
         "body_font": "Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 28,
@@ -3470,12 +4370,13 @@
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.02em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid dark-border",
+        "grid_columns": 4,
+        "elevation": "soft-bento-lift",
+        "border_style": "1.0pt rounded-10pt soft-bento-pill",
         "chart_style": "powerbi",
         "dos": [
           "비주얼 편집 계층과 정적 CDN 배포 및 CMS 데이터 계층을 3단으로 분리",
@@ -3490,7 +4391,24 @@
         "awesome-design-md:webflow",
         "skill:framed-tech-dark-border-gradient",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P21",
+        "P11",
+        "P60",
+        "P22",
+        "P26"
+      ],
+      "visual_dna": {
+        "chrome_style": "bento_rounded",
+        "header_layout": "pill-badge-header",
+        "card_style": "soft-bento-pill",
+        "corner_radius_pt": 10,
+        "border_width_pt": 1.0,
+        "accent_motif": "floating-pill",
+        "grid_system": "bento-modular",
+        "bg_motif": "soft-mesh"
+      }
     },
     {
       "id": "D47",
@@ -3523,30 +4441,33 @@
         "품질검증"
       ],
       "palette": {
-        "bg": "#FAFAFA",
-        "surface": "#EDF4FA",
-        "ink": "#102A43",
-        "muted": "#486581",
-        "line": "#CBD5E1",
-        "accent": "#1D4ED8",
-        "accent_secondary": "#0F766E",
-        "highlight": "#B45309"
+        "bg": "#EFF4FF",
+        "surface": "#FFFFFF",
+        "ink": "#0F1E3D",
+        "muted": "#445473",
+        "line": "#C7D6F5",
+        "accent": "#1E3A8A",
+        "accent_secondary": "#0D7A6F",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Source Sans 3, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Roboto Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "heading_weight": "semibold",
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid ice-border",
+        "grid_columns": 4,
+        "elevation": "clinical-capsule-soft",
+        "border_style": "1.25pt rounded-14pt rounded-capsule",
         "chart_style": "nature",
         "dos": [
           "임상 1상부터 3상까지 평가변수와 통계 검정 게이트를 타임라인에 고정",
@@ -3561,7 +4482,24 @@
         "theme-factory:arctic-frost",
         "flint-theme:nature",
         "elite-design-profiles.json#D02"
-      ]
+      ],
+      "recommended_patterns": [
+        "P14",
+        "P19",
+        "P51",
+        "P50",
+        "P31"
+      ],
+      "visual_dna": {
+        "chrome_style": "clinical_capsule",
+        "header_layout": "capsule-status-header",
+        "card_style": "rounded-capsule",
+        "corner_radius_pt": 14,
+        "border_width_pt": 1.25,
+        "accent_motif": "status-dot",
+        "grid_system": "capsule-flow",
+        "bg_motif": "clinical-wash"
+      }
     },
     {
       "id": "D48",
@@ -3594,30 +4532,33 @@
         "기술적용방안"
       ],
       "palette": {
-        "bg": "#F4FBF9",
+        "bg": "#EFF9F6",
         "surface": "#FFFFFF",
-        "ink": "#0F3D3E",
-        "muted": "#3B6263",
-        "line": "#CBE7E0",
-        "accent": "#0D9488",
+        "ink": "#0B2923",
+        "muted": "#3C5D56",
+        "line": "#C2E4DA",
+        "accent": "#0B7268",
         "accent_secondary": "#1D4ED8",
-        "highlight": "#D97706"
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Source Sans 3, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Roboto Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "heading_weight": "semibold",
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid teal-tint",
+        "grid_columns": 4,
+        "elevation": "clinical-capsule-soft",
+        "border_style": "1.25pt rounded-14pt rounded-capsule",
         "chart_style": "nature",
         "dos": [
           "타겟 발굴부터 전임상 공정개발 단계별 전환율과 성공 기준을 시각화",
@@ -3632,7 +4573,24 @@
         "theme-factory:arctic-frost",
         "flint-theme:nature",
         "awesome-design-md:mintlify"
-      ]
+      ],
+      "recommended_patterns": [
+        "P21",
+        "P01",
+        "P31",
+        "P22",
+        "P26"
+      ],
+      "visual_dna": {
+        "chrome_style": "clinical_capsule",
+        "header_layout": "capsule-status-header",
+        "card_style": "rounded-capsule",
+        "corner_radius_pt": 14,
+        "border_width_pt": 1.25,
+        "accent_motif": "status-dot",
+        "grid_system": "bento-modular",
+        "bg_motif": "clinical-wash"
+      }
     },
     {
       "id": "D49",
@@ -3665,30 +4623,33 @@
         "개인정보보호"
       ],
       "palette": {
-        "bg": "#F8FAFC",
+        "bg": "#F1F6F1",
         "surface": "#FFFFFF",
-        "ink": "#0F172A",
-        "muted": "#475569",
-        "line": "#CBD5E1",
-        "accent": "#0284C7",
-        "accent_secondary": "#0F766E",
-        "highlight": "#DC2626"
+        "ink": "#15261A",
+        "muted": "#46594B",
+        "line": "#CBDAC9",
+        "accent": "#15803D",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Source Sans 3, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Roboto Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "heading_weight": "semibold",
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid medical-slate",
+        "elevation": "clinical-capsule-soft",
+        "border_style": "1.25pt rounded-12pt rounded-capsule",
         "chart_style": "powerbi-light",
         "dos": [
           "HL7 FHIR 표준 인터페이스와 민감 의료정보 암호화 경계를 분리 배치",
@@ -3703,7 +4664,24 @@
         "flint-theme:powerbi-light",
         "skill:blue-cloudy-clean-modern",
         "elite-design-profiles.json#D04"
-      ]
+      ],
+      "recommended_patterns": [
+        "P21",
+        "P29",
+        "P31",
+        "P22",
+        "P26"
+      ],
+      "visual_dna": {
+        "chrome_style": "clinical_capsule",
+        "header_layout": "capsule-status-header",
+        "card_style": "rounded-capsule",
+        "corner_radius_pt": 12,
+        "border_width_pt": 1.25,
+        "accent_motif": "status-dot",
+        "grid_system": "12-col",
+        "bg_motif": "clinical-wash"
+      }
     },
     {
       "id": "D50",
@@ -3736,30 +4714,33 @@
         "분석성능"
       ],
       "palette": {
-        "bg": "#09141A",
-        "surface": "#11222C",
-        "ink": "#F0FDFA",
-        "muted": "#B2D8D8",
-        "line": "#234252",
-        "accent": "#38BDF8",
-        "accent_secondary": "#2DD4BF",
-        "highlight": "#F59E0B"
+        "bg": "#092226",
+        "surface": "#10343A",
+        "ink": "#ECFEFF",
+        "muted": "#A5F3FC",
+        "line": "#1B525B",
+        "accent": "#2DD4BF",
+        "accent_secondary": "#FBBF24",
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Source Sans 3, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Roboto Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "heading_weight": "semibold",
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid deep-teal",
+        "grid_columns": 4,
+        "elevation": "clinical-capsule-soft",
+        "border_style": "1.25pt rounded-12pt rounded-capsule",
         "chart_style": "powerbi",
         "dos": [
           "시퀀싱 원시 데이터 정제 변이 검출 임상 해석 4단 파이프라인을 정밀 연결",
@@ -3774,7 +4755,24 @@
         "skill:tech-green-dark-mode-modern",
         "flint-theme:powerbi",
         "theme-factory:ocean-depths"
-      ]
+      ],
+      "recommended_patterns": [
+        "P37",
+        "P36",
+        "P31",
+        "P21",
+        "P25"
+      ],
+      "visual_dna": {
+        "chrome_style": "clinical_capsule",
+        "header_layout": "capsule-status-header",
+        "card_style": "rounded-capsule",
+        "corner_radius_pt": 12,
+        "border_width_pt": 1.25,
+        "accent_motif": "status-dot",
+        "grid_system": "capsule-flow",
+        "bg_motif": "clinical-wash"
+      }
     },
     {
       "id": "D51",
@@ -3807,30 +4805,33 @@
         "기대효과"
       ],
       "palette": {
-        "bg": "#FAF7F2",
-        "surface": "#F1ECE3",
-        "ink": "#233B22",
-        "muted": "#4E5F4C",
-        "line": "#D6CFC2",
-        "accent": "#2D6A4F",
-        "accent_secondary": "#B7472A",
-        "highlight": "#D97706"
+        "bg": "#FFF5F2",
+        "surface": "#FFFFFF",
+        "ink": "#2B1510",
+        "muted": "#66453E",
+        "line": "#F0CFC5",
+        "accent": "#BE123C",
+        "accent_secondary": "#0F766E",
+        "highlight": "#1D4ED8",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Source Sans 3, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Roboto Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 15,
         "caption_pt": 10,
         "heading_weight": "semibold",
-        "tracking": "-0.015em"
+        "tracking": "-0.01em",
+        "title_weight": "semibold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid soft-sand",
+        "grid_columns": 6,
+        "elevation": "clinical-capsule-soft",
+        "border_style": "1.25pt rounded-14pt rounded-capsule",
         "chart_style": "bbc",
         "dos": [
           "고령자와 환자 접근성을 고려한 큼직한 본문 서체와 명확한 대비 유지",
@@ -3845,7 +4846,24 @@
         "theme-factory:botanical-garden",
         "theme-factory:desert-rose",
         "flint-theme:bbc"
-      ]
+      ],
+      "recommended_patterns": [
+        "P16",
+        "P60",
+        "P01",
+        "P15",
+        "P11"
+      ],
+      "visual_dna": {
+        "chrome_style": "clinical_capsule",
+        "header_layout": "capsule-status-header",
+        "card_style": "rounded-capsule",
+        "corner_radius_pt": 14,
+        "border_width_pt": 1.25,
+        "accent_motif": "status-dot",
+        "grid_system": "split-50-50",
+        "bg_motif": "clinical-wash"
+      }
     },
     {
       "id": "D52",
@@ -3878,30 +4896,33 @@
         "성능비교"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F4F5F7",
-        "ink": "#171A20",
-        "muted": "#4A4E57",
-        "line": "#D1D5DB",
+        "bg": "#F4F4EF",
+        "surface": "#FFFFFF",
+        "ink": "#14171A",
+        "muted": "#4B525A",
+        "line": "#C8CAC0",
         "accent": "#1C69D4",
-        "accent_secondary": "#0653B6",
-        "highlight": "#D97706"
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Barlow Condensed, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Share Tech Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "heading_weight": "black",
+        "tracking": "0.01em",
+        "title_weight": "black"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid steel-gray",
+        "elevation": "brutalist-hard-edge",
+        "border_style": "2.0pt solid brutalist-hard-box",
         "chart_style": "swiss",
         "dos": [
           "차량 내부 제어기 OTA 클라우드 백엔드를 수직 계층과 버스 배선으로 분리",
@@ -3916,7 +4937,24 @@
         "awesome-design-md:bmw",
         "awesome-design-md:tesla",
         "flint-theme:swiss"
-      ]
+      ],
+      "recommended_patterns": [
+        "P39",
+        "P21",
+        "P22",
+        "P43",
+        "P01"
+      ],
+      "visual_dna": {
+        "chrome_style": "brutalist_frame",
+        "header_layout": "heavy-block-header",
+        "card_style": "brutalist-hard-box",
+        "corner_radius_pt": 0,
+        "border_width_pt": 2.0,
+        "accent_motif": "hazard-stripe",
+        "grid_system": "12-col",
+        "bg_motif": "concrete-matte"
+      }
     },
     {
       "id": "D53",
@@ -3949,30 +4987,33 @@
         "표지"
       ],
       "palette": {
-        "bg": "#05070B",
-        "surface": "#10141D",
-        "ink": "#F0F0FA",
-        "muted": "#B4BED2",
-        "line": "#273042",
-        "accent": "#38BDF8",
-        "accent_secondary": "#60A5FA",
-        "highlight": "#F59E0B"
+        "bg": "#0C141E",
+        "surface": "#162231",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#2A3E57",
+        "accent": "#5BC0EB",
+        "accent_secondary": "#FACC15",
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Barlow Condensed, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Share Tech Mono",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "heading_weight": "black",
+        "tracking": "0.01em",
+        "title_weight": "black"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid instrument-line",
+        "grid_columns": 16,
+        "elevation": "brutalist-hard-edge",
+        "border_style": "2.0pt solid brutalist-hard-box",
         "chart_style": "powerbi",
         "dos": [
           "실시간 링크 예산 지연시간 궤도 상태 지표를 계기판 스타일 정렬로 배치",
@@ -3987,7 +5028,24 @@
         "awesome-design-md:spacex",
         "skill:glass-dark-mode-clock",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P59",
+        "P25",
+        "P31",
+        "P09",
+        "P60"
+      ],
+      "visual_dna": {
+        "chrome_style": "brutalist_frame",
+        "header_layout": "heavy-block-header",
+        "card_style": "brutalist-hard-box",
+        "corner_radius_pt": 0,
+        "border_width_pt": 2.0,
+        "accent_motif": "hazard-stripe",
+        "grid_system": "cockpit-4tile",
+        "bg_motif": "concrete-matte"
+      }
     },
     {
       "id": "D54",
@@ -4020,30 +5078,33 @@
         "추진일정"
       ],
       "palette": {
-        "bg": "#F4F4F0",
-        "surface": "#EAE8E3",
-        "ink": "#111111",
-        "muted": "#444440",
-        "line": "#1F2937",
-        "accent": "#C81414",
+        "bg": "#ECEBE6",
+        "surface": "#F7F6F2",
+        "ink": "#141413",
+        "muted": "#4A4945",
+        "line": "#B8B5AA",
+        "accent": "#B33A09",
         "accent_secondary": "#1D4ED8",
-        "highlight": "#B45309"
+        "highlight": "#141413",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Barlow Condensed, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Share Tech Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "heading_weight": "black",
+        "tracking": "0.01em",
+        "title_weight": "black"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "solid-2px",
+        "grid_columns": 3,
+        "elevation": "brutalist-hard-edge",
+        "border_style": "2.5pt solid brutalist-hard-box",
         "chart_style": "swiss",
         "dos": [
           "현장 PLC 설비 계층과 MES ERP 상위 계층의 DMZ 보안 경계를 굵은 선으로 구분",
@@ -4058,7 +5119,24 @@
         "skill:industrial-brutalist-ui",
         "flint-theme:swiss",
         "elite-design-profiles.json#D04"
-      ]
+      ],
+      "recommended_patterns": [
+        "P12",
+        "P48",
+        "P21",
+        "P54",
+        "P51"
+      ],
+      "visual_dna": {
+        "chrome_style": "brutalist_frame",
+        "header_layout": "heavy-block-header",
+        "card_style": "brutalist-hard-box",
+        "corner_radius_pt": 0,
+        "border_width_pt": 2.5,
+        "accent_motif": "hazard-stripe",
+        "grid_system": "swiss-3col",
+        "bg_motif": "concrete-matte"
+      }
     },
     {
       "id": "D55",
@@ -4067,7 +5145,7 @@
       "category_id": "CAT-09",
       "category_name": "Manufacturing, Mobility, Energy & Industrial",
       "category_name_ko": "제조 모빌리티 에너지 및 산업",
-      "theme": "light",
+      "theme": "dark",
       "intent": "신재생 에너지 가상발전소와 탄소배출 관리 및 ESG 성과 보고",
       "composition": "내추럴 아이보리; 딥 포레스트 잉크; 그린 에너지 포인트",
       "target_domains": [
@@ -4091,30 +5169,33 @@
         "전력수급"
       ],
       "palette": {
-        "bg": "#FAF9F6",
-        "surface": "#EFF5EE",
-        "ink": "#1B3B2B",
-        "muted": "#466353",
-        "line": "#C7D8CD",
-        "accent": "#15803D",
-        "accent_secondary": "#0F766E",
-        "highlight": "#B45309"
+        "bg": "#0F1A14",
+        "surface": "#182920",
+        "ink": "#ECFDF5",
+        "muted": "#A7F3D0",
+        "line": "#2A4737",
+        "accent": "#4ADE80",
+        "accent_secondary": "#38BDF8",
+        "highlight": "#FACC15",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Barlow Condensed, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Share Tech Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "heading_weight": "black",
+        "tracking": "0.01em",
+        "title_weight": "black"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid sage-border",
+        "elevation": "brutalist-hard-edge",
+        "border_style": "2.0pt solid brutalist-hard-box",
         "chart_style": "nature",
         "dos": [
           "Scope 1 2 3 배출량 감축 경로와 발전원별 비중을 누적 차트로 명확히 표기",
@@ -4129,7 +5210,24 @@
         "theme-factory:forest-canopy",
         "flint-theme:nature",
         "awesome-design-md:wise"
-      ]
+      ],
+      "recommended_patterns": [
+        "P05",
+        "P38",
+        "P01",
+        "P31",
+        "P02"
+      ],
+      "visual_dna": {
+        "chrome_style": "brutalist_frame",
+        "header_layout": "heavy-block-header",
+        "card_style": "brutalist-hard-box",
+        "corner_radius_pt": 0,
+        "border_width_pt": 2.0,
+        "accent_motif": "hazard-stripe",
+        "grid_system": "12-col",
+        "bg_motif": "concrete-matte"
+      }
     },
     {
       "id": "D56",
@@ -4162,30 +5260,33 @@
         "시스템구성"
       ],
       "palette": {
-        "bg": "#111317",
-        "surface": "#1C2026",
-        "ink": "#F5F5F7",
-        "muted": "#B8C0CC",
-        "line": "#323844",
-        "accent": "#3B82F6",
-        "accent_secondary": "#10B981",
-        "highlight": "#EF4444"
+        "bg": "#1A1D20",
+        "surface": "#262A2F",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#3E444C",
+        "accent": "#FB923C",
+        "accent_secondary": "#38BDF8",
+        "highlight": "#4ADE80",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Barlow Condensed, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Share Tech Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "heading_weight": "black",
+        "tracking": "0.01em",
+        "title_weight": "black"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid slate",
+        "grid_columns": 16,
+        "elevation": "brutalist-hard-edge",
+        "border_style": "2.0pt solid brutalist-hard-box",
         "chart_style": "powerbi",
         "dos": [
           "주문 접수 배차 경로 최적화 배송 완료 단계를 실시간 이벤트 흐름으로 표현",
@@ -4200,7 +5301,24 @@
         "awesome-design-md:uber",
         "awesome-design-md:ferrari",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P25",
+        "P31",
+        "P11",
+        "P30",
+        "P24"
+      ],
+      "visual_dna": {
+        "chrome_style": "brutalist_frame",
+        "header_layout": "heavy-block-header",
+        "card_style": "brutalist-hard-box",
+        "corner_radius_pt": 0,
+        "border_width_pt": 2.0,
+        "accent_motif": "hazard-stripe",
+        "grid_system": "cockpit-4tile",
+        "bg_motif": "concrete-matte"
+      }
     },
     {
       "id": "D57",
@@ -4233,30 +5351,33 @@
         "목표아키텍처"
       ],
       "palette": {
-        "bg": "#F7FAFF",
+        "bg": "#FAF5E8",
         "surface": "#FFFFFF",
-        "ink": "#0F1E3D",
-        "muted": "#475569",
-        "line": "#CBD5E1",
+        "ink": "#1E1A10",
+        "muted": "#59503B",
+        "line": "#DFD4B8",
         "accent": "#0044CC",
-        "accent_secondary": "#0284C7",
-        "highlight": "#D97706"
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Barlow Condensed, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Share Tech Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 13,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "heading_weight": "black",
+        "tracking": "0.01em",
+        "title_weight": "black"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid cleanroom-line",
+        "elevation": "brutalist-hard-edge",
+        "border_style": "2.0pt solid brutalist-hard-box",
         "chart_style": "datawrapper",
         "dos": [
           "웨이퍼 결함 검출부터 FDC 설비 이상탐지까지 밀리초 단위 흐름을 정확히 연결",
@@ -4271,7 +5392,24 @@
         "theme-factory:arctic-frost",
         "theme-factory:tech-innovation",
         "flint-theme:datawrapper"
-      ]
+      ],
+      "recommended_patterns": [
+        "P31",
+        "P21",
+        "P42",
+        "P32",
+        "P33"
+      ],
+      "visual_dna": {
+        "chrome_style": "brutalist_frame",
+        "header_layout": "heavy-block-header",
+        "card_style": "brutalist-hard-box",
+        "corner_radius_pt": 0,
+        "border_width_pt": 2.0,
+        "accent_motif": "hazard-stripe",
+        "grid_system": "12-col",
+        "bg_motif": "concrete-matte"
+      }
     },
     {
       "id": "D58",
@@ -4304,30 +5442,33 @@
         "서비스구성"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F7F7F7",
-        "ink": "#222222",
-        "muted": "#595959",
-        "line": "#DDDDDD",
+        "bg": "#FFF3F4",
+        "surface": "#FFFFFF",
+        "ink": "#291216",
+        "muted": "#663C43",
+        "line": "#F2CDD2",
         "accent": "#C81E4A",
-        "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "accent_secondary": "#0369A1",
+        "highlight": "#D97706",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Playfair Display, Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "DM Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid soft-gray",
+        "grid_columns": 6,
+        "elevation": "editorial-split-float",
+        "border_style": "1.0pt rounded-10pt asymmetric-float",
         "chart_style": "bbc",
         "dos": [
           "탐색 예약 결제 이용 후기까지 고객 접점별 전환 개선 포인트를 배치",
@@ -4342,7 +5483,24 @@
         "awesome-design-md:airbnb",
         "flint-theme:bbc",
         "skill:nested-container-clean-agency"
-      ]
+      ],
+      "recommended_patterns": [
+        "P16",
+        "P60",
+        "P01",
+        "P15",
+        "P11"
+      ],
+      "visual_dna": {
+        "chrome_style": "agency_split",
+        "header_layout": "split-editorial-header",
+        "card_style": "asymmetric-float",
+        "corner_radius_pt": 10,
+        "border_width_pt": 1.0,
+        "accent_motif": "split-divider",
+        "grid_system": "split-50-50",
+        "bg_motif": "editorial-split"
+      }
     },
     {
       "id": "D59",
@@ -4375,30 +5533,33 @@
         "추진방향"
       ],
       "palette": {
-        "bg": "#F7F7F4",
-        "surface": "#EFEFE9",
-        "ink": "#141414",
-        "muted": "#52524E",
-        "line": "#D4D4CC",
-        "accent": "#B45309",
-        "accent_secondary": "#1E3A8A",
-        "highlight": "#0F766E"
+        "bg": "#F7F1FA",
+        "surface": "#FFFFFF",
+        "ink": "#1E1226",
+        "muted": "#574166",
+        "line": "#E2CEE8",
+        "accent": "#7E22CE",
+        "accent_secondary": "#0F766E",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Playfair Display, Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "DM Mono",
         "title_pt": 32,
         "governing_pt": 22,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.025em"
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid editorial-line",
+        "grid_columns": 8,
+        "elevation": "editorial-split-float",
+        "border_style": "1.0pt rounded-8pt asymmetric-float",
         "chart_style": "nyt",
         "dos": [
           "대형 타이포그래피와 정갈한 대문자 유틸리티 라벨로 브랜드 품격 구축",
@@ -4413,7 +5574,24 @@
         "skill:agency-grid-layout-minimal",
         "skill:nested-container-clean-agency",
         "flint-theme:nyt"
-      ]
+      ],
+      "recommended_patterns": [
+        "P02",
+        "P01",
+        "P59",
+        "P03",
+        "P58"
+      ],
+      "visual_dna": {
+        "chrome_style": "agency_split",
+        "header_layout": "split-editorial-header",
+        "card_style": "asymmetric-float",
+        "corner_radius_pt": 8,
+        "border_width_pt": 1.0,
+        "accent_motif": "split-divider",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "editorial-split"
+      }
     },
     {
       "id": "D60",
@@ -4446,30 +5624,33 @@
         "추진배경"
       ],
       "palette": {
-        "bg": "#FAF6F2",
-        "surface": "#F2EAE2",
-        "ink": "#3B1D2C",
-        "muted": "#664354",
-        "line": "#DECFC4",
-        "accent": "#8C3B4A",
-        "accent_secondary": "#6D4C41",
-        "highlight": "#B45309"
+        "bg": "#F5EFE8",
+        "surface": "#FBF8F4",
+        "ink": "#221912",
+        "muted": "#5C4B3E",
+        "line": "#DED1C3",
+        "accent": "#7C2D12",
+        "accent_secondary": "#1E3A8A",
+        "highlight": "#0F766E",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Noto Serif KR",
+        "heading_font": "Playfair Display, Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "DM Mono",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
-        "heading_weight": "semibold",
-        "tracking": "-0.015em"
+        "heading_weight": "bold",
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid champagne-rule",
+        "grid_columns": 8,
+        "elevation": "editorial-split-float",
+        "border_style": "1.0pt rounded-6pt asymmetric-float",
         "chart_style": "economist",
         "dos": [
           "세리프 헤드라인과 정제된 버건디 팔레트로 프리미엄 브랜드 톤 유지",
@@ -4484,7 +5665,24 @@
         "theme-factory:desert-rose",
         "theme-factory:golden-hour",
         "flint-theme:economist"
-      ]
+      ],
+      "recommended_patterns": [
+        "P01",
+        "P16",
+        "P59",
+        "P03",
+        "P04"
+      ],
+      "visual_dna": {
+        "chrome_style": "agency_split",
+        "header_layout": "split-editorial-header",
+        "card_style": "asymmetric-float",
+        "corner_radius_pt": 6,
+        "border_width_pt": 1.0,
+        "accent_motif": "split-divider",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "editorial-split"
+      }
     },
     {
       "id": "D61",
@@ -4517,30 +5715,33 @@
         "채널연계"
       ],
       "palette": {
-        "bg": "#FFFDF9",
-        "surface": "#FFF3E6",
-        "ink": "#1F2937",
-        "muted": "#525866",
-        "line": "#F3D9C0",
-        "accent": "#C2410C",
-        "accent_secondary": "#0F766E",
-        "highlight": "#1D4ED8"
+        "bg": "#EEF5F0",
+        "surface": "#FFFFFF",
+        "ink": "#102418",
+        "muted": "#3E5948",
+        "line": "#C5DBC9",
+        "accent": "#047857",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Playfair Display, Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "DM Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid warm-peach",
+        "grid_columns": 4,
+        "elevation": "editorial-split-float",
+        "border_style": "1.0pt rounded-10pt asymmetric-float",
         "chart_style": "pop",
         "dos": [
           "온라인 자사몰과 오프라인 매장 재고 연동 효과를 명확한 전후 차트로 제시",
@@ -4555,7 +5756,24 @@
         "theme-factory:sunset-boulevard",
         "flint-theme:pop",
         "awesome-design-md:posthog"
-      ]
+      ],
+      "recommended_patterns": [
+        "P33",
+        "P35",
+        "P31",
+        "P01",
+        "P43"
+      ],
+      "visual_dna": {
+        "chrome_style": "agency_split",
+        "header_layout": "split-editorial-header",
+        "card_style": "asymmetric-float",
+        "corner_radius_pt": 10,
+        "border_width_pt": 1.0,
+        "accent_motif": "split-divider",
+        "grid_system": "bento-modular",
+        "bg_motif": "editorial-split"
+      }
     },
     {
       "id": "D62",
@@ -4588,30 +5806,33 @@
         "표지"
       ],
       "palette": {
-        "bg": "#121212",
-        "surface": "#1E1E1E",
-        "ink": "#FFFFFF",
-        "muted": "#B3B3B3",
-        "line": "#2E2E2E",
-        "accent": "#1DB954",
+        "bg": "#12100E",
+        "surface": "#211D18",
+        "ink": "#FAF6F0",
+        "muted": "#D6CEC2",
+        "line": "#3E362C",
+        "accent": "#F4B400",
         "accent_secondary": "#38BDF8",
-        "highlight": "#F59E0B"
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Playfair Display, Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "DM Mono",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid charcoal",
+        "grid_columns": 6,
+        "elevation": "editorial-split-float",
+        "border_style": "1.0pt rounded-8pt asymmetric-float",
         "chart_style": "apple",
         "dos": [
           "개인화 추천 알고리즘 흐름과 리텐션 향상 지표를 다크 카드 위에 정돈",
@@ -4626,7 +5847,24 @@
         "awesome-design-md:spotify",
         "flint-theme:apple",
         "skill:tech-green-dark-mode-modern"
-      ]
+      ],
+      "recommended_patterns": [
+        "P59",
+        "P11",
+        "P31",
+        "P09",
+        "P60"
+      ],
+      "visual_dna": {
+        "chrome_style": "agency_split",
+        "header_layout": "split-editorial-header",
+        "card_style": "asymmetric-float",
+        "corner_radius_pt": 8,
+        "border_width_pt": 1.0,
+        "accent_motif": "split-divider",
+        "grid_system": "split-50-50",
+        "bg_motif": "editorial-split"
+      }
     },
     {
       "id": "D63",
@@ -4659,30 +5897,33 @@
         "실시간분석"
       ],
       "palette": {
-        "bg": "#0A0B0D",
-        "surface": "#16181D",
-        "ink": "#FAFAFA",
-        "muted": "#B4BCC8",
-        "line": "#2B2F3A",
+        "bg": "#090C12",
+        "surface": "#141A26",
+        "ink": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "line": "#283247",
         "accent": "#FACC15",
-        "accent_secondary": "#22C55E",
-        "highlight": "#38BDF8"
+        "accent_secondary": "#22D3EE",
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "DIN Alternate, Pretendard",
+        "body_font": "Inter, Pretendard",
+        "mono_font": "Cascadia Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid dark-grid",
+        "grid_columns": 16,
+        "elevation": "hud-telemetry-depth",
+        "border_style": "1.25pt solid hud-tile",
         "chart_style": "powerbi",
         "dos": [
           "초당 수백만 건 적재 및 서브초 조회 성능을 로그 스케일 또는 직접 비교로 증명",
@@ -4697,7 +5938,24 @@
         "awesome-design-md:clickhouse",
         "flint-theme:powerbi",
         "elite-design-profiles.json#D05"
-      ]
+      ],
+      "recommended_patterns": [
+        "P37",
+        "P40",
+        "P31",
+        "P21",
+        "P35"
+      ],
+      "visual_dna": {
+        "chrome_style": "cockpit_hud",
+        "header_layout": "hud-telemetry-bar",
+        "card_style": "hud-tile",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.25,
+        "accent_motif": "tick-gauge",
+        "grid_system": "cockpit-4tile",
+        "bg_motif": "dark-hud"
+      }
     },
     {
       "id": "D64",
@@ -4730,30 +5988,33 @@
         "데이터시각화"
       ],
       "palette": {
-        "bg": "#F8FAFC",
+        "bg": "#EFF2F6",
         "surface": "#FFFFFF",
-        "ink": "#1E293B",
+        "ink": "#0F172A",
         "muted": "#475569",
         "line": "#CBD5E1",
-        "accent": "#0284C7",
+        "accent": "#0366A6",
         "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "DIN Alternate, Pretendard",
+        "body_font": "Inter, Pretendard",
+        "mono_font": "Cascadia Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "1px solid neutral-slate",
+        "grid_columns": 16,
+        "elevation": "hud-telemetry-depth",
+        "border_style": "1.0pt rounded-2pt hud-tile",
         "chart_style": "powerbi-light",
         "dos": [
           "상단 핵심 KPI 요약 행과 하단 상세 차트 2열을 명확한 시선 순서로 배치",
@@ -4768,7 +6029,24 @@
         "flint-theme:powerbi-light",
         "theme-factory:modern-minimalist",
         "elite-design-profiles.json#D05"
-      ]
+      ],
+      "recommended_patterns": [
+        "P33",
+        "P49",
+        "P31",
+        "P60",
+        "P02"
+      ],
+      "visual_dna": {
+        "chrome_style": "cockpit_hud",
+        "header_layout": "hud-telemetry-bar",
+        "card_style": "hud-tile",
+        "corner_radius_pt": 2,
+        "border_width_pt": 1.0,
+        "accent_motif": "tick-gauge",
+        "grid_system": "cockpit-4tile",
+        "bg_motif": "clean-canvas"
+      }
     },
     {
       "id": "D65",
@@ -4801,30 +6079,33 @@
         "비교분석"
       ],
       "palette": {
-        "bg": "#FFFFFF",
-        "surface": "#F3F4F6",
-        "ink": "#1F2937",
+        "bg": "#F7F8FA",
+        "surface": "#FFFFFF",
+        "ink": "#111827",
         "muted": "#4B5563",
-        "line": "#D1D5DB",
-        "accent": "#0F766E",
-        "accent_secondary": "#2563EB",
-        "highlight": "#D97706"
+        "line": "#D8DEE6",
+        "accent": "#0D7377",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#C2410C",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "DIN Alternate, Pretendard",
+        "body_font": "Inter, Pretendard",
+        "mono_font": "Cascadia Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.015em"
+        "tracking": "0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
         "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid axis-line",
+        "elevation": "hud-telemetry-depth",
+        "border_style": "1.0pt solid hud-tile",
         "chart_style": "datawrapper",
         "dos": [
           "색맹 안전 색상을 기본 적용하고 모든 계열에 직접 라벨링 부여",
@@ -4839,7 +6120,24 @@
         "flint-theme:datawrapper",
         "elite-design-profiles.json#D05",
         "theme-factory:modern-minimalist"
-      ]
+      ],
+      "recommended_patterns": [
+        "P35",
+        "P38",
+        "P31",
+        "P43",
+        "P39"
+      ],
+      "visual_dna": {
+        "chrome_style": "cockpit_hud",
+        "header_layout": "hud-telemetry-bar",
+        "card_style": "hud-tile",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.0,
+        "accent_motif": "tick-gauge",
+        "grid_system": "12-col",
+        "bg_motif": "subtle-ruled"
+      }
     },
     {
       "id": "D66",
@@ -4872,30 +6170,33 @@
         "장애대응"
       ],
       "palette": {
-        "bg": "#150F23",
-        "surface": "#1F1633",
+        "bg": "#111318",
+        "surface": "#1C2029",
         "ink": "#F8FAFC",
         "muted": "#CBD5E1",
-        "line": "#362D59",
+        "line": "#313747",
         "accent": "#C2EF4E",
-        "accent_secondary": "#8B5CF6",
-        "highlight": "#F43F5E"
+        "accent_secondary": "#818CF8",
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "DIN Alternate, Pretendard",
+        "body_font": "Inter, Pretendard",
+        "mono_font": "Cascadia Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 13,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "1px solid violet-slate",
+        "grid_columns": 16,
+        "elevation": "hud-telemetry-depth",
+        "border_style": "1.25pt solid hud-tile",
         "chart_style": "powerbi",
         "dos": [
           "오류율 응답시간 포화도 SLA 임계값을 단일 관제 흐름으로 정렬",
@@ -4910,7 +6211,24 @@
         "awesome-design-md:sentry",
         "flint-theme:powerbi",
         "skill:funky-purple-container-tech"
-      ]
+      ],
+      "recommended_patterns": [
+        "P18",
+        "P19",
+        "P29",
+        "P31",
+        "P25"
+      ],
+      "visual_dna": {
+        "chrome_style": "cockpit_hud",
+        "header_layout": "hud-telemetry-bar",
+        "card_style": "hud-tile",
+        "corner_radius_pt": 0,
+        "border_width_pt": 1.25,
+        "accent_motif": "tick-gauge",
+        "grid_system": "cockpit-4tile",
+        "bg_motif": "dark-hud"
+      }
     },
     {
       "id": "D67",
@@ -4919,7 +6237,7 @@
       "category_id": "CAT-11",
       "category_name": "Data Visualization, BI & Executive Dashboards",
       "category_name_ko": "데이터 시각화 BI 및 임원 대시보드",
-      "theme": "light",
+      "theme": "dark",
       "intent": "복잡한 개념과 대국민 교육 정책을 쉽고 직관적인 스토리 인포그래픽으로 전달",
       "composition": "웜 페이퍼 화이트; 선명한 다크 아웃라인; 비비드 크림슨 및 틸 포인트",
       "target_domains": [
@@ -4943,30 +6261,33 @@
         "기대효과"
       ],
       "palette": {
-        "bg": "#FFFDF7",
-        "surface": "#F3EFE6",
-        "ink": "#1E293B",
-        "muted": "#475569",
-        "line": "#CBD5E1",
-        "accent": "#E11D48",
-        "accent_secondary": "#0F766E",
-        "highlight": "#D97706"
+        "bg": "#0B1B2B",
+        "surface": "#142B42",
+        "ink": "#F0F9FF",
+        "muted": "#BAE6FD",
+        "line": "#244A6E",
+        "accent": "#FF7A90",
+        "accent_secondary": "#38BDF8",
+        "highlight": "#FACC15",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "DIN Alternate, Pretendard",
+        "body_font": "Inter, Pretendard",
+        "mono_font": "Cascadia Mono",
         "title_pt": 28,
         "governing_pt": 20,
         "body_pt": 15,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "subtle-shadow",
-        "border_style": "solid-2px",
+        "grid_columns": 4,
+        "elevation": "hud-telemetry-depth",
+        "border_style": "1.5pt rounded-4pt hud-tile",
         "chart_style": "cartoon",
         "dos": [
           "3개에서 5개 핵심 모듈과 짧은 라벨로 비전문가도 즉시 이해 가능하게 구성",
@@ -4981,7 +6302,24 @@
         "flint-theme:cartoon",
         "freestylefly-gpt-image-2-style-library:infographic-engine",
         "theme-factory:sunset-boulevard"
-      ]
+      ],
+      "recommended_patterns": [
+        "P15",
+        "P16",
+        "P11",
+        "P60",
+        "P01"
+      ],
+      "visual_dna": {
+        "chrome_style": "cockpit_hud",
+        "header_layout": "hud-telemetry-bar",
+        "card_style": "hud-tile",
+        "corner_radius_pt": 4,
+        "border_width_pt": 1.5,
+        "accent_motif": "tick-gauge",
+        "grid_system": "bento-modular",
+        "bg_motif": "dark-hud"
+      }
     },
     {
       "id": "D68",
@@ -5014,30 +6352,33 @@
         "결언"
       ],
       "palette": {
-        "bg": "#030712",
-        "surface": "#0B162C",
+        "bg": "#050919",
+        "surface": "#0E1938",
         "ink": "#F8FAFC",
         "muted": "#CBD5E1",
-        "line": "#243B5C",
-        "accent": "#60A5FA",
-        "accent_secondary": "#38BDF8",
-        "highlight": "#2DD4BF"
+        "line": "#233A6E",
+        "accent": "#5E9BFF",
+        "accent_secondary": "#FACC15",
+        "highlight": "#2DD4BF",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Space Grotesk, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Fira Code",
         "title_pt": 42,
         "governing_pt": 24,
         "body_pt": 16,
         "caption_pt": 11,
         "heading_weight": "bold",
-        "tracking": "-0.03em"
+        "tracking": "-0.025em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "layered-glass",
-        "border_style": "gradient-border",
+        "grid_columns": 8,
+        "elevation": "tactile-molded-bevel",
+        "border_style": "1.0pt rounded-12pt glow-glass-card",
         "chart_style": "powerbi",
         "dos": [
           "표지와 챕터 간지에서 브랜드 비전을 압축한 1문장 거버닝 타이틀 배치",
@@ -5052,7 +6393,24 @@
         "skill:mesh-gradient-dark-blue-clean",
         "skill:atmosphere-background",
         "flint-theme:powerbi"
-      ]
+      ],
+      "recommended_patterns": [
+        "P59",
+        "P09",
+        "P02",
+        "P60",
+        "P03"
+      ],
+      "visual_dna": {
+        "chrome_style": "aurora_ribbon",
+        "header_layout": "asymmetric-art-block",
+        "card_style": "glow-glass-card",
+        "corner_radius_pt": 12,
+        "border_width_pt": 1.0,
+        "accent_motif": "diagonal-beam",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "art-canvas"
+      }
     },
     {
       "id": "D69",
@@ -5084,30 +6442,33 @@
         "표지"
       ],
       "palette": {
-        "bg": "#0B1120",
-        "surface": "#162238",
-        "ink": "#E2E8F0",
+        "bg": "#1C1F24",
+        "surface": "#282D35",
+        "ink": "#F8FAFC",
         "muted": "#CBD5E1",
-        "line": "#2D3F5E",
-        "accent": "#38BDF8",
-        "accent_secondary": "#818CF8",
-        "highlight": "#2DD4BF"
+        "line": "#414957",
+        "accent": "#38C6F4",
+        "accent_secondary": "#FBBF24",
+        "highlight": "#FB7185",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "heading_font": "DIN Alternate, Pretendard",
+        "body_font": "Inter, Pretendard",
+        "mono_font": "Cascadia Mono",
         "title_pt": 34,
         "governing_pt": 22,
         "body_pt": 15,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "0.01em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "layered-glass",
-        "border_style": "1px solid frosted-rim",
+        "grid_columns": 6,
+        "elevation": "tactile-molded-bevel",
+        "border_style": "1.0pt rounded-12pt glow-glass-card",
         "chart_style": "apple",
         "dos": [
           "원형 눈금선과 정밀 계기 프레임으로 단계별 이행 게이트와 타이밍을 상징",
@@ -5122,7 +6483,24 @@
         "skill:glass-dark-mode-clock",
         "skill:dark-glass-clean-layout",
         "flint-theme:apple"
-      ]
+      ],
+      "recommended_patterns": [
+        "P59",
+        "P51",
+        "P09",
+        "P60",
+        "P03"
+      ],
+      "visual_dna": {
+        "chrome_style": "aurora_ribbon",
+        "header_layout": "asymmetric-art-block",
+        "card_style": "glow-glass-card",
+        "corner_radius_pt": 12,
+        "border_width_pt": 1.0,
+        "accent_motif": "diagonal-beam",
+        "grid_system": "split-50-50",
+        "bg_motif": "art-canvas"
+      }
     },
     {
       "id": "D70",
@@ -5131,7 +6509,7 @@
       "category_id": "CAT-12",
       "category_name": "Atmospheric, Tactile & Signature Art Direction",
       "category_name_ko": "아트 디렉션 시그니처 및 감성 연출",
-      "theme": "dark",
+      "theme": "light",
       "intent": "하드웨어 컨트롤과 미션 스위칭의 입체적 신뢰감을 부여하는 다크 패널",
       "composition": "몰디드 차콜; 인셋 다크 패널; 앰버 시그널 스위치 포인트",
       "target_domains": [
@@ -5155,30 +6533,33 @@
         "간지"
       ],
       "palette": {
-        "bg": "#141619",
-        "surface": "#1F2329",
-        "ink": "#F3F4F6",
-        "muted": "#CBD5E1",
-        "line": "#374151",
-        "accent": "#F59E0B",
-        "accent_secondary": "#38BDF8",
-        "highlight": "#10B981"
+        "bg": "#F2F5EE",
+        "surface": "#FFFFFF",
+        "ink": "#172116",
+        "muted": "#485746",
+        "line": "#CCD4C4",
+        "accent": "#2D6A4F",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#B45309",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#FFFFFF"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Playfair Display, Noto Serif KR, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "DM Mono",
         "title_pt": 30,
         "governing_pt": 21,
         "body_pt": 14,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "tracking": "-0.015em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "tactile-inset",
-        "border_style": "1px solid molded-bevel",
+        "grid_columns": 4,
+        "elevation": "tactile-molded-bevel",
+        "border_style": "1.25pt rounded-8pt soft-bento-pill",
         "chart_style": "material",
         "dos": [
           "핵심 통제 스위치와 상태 표시기를 촉각적 인셋 패널로 명확히 분리",
@@ -5193,7 +6574,24 @@
         "skill:high-contrast-skeuomorphic-clean",
         "flint-theme:material",
         "elite-design-profiles.json#D03"
-      ]
+      ],
+      "recommended_patterns": [
+        "P44",
+        "P45",
+        "P59",
+        "P08",
+        "P25"
+      ],
+      "visual_dna": {
+        "chrome_style": "aurora_ribbon",
+        "header_layout": "asymmetric-art-block",
+        "card_style": "soft-bento-pill",
+        "corner_radius_pt": 8,
+        "border_width_pt": 1.25,
+        "accent_motif": "primary-color-block",
+        "grid_system": "bento-modular",
+        "bg_motif": "art-canvas"
+      }
     },
     {
       "id": "D71",
@@ -5226,30 +6624,33 @@
         "결언"
       ],
       "palette": {
-        "bg": "#1B132B",
-        "surface": "#2A1F42",
-        "ink": "#F5F3FF",
-        "muted": "#D8CCF0",
-        "line": "#45346B",
-        "accent": "#C084FC",
-        "accent_secondary": "#60A5FA",
-        "highlight": "#F59E0B"
+        "bg": "#1D0F18",
+        "surface": "#2E1826",
+        "ink": "#FFF1F2",
+        "muted": "#FECDD3",
+        "line": "#4D2840",
+        "accent": "#F472B6",
+        "accent_secondary": "#38BDF8",
+        "highlight": "#FACC15",
+        "on_accent": "#0B1220",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
+        "heading_font": "Space Grotesk, Pretendard",
         "body_font": "Pretendard",
-        "mono_font": "JetBrains Mono",
+        "mono_font": "Fira Code",
         "title_pt": 38,
         "governing_pt": 24,
         "body_pt": 15,
         "caption_pt": 10,
         "heading_weight": "bold",
-        "tracking": "-0.025em"
+        "tracking": "-0.025em",
+        "title_weight": "bold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "high-contrast-card",
-        "border_style": "gradient-border",
+        "grid_columns": 8,
+        "elevation": "tactile-molded-bevel",
+        "border_style": "1.0pt rounded-12pt glow-glass-card",
         "chart_style": "bbc",
         "dos": [
           "표지 및 비전 선포 장표에서 딥 퍼플과 고대비 라벤더 화이트로 몰입감 극대화",
@@ -5264,7 +6665,24 @@
         "theme-factory:midnight-galaxy",
         "skill:funky-purple-container-tech",
         "flint-theme:bbc"
-      ]
+      ],
+      "recommended_patterns": [
+        "P59",
+        "P09",
+        "P02",
+        "P60",
+        "P03"
+      ],
+      "visual_dna": {
+        "chrome_style": "aurora_ribbon",
+        "header_layout": "asymmetric-art-block",
+        "card_style": "glow-glass-card",
+        "corner_radius_pt": 12,
+        "border_width_pt": 1.0,
+        "accent_motif": "diagonal-beam",
+        "grid_system": "asymmetric-8-4",
+        "bg_motif": "art-canvas"
+      }
     },
     {
       "id": "D72",
@@ -5297,30 +6715,33 @@
         "고객가치"
       ],
       "palette": {
-        "bg": "#FAF5ED",
-        "surface": "#F0E7D8",
-        "ink": "#2C221E",
-        "muted": "#5C4B43",
-        "line": "#D8CBB8",
-        "accent": "#B45309",
-        "accent_secondary": "#9A3412",
-        "highlight": "#2D6A4F"
+        "bg": "#F6F4EC",
+        "surface": "#FFFFFF",
+        "ink": "#141413",
+        "muted": "#4D4B45",
+        "line": "#222220",
+        "accent": "#C82016",
+        "accent_secondary": "#1D4ED8",
+        "highlight": "#F59E0B",
+        "on_accent": "#FFFFFF",
+        "on_highlight": "#0B1220"
       },
       "typography": {
-        "heading_font": "Pretendard",
-        "body_font": "Pretendard",
+        "heading_font": "Inter, Pretendard",
+        "body_font": "Inter, Pretendard",
         "mono_font": "JetBrains Mono",
         "title_pt": 32,
         "governing_pt": 22,
         "body_pt": 15,
         "caption_pt": 10,
-        "heading_weight": "bold",
-        "tracking": "-0.02em"
+        "heading_weight": "extrabold",
+        "tracking": "-0.03em",
+        "title_weight": "extrabold"
       },
       "visual_grammar": {
-        "grid_columns": 12,
-        "elevation": "flat-hairline",
-        "border_style": "1px solid warm-linen",
+        "grid_columns": 6,
+        "elevation": "brutalist-hard-edge",
+        "border_style": "2.5pt solid geometric-block",
         "chart_style": "economist",
         "dos": [
           "제안서 말미의 결언 및 실행 의지 장표에서 인간적이고 따뜻한 신뢰감 전달",
@@ -5335,7 +6756,24 @@
         "theme-factory:golden-hour",
         "skill:clean-minimal-beige-light-mode",
         "flint-theme:economist"
-      ]
+      ],
+      "recommended_patterns": [
+        "P59",
+        "P16",
+        "P02",
+        "P52",
+        "P60"
+      ],
+      "visual_dna": {
+        "chrome_style": "mondrian_signature",
+        "header_layout": "asymmetric-art-block",
+        "card_style": "geometric-block",
+        "corner_radius_pt": 0,
+        "border_width_pt": 2.5,
+        "accent_motif": "primary-color-block",
+        "grid_system": "mondrian-grid",
+        "bg_motif": "art-canvas"
+      }
     }
   ]
 }

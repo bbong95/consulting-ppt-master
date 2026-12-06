@@ -1,32 +1,37 @@
-# Consulting PPT Master V6.1.0 (APEX Autonomous Studio)
+# Consulting PPT Master V7.0.0 (Sovereign Proposal, PM & Visual Studio)
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | **Français** | [Deutsch](README.de.md) | [Español](README.es.md)
 
-[![Release v6.1.0](https://img.shields.io/badge/Release-v6.1.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.1.0)
-[![Skills 39](https://img.shields.io/badge/Skills-39%20Unified-1F883D)](#écosystème-complet-des-39-compétences)
-[![Tests 697/697](https://img.shields.io/badge/Tests-697%2F697%20PASS-1F883D)](skills/consulting-ppt-master/references/v61-official-selftest.json)
-[![Acceptance 207/207](https://img.shields.io/badge/Acceptance-207%2F207%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v61-acceptance-checklist.md)
-[![Design Matrix 72 Profiles](https://img.shields.io/badge/Design%20Matrix-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#matrice-design-12-catégories-72-profils)
+[![Release v7.0.0](https://img.shields.io/badge/Release-v7.0.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
+[![Skills 42](https://img.shields.io/badge/Skills-42%20Unified-1F883D)](#écosystème-complet-des-42-compétences)
+[![Tests 817/817](https://img.shields.io/badge/Tests-817%2F817%20PASS-1F883D)](skills/consulting-ppt-master/references/v70-official-selftest.json)
+[![Acceptance 237/237](https://img.shields.io/badge/Acceptance-237%2F237%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v70-acceptance-checklist.md)
+[![Design Matrix 72 Visual DNA](https://img.shields.io/badge/Visual%20DNA-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#matrice-design-12-catégories-72-profils)
 
-> **Version officielle `v6.1.0`** — Framework multi-LLM d'ingénierie de présentations, de réponses aux appels d'offres (RFP) et de livrables de gestion de projet (`39` compétences unifiées). Enrichit le studio PPTX éditable et HTML hors ligne `file://` de la V6.0.0 avec une **suite intégrée RFP-to-Proposal à 15 moteurs (`apex80`–`apex82`)**, une **matrice design de 12 catégories / 72 profils WCAG 2.1 AA (`apex83`)** et un **moteur de livrables PM sur 3 filières (`apex84` : `SI_BUILD`, `ISP_ISMP`, `MAINTENANCE_ITO`)** avec classeurs Excel à formules réelles, decks PPTX Pretendard et tableaux de bord HTML sans réseau.
+> **Version officielle `v7.0.0`** — Framework multi-LLM **Sovereign Proposal, PM & Visual Studio** (`42` compétences unifiées, `43` suites de régression, `817` tests, `237` critères d'acceptation). Enrichit la V6.1.0 avec l'analyse forensique RFP multi-fichiers & `.docx`, la fiche de questions préalables `.xlsx`, la base de connaissances 5 formats et les portes `B1`–`B10` / `G1`–`G10` (`apex80`–`apex82`), la matrice **True Visual DNA 12 catégories / 72 profils** (`apex83`), les **livrables PM 3 filières sûrs sur la ligne de base** avec audit AST Excel (`apex84`), l'éditeur formel **`.docx` / KS X 6101 `.hwpx` / PDF** (`apex85`), le **pont de rendu 9 archétypes & HTML D3 `7.9.2` hors ligne** (`apex86`), l'**intégration interactive M365 sans macro** (`apex87`) et `apex_cli.py doctor`.
 >
-> 📖 **Guides d'utilisation détaillés** : [English User Guide](docs/USER_GUIDE.md) | [Guide complet coréen (한국어)](docs/USER_GUIDE.ko.md) — démarrage en 5 minutes, prompts en 1 phrase RFP & PM, fiche de mission, référence complète `apex_cli.py` (12 sous-commandes), portes `G1`–`G10` / `B1`–`B8` / `PM1`–`PM8` et FAQ.
+> 📖 **Guides d'utilisation détaillés** : [English User Guide](docs/USER_GUIDE.md) | [Guide complet coréen (한국어)](docs/USER_GUIDE.ko.md) — démarrage en 5 minutes, prompts en 1 phrase, référence complète `apex_cli.py` (16 sous-commandes), portes `G1`–`G10` / `B1`–`B10` / `PM1`–`PM8` et FAQ.
 
 ---
 
-## Nouveautés majeures de la V6.1.0
+## Nouveautés majeures de la V7.0.0
 
-1. **Suite intégrée RFP-to-Proposal à 15 moteurs (`apex80`, `apex81`, `apex82`)** :
-   - **Analyse forensique RFP sur 9 domaines** : extraction complète du corps, des tableaux, notes de bas de page et annexes sur 9 domaines structurés, avec détection des omissions, conflits et ambiguïtés.
-   - **Décomposition atomique & détection Anti-Parrot** : décomposition en sous-conditions `SUB-*` liées aux coordonnées sources, plan de réponse obligatoire en **10 sections** et blocage du copier-coller (`detect_rfp_parrot`).
-   - **Garde de pondération réelle & Zero-Fabrication** : aucun poids inventé (`UNSPECIFIED_IN_RFP` si absent du RFP) et séparation systématique des preuves fournisseur non vérifiées via `[제안사 확인 필요]` sur 7 domaines.
-   - **Base de connaissances `PROPOSAL_KNOWLEDGE_BASE/` (13 dossiers) & garde anti-fuite** : manifeste `kb_manifest.json`, contrôle de fraîcheur/domaine (`validate_kb_reuse`), protection `.gitignore` et scanner PII/secrets `scan_public_repo_leak`.
-   - **Red Team + portes Fail-Closed (`G1`–`G10` + `B1`–`B8`)** : une seule commande (`python apex_cli.py proposal run <rfp> --out <dir>`) génère les **10 livrables (16 fichiers)** et émet `SUBMISSION_READY`, `DRAFT_PENDING_VENDOR_EVIDENCE` ou `BLOCKED`.
-2. **Matrice design thématique 12 catégories / 72 profils (`apex83_design_profiles.py`)** :
-   - `design-profiles-catalog.json` (`CAT-01`..`CAT-12`, `D01`..`D72`) vérifié **72 / 72 WCAG 2.1 AA (>= 4.5:1)** (`0` échec), 100 % rétrocompatible avec `D01`..`D10` (`elite-design-profiles.json`), avec appariement multi-profils (`pair-for-proposal`) et export `DESIGN.md` / `studio_theme`.
-3. **Moteur de livrables PM 3 filières (`apex84_pm_deliverables.py`, `project-management-deliverables`)** :
-   - Cycle de vie complet pour **Intégration / Build (`SI_BUILD`)**, **Conseil `ISP_ISMP`** et **Maintenance / Exploitation (`MAINTENANCE_ITO`)**.
-   - Génère des **classeurs Excel à formules réelles** (`365` formules vérifiées sans erreur sur les 3 filières : WBS/EVM SPI & CPI, RTM, RAID, matrice de priorités ISP, registre ITSM à 6 feuilles, tableau de bord SLA pondéré), `pm_report_deck.pptx` éditable Pretendard, `pm_dashboard.html` hors ligne et portes Fail-Closed `PM1`–`PM8`.
+1. **Suite intégrée RFP-to-Proposal multi-fichiers (`apex80`, `apex81`, `apex82`)** :
+   - **Lot RFP multi-fichiers & `.docx` (`analyze_rfp_bundle`)** : analyse conjointe `.pdf`, `.hwp`, `.hwpx`, `.docx`, `.xlsx`, `.md`, `.txt`, fusion des tableaux PDF multi-pages, alerte `ocr_required` sur PDF scannés et détection des conflits inter-documents (`cross_doc_conflicts`).
+   - **22+ préfixes e-Gov, hiérarchie d'évaluation & limites de volume/temps (`P0-1`–`P0-3`)** : détection `CNR`/`ACR`/`PSR` (22+ préfixes) avec réconciliation sommaire/détail et branchement `mandatory`, étanchéité des critères d'évaluation (`is_subtotal`, notes brutes/converties) et contrôle `max_pages` / `max_presentation_minutes`.
+   - **Questions préalables, KB 5 formats, script 1:1 & portes Fail-Closed (`B1`–`B10` + `G1`–`G10`)** : génère `11_prebid_inquiry_sheet.{xlsx,md,json}`, indexe 5 formats binaires + `.meta.json` (BM25 synonymes coréens + `korean-law-node`), synchronise `05_presenter_script` 1:1 avec `03_bid_presentation.pptx`, joint `12_pm_plan_annex/`, bloque `CRITICAL` ET `HIGH` en Red Team (`G9`) et scanne les parties internes OOXML ZIP après écriture (`G10`).
+2. **Matrice True Visual DNA 12 catégories / 72 profils (`apex83_design_profiles.py`)** :
+   - `design-profiles-catalog.json` (`apex-design-profiles-v70`) dote les 72 profils (`CAT-01`..`CAT-12`, `D01`..`D72`) de `visual_dna` (`72` fonds uniques, `67` accents, `13` `chrome_style`, `8` `grid_system`, `14` `elevation`, `13` paires typographiques Pretendard, `0` doublon), 8 paires WCAG 2.1 AA >= 4.5:1 et séparation CVD (`Delta-E >= 15.0`).
+3. **Éditeur de documents formels (`apex85_formal_doc_engine.py`, `formal-document-publisher`)** :
+   - Génère **`.hwpx` KS X 6101** pur Python (vérifié aller-retour via `apex58_hancom.extract`), **`.docx`** exécutif (Pretendard 4 slots, tableaux WCAG, `PAGE`/`NUMPAGES`), **`.pdf`** LibreOffice à statut honnête et fusion LLM `apply_content_envelope`.
+4. **Pont de rendu visuel 9 archétypes (`apex86_visual_bridge.py`, `visual-render-bridge`)** :
+   - Compose 9 archétypes PPTX natifs (`13` géométries `chrome_style`, pagination auto, verrouillage modèle `--template`) et compile du HTML hors ligne **D3 `7.9.2`** (`connect-src 'none'`, thème dynamique par diapositive, 9 classes `motion-*`), vérifié par LibreOffice + Playwright 3 vues (`1440x900`, `1024x768`, `390x844`).
+5. **Moteur PM 3 filières sûr sur la ligne de base & AST Excel (`apex84_pm_deliverables.py`)** :
+   - Sépare `PLAN_BASELINE_ONLY` (par défaut : `ev=0.0`, `ac=0.0`, `[PENDING_AUDIT]` sans `[PASS]` codé en dur) de `EXECUTION_TRACKING` (`--actuals`). Génère `.docx`/`.hwpx`/`.xlsx` spécialisés (`SI_BUILD` ICD/ERD/migration/MM, `ISP_ISMP` FP+TCO/ROI, `MAINTENANCE_ITO` EOSL/MTBF/MTTR) avec auditeur AST statique de formules Excel + `--excel-recalc`.
+6. **Intégration Office interactive M365 sans macro en option (`apex87_live_office_embed.py`, `live-office-interactive-embed`)** :
+   - Intègre `we:webextension` (`fa000000210`) + `mc:AlternateContent` + secours PNG HiDPI dans `.pptx`/`.xlsx` (`0` macro VBA, `0` `<iframe>`, `0` URL externe, garde de découpage Excel `+ > 8000`, `defusedxml`), widgets 3D Stack & What-If GoalSeek et manifestes LTSC (`MACRO_OPT_IN_EXTERNAL_ONLY`, attribution MIT `Krocean/*`).
+7. **CLI unifiée à 16 sous-commandes & diagnostic `doctor` (`apex_cli.py`)** :
+   - Ajoute `doc`, `visual`, `live-office` et `doctor`.
 
 ---
 
@@ -34,36 +39,36 @@
 
 ```mermaid
 flowchart LR
-    A["Documents sources (RFP / HWPX / PDF / XLSX) + Proposal KB"] --> B["Forensique RFP 9 domaines & SUB-* (apex56 / apex75 / apex80 / apex81)"]
-    B --> C["Narration, Matrice 72 profils & 39 compétences (apex83)"]
-    C --> D["Mise en page sous contraintes & 60 modèles (apex76)"]
-    D --> E["Pack 10 livrables RFP (apex82 : PPTX / HTML / RTM / Red Team)"]
-    D --> F["Livrables PM 3 filières (apex84 : SI / ISP / ITO Excel + PPTX + HTML)"]
-    E --> G["Portes Fail-Closed : G1-G10 + B1-B8 + PM1-PM8 + Vision Critic (apex79)"]
+    A["Lot RFP multi-fichiers (.pdf/.hwpx/.docx/.xlsx) + KB 5 formats"] --> B["Forensique RFP, Questions préalables & BM25/Loi (apex80 / apex81)"]
+    B --> C["72 Visual DNA & 42 Compétences (apex83)"]
+    C --> D["PPTX 9 archétypes + HTML D3 v7.9.2 (apex86) & .docx/.hwpx (apex85)"]
+    D --> E["Dossier Offre + Script 1:1 + Annexe PM (apex82) & PM 3 filières (apex84)"]
+    E --> F["Intégration M365 sans macro en option (apex87)"]
+    E --> G["Portes Fail-Closed : G1-G10 + B1-B10 + PM1-PM8 + Scan OOXML ZIP"]
     F --> G
-    G --> H["Livrables certifiés + SBOM CycloneDX 1.5"]
+    G --> H["Livrables certifiés + Registre 237/237 + SBOM"]
 ```
 
 ---
 
-## Synthèse de certification officielle V6.1.0
+## Synthèse de certification officielle V7.0.0
 
 | Pilier de certification | Périmètre et résultats vérifiés | Preuves |
 |---|---|---|
-| **Pillar A — Régression 40 suites** (`apex60_selftest.py`) | **`40 / 40` suites, `697 / 697` tests PASS** (`0` échec, `0` ignoré ; `586` V6.0.0 + `111` V6.1.0 : `test_apex80` 21, `test_apex81` 24, `test_apex82` 23, `test_apex83` 18, `test_apex84` 25) | [v61-official-selftest.json](skills/consulting-ppt-master/references/v61-official-selftest.json) |
-| **Pillar B — Audit 12 catégories / 72 profils** (`apex83_design_profiles.py`) | **`12 / 12` catégories (`CAT-01`..`CAT-12`), `72 / 72` profils (`D01`..`D72`)**, `72 / 72` WCAG 2.1 AA >= 4.5:1 PASS (`0` défaut de contraste) | [v61-design-profiles-audit.json](skills/consulting-ppt-master/references/v61-design-profiles-audit.json) |
-| **Pillar C — E2E Proposition RFP (15 moteurs)** (`apex82_proposal_deliverables_gate.py`) | **`10` livrables (`16` fichiers)**, PPTX Pretendard éditable (`01_detailed` 9 slides / 77 formes, `03_bid` 8 slides / 85 formes), HTML sans lien externe, Red Team `CRITICAL 0 / HIGH 0`, `G1`–`G10` & `B1`–`B8` tous PASS (`DRAFT_PENDING_VENDOR_EVIDENCE`, 7 preuves `[제안사 확인 필요]` séparées) | [v61-proposal-e2e.json](skills/consulting-ppt-master/references/v61-proposal-e2e.json) |
-| **Pillar D — E2E Livrables PM 3 filières** (`apex84_pm_deliverables.py`) | **`all_tracks_valid: true`**, **`365` formules Excel réelles** (`0` erreur) : `SI_BUILD` (15 fichiers / 115 formules), `ISP_ISMP` (14 fichiers / 119 formules), `MAINTENANCE_ITO` (15 fichiers / 131 formules), PPTX 5 slides, HTML hors ligne, `PM1`–`PM8` tous PASS | [v61-pm-deliverables-e2e.json](skills/consulting-ppt-master/references/v61-pm-deliverables-e2e.json) |
-| **Pillar E — Socle V6.0.0 préservé** (`apex76` / `apex79`) | Diversité 60 diapositives `PASS_ZERO_SIMILARITY` (`min_distance = 11`, `0` alerte) + Golden E2E `FULL_LIVE_E2E_PASS` + 4 PPTX démo originaux intacts | [v60-60slide-diversity.json](skills/consulting-ppt-master/references/v60-60slide-diversity.json) \| [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) |
-| **Pillar F — Registre d'acceptation 207 points** (`apex64_acceptance.py`) | **`207 / 207` résolus** (`182` V6.0.0 + `V61-001`..`V61-025` ; `VERIFIED_SCOPE: 191`, `RESOLVED_SCREEN: 16`, `formal_release_eligible: true`, `errors: []`, schéma `v10`) | [v61-acceptance-checklist.md](skills/consulting-ppt-master/references/v61-acceptance-checklist.md) \| [v61-official-release-audit.md](skills/consulting-ppt-master/references/v61-official-release-audit.md) |
+| **Pillar A — Régression 43 suites** (`apex60_selftest.py`) | **`43 / 43` suites, `817 / 817` tests PASS** (`0` échec, `0` ignoré ; `586` socle V6.0.0 + `231` sur `test_apex80`..`test_apex87`) | [v70-official-selftest.json](skills/consulting-ppt-master/references/v70-official-selftest.json) |
+| **Pillar B — Audit Visual DNA (12 cat. / 72 profils)** (`apex83_design_profiles.py`) | **`12 / 12` catégories, `72 / 72` profils** : `72` fonds, `67` accents, `13` `chrome_style`, `8` `grid_system`, `14` `elevation`, `13` paires typographiques, `0` échec WCAG/CVD ; vitrines HTML (`178 157` o) et PPTX (`91 079` o) | [v70-design-profiles-audit.json](skills/consulting-ppt-master/references/v70-design-profiles-audit.json) |
+| **Pillar C — E2E Offre RFP multi-fichiers** (`apex82`–`apex87`) | Lot 4 formats, `34` exigences / `11` préfixes, `7` critères, `3` questions préalables, `30` fichiers + `12_pm_plan_annex/` (`13`), PPTX (`42` & `44` slides) `VISUAL_RENDER_VERIFIED`, HTML D3 `7.9.2` `PLAYWRIGHT_3VP_PASS`, `.docx` `5/5`, `.hwpx` `3/3`, Red Team `critical 0 / high 0`, `failed_or_unverified_gates: []` | [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
+| **Pillar D — E2E PM 3 filières × 2 modes** (`apex84_pm_deliverables.py`) | **`all_6_runs_passed: true`** (`SI_BUILD`, `ISP_ISMP`, `MAINTENANCE_ITO` en `PLAN_BASELINE_ONLY` & `EXECUTION_TRACKING`), **`1 478` formules Excel** (`EXCEL_RECALC_PASS` sur les 6), `INTERACTIVE_XLSX_VALID`, `VISUAL_RENDER_VERIFIED` PPTX, `PLAYWRIGHT_3VP_PASS` HTML | [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
+| **Pillar E — Socle V6.0.0 & `doctor`** (`apex76` / `apex79` / `apex_cli.py`) | Diversité 60 slides `PASS_ZERO_SIMILARITY` + Golden E2E `FULL_LIVE_E2E_PASS` + `doctor` `CORE_READY` (`Python 3.13.2`, `14` Pretendard, LibreOffice `26.2.2.2`, Playwright, Windows COM) + 4 PPTX démo intacts | [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) \| [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
+| **Pillar F — Registre d'acceptation 237 points** (`apex64_acceptance.py`) | **`237 / 237` résolus** (`182` V6.0.0 + `25` V6.1.0 + `30` V7.0.0 ; `VERIFIED_SCOPE: 221`, `RESOLVED_SCREEN: 16`, `formal_release_eligible: true`, `errors: []`, schéma `apex-v7-acceptance-register-v1`) | [v70-acceptance-checklist.md](skills/consulting-ppt-master/references/v70-acceptance-checklist.md) \| [v70-official-release-audit.md](skills/consulting-ppt-master/references/v70-official-release-audit.md) |
 
 ---
 
 <a id="matrice-design-12-catégories-72-profils"></a>
 
-## Matrice design thématique (12 catégories / 72 profils)
+## Matrice Visual DNA (12 catégories / 72 profils)
 
-Les 72 profils de [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) sont tous vérifiés WCAG 2.1 AA (>= 4.5:1).
+Les 72 profils de [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) (`apex-design-profiles-v70`) respectent 8 paires WCAG 2.1 AA (>= 4.5:1) et la séparation CVD (`Delta-E >= 15.0`).
 
 | ID Catégorie | Catégorie thématique | Plage | Nb | Cas d'usage principaux |
 |---|---|---|---|---|
@@ -89,51 +94,38 @@ git clone https://github.com/bbong95/consulting-ppt-master.git
 cd consulting-ppt-master
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt && python -m playwright install chromium
+
+# 1. Diagnostic, intégrité, registre 237/237 & 43 suites (817 tests)
+python apex_cli.py doctor
 python ci/check_source.py --require-original
-
-# 1. Pack 10 livrables RFP (16 fichiers) & audit KB
-python apex_cli.py proposal kb-init ./PROPOSAL_KNOWLEDGE_BASE
-python apex_cli.py proposal kb-audit ./PROPOSAL_KNOWLEDGE_BASE
-python apex_cli.py proposal run ./rfp.md --out ./out_proposal
-python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.md
-
-# 2. Matrice design 12 catégories / 72 profils
-python apex_cli.py profiles categories
-python apex_cli.py profiles list --category CAT-02
-python apex_cli.py profiles recommend public_cloud --top-k 5
-python apex_cli.py profiles pair-for-proposal public_cloud --rfp-title "Public Cloud DR"
-python apex_cli.py profiles validate
-python apex_cli.py profiles export-design-md D11 --output DESIGN.md
-
-# 3. Livrables PM 3 filières & portes PM1-PM8
-python apex_cli.py pm catalog
-python apex_cli.py pm run --type SI_BUILD --out ./out_pm_si --rfp ./rfp.md
-python apex_cli.py pm run --type ISP_ISMP --out ./out_pm_isp
-python apex_cli.py pm run --type MAINTENANCE_ITO --out ./out_pm_ito
-python apex_cli.py pm validate ./out_pm_si
-
-# 4. Registre 207/207 & 40 suites de régression (697 tests)
-python apex_cli.py accept skills/consulting-ppt-master/references/v61-acceptance-checklist.json --out .verify/acceptance.json
+python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json
 python apex_cli.py selftest --out .verify/selftest
+
+# 2. Lot RFP multi-fichiers & portes B1-B10 + G1-G10
+python apex_cli.py proposal run --rfp ./notice.pdf --rfp ./rfp.hwpx --rfp ./sow.docx --out ./out_proposal --render-qa --interactive-office
+python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.hwpx
+
+# 3. 72 Visual DNA & livrables PM 3 filières sûrs sur la ligne de base
+python apex_cli.py profiles validate
+python apex_cli.py profiles showcase --out-dir ./out_profiles
+python apex_cli.py pm run --type SI_BUILD --out ./out_pm_si --excel-recalc --render-qa --interactive-office
+
+# 4. Documents formels (.docx/.hwpx), pont visuel (9 archétypes/D3), intégration M365 sans macro
+python apex_cli.py doc build --demo --out-dir ./out_doc --stem formal_report --formats md,docx,hwpx
+python apex_cli.py visual compose-pptx ./specs.json --out-pptx ./out_visual.pptx
+python apex_cli.py live-office showcase-widgets --out-dir ./out_live
 ```
-
-### Prompts en 1 phrase pour agents IA
-
-1. **Pack proposition RFP en 1 phrase** :
-   > *« `@consulting-ppt-master` Analyse le RFP joint et génère le dossier complet de soumission en 10 livrables avec revue Red Team et vérification des portes `B1`–`B8` / `G1`–`G10`. »*
-2. **Pack livrables PM 3 filières en 1 phrase** :
-   > *« `@project-management-deliverables` Génère l'ensemble des livrables PM du cycle de vie (`SI_BUILD`, `ISP_ISMP` ou `MAINTENANCE_ITO`) avec classeurs Excel à formules réelles, PPTX Pretendard, tableau de bord HTML hors ligne et validation `PM1`–`PM8`. »*
 
 ---
 
-<a id="écosystème-complet-des-39-compétences"></a>
+<a id="écosystème-complet-des-42-compétences"></a>
 
-## Écosystème complet des 39 compétences
+## Écosystème complet des 42 compétences
 
 | Catégorie | Compétences incluses (`skills/*/SKILL.md`) |
 |---|---|
 | **Orchestration & Noyau** (3) | `consulting-ppt-master`, `apex-execution-core`, `source-storyboard` |
-| **Proposition RFP, KB, 72 Profils & PM (V6.1.0)** (4) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables` |
+| **RFP, KB, Visual DNA, PM, Docs formels, Pont visuel & Office live (V6.1–V7.0)** (7) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables`, `formal-document-publisher`, `visual-render-bridge`, `live-office-interactive-embed` |
 | **Narration & Rédaction** (3) | `presentation-narrative`, `apex-korean-copywriting`, `source-style-adapter` |
 | **Direction artistique & Systèmes visuels** (9) | `creative-director`, `apex-art-director`, `apex-art-direction-studio`, `studio-art-direction`, `apex-composition-director`, `apex-editorial-refinement`, `design-diversity-engine`, `visual-pattern-engine`, `apex-visual-engineering` |
 | **Infographies, Schémas & Graphiques** (8) | `apex-infographic-first`, `apex-layered-infographic`, `apex-image-art-director`, `architecture-visualizer`, `chart-craft-director`, `data-storytelling`, `diagram-design`, `native-vector-engine` |
@@ -142,19 +134,20 @@ python apex_cli.py selftest --out .verify/selftest
 
 ---
 
-## Modules moteurs V6.0.0–V6.1.0 (`skills/consulting-ppt-master/scripts/`)
+## Modules moteurs V6.0.0–V7.0.0 (`skills/consulting-ppt-master/scripts/`)
 
 | Module | Rôle principal |
 |---|---|
-| `apex74`–`apex79` | Liaison Excel, analyse forensique, mise en page 60 modèles, HTML `file://` (D3 v7.9.2 + Three.js r187), Pretendard / Office COM, Vision Critic & SBOM |
-| `apex80_rfp_proposal_intel.py` | **V6.1.0 Moteurs 1–5** : analyse RFP 9 domaines, `SUB-*`, plan 10 sections, Anti-Parrot, garde de pondération, Zero-Fabrication & stratégie |
-| `apex81_proposal_kb_builder.py` | **V6.1.0 Moteurs 6–10** : `PROPOSAL_KNOWLEDGE_BASE/` (13 dossiers), contrôle de fraîcheur, scanner PII, conception 6 domaines & coûts/WBS |
-| `apex82_proposal_deliverables_gate.py` | **V6.1.0 Moteurs 11–15** : pack 10 livrables (16 fichiers), PPTX éditable, HTML hors ligne, Q&A, Red Team & portes `B1`–`B8` + `G1`–`G10` |
-| `apex83_design_profiles.py` | **V6.1.0 Directeur Design** : matrice 12 catégories / 72 profils WCAG 2.1 AA, appariement multi-profils, export `DESIGN.md` & `studio_theme` |
-| `apex84_pm_deliverables.py` | **V6.1.0 Moteur PM 3 filières** : `SI_BUILD` / `ISP_ISMP` / `MAINTENANCE_ITO`, Excel à formules réelles, PPTX Pretendard, HTML hors ligne & `PM1`–`PM8` |
+| `apex74`–`apex79` | Liaison Excel, analyse forensique, mise en page 60 modèles, HTML `file://`, Pretendard / Office COM, Vision Critic & SBOM |
+| `apex80`–`apex82` | Lot RFP multi-fichiers & `.docx`, questions préalables, KB 5 formats + BM25 + loi, script 1:1, annexe PM, scan OOXML ZIP, `B1`–`B10` + `G1`–`G10` |
+| `apex83_design_profiles.py` | Matrice True Visual DNA 12 catégories / 72 profils, 8 paires WCAG AA & CVD `Delta-E >= 15.0` |
+| `apex84_pm_deliverables.py` | Moteur PM 3 filières (`PLAN_BASELINE_ONLY` vs `EXECUTION_TRACKING`, `[PENDING_AUDIT]`, `.docx`/`.hwpx`/`.xlsx`) & auditeur AST Excel |
+| `apex85_formal_doc_engine.py` | Éditeur `.hwpx` (KS X 6101), `.docx`, `.pdf` & `apply_content_envelope` |
+| `apex86_visual_bridge.py` | PPTX 9 archétypes (13 `chrome_style`, pagination auto, verrouillage modèle) & HTML D3 `7.9.2` |
+| `apex87_live_office_embed.py` | Intégration M365 `we:webextension` sans macro, widgets 3D Stack & GoalSeek, manifestes LTSC (attribution MIT `Krocean/*`) |
 
 ---
 
 ## Documentation complémentaire
 
-[Guide utilisateur (EN)](docs/USER_GUIDE.md) | [Guide utilisateur (KO)](docs/USER_GUIDE.ko.md) | [Contrat V6.1.0](skills/consulting-ppt-master/references/v61-contract.md) | [Audit V6.1.0](skills/consulting-ppt-master/references/v61-official-release-audit.md) | [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) | [AGENTS.md](AGENTS.md) | [CLAUDE.md](CLAUDE.md) | [GEMINI.md](GEMINI.md) | [Release officielle `v6.1.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v6.1.0)
+[Guide utilisateur (EN)](docs/USER_GUIDE.md) | [Guide utilisateur (KO)](docs/USER_GUIDE.ko.md) | [Contrat V7.0.0](skills/consulting-ppt-master/references/v70-contract.md) | [Audit V7.0.0](skills/consulting-ppt-master/references/v70-official-release-audit.md) | [Registre externe](skills/consulting-ppt-master/references/external-reference-register.md) | [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) | [AGENTS.md](AGENTS.md) | [CLAUDE.md](CLAUDE.md) | [GEMINI.md](GEMINI.md) | [Release officielle `v7.0.0`](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)

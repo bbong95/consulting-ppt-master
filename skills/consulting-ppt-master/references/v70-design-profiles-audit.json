@@ -1,0 +1,50 @@
+{
+  "schema": "apex-v70-design-profiles-audit-v1",
+  "version": "7.0.0",
+  "validate": {
+    "valid": true,
+    "schema": "apex-design-profiles-v70",
+    "version": "7.0.0",
+    "category_count": 12,
+    "profile_count": 72,
+    "contrast_checked": 72,
+    "contrast_failures": [],
+    "cvd_failures": [],
+    "diversity_metrics": {
+      "unique_bg_colors": 72,
+      "unique_accent_colors": 67,
+      "unique_chrome_styles": 13,
+      "unique_grid_systems": 8,
+      "unique_grid_columns": 6,
+      "unique_elevation_styles": 14,
+      "unique_font_pairings": 13,
+      "duplicate_bg_accent_chrome_count": 0,
+      "thresholds": {
+        "unique_bg_colors": 55,
+        "unique_accent_colors": 55,
+        "unique_chrome_styles": 12,
+        "unique_grid_systems": 6,
+        "unique_elevation_styles": 8,
+        "unique_font_pairings": 8
+      }
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "showcase": {
+    "html": {
+      "html_path": "design-profiles-showcase.html",
+      "profile_count": 72,
+      "category_count": 12,
+      "all_aa_passed": true,
+      "bytes": 178157
+    },
+    "pptx": {
+      "pptx_path": "design-profiles-showcase.pptx",
+      "slide_count": 13,
+      "profile_count": 72,
+      "category_count": 12,
+      "bytes": 91079
+    }
+  }
+}

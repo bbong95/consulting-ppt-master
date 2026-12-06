@@ -1,9 +1,10 @@
-"""Validate V6.1.0 source syntax, 39-skill inventory, 207-item acceptance register, 12-category/72-profile catalog, and demo PPTX provenance."""
+"""Validate V7.0.0 source syntax, 42-skill inventory, 237-item acceptance register, 12-category/72-profile Visual DNA catalog, and demo PPTX provenance."""
 import ast
 import argparse
 import collections
 import hashlib
 import json
+import math
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -54,22 +55,93 @@ REQUIRED_REGISTER_IDS = (
     | {f"RC11-{i:03}" for i in range(1, 5)}
     | {f"RC12-{i:03}" for i in range(1, 5)}
     | {f"V61-{i:03}" for i in range(1, 26)}
+    | {f"V70-{i:03}" for i in range(1, 31)}
 )
+
+_HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
+_DEUTERANOPIA_MATRIX = (
+    (0.367322, 0.860646, -0.227968),
+    (0.280085, 0.672501, 0.047413),
+    (-0.011820, 0.042940, 0.968881),
+)
+_PROTANOPIA_MATRIX = (
+    (0.152286, 1.052583, -0.204868),
+    (0.114503, 0.786281, 0.099216),
+    (-0.003882, -0.048116, 1.051998),
+)
+DIVERSITY_THRESHOLDS = {
+    "unique_bg_colors": 55,
+    "unique_accent_colors": 55,
+    "unique_chrome_styles": 12,
+    "unique_grid_systems": 6,
+    "unique_elevation_styles": 8,
+    "unique_font_pairings": 8,
+}
 
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _hex_to_srgb_unit(color: str) -> tuple[float, float, float]:
+    return int(color[1:3], 16) / 255.0, int(color[3:5], 16) / 255.0, int(color[5:7], 16) / 255.0
+
+
+def _srgb_to_linear_ch(u: float) -> float:
+    return u / 12.92 if u <= 0.04045 else ((u + 0.055) / 1.055) ** 2.4
+
+
+def _hex_to_linear_rgb(color: str) -> tuple[float, float, float]:
+    r, g, b = _hex_to_srgb_unit(color)
+    return _srgb_to_linear_ch(r), _srgb_to_linear_ch(g), _srgb_to_linear_ch(b)
+
+
+def _luminance(color: str) -> float:
+    r, g, b = _hex_to_linear_rgb(color)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast_ratio(fg: str, bg: str) -> float:
+    l1, l2 = _luminance(fg), _luminance(bg)
+    hi, lo = max(l1, l2), min(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def _linear_rgb_to_lab(rgb: tuple[float, float, float]) -> tuple[float, float, float]:
+    r, g, b = rgb
+    x = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047
+    y = (0.2126729 * r + 0.7151522 * g + 0.0721750 * b) / 1.00000
+    z = (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883
+
+    def f(t: float) -> float:
+        return t ** (1.0 / 3.0) if t > 0.008856 else (7.787 * t + 16.0 / 116.0)
+
+    fx, fy, fz = f(x), f(y), f(z)
+    return (116.0 * fy - 16.0, 500.0 * (fx - fy), 200.0 * (fy - fz))
+
+
+def _cvd_delta_e(c1: str, c2: str, mat: tuple[tuple[float, float, float], ...]) -> float:
+    def sim(lin: tuple[float, float, float]) -> tuple[float, float, float]:
+        r, g, b = lin
+        return tuple(
+            max(0.0, min(1.0, row[0] * r + row[1] * g + row[2] * b))
+            for row in mat
+        )  # type: ignore[return-value]
+
+    lab1 = _linear_rgb_to_lab(sim(_hex_to_linear_rgb(c1)))
+    lab2 = _linear_rgb_to_lab(sim(_hex_to_linear_rgb(c2)))
+    return math.sqrt(sum((a - b) ** 2 for a, b in zip(lab1, lab2)))
+
+
 def validate_design_catalog_stdlib(cat_path: Path) -> tuple[list[str], int, int]:
-    """Pure-stdlib validation of the 12-category / 72-profile design catalog."""
+    """Pure-stdlib validation of the 12-category / 72-profile V7.0.0 Visual DNA catalog."""
     errors = []
     if not cat_path.is_file():
         return [f"missing design catalog: {cat_path}"], 0, 0
     data = json.loads(cat_path.read_text(encoding="utf-8"))
-    if data.get("schema") != "apex-design-profiles-v61":
+    if data.get("schema") != "apex-design-profiles-v70":
         errors.append(f"unexpected design catalog schema: {data.get('schema')}")
-    if data.get("version") != "6.1.0":
+    if data.get("version") != "7.0.0":
         errors.append(f"unexpected design catalog version: {data.get('version')}")
     cats = data.get("categories", [])
     profs = data.get("profiles", [])
@@ -81,16 +153,100 @@ def validate_design_catalog_stdlib(cat_path: Path) -> tuple[list[str], int, int]
     actual_profs = {p.get("id") for p in profs if isinstance(p, dict)}
     if len(profs) != 72 or actual_profs != expected_profs:
         errors.append(f"design catalog profiles mismatch: expected 72 (D01..D72), got {len(profs)}")
+
+    bg_set: set[str] = set()
+    accent_set: set[str] = set()
+    chrome_set: set[str] = set()
+    grid_sys_set: set[str] = set()
+    elevation_set: set[str] = set()
+    font_pairing_set: set[tuple[str, str, str]] = set()
+    seen_sig: set[tuple[str, str, str]] = set()
+
+    required_vdna = (
+        "chrome_style", "header_layout", "card_style", "corner_radius_pt",
+        "border_width_pt", "accent_motif", "grid_system", "bg_motif",
+    )
+    wcag_pairs = (
+        ("ink", "bg"), ("ink", "surface"), ("muted", "bg"), ("muted", "surface"),
+        ("on_accent", "accent"), ("on_highlight", "highlight"), ("accent", "bg"), ("accent", "surface"),
+    )
+
+    for p in profs:
+        pid = p.get("id", "?")
+        pal = p.get("palette", {})
+        for pk in ("bg", "surface", "ink", "muted", "line", "accent", "accent_secondary", "highlight", "on_accent", "on_highlight"):
+            val = pal.get(pk, "")
+            if not isinstance(val, str) or not _HEX_RE.fullmatch(val):
+                errors.append(f"{pid}: invalid palette[{pk!r}] = {val!r}")
+        for fg_k, bg_k in wcag_pairs:
+            fg, bg = pal.get(fg_k, ""), pal.get(bg_k, "")
+            if _HEX_RE.fullmatch(str(fg)) and _HEX_RE.fullmatch(str(bg)):
+                ratio = _contrast_ratio(fg, bg)
+                if ratio < 4.5:
+                    errors.append(f"{pid}: WCAG AA failure {fg_k}_on_{bg_k}={ratio:.2f} < 4.5")
+        acc, sec, hi = pal.get("accent", ""), pal.get("accent_secondary", ""), pal.get("highlight", "")
+        if _HEX_RE.fullmatch(str(acc)) and _HEX_RE.fullmatch(str(sec)) and _HEX_RE.fullmatch(str(hi)):
+            for m_name, mat in (("deuteranopia", _DEUTERANOPIA_MATRIX), ("protanopia", _PROTANOPIA_MATRIX)):
+                for p_name, (c1, c2) in (
+                    ("accent_vs_secondary", (acc, sec)),
+                    ("accent_vs_highlight", (acc, hi)),
+                    ("secondary_vs_highlight", (sec, hi)),
+                ):
+                    de = _cvd_delta_e(c1, c2, mat)
+                    if de < 15.0:
+                        errors.append(f"{pid}: CVD {m_name}.{p_name}={de:.2f} < 15.0")
+        vdna = p.get("visual_dna", {})
+        if not isinstance(vdna, dict):
+            errors.append(f"{pid}: missing visual_dna dict")
+        else:
+            for dk in required_vdna:
+                if dk not in vdna:
+                    errors.append(f"{pid}: visual_dna missing {dk!r}")
+            chrome = str(vdna.get("chrome_style", "")).strip()
+            gsys = str(vdna.get("grid_system", "")).strip()
+            if chrome:
+                chrome_set.add(chrome)
+            if gsys:
+                grid_sys_set.add(gsys)
+            if _HEX_RE.fullmatch(str(pal.get("bg", ""))) and _HEX_RE.fullmatch(str(acc)) and chrome:
+                bg_u = pal["bg"].upper()
+                acc_u = acc.upper()
+                bg_set.add(bg_u)
+                accent_set.add(acc_u)
+                sig = (bg_u, acc_u, chrome)
+                if sig in seen_sig:
+                    errors.append(f"{pid}: duplicate (bg, accent, chrome_style) {sig}")
+                seen_sig.add(sig)
+        vg = p.get("visual_grammar", {})
+        if isinstance(vg.get("elevation"), str) and vg["elevation"].strip():
+            elevation_set.add(vg["elevation"].strip())
+        typo = p.get("typography", {})
+        if typo.get("heading_font") and typo.get("body_font") and typo.get("mono_font"):
+            font_pairing_set.add((typo["heading_font"], typo["body_font"], typo["mono_font"]))
+
+    metrics = {
+        "unique_bg_colors": len(bg_set),
+        "unique_accent_colors": len(accent_set),
+        "unique_chrome_styles": len(chrome_set),
+        "unique_grid_systems": len(grid_sys_set),
+        "unique_elevation_styles": len(elevation_set),
+        "unique_font_pairings": len(font_pairing_set),
+    }
+    for key, min_val in DIVERSITY_THRESHOLDS.items():
+        if metrics[key] < min_val:
+            errors.append(f"design catalog diversity threshold failed: {key}={metrics[key]} < {min_val}")
     return errors, len(cats), len(profs)
 
 
 def validate_register_stdlib(reg_path: Path) -> tuple[list[str], int]:
-    """Pure-stdlib validation of the 207-item V6.1.0 acceptance register & SHA-256 bindings."""
+    """Pure-stdlib validation of the 237-item V7.0.0 acceptance register & SHA-256 bindings."""
+    if not reg_path.is_file():
+        return [f"missing acceptance register: {reg_path}"], 0
     reg = json.loads(reg_path.read_text(encoding="utf-8"))
     errors = []
-    if reg.get("schema") != "apex-v6-acceptance-register-v10":
+    if reg.get("schema") != "apex-v7-acceptance-register-v1":
         errors.append(f"unexpected checklist schema: {reg.get('schema')}")
-    if reg.get("version") != "6.1.0":
+    if reg.get("version") != "7.0.0":
         errors.append(f"unexpected checklist version: {reg.get('version')}")
     rows = reg.get("items", [])
     ids = [r.get("id") for r in rows]
@@ -105,7 +261,7 @@ def validate_register_stdlib(reg_path: Path) -> tuple[list[str], int]:
         k = r.get("id", "?")
         st = r.get("state")
         if st not in ("VERIFIED_SCOPE", "RESOLVED_SCREEN"):
-            errors.append(f"{k}: unresolved or invalid state for V6.1.0 release: {st}")
+            errors.append(f"{k}: unresolved or invalid state for V7.0.0 release: {st}")
         for field in ("requirement", "scope", "acceptance", "remaining", "observed"):
             if not isinstance(r.get(field), str) or not r[field].strip():
                 errors.append(f"{k}: missing {field}")
@@ -149,15 +305,15 @@ def check(require_original: bool = False) -> int:
     for mf in (ROOT / "plugin.json", ROOT / ".codex-plugin/plugin.json"):
         try:
             ver = json.loads(mf.read_text(encoding="utf-8")).get("version")
-            if ver != "6.1.0":
-                errors.append(f"{mf.relative_to(ROOT)}: expected version 6.1.0, got {ver}")
+            if ver != "7.0.0":
+                errors.append(f"{mf.relative_to(ROOT)}: expected version 7.0.0, got {ver}")
         except Exception as exc:
             errors.append(f"{mf.relative_to(ROOT)}: {exc}")
 
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
     count = len(skill_files)
-    if count != 39:
-        errors.append(f"Expected 39 skills; found {count}")
+    if count != 42:
+        errors.append(f"Expected 42 skills; found {count}")
     for sf in skill_files:
         raw = sf.read_bytes()
         if raw.startswith(b"\xef\xbb\xbf"):
@@ -172,7 +328,7 @@ def check(require_original: bool = False) -> int:
     if manifest.exists():
         try:
             data = json.loads(manifest.read_text(encoding="utf-8"))
-            if data.get("upstream") not in ("6.0.0", "6.1.0"):
+            if data.get("upstream") not in ("6.0.0", "6.1.0", "7.0.0"):
                 raise ValueError(f"invalid distribution upstream version: {data.get('upstream')}")
             records = data["assets"]
             if set(records) != set(EXPECTED):
@@ -219,17 +375,17 @@ def check(require_original: bool = False) -> int:
     cat_errs, cat_count, prof_count = validate_design_catalog_stdlib(REFERENCES / "design-profiles-catalog.json")
     errors.extend(cat_errs)
     if not cat_errs:
-        print(f"Design profile catalog V6.1.0: {cat_count} categories, {prof_count} profiles verified.", flush=True)
+        print(f"Design profile catalog V7.0.0: {cat_count} categories, {prof_count} profiles (Visual DNA + WCAG AA + CVD + diversity) verified.", flush=True)
 
-    reg_path = REFERENCES / "v61-acceptance-checklist.json"
+    reg_path = REFERENCES / "v70-acceptance-checklist.json"
     reg_errs, item_count = validate_register_stdlib(reg_path)
     errors.extend(reg_errs)
     if not reg_errs:
-        print(f"Acceptance register V6.1.0: {item_count}/207 resolved, stdlib SHA-256 check passed.", flush=True)
+        print(f"Acceptance register V7.0.0: {item_count}/237 resolved, stdlib SHA-256 check passed.", flush=True)
 
     for err in errors:
         print(f"ERROR: {err}", file=sys.stderr, flush=True)
-    print(f"Static check V6.1.0: {count} skills; {len(errors)} issue(s).", flush=True)
+    print(f"Static check V7.0.0: {count} skills; {len(errors)} issue(s).", flush=True)
     return 2 if errors else 0
 
 

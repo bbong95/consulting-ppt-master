@@ -23,3 +23,14 @@ Recorded during release: read motion-graphics-director, taste-presentation-quali
 
 ## APEX V4 추가 소스
 `apex-source-register.md`에 CloudAI-X/threejs-skills, iart-ai/motion-skills 및 관련 세 팩의 실제 GitHub MCP 조회 기록과 적용 범위를 관리한다.
+
+## APEX V7.0.0 추가 소스 (Live Office Interactive Embed, MIT Attribution)
+`apex87_live_office_embed.py`(`live-office-interactive-embed`)는 아래 MIT 라이선스 공개 프로젝트의 구조적 패턴과 M365/LTSC 상호작용 개념을 참조하되, 외부 소스나 VBA 바이너리를 복제 또는 번들링하지 않은 100% 클린룸 Python 및 HTML5/CSS3/SVG/JS 구현이다.
+
+| 공식 원본 | 라이선스 | 참조 개념 및 호환 경계 | V7.0.0 클린룸 구현 (`apex87_live_office_embed.py`) |
+|---|---|---|---|
+| https://github.com/Krocean/PPHTML-BD | MIT | M365 PowerPoint `we:webextension`(`fa000000210`, `sdxcatalog`), `mc:AlternateContent` 및 PNG `mc:Fallback`, LTSC 외부 매니페스트 호환(`pphtml-job.json`), `<iframe>` 금지 원칙 | `build_interactive_pptx`, `inject_m365_fit_shim`, `validate_interactive_pptx`, `emit_ltsc_job_manifest(..., mode='pphtml')`; VBA `vbaProject.bin` 생성 0건, `MACRO_OPT_IN_EXTERNAL_ONLY` 정책 |
+| https://github.com/Krocean/XLHTML-BD | MIT | M365 Excel `xl/webextensions` 및 `xl/drawings` `mc:AlternateContent` 임베딩, `veryHidden` 시트 Base64 청킹 및 `+` 8191자 초과 메모리 오류 회피 규칙, LTSC 매니페스트(`xlhtml-job.json`) | `build_interactive_xlsx`, `chunk_base64_for_excel`(`<= 32000`자 및 `+` 시작 시 `<= 8000`자 분할), `validate_interactive_xlsx`, `emit_ltsc_job_manifest(..., mode='xlhtml')`; 기존 시트 및 수식 보존, `.xlsm`/VBA 미생성 |
+| https://github.com/Krocean/ppt-html-examples | MIT | 3D 원근 성과 스택 인터랙티브 슬라이드, What-If GoalSeek 시뮬레이터, M365 스테이지 좌표 보정 UX 패턴 | `render_paper_stack_3d_slide`, `render_whatif_goalseek_widget`, `compile_standalone_deck_html`; 외부 CDN/URL 0건, `<iframe>` 0건, WCAG 2.1 AA(`on_accent`/`on_highlight`) 준수 클린룸 위젯 |
+
+- **보안 및 무매크로 경계**: 기본 실행 경로는 어떤 VBA 매크로 바이너리(`vbaProject.bin`, `.pptm`, `.xlsm`)도 생성하지 않으며, LTSC 매크로 도구체인 연동은 사용자가 별도 외부 환경에서 명시적으로 옵트인(`MACRO_OPT_IN_EXTERNAL_ONLY`)할 때만 생성된 `pphtml-job.json` 또는 `xlhtml-job.json`을 사용한다.

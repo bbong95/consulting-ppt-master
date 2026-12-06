@@ -1,42 +1,48 @@
-"""APEX V6.1.0 Proposal Deliverables, Compliance Matrix, Bid Presentation, Red Team & Release Gate.
+"""APEX V7.0.0 Proposal Deliverables, Compliance Matrix, Bid Presentation, Red Team & Release Gate.
 
 Implements Engines 11-15 and the Unified Orchestrator / CLI:
-- Engine 11: Proposal Writing Engine (10-section requirement responses, executive summary, speaker script,
-  Korean consulting copywriting with zero middle dots and strict anchor preservation).
-- Engine 12: Compliance Matrix Engine (bidirectional Requirement Traceability Matrix + Evaluation Criteria Mapping
-  in CSV and JSON).
-- Engine 13: Bid Presentation Engine (editable native PPTX via python-pptx with Pretendard OOXML font tags and
-  multi-profile Design Profile pairing, zero-network offline interactive Motion HTML, and Predicted Evaluator Q&A).
-- Engine 14: Proposal Red Team Engine (independent evaluator review: sub-condition coverage, anti-parrot specificity,
-  feasibility, zero-fabrication compliance, middle-dot violations, cross-deliverable consistency).
-- Engine 15: Proposal Release Gate (fail-closed G1-G10 + Bid Gates B1-B8 distinguishing
-  SUBMISSION_READY vs DRAFT_PENDING_VENDOR_EVIDENCE vs BLOCKED; never marks unverified items as PASS).
+- Engine 11: Proposal Writing Engine (10-section requirement responses, executive summary,
+  1:1 slide-synced speaker script, formal .docx/.hwpx companion publishing via apex85,
+  and LLM content envelope slot injection).
+- Engine 12: Compliance Matrix Engine (bidirectional Requirement Traceability Matrix +
+  Evaluation Criteria Mapping in CSV, JSON, and XLSX formula workbooks, plus Pre-Bid Inquiry
+  Sheet integration via apex80 and PM Plan Annex baseline via apex84).
+- Engine 13: Bid Presentation Engine (multi-pattern 9-archetype diverse PPTX via apex86
+  with customer template lock and apex83 visual_dna / WCAG AA contrast, vendored D3 v7.9.2
+  offline interactive HTML, Predicted Evaluator Q&A, and opt-in macro-free M365 interactive
+  PPTX companion via apex87).
+- Engine 14: Proposal Red Team Engine (independent evaluator review: sub-condition coverage,
+  anti-parrot specificity, feasibility, zero-fabrication compliance, middle-dot violations,
+  cross-deliverable consistency; blocks on BOTH CRITICAL and HIGH findings).
+- Engine 15: Proposal Release Gate (fail-closed G1-G10 + Bid Gates B1-B10 distinguishing
+  SUBMISSION_READY vs DRAFT_PENDING_VENDOR_EVIDENCE vs BLOCKED; post-write OOXML ZIP leak
+  scan, late SHA-256 binding, honest UNVERIFIED render QA status when unexecuted).
 
-Offline-only (zero network calls). LF line endings, UTF-8 without BOM, zero middle dots in generated Korean copy.
+Offline-only (zero network calls). LF line endings, UTF-8 without BOM, zero middle dots.
 """
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import datetime as _dt
 import html as _html
+import inspect
 import io
 import json
 import re
+import shutil
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 from typing import Any
 
 from defusedxml.ElementTree import fromstring as safe_xml_fromstring
+import openpyxl
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
 from pptx import Presentation
-from pptx.chart.data import CategoryChartData
-from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
-from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
-from pptx.oxml.xmlchemy import OxmlElement
-from pptx.util import Inches, Pt
 
 from apex56_integrity import DOTS, copy_check, norm, numeric_tokens, sha
 
@@ -44,8 +50,10 @@ __all__ = [
     'VENDOR_EVIDENCE_TAG',
     'SECTION_TITLES_10',
     'DELIVERABLE_FILENAMES',
+    'DELIVERABLE_FILES_WITHOUT_REPORT',
     'enforce_korean_proposal_copy',
     'write_detailed_proposal',
+    'build_synced_presenter_script',
     'build_compliance_matrices',
     'build_proposal_pptx',
     'build_bid_presentation_pptx',
@@ -75,23 +83,65 @@ SECTION_TITLES_10: tuple[str, ...] = (
 DELIVERABLE_FILENAMES: tuple[str, ...] = (
     '01_detailed_technical_proposal.pptx',
     '01_detailed_technical_proposal.md',
+    '01_detailed_technical_proposal.docx',
+    '01_detailed_technical_proposal.hwpx',
     '02_executive_summary.md',
+    '02_executive_summary.docx',
+    '02_executive_summary.hwpx',
     '03_bid_presentation.pptx',
     '04_offline_motion_deck.html',
     '05_presenter_script.md',
+    '05_presenter_script.docx',
+    '05_presenter_script.hwpx',
     '06_requirement_traceability_matrix.csv',
     '06_requirement_traceability_matrix.json',
+    '06_requirement_traceability_matrix.xlsx',
     '07_evaluation_mapping_table.csv',
     '07_evaluation_mapping_table.json',
+    '07_evaluation_mapping_table.xlsx',
     '08_vendor_required_evidence.md',
     '08_vendor_required_evidence.json',
+    '08_vendor_required_evidence.docx',
     '09_evaluator_predicted_qa.md',
     '09_evaluator_predicted_qa.json',
+    '09_evaluator_predicted_qa.docx',
     '10_proposal_quality_gate_report.json',
     '10_proposal_quality_gate_report.md',
+    '11_prebid_inquiry_sheet.xlsx',
+    '11_prebid_inquiry_sheet.md',
+    '11_prebid_inquiry_sheet.json',
+)
+
+DELIVERABLE_FILES_WITHOUT_REPORT: tuple[str, ...] = tuple(
+    f for f in DELIVERABLE_FILENAMES if not f.startswith('10_proposal_quality_gate_report')
 )
 
 _EXTERNAL_URL_RE = re.compile(r'(?:https?://|wss?://|(?<![a-zA-Z0-9:])//[a-zA-Z0-9.-]+)', re.I)
+_W3C_XMLNS_URL_RE = re.compile(
+    r'https?://www\.w3\.org/(?:2000/svg|1999/xhtml|1998/namespace|XML/1998/namespace|1999/xlink|2000/xmlns/)',
+    re.I,
+)
+_D3_BANNER_RE = re.compile(r'//\s*https://d3js\.org\s+v7\.9\.2[^\n]*', re.I)
+
+
+def _find_external_urls(text: str) -> list[str]:
+    """Find prohibited external network URLs while ignoring W3C XML namespaces and D3 v7.9.2 banner."""
+    scrubbed = _W3C_XMLNS_URL_RE.sub('', text)
+    scrubbed = _D3_BANNER_RE.sub('', scrubbed)
+    return _EXTERNAL_URL_RE.findall(scrubbed)
+
+_SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ('SECRET_OPENAI_KEY', re.compile(r'\bsk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{16,}\b')),
+    ('SECRET_AWS_KEY', re.compile(r'\bAKIA[0-9A-Z]{16}\b')),
+    ('SECRET_GITHUB_TOKEN', re.compile(r'\bgh[pousr]_[A-Za-z0-9]{20,}\b')),
+    ('SECRET_GOOGLE_API_KEY', re.compile(r'\bAIza[0-9A-Za-z_-]{20,}\b')),
+    ('SECRET_PRIVATE_KEY', re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----')),
+    ('SECRET_SLACK_TOKEN', re.compile(r'\bxox[baprs]-[A-Za-z0-9-]{10,}\b')),
+)
+
+_RRN_RE = re.compile(r'(?<!\d)\d{6}-[1-4]\d{6}(?!\d)')
+_KR_PHONE_RE = re.compile(r'(?<!\d)01[016789]-\d{3,4}-\d{4}(?!\d)')
+_EMAIL_RE = re.compile(r'\b([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b')
 
 _FILLER_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     (r'\s*에 대한 부분을\s*', '을 '),
@@ -120,6 +170,8 @@ _DEFAULT_PALETTE: dict[str, str] = {
     'accent': '#1D4ED8',
     'accent_secondary': '#0F766E',
     'highlight': '#DC2626',
+    'on_accent': '#FFFFFF',
+    'on_highlight': '#FFFFFF',
 }
 
 _DARK_PALETTE: dict[str, str] = {
@@ -131,11 +183,13 @@ _DARK_PALETTE: dict[str, str] = {
     'accent': '#38BDF8',
     'accent_secondary': '#2DD4BF',
     'highlight': '#F59E0B',
+    'on_accent': '#0B1220',
+    'on_highlight': '#0B1220',
 }
 
 
 # ---------------------------------------------------------------------------
-# Deterministic File, Encoding, Sanitation & OOXML Helpers
+# Deterministic File, Encoding, Sanitation & Contrast Helpers
 # ---------------------------------------------------------------------------
 
 def _strip_dots(text: Any) -> str:
@@ -187,180 +241,11 @@ def _write_lf_csv(path: Path | str, headers: list[str], rows: list[list[Any]]) -
     return _write_lf_text(path, buf.getvalue())
 
 
-def _rgb(hex_color: str) -> RGBColor:
-    cleaned = str(hex_color or '#101D35').strip().lstrip('#')
-    if len(cleaned) != 6:
-        cleaned = '101D35'
-    return RGBColor.from_string(cleaned)
-
-
-def _set_run_pretendard(
-    run: Any,
-    size_pt: float,
-    color_hex: str,
-    *,
-    bold: bool = False,
-    font_name: str = 'Pretendard',
-) -> None:
-    """Bind Pretendard font across latin, East Asian, and complex-script OOXML slots."""
-    run.font.name = font_name
-    run.font.size = Pt(size_pt)
-    run.font.bold = bold
-    run.font.color.rgb = _rgb(color_hex)
-    rpr = run._r.get_or_add_rPr()
-    for tag in ('a:latin', 'a:ea', 'a:cs'):
-        ns_tag = '{http://schemas.openxmlformats.org/drawingml/2006/main}' + tag.split(':', 1)[1]
-        for existing in rpr.findall(ns_tag):
-            rpr.remove(existing)
-        el = OxmlElement(tag)
-        el.set('typeface', font_name)
-        rpr.append(el)
-
-
-def _style_text_frame(
-    tf: Any,
-    text: str,
-    size_pt: float,
-    color_hex: str,
-    *,
-    bold: bool = False,
-    align: PP_ALIGN = PP_ALIGN.LEFT,
-    font_name: str = 'Pretendard',
-    word_wrap: bool = True,
-) -> None:
-    tf.clear()
-    tf.word_wrap = word_wrap
-    tf.margin_left = Inches(0.10)
-    tf.margin_right = Inches(0.10)
-    tf.margin_top = Inches(0.05)
-    tf.margin_bottom = Inches(0.05)
-    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    lines = _strip_dots(text).split('\n') or ['']
-    for idx, line in enumerate(lines):
-        p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
-        p.alignment = align
-        p.space_before = Pt(0)
-        p.space_after = Pt(2)
-        run = p.add_run()
-        run.text = line
-        _set_run_pretendard(run, size_pt, color_hex, bold=bold, font_name=font_name)
-
-
-def _clear_shape_effects(shape: Any) -> None:
-    for eff in shape._element.xpath('.//a:effectRef'):
-        eff.set('idx', '0')
-    sp_pr = shape._element.find('.//{http://schemas.openxmlformats.org/presentationml/2006/main}spPr')
-    if sp_pr is not None:
-        a_ns = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
-        for tag in ('effectLst', 'effectDag'):
-            for node in sp_pr.findall(a_ns + tag):
-                sp_pr.remove(node)
-        sp_pr.append(OxmlElement('a:effectLst'))
-
-
-def _add_box(
-    slide: Any,
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    text: str = '',
-    *,
-    fill: str | None = None,
-    stroke: str | None = None,
-    size_pt: float = 13,
-    fg: str = '#101D35',
-    bold: bool = False,
-    align: PP_ALIGN = PP_ALIGN.LEFT,
-    shape_type: MSO_SHAPE = MSO_SHAPE.RECTANGLE,
-    name: str | None = None,
-) -> Any:
-    sh = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
-    if fill:
-        sh.fill.solid()
-        sh.fill.fore_color.rgb = _rgb(fill)
-    else:
-        sh.fill.background()
-    if stroke:
-        sh.line.color.rgb = _rgb(stroke)
-        sh.line.width = Pt(1.0)
-    else:
-        sh.line.fill.background()
-    if text:
-        _style_text_frame(sh.text_frame, text, size_pt, fg, bold=bold, align=align)
-    _clear_shape_effects(sh)
-    if name:
-        sh.name = name
-    return sh
-
-
-def _add_textbox(
-    slide: Any,
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    text: str,
-    *,
-    size_pt: float = 13,
-    fg: str = '#101D35',
-    bold: bool = False,
-    align: PP_ALIGN = PP_ALIGN.LEFT,
-    name: str | None = None,
-) -> Any:
-    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
-    _style_text_frame(tb.text_frame, text, size_pt, fg, bold=bold, align=align)
-    if name:
-        tb.name = name
-    return tb
-
-
-def _add_native_table(
-    slide: Any,
-    headers: list[str],
-    rows: list[list[str]],
-    *,
-    x: float = 0.55,
-    y: float = 1.95,
-    w: float = 12.23,
-    h: float = 4.65,
-    palette: dict[str, str],
-    col_weights: list[float] | None = None,
-    font_size: float = 11.0,
-) -> Any:
-    n_cols = max(1, len(headers))
-    safe_rows = rows if rows else [['항목 없음'] + ['' for _ in range(n_cols - 1)]]
-    tbl_shape = slide.shapes.add_table(len(safe_rows) + 1, n_cols, Inches(x), Inches(y), Inches(w), Inches(h))
-    tbl = tbl_shape.table
-    if col_weights and len(col_weights) == n_cols:
-        total_w = sum(col_weights) or 1.0
-        for col, weight in zip(tbl.columns, col_weights):
-            col.width = Inches(w * (weight / total_w))
-    all_rows = [headers] + safe_rows
-    for r_idx, row_vals in enumerate(all_rows):
-        is_header = r_idx == 0
-        bg_hex = palette['accent'] if is_header else (palette['surface'] if r_idx % 2 == 1 else palette['bg'])
-        fg_hex = '#FFFFFF' if is_header else palette['ink']
-        for c_idx in range(n_cols):
-            val = row_vals[c_idx] if c_idx < len(row_vals) else ''
-            cell = tbl.cell(r_idx, c_idx)
-            cell.fill.solid()
-            cell.fill.fore_color.rgb = _rgb(bg_hex)
-            _style_text_frame(
-                cell.text_frame,
-                str(val),
-                font_size,
-                fg_hex,
-                bold=is_header,
-                align=PP_ALIGN.LEFT,
-            )
-    tbl_shape.name = 'NATIVE_TABLE'
-    return tbl_shape
-
-
 def _hex_contrast_ratio(fg_hex: str, bg_hex: str) -> float:
     def _lum(h: str) -> float:
-        c = h.strip().lstrip('#')
+        c = str(h or '').strip().lstrip('#')
+        if len(c) != 6 or not re.fullmatch(r'[0-9A-Fa-f]{6}', c):
+            return 0.0
         r, g, b = (int(c[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
         vals = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in (r, g, b)]
         return 0.2126 * vals[0] + 0.7152 * vals[1] + 0.0722 * vals[2]
@@ -373,7 +258,14 @@ def _hex_contrast_ratio(fg_hex: str, bg_hex: str) -> float:
 def _safe_fg_for_bg(bg_hex: str, preferred_fg: str = '#101D35') -> str:
     if _hex_contrast_ratio(preferred_fg, bg_hex) >= 4.5:
         return preferred_fg
-    return '#FFFFFF' if _hex_contrast_ratio('#FFFFFF', bg_hex) >= _hex_contrast_ratio('#101D35', bg_hex) else '#101D35'
+    return '#FFFFFF' if _hex_contrast_ratio('#FFFFFF', bg_hex) >= _hex_contrast_ratio('#0B1220', bg_hex) else '#0B1220'
+
+
+def _ensure_palette_wcag_aa(pal: dict[str, Any]) -> dict[str, str]:
+    merged = {**_DEFAULT_PALETTE, **{k: str(v) for k, v in pal.items() if isinstance(v, str)}}
+    merged['on_accent'] = _safe_fg_for_bg(merged['accent'], merged.get('on_accent', '#FFFFFF'))
+    merged['on_highlight'] = _safe_fg_for_bg(merged['highlight'], merged.get('on_highlight', '#FFFFFF'))
+    return merged
 
 
 # ---------------------------------------------------------------------------
@@ -386,8 +278,7 @@ def enforce_korean_proposal_copy(
     protected_tokens: tuple[str, ...] | list[str] = (),
     target_style: str = 'executive',
 ) -> dict[str, Any]:
-    """Enforce Korean consulting copywriting (Im Not AI / Community Humanizer principles).
-
+    """Enforce Korean consulting copywriting rules:
     - Removes all prohibited middle dots.
     - Eliminates mechanical translation/AI filler phrases safely.
     - Preserves all RFP numeric tokens, dates, technology names, and REQ-IDs.
@@ -439,7 +330,7 @@ def _extract_project_meta(rfp_analysis: dict[str, Any]) -> dict[str, Any]:
         'title': _strip_dots(ov.get('title') or ov.get('project_name') or ov.get('사업명') or '제안 사업'),
         'purpose': _strip_dots(ov.get('purpose') or ov.get('목적') or '사업 목적 및 추진 배경 준수'),
         'period': _strip_dots(ov.get('period') or ov.get('기간') or '계약일로부터 지정 기간'),
-        'budget': _strip_dots(ov.get('budget') or ov.get('예산') or '[제안사 확인 필요]'),
+        'budget': _strip_dots(ov.get('budget') or ov.get('예산') or VENDOR_EVIDENCE_TAG),
         'scope': scope_str,
         'project_type': _strip_dots(rfp_analysis.get('project_type') or ov.get('project_type') or 'SI_BUILD'),
     }
@@ -515,31 +406,33 @@ def _normalize_blueprint(raw_bp: Any) -> dict[str, str]:
     return {}
 
 
-def _extract_tech_layers(tech_proposal: dict[str, Any]) -> list[dict[str, str]]:
+def _extract_tech_layers(tech_proposal: dict[str, Any]) -> list[dict[str, Any]]:
     """Extract architecture layers from either flat sections or apex81 domain_designs."""
     raw = tech_proposal.get('sections') or tech_proposal.get('architecture_layers')
     if not raw and isinstance(tech_proposal.get('domain_designs'), list):
-        collected: list[dict[str, str]] = []
+        collected: list[dict[str, Any]] = []
         for dd in tech_proposal['domain_designs']:
             if isinstance(dd, dict):
                 for lay in (dd.get('architecture_layers') or []):
                     if isinstance(lay, dict):
-                        comps = ', '.join(_strip_dots(c) for c in (lay.get('components') or []))
+                        comps = [_strip_dots(c) for c in (lay.get('components') or []) if str(c).strip()]
                         collected.append({
                             'name': _strip_dots(lay.get('layer') or lay.get('name') or '아키텍처 계층'),
-                            'description': _strip_dots(lay.get('description') or comps or '표준 아키텍처 구성'),
+                            'description': _strip_dots(lay.get('description') or ', '.join(comps) or '표준 아키텍처 구성'),
+                            'components': comps,
                         })
         raw = collected
-    out: list[dict[str, str]] = []
+    out: list[dict[str, Any]] = []
     for item in (raw or []):
         if isinstance(item, dict):
-            comps = ', '.join(_strip_dots(c) for c in (item.get('components') or []))
+            comps = [_strip_dots(c) for c in (item.get('components') or []) if str(c).strip()]
             out.append({
                 'name': _strip_dots(item.get('name') or item.get('layer') or item.get('title') or '구성 계층'),
-                'description': _strip_dots(item.get('description') or item.get('summary') or comps or '표준 설계 적용'),
+                'description': _strip_dots(item.get('description') or item.get('summary') or ', '.join(comps) or '표준 설계 적용'),
+                'components': comps or [_strip_dots(item.get('description') or item.get('summary') or '표준 모듈')],
             })
         else:
-            out.append({'name': _strip_dots(item), 'description': '표준 설계 적용'})
+            out.append({'name': _strip_dots(item), 'description': '표준 설계 적용', 'components': [_strip_dots(item)]})
     return out
 
 
@@ -556,7 +449,7 @@ def _build_10_section_response(
     subs = req['sub_conditions']
     bp = _normalize_blueprint(req.get('blueprint'))
 
-    sub_summary = '; '.join(f"{s['sub_id']}({s['text'][:60]})" for s in subs)
+    sub_summary = '; '.join(f"{s['sub_id']}({s['text'][:80]})" for s in subs)
     phases = methodology_plan.get('phases') or []
     phase_names = ', '.join(_strip_dots(p.get('name', p.get('phase', ''))) for p in phases[:4] if isinstance(p, dict))
     if not phase_names:
@@ -627,7 +520,6 @@ def _build_10_section_response(
     }
 
     resolved: dict[str, str] = {}
-    protected = [rid] + [s['sub_id'] for s in subs]
     for idx, title in enumerate(SECTION_TITLES_10, 1):
         key_short = title.split('. ', 1)[1]
         raw_val = (
@@ -639,7 +531,6 @@ def _build_10_section_response(
         cleaned = _strip_dots(str(raw_val))
         if not cleaned:
             cleaned = defaults[title]
-        # Ensure protected req_id appears at least in sections 1 & 10
         if idx in (1, 10) and rid not in cleaned:
             cleaned = f'{rid} {cleaned}'
         copy_res = enforce_korean_proposal_copy(cleaned, protected_tokens=[rid] if rid in cleaned else ())
@@ -647,133 +538,18 @@ def _build_10_section_response(
     return resolved
 
 
-def write_detailed_proposal(
-    rfp_analysis: dict[str, Any],
-    decomposed: dict[str, Any],
-    strategy: dict[str, Any],
-    tech_proposal: dict[str, Any],
+def _render_detailed_proposal_md(
+    meta: dict[str, Any],
+    chapters: list[dict[str, Any]],
+    req_responses: list[dict[str, Any]],
+    win_themes: list[str],
+    csfs: list[str],
+    pending_evidence: list[Any],
     methodology_plan: dict[str, Any],
     cost_plan: dict[str, Any],
-    evidence_result: dict[str, Any],
     *,
-    eval_analysis: dict[str, Any] | None = None,
-) -> dict[str, Any]:
-    """Engine 11: Generate detailed technical proposal chapters (10-section blueprint),
-    executive summary, and presenter speaker script with strict Korean copy rules.
-    """
-    meta = _extract_project_meta(rfp_analysis)
-    reqs = _extract_requirements_list(rfp_analysis, decomposed)
-    eval_analysis = eval_analysis or {}
-
-    win_themes = [
-        _strip_dots(wt.get('title') or wt.get('theme') or wt) if isinstance(wt, dict) else _strip_dots(wt)
-        for wt in (strategy.get('win_themes') or ['요구사항 100% 충족 기반의 안정적 사업 완수'])
-    ]
-    csfs = [
-        _strip_dots(c.get('focus') or c.get('name') or c.get('csf') or c) if isinstance(c, dict) else _strip_dots(c)
-        for c in (strategy.get('csfs') or strategy.get('client_csfs') or ['무중단 전환 및 보안 준수'])
-    ]
-
-    toc_guidelines = [
-        _strip_dots(x)
-        for x in (rfp_analysis.get('writing_guidelines', {}).get('toc') or [])
-        if str(x).strip()
-    ]
-
-    chapters: list[dict[str, Any]] = []
-    # Chapter 1: 사업 이해 및 제안 전략
-    chapters.append({
-        'chapter_id': 'CH-01',
-        'title': toc_guidelines[0] if len(toc_guidelines) >= 1 else '1. 사업 이해 및 제안 전략',
-        'summary': _strip_dots(
-            f'{meta["title"]} 사업의 목적({meta["purpose"]})과 수행 범위({meta["scope"]})를 분석하여 '
-            f'핵심 성공요인({", ".join(csfs[:3])})과 수주 전략({", ".join(win_themes[:3])})을 수립한다.'
-        ),
-        'req_ids': [],
-        'sections': [],
-    })
-
-    # Chapter 2: 요구사항별 10항목 상세 수행방안
-    req_responses: list[dict[str, Any]] = []
-    for req in reqs:
-        sec_map = _build_10_section_response(req, meta, tech_proposal, methodology_plan, evidence_result)
-        req_responses.append({
-            'req_id': req['req_id'],
-            'name': req['name'],
-            'section': req['section'],
-            'source_id': req['source_id'],
-            'sub_conditions': req['sub_conditions'],
-            'sections_10': sec_map,
-        })
-    chapters.append({
-        'chapter_id': 'CH-02',
-        'title': toc_guidelines[1] if len(toc_guidelines) >= 2 else '2. 요구사항별 상세 기술 및 수행방안',
-        'summary': _strip_dots(f'전체 {len(req_responses)}개 요구사항에 대해 10개 표준 항목 구조로 상세 대응 방안을 제시한다.'),
-        'req_ids': [r['req_id'] for r in req_responses],
-        'sections': req_responses,
-    })
-
-    # Chapter 3: 아키텍처 및 기술 역량
-    tech_sections = _extract_tech_layers(tech_proposal)
-    dd_summary = ', '.join(
-        _strip_dots(dd.get('title', ''))
-        for dd in (tech_proposal.get('domain_designs') or [])
-        if isinstance(dd, dict) and dd.get('title')
-    )
-    chapters.append({
-        'chapter_id': 'CH-03',
-        'title': toc_guidelines[2] if len(toc_guidelines) >= 3 else '3. 목표 아키텍처 및 기술 구현 방안',
-        'summary': _strip_dots(
-            tech_proposal.get('architecture_summary')
-            or dd_summary
-            or f'{meta["project_type"]} 도메인 표준 아키텍처, 연계, 성능 및 보안 통제 설계를 제시한다.'
-        ),
-        'req_ids': [r['req_id'] for r in req_responses],
-        'sections': _clean_nested(tech_sections),
-    })
-
-    # Chapter 4: 사업관리, 방법론, 품질 및 일정
-    meth_label = _strip_dots(methodology_plan.get('methodology_name') or methodology_plan.get('project_type') or '표준 사업관리')
-    chapters.append({
-        'chapter_id': 'CH-04',
-        'title': toc_guidelines[3] if len(toc_guidelines) >= 4 else '4. 사업관리 방법론, 일정 및 품질보증',
-        'summary': _strip_dots(
-            f'{meth_label} 기반 방법론으로 단계별 WBS, 위험관리, 시험 및 인수인계 체계를 운영한다.'
-        ),
-        'req_ids': [],
-        'sections': _clean_nested(methodology_plan.get('phases') or []),
-    })
-
-    # Chapter 5: 투입인력, 비용 및 제안사 확인 필요 사항
-    pending_evidence = _clean_nested(
-        evidence_result.get('vendor_required_evidence_list')
-        or evidence_result.get('required_evidence')
-        or []
-    )
-    cost_sections = cost_plan.get('resource_lines') or cost_plan.get('allocations') or cost_plan.get('workstreams') or []
-    chapters.append({
-        'chapter_id': 'CH-05',
-        'title': toc_guidelines[4] if len(toc_guidelines) >= 5 else '5. 투입인력, 산정 기준 및 증빙 확인 사항',
-        'summary': _strip_dots(
-            f'사업 예산({meta["budget"]})과 WBS 공수 배분 정합성을 검증하며, 미확정 제안사 사실 항목 {len(pending_evidence)}건은 '
-            f'{VENDOR_EVIDENCE_TAG} 태그로 분리 관리한다.'
-        ),
-        'req_ids': [],
-        'sections': _clean_nested(cost_sections),
-    })
-
-    for extra_idx, extra_toc in enumerate(toc_guidelines[5:], 6):
-        chapters.append({
-            'chapter_id': f'CH-{extra_idx:02d}',
-            'title': extra_toc,
-            'summary': _strip_dots(
-                f'RFP 지정 목차({extra_toc})에 따른 세부 이행 계획, 검증 기준 및 산출물 연계 방안을 제시한다.'
-            ),
-            'req_ids': [],
-            'sections': [],
-        })
-
-    # Render 01_detailed_technical_proposal.md
+    pm_annex_dir_name: str = '12_pm_plan_annex',
+) -> str:
     md_lines: list[str] = [
         f'# {meta["title"]} 상세 기술제안서',
         '',
@@ -782,6 +558,7 @@ def write_detailed_proposal(
         f'- 사업 예산: {meta["budget"]}',
         f'- 적용 방법론: {_strip_dots(methodology_plan.get("methodology_name", "표준 수행 방법론"))}',
         f'- 제안사 확인 필요 항목 수: {len(pending_evidence)}건',
+        f'- 사업관리 계획 부록: {pm_annex_dir_name}/ (PLAN_BASELINE_ONLY 기준선 연동)',
         '',
         f'## {chapters[0]["title"]}',
         '',
@@ -826,6 +603,7 @@ def write_detailed_proposal(
         f'## {chapters[3]["title"]}',
         '',
         chapters[3]['summary'],
+        f'- 사업관리 상세 계획 부록({pm_annex_dir_name}/): WBS, 주공정, 품질 및 위험 관리 계획은 제안 기준선(PLAN_BASELINE_ONLY)으로 작성되었으며 실제 진척 실적은 착수 후 입력한다.',
         '',
     ])
     for phase in chapters[3]['sections']:
@@ -868,9 +646,137 @@ def write_detailed_proposal(
             extra_ch['summary'],
         ])
 
-    detailed_proposal_md = '\n'.join(_strip_dots(line) for line in md_lines) + '\n'
+    return '\n'.join(_strip_dots(line) for line in md_lines) + '\n'
 
-    # Render 02_executive_summary.md
+
+def write_detailed_proposal(
+    rfp_analysis: dict[str, Any],
+    decomposed: dict[str, Any],
+    strategy: dict[str, Any],
+    tech_proposal: dict[str, Any],
+    methodology_plan: dict[str, Any],
+    cost_plan: dict[str, Any],
+    evidence_result: dict[str, Any],
+    *,
+    eval_analysis: dict[str, Any] | None = None,
+    duration_min: float = 15.0,
+) -> dict[str, Any]:
+    """Engine 11: Generate detailed technical proposal chapters (10-section blueprint),
+    executive summary, and initial presenter speaker script with strict Korean copy rules.
+    """
+    meta = _extract_project_meta(rfp_analysis)
+    reqs = _extract_requirements_list(rfp_analysis, decomposed)
+    eval_analysis = eval_analysis or {}
+
+    win_themes = [
+        _strip_dots(wt.get('title') or wt.get('theme') or wt) if isinstance(wt, dict) else _strip_dots(wt)
+        for wt in (strategy.get('win_themes') or ['요구사항 100% 충족 기반의 안정적 사업 완수'])
+    ]
+    csfs = [
+        _strip_dots(c.get('focus') or c.get('name') or c.get('csf') or c) if isinstance(c, dict) else _strip_dots(c)
+        for c in (strategy.get('csfs') or strategy.get('client_csfs') or ['무중단 전환 및 보안 준수'])
+    ]
+
+    toc_guidelines = [
+        _strip_dots(x)
+        for x in (rfp_analysis.get('writing_guidelines', {}).get('toc') or [])
+        if str(x).strip()
+    ]
+
+    chapters: list[dict[str, Any]] = []
+    chapters.append({
+        'chapter_id': 'CH-01',
+        'title': toc_guidelines[0] if len(toc_guidelines) >= 1 else '1. 사업 이해 및 제안 전략',
+        'summary': _strip_dots(
+            f'{meta["title"]} 사업의 목적({meta["purpose"]})과 수행 범위({meta["scope"]})를 분석하여 '
+            f'핵심 성공요인({", ".join(csfs[:3])})과 수주 전략({", ".join(win_themes[:3])})을 수립한다.'
+        ),
+        'req_ids': [],
+        'sections': [],
+    })
+
+    req_responses: list[dict[str, Any]] = []
+    for req in reqs:
+        sec_map = _build_10_section_response(req, meta, tech_proposal, methodology_plan, evidence_result)
+        req_responses.append({
+            'req_id': req['req_id'],
+            'name': req['name'],
+            'definition': req['definition'],
+            'section': req['section'],
+            'source_id': req['source_id'],
+            'sub_conditions': req['sub_conditions'],
+            'sections_10': sec_map,
+        })
+    chapters.append({
+        'chapter_id': 'CH-02',
+        'title': toc_guidelines[1] if len(toc_guidelines) >= 2 else '2. 요구사항별 상세 기술 및 수행방안',
+        'summary': _strip_dots(f'전체 {len(req_responses)}개 요구사항에 대해 10개 표준 항목 구조로 상세 대응 방안을 제시한다.'),
+        'req_ids': [r['req_id'] for r in req_responses],
+        'sections': req_responses,
+    })
+
+    tech_sections = _extract_tech_layers(tech_proposal)
+    dd_summary = ', '.join(
+        _strip_dots(dd.get('title', ''))
+        for dd in (tech_proposal.get('domain_designs') or [])
+        if isinstance(dd, dict) and dd.get('title')
+    )
+    chapters.append({
+        'chapter_id': 'CH-03',
+        'title': toc_guidelines[2] if len(toc_guidelines) >= 3 else '3. 목표 아키텍처 및 기술 구현 방안',
+        'summary': _strip_dots(
+            tech_proposal.get('architecture_summary')
+            or dd_summary
+            or f'{meta["project_type"]} 도메인 표준 아키텍처, 연계, 성능 및 보안 통제 설계를 제시한다.'
+        ),
+        'req_ids': [r['req_id'] for r in req_responses],
+        'sections': _clean_nested(tech_sections),
+    })
+
+    meth_label = _strip_dots(methodology_plan.get('methodology_name') or methodology_plan.get('project_type') or '표준 사업관리')
+    chapters.append({
+        'chapter_id': 'CH-04',
+        'title': toc_guidelines[3] if len(toc_guidelines) >= 4 else '4. 사업관리 방법론, 일정 및 품질보증',
+        'summary': _strip_dots(
+            f'{meth_label} 기반 방법론으로 단계별 WBS, 위험관리, 시험 및 인수인계 체계를 운영하며, '
+            f'상세 사업관리 기준선 계획은 12_pm_plan_annex 부록과 직접 연계한다.'
+        ),
+        'req_ids': [],
+        'sections': _clean_nested(methodology_plan.get('phases') or []),
+    })
+
+    pending_evidence = _clean_nested(
+        evidence_result.get('vendor_required_evidence_list')
+        or evidence_result.get('required_evidence')
+        or []
+    )
+    cost_sections = cost_plan.get('resource_lines') or cost_plan.get('allocations') or cost_plan.get('workstreams') or []
+    chapters.append({
+        'chapter_id': 'CH-05',
+        'title': toc_guidelines[4] if len(toc_guidelines) >= 5 else '5. 투입인력, 산정 기준 및 증빙 확인 사항',
+        'summary': _strip_dots(
+            f'사업 예산({meta["budget"]})과 WBS 공수 배분 정합성을 검증하며, 미확정 제안사 사실 항목 {len(pending_evidence)}건은 '
+            f'{VENDOR_EVIDENCE_TAG} 태그로 분리 관리한다.'
+        ),
+        'req_ids': [],
+        'sections': _clean_nested(cost_sections),
+    })
+
+    for extra_idx, extra_toc in enumerate(toc_guidelines[5:], 6):
+        chapters.append({
+            'chapter_id': f'CH-{extra_idx:02d}',
+            'title': extra_toc,
+            'summary': _strip_dots(
+                f'RFP 지정 목차({extra_toc})에 따른 세부 이행 계획, 검증 기준 및 산출물 연계 방안을 제시한다.'
+            ),
+            'req_ids': [],
+            'sections': [],
+        })
+
+    detailed_proposal_md = _render_detailed_proposal_md(
+        meta, chapters, req_responses, win_themes, csfs, pending_evidence, methodology_plan, cost_plan,
+    )
+
     criteria = eval_analysis.get('criteria') or rfp_analysis.get('evaluation_criteria') or []
     summary_lines = [
         f'# {meta["title"]} 제안요약서',
@@ -891,18 +797,22 @@ def write_detailed_proposal(
         f'- 분석된 요구사항: {len(req_responses)}건 (세부 조건 '
         f'{sum(len(r["sub_conditions"]) for r in req_responses)}건 전수 10항목 대응)',
         f'- 평가항목 매핑: {len(criteria)}건',
+        f'- 사업관리 기준선 부록: 12_pm_plan_annex/ (PLAN_BASELINE_ONLY)',
         '',
         '## 4. 제안사 확인 필요 사항 (Zero-Fabrication Guard)',
         f'- 미확인 사실 항목 {len(pending_evidence)}건은 임의 작성 없이 {VENDOR_EVIDENCE_TAG}로 분리 표기하였다.',
     ])
     executive_summary_md = '\n'.join(_strip_dots(line) for line in summary_lines) + '\n'
 
-    # Render 05_presenter_script.md
+    # Initial script (later replaced 1:1 with exact bid presentation slides via build_synced_presenter_script)
+    total_dur = max(1.0, float(duration_min or 15.0))
+    init_weights = [0.14, 0.22, 0.28, 0.22, 0.14]
+    init_durs = _distribute_duration(total_dur, init_weights)
     script_slides = [
         {
             'slide_no': 1,
             'title': f'{meta["title"]} 제안 발표 오프닝',
-            'duration_min': 2,
+            'duration_min': init_durs[0],
             'script': (
                 f'안녕하십니까. {meta["title"]} 사업 제안 발표를 시작하겠습니다. '
                 f'본 발표는 발주기관의 핵심 목적인 {meta["purpose"]} 달성을 위해 '
@@ -913,7 +823,7 @@ def write_detailed_proposal(
         {
             'slide_no': 2,
             'title': '사업 이해 및 수주 전략 (Win Themes)',
-            'duration_min': 3,
+            'duration_min': init_durs[1],
             'script': (
                 f'핵심 수주 전략은 {", ".join(win_themes[:3])}입니다. '
                 f'특히 {csfs[0]}을 위해 설계 단계부터 검증 기준과 책임 주체를 명확히 분리했습니다.'
@@ -923,7 +833,7 @@ def write_detailed_proposal(
         {
             'slide_no': 3,
             'title': '목표 아키텍처 및 기술 수행방안',
-            'duration_min': 4,
+            'duration_min': init_durs[2],
             'script': (
                 f'{chapters[2]["summary"]} '
                 f'모든 요구사항은 원문 위치와 1대1로 추적되며, 단순 반복 문구가 아닌 구체적 절차와 시험 기준을 제시합니다.'
@@ -933,7 +843,7 @@ def write_detailed_proposal(
         {
             'slide_no': 4,
             'title': '사업관리, WBS 및 품질보증 체계',
-            'duration_min': 3,
+            'duration_min': init_durs[3],
             'script': (
                 f'{chapters[3]["summary"]} '
                 f'단계별 산출물 검수와 보안 점검을 거쳐 인수인계 리스크를 최소화합니다.'
@@ -943,7 +853,7 @@ def write_detailed_proposal(
         {
             'slide_no': 5,
             'title': '증빙 투명성 및 마무리',
-            'duration_min': 2,
+            'duration_min': init_durs[4],
             'script': (
                 f'제안사 보유 실적, 투입인력 경력, 확정 단가 등 검증이 필요한 사항은 '
                 f'{VENDOR_EVIDENCE_TAG} 항목으로 투명하게 분리하여 제출 전 증빙서류로 확정합니다. 감사합니다.'
@@ -951,18 +861,10 @@ def write_detailed_proposal(
             'cue': '질의응답 준비 전환',
         },
     ]
-    script_lines = [f'# {meta["title"]} 발표자 스크립트', '']
-    for item in script_slides:
-        script_lines.extend([
-            f'## Slide {item["slide_no"]:02d}: {item["title"]} ({item["duration_min"]}분)',
-            f'- 발표 큐: {item["cue"]}',
-            f'- 멘트: {item["script"]}',
-            '',
-        ])
-    presenter_script_md = '\n'.join(_strip_dots(line) for line in script_lines) + '\n'
+    presenter_script_md = _format_presenter_script_md(meta['title'], script_slides, total_dur)
 
     return {
-        'schema': 'apex-detailed-proposal-v1',
+        'schema': 'apex-detailed-proposal-v70',
         'project_meta': meta,
         'win_themes': win_themes,
         'csfs': csfs,
@@ -976,9 +878,329 @@ def write_detailed_proposal(
     }
 
 
+def _distribute_duration(total_min: float, weights: list[float]) -> list[float]:
+    if not weights:
+        return []
+    total_w = sum(max(0.1, w) for w in weights) or 1.0
+    raw = [round(total_min * (max(0.1, w) / total_w), 1) for w in weights]
+    diff = round(total_min - sum(raw), 1)
+    if raw:
+        raw[-1] = round(max(0.2, raw[-1] + diff), 1)
+    return raw
+
+
+def _format_presenter_script_md(project_title: str, script_slides: list[dict[str, Any]], total_min: float) -> str:
+    lines = [
+        f'# {_strip_dots(project_title)} 발표자 스크립트',
+        '',
+        f'- 총 슬라이드 수: {len(script_slides)}장 (03_bid_presentation.pptx 1대1 동기화)',
+        f'- 총 발표 시간: {round(total_min, 1)}분',
+        '',
+    ]
+    for item in script_slides:
+        dur_val = item['duration_min']
+        sec_total = int(round(float(dur_val) * 60))
+        mm, ss = divmod(sec_total, 60)
+        lines.extend([
+            f'## Slide {item["slide_no"]:02d}: {item["title"]} ({dur_val}분 / {mm:02d}:{ss:02d})',
+            f'- 구성 유형: {item.get("archetype", "standard")} ({item.get("pattern_id", "P01")})',
+            f'- 발표 큐: {item["cue"]}',
+            f'- 멘트: {item["script"]}',
+            '',
+        ])
+    return '\n'.join(_strip_dots(line) for line in lines) + '\n'
+
+
+def build_synced_presenter_script(
+    bid_pptx_res: dict[str, Any],
+    proposal_doc: dict[str, Any],
+    *,
+    duration_min: float = 15.0,
+) -> dict[str, Any]:
+    """Build 1:1 slide-synced speaker script matching EVERY slide of 03_bid_presentation.pptx."""
+    meta = proposal_doc.get('project_meta') or {}
+    proj_title = _strip_dots(meta.get('title') or '제안 사업')
+    win_themes = proposal_doc.get('win_themes') or []
+    csfs = proposal_doc.get('csfs') or []
+    pending = proposal_doc.get('pending_evidence') or []
+
+    slides_meta = list(bid_pptx_res.get('slides_meta') or [])
+    pptx_path_str = bid_pptx_res.get('pptx_path')
+    if pptx_path_str and Path(pptx_path_str).is_file():
+        prs = Presentation(pptx_path_str)
+        actual_count = len(prs.slides)
+        if len(slides_meta) < actual_count:
+            for idx in range(len(slides_meta) + 1, actual_count + 1):
+                slides_meta.append({
+                    'slide_number': idx,
+                    'archetype': 'strategy_pillars',
+                    'pattern_id': 'P03',
+                    'title': f'추가 장표 {idx}',
+                    'governing': '발주기관 요구사항 기반 상세 대응',
+                    'bullets': [],
+                    'req_ids': [],
+                })
+        elif len(slides_meta) > actual_count:
+            slides_meta = slides_meta[:actual_count]
+
+    if not slides_meta:
+        slides_meta = [{
+            'slide_number': 1,
+            'archetype': 'cover_executive',
+            'pattern_id': 'P59',
+            'title': f'{proj_title} 입찰 제안 발표자료',
+            'governing': meta.get('purpose', '사업 목적 달성'),
+            'bullets': [],
+            'req_ids': [],
+        }]
+
+    arch_weights = {
+        'cover_executive': 0.8,
+        'strategy_pillars': 1.3,
+        'evaluation_split_chart': 1.3,
+        'architecture_layered': 1.5,
+        'requirement_bento': 1.2,
+        'wbs_gantt_timeline': 1.2,
+        'evm_sla_scorecard': 1.1,
+        'raid_matrix_2x2': 1.1,
+        'evidence_guard_split': 0.9,
+    }
+    weights = [arch_weights.get(str(s.get('archetype') or ''), 1.0) for s in slides_meta]
+    total_dur = max(1.0, float(duration_min or 15.0))
+    durs = _distribute_duration(total_dur, weights)
+
+    cue_map = {
+        'cover_executive': '표지 KPI 카드와 사업 핵심 목표를 명확히 제시하며 오프닝 진행',
+        'strategy_pillars': 'Win Theme 3대 전략 축과 CSF 배너를 순차적으로 포인팅',
+        'evaluation_split_chart': '평가항목 테이블과 우측 배점 비중 막대 차트를 연결해 설명',
+        'architecture_layered': '좌측 4계층 스택에서 우측 보안 및 DR 통제 레일까지 흐름 강조',
+        'requirement_bento': '좌측 이해/전략/방법론/절차와 우측 산출물/검증 기준 1대1 대응 강조',
+        'wbs_gantt_timeline': '주공정(Critical Path) 막대와 단계별 완료 게이트 집중 설명',
+        'evm_sla_scorecard': '정량 목표 지표 카드와 성과 차트 기준선(실적 미입력 분리) 안내',
+        'raid_matrix_2x2': '고위험 사분면 항목의 사전 완화조치와 검증 수단 강조',
+        'evidence_guard_split': '원문 확인 사항과 [제안사 확인 필요] 증빙 분리 원칙 설명 후 마무리',
+    }
+
+    synced_slides: list[dict[str, Any]] = []
+    for idx, (smeta, dur) in enumerate(zip(slides_meta, durs), 1):
+        arch = str(smeta.get('archetype') or 'strategy_pillars')
+        stitle = _strip_dots(smeta.get('title') or f'Slide {idx}')
+        gov = _strip_dots(smeta.get('governing') or '원문 요구사항 근거 기반 상세 제안')
+        req_ids = [str(r) for r in (smeta.get('req_ids') or []) if str(r).strip()]
+        bullets = [_strip_dots(b) for b in (smeta.get('bullets') or []) if str(b).strip()]
+
+        if arch == 'cover_executive':
+            spoken = (
+                f'안녕하십니까. {proj_title} 입찰 제안 발표를 시작하겠습니다. '
+                f'본 발표는 {meta.get("purpose", "사업 목표 달성")}을 위해 요구사항 전수와 '
+                f'평가 기준에 맞춘 검증 중심 이행 방안을 설명드립니다.'
+            )
+        elif arch == 'strategy_pillars':
+            wt_txt = ', '.join(win_themes[:3]) if win_themes else '핵심 수주 전략'
+            csf_txt = csfs[0] if csfs else '안정적 사업 완수'
+            spoken = (
+                f'{idx}번 슬라이드 {stitle}입니다. {gov} '
+                f'당사는 {wt_txt} 전략을 중심으로 {csf_txt}을 최우선 과제로 실행하겠습니다.'
+            )
+        elif arch == 'requirement_bento':
+            req_ref = ', '.join(req_ids) if req_ids else stitle
+            spoken = (
+                f'{idx}번 슬라이드는 {req_ref} 상세 대응 구조입니다. {gov} '
+                f'요구사항 이해, 수행 절차, 담당 역할, 산출물 및 시험 완료 기준까지 8개 영역으로 누락 없이 배치했습니다.'
+            )
+        elif arch == 'evidence_guard_split':
+            spoken = (
+                f'마지막 {idx}번 슬라이드에서는 입찰 무결성 보증 원칙을 말씀드리겠습니다. '
+                f'미확인 제안사 사실 {len(pending)}건은 추측 없이 {VENDOR_EVIDENCE_TAG}로 분리하여 '
+                f'공식 증빙 대조 후 확정 제출하겠습니다. 경청해 주셔서 감사합니다.'
+            )
+        else:
+            b_summary = ', '.join(bullets[:3]) if bullets else gov
+            spoken = (
+                f'{idx}번 슬라이드 {stitle}입니다. {gov} '
+                f'핵심 포인트는 {b_summary}이며, 모든 이행 기준은 원문 추적표와 직접 연동됩니다.'
+            )
+
+        synced_slides.append({
+            'slide_no': idx,
+            'slide_id': f'S{idx:02d}',
+            'archetype': arch,
+            'pattern_id': str(smeta.get('pattern_id') or 'P01'),
+            'title': stitle,
+            'duration_min': dur,
+            'cue': cue_map.get(arch, '핵심 메시지 및 원문 근거 포인팅'),
+            'script': _strip_dots(spoken),
+            'req_ids': req_ids,
+        })
+
+    md_text = _format_presenter_script_md(proj_title, synced_slides, total_dur)
+    return {
+        'schema': 'apex-synced-speaker-script-v70',
+        'slide_count': len(synced_slides),
+        'total_duration_min': round(total_dur, 1),
+        'slides': synced_slides,
+        'presenter_script_md': md_text,
+    }
+
+
 # ---------------------------------------------------------------------------
-# Engine 12: Compliance Matrix Engine
+# Engine 12: Compliance Matrix Engine (CSV, JSON, XLSX Formula Workbooks)
 # ---------------------------------------------------------------------------
+
+def _write_compliance_xlsx_workbooks(
+    out_dir: Path,
+    rtm_rows: list[dict[str, Any]],
+    eval_rows: list[dict[str, Any]],
+) -> dict[str, str]:
+    """Write 06_requirement_traceability_matrix.xlsx and 07_evaluation_mapping_table.xlsx with Excel formulas."""
+    navy_fill = PatternFill('solid', fgColor='101D35')
+    sub_fill = PatternFill('solid', fgColor='E2E8F0')
+    zebra_fill = PatternFill('solid', fgColor='F8FAFC')
+    white_fill = PatternFill('solid', fgColor='FFFFFF')
+    thin_side = Side(style='thin', color='CBD5E1')
+    border = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
+
+    # 1. 06_requirement_traceability_matrix.xlsx
+    rtm_xlsx = out_dir / '06_requirement_traceability_matrix.xlsx'
+    wb_rtm = openpyxl.Workbook()
+    ws_rtm = wb_rtm.active
+    ws_rtm.title = 'RTM_Traceability'
+
+    ws_rtm.merge_cells('A1:M1')
+    ws_rtm['A1'] = '양방향 요구사항 추적 매트릭스 (Requirement Traceability Matrix)'
+    ws_rtm['A1'].font = Font(name='Pretendard', size=13, bold=True, color='FFFFFF')
+    ws_rtm['A1'].fill = navy_fill
+    ws_rtm['A1'].alignment = Alignment(horizontal='left', vertical='center', indent=1)
+    ws_rtm.row_dimensions[1].height = 26
+
+    rtm_start = 8
+    rtm_data_start = rtm_start + 1
+    rtm_data_end = max(rtm_data_start, rtm_start + len(rtm_rows))
+
+    rtm_summary = [
+        ('총 세부조건 건수', f'=COUNTA(A{rtm_data_start}:A{rtm_data_end})', 'COMPLIANT 건수', f'=COUNTIF(M{rtm_data_start}:M{rtm_data_end},"COMPLIANT")'),
+        ('GAP 건수', f'=COUNTIF(M{rtm_data_start}:M{rtm_data_end},"GAP")', '증빙 확인필요 건수', f'=COUNTIF(L{rtm_data_start}:L{rtm_data_end},"VENDOR_EVIDENCE_REQUIRED")'),
+        ('설계/검증 연결 건수', f'=COUNTIF(L{rtm_data_start}:L{rtm_data_end},"VERIFIED_OR_DESIGN_BOUND")', '총 대응 슬라이드 수', f'=COUNTA(I{rtm_data_start}:I{rtm_data_end})'),
+    ]
+    for offset, (l1, f1, l2, f2) in enumerate(rtm_summary):
+        rno = 3 + offset
+        for c_lbl, c_val, lbl, fml in ((1, 2, l1, f1), (4, 5, l2, f2)):
+            lc = ws_rtm.cell(row=rno, column=c_lbl, value=lbl)
+            vc = ws_rtm.cell(row=rno, column=c_val, value=fml)
+            lc.font = Font(name='Pretendard', size=10, bold=True, color='1E293B')
+            lc.fill = sub_fill
+            lc.border = border
+            vc.font = Font(name='Pretendard', size=10, bold=True, color='101D35')
+            vc.fill = white_fill
+            vc.border = border
+            vc.alignment = Alignment(horizontal='center', vertical='center')
+
+    rtm_headers = [
+        'req_id', 'req_name', 'sub_id', 'sub_condition', 'source_id',
+        'source_location', 'origin_type', 'proposal_chapter', 'proposal_slide',
+        'deliverable_ref', 'verification_method', 'evidence_status', 'compliance_status',
+    ]
+    ws_rtm.row_dimensions[rtm_start].height = 24
+    for col_idx, h in enumerate(rtm_headers, 1):
+        c = ws_rtm.cell(row=rtm_start, column=col_idx, value=_strip_dots(h))
+        c.font = Font(name='Pretendard', size=10, bold=True, color='FFFFFF')
+        c.fill = navy_fill
+        c.border = border
+        c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+
+    for idx, row in enumerate(rtm_rows):
+        rno = rtm_data_start + idx
+        rfill = zebra_fill if idx % 2 == 1 else white_fill
+        for col_idx, key in enumerate(rtm_headers, 1):
+            val = _strip_dots(row.get(key, ''))
+            c = ws_rtm.cell(row=rno, column=col_idx, value=val)
+            c.font = Font(name='Pretendard', size=9, color='0F172A')
+            c.fill = rfill
+            c.border = border
+            c.alignment = Alignment(horizontal='left', vertical='center', wrap_text=True)
+
+    for col_idx in range(1, len(rtm_headers) + 1):
+        ws_rtm.column_dimensions[get_column_letter(col_idx)].width = 22 if col_idx in (2, 4, 11) else 16
+    ws_rtm.freeze_panes = f'A{rtm_data_start}'
+    ws_rtm.auto_filter.ref = f'A{rtm_start}:M{rtm_data_end}'
+    wb_rtm.save(rtm_xlsx)
+
+    # 2. 07_evaluation_mapping_table.xlsx
+    eval_xlsx = out_dir / '07_evaluation_mapping_table.xlsx'
+    wb_ev = openpyxl.Workbook()
+    ws_ev = wb_ev.active
+    ws_ev.title = 'Evaluation_Mapping'
+
+    ws_ev.merge_cells('A1:K1')
+    ws_ev['A1'] = '평가항목 대응 매핑표 (Evaluation Criteria Mapping Table)'
+    ws_ev['A1'].font = Font(name='Pretendard', size=13, bold=True, color='FFFFFF')
+    ws_ev['A1'].fill = navy_fill
+    ws_ev['A1'].alignment = Alignment(horizontal='left', vertical='center', indent=1)
+    ws_ev.row_dimensions[1].height = 26
+
+    ev_start = 8
+    ev_data_start = ev_start + 1
+    ev_data_end = max(ev_data_start, ev_start + len(eval_rows))
+
+    ev_summary = [
+        ('총 평가항목 수', f'=COUNTA(A{ev_data_start}:A{ev_data_end})', '배점 확인 항목', f'=COUNTIF(E{ev_data_start}:E{ev_data_end},TRUE)'),
+        ('미표기 배점 항목', f'=COUNTIF(D{ev_data_start}:D{ev_data_end},"UNSPECIFIED_IN_RFP")', '확정 배점 합계', f'=SUM(D{ev_data_start}:D{ev_data_end})'),
+        ('대응 비중 합계(%)', f'=SUM(K{ev_data_start}:K{ev_data_end})', '기술평가 항목 수', f'=COUNTIF(B{ev_data_start}:B{ev_data_end},"*기술*")'),
+    ]
+    for offset, (l1, f1, l2, f2) in enumerate(ev_summary):
+        rno = 3 + offset
+        for c_lbl, c_val, lbl, fml in ((1, 2, l1, f1), (4, 5, l2, f2)):
+            lc = ws_ev.cell(row=rno, column=c_lbl, value=lbl)
+            vc = ws_ev.cell(row=rno, column=c_val, value=fml)
+            lc.font = Font(name='Pretendard', size=10, bold=True, color='1E293B')
+            lc.fill = sub_fill
+            lc.border = border
+            vc.font = Font(name='Pretendard', size=10, bold=True, color='101D35')
+            vc.fill = white_fill
+            vc.border = border
+            vc.alignment = Alignment(horizontal='center', vertical='center')
+
+    eval_headers = [
+        'eval_id', 'category', 'criterion_name', 'max_score', 'score_verified',
+        'evaluator_question', 'proposal_chapter', 'proposal_slide',
+        'key_evidence', 'response_strategy', 'depth_allocation_pct',
+    ]
+    ws_ev.row_dimensions[ev_start].height = 24
+    for col_idx, h in enumerate(eval_headers, 1):
+        c = ws_ev.cell(row=ev_start, column=col_idx, value=_strip_dots(h))
+        c.font = Font(name='Pretendard', size=10, bold=True, color='FFFFFF')
+        c.fill = navy_fill
+        c.border = border
+        c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+
+    for idx, row in enumerate(eval_rows):
+        rno = ev_data_start + idx
+        rfill = zebra_fill if idx % 2 == 1 else white_fill
+        for col_idx, key in enumerate(eval_headers, 1):
+            raw_v = row.get(key, '')
+            if key == 'max_score' and isinstance(raw_v, str) and re.fullmatch(r'\d+(?:\.\d+)?', raw_v.strip()):
+                val: Any = float(raw_v.strip()) if '.' in raw_v else int(raw_v.strip())
+            elif key in ('score_verified', 'depth_allocation_pct') and isinstance(raw_v, (bool, int, float)):
+                val = raw_v
+            else:
+                val = _strip_dots(raw_v)
+            c = ws_ev.cell(row=rno, column=col_idx, value=val)
+            c.font = Font(name='Pretendard', size=9, color='0F172A')
+            c.fill = rfill
+            c.border = border
+            c.alignment = Alignment(horizontal='left', vertical='center', wrap_text=True)
+
+    for col_idx in range(1, len(eval_headers) + 1):
+        ws_ev.column_dimensions[get_column_letter(col_idx)].width = 26 if col_idx in (3, 6, 10) else 15
+    ws_ev.freeze_panes = f'A{ev_data_start}'
+    ws_ev.auto_filter.ref = f'A{ev_start}:K{ev_data_end}'
+    wb_ev.save(eval_xlsx)
+
+    return {
+        'rtm_xlsx': str(rtm_xlsx),
+        'eval_xlsx': str(eval_xlsx),
+    }
+
 
 def build_compliance_matrices(
     rfp_analysis: dict[str, Any],
@@ -1008,7 +1230,7 @@ def build_compliance_matrices(
         else:
             orphan_reqs.append(rid)
 
-        slide_no = 3 + ((idx - 1) // 3)
+        slide_no = 4 + idx
         for sub in req['sub_conditions']:
             total_subs += 1
             sid = sub['sub_id']
@@ -1035,7 +1257,7 @@ def build_compliance_matrices(
                 'proposal_slide': f'S{slide_no:02d}',
                 'deliverable_ref': f'01_detailed_technical_proposal.md#{rid}',
                 'verification_method': _strip_dots(
-                    (resp or {}).get('sections_10', {}).get('8. 검증 및 완료 기준', '요구사항 전수 시험')[:120]
+                    (resp or {}).get('sections_10', {}).get('8. 검증 및 완료 기준', '요구사항 전수 시험')[:160]
                 ),
                 'evidence_status': ev_status,
                 'compliance_status': 'COMPLIANT' if has_resp else 'GAP',
@@ -1082,7 +1304,7 @@ def build_compliance_matrices(
             'score_verified': score_verified,
             'evaluator_question': q_text,
             'proposal_chapter': 'CH-02 / CH-03',
-            'proposal_slide': f'S{min(12, 2 + idx):02d}',
+            'proposal_slide': 'S03',
             'key_evidence': _strip_dots(crit.get('key_evidence') or '상세 제안서 10항목 대응 및 요구사항 추적표'),
             'response_strategy': plan,
             'depth_allocation_pct': depth_pct,
@@ -1093,7 +1315,7 @@ def build_compliance_matrices(
     eval_cov = 100.0 if eval_rows else 0.0
 
     result = {
-        'schema': 'apex-compliance-matrices-v1',
+        'schema': 'apex-compliance-matrices-v70',
         'requirement_traceability_matrix': rtm_rows,
         'evaluation_mapping_table': eval_rows,
         'metrics': {
@@ -1124,7 +1346,7 @@ def build_compliance_matrices(
             [[r.get(h, '') for h in rtm_headers] for r in rtm_rows],
         )
         _write_lf_json(od / '06_requirement_traceability_matrix.json', {
-            'schema': 'apex-rtm-v1',
+            'schema': 'apex-rtm-v70',
             'metrics': result['metrics'],
             'rows': rtm_rows,
         })
@@ -1140,96 +1362,219 @@ def build_compliance_matrices(
             [[r.get(h, '') for h in eval_headers] for r in eval_rows],
         )
         _write_lf_json(od / '07_evaluation_mapping_table.json', {
-            'schema': 'apex-eval-mapping-v1',
+            'schema': 'apex-eval-mapping-v70',
             'total_criteria': len(eval_rows),
             'rows': eval_rows,
         })
+        result['xlsx_paths'] = _write_compliance_xlsx_workbooks(od, rtm_rows, eval_rows)
 
     return result
 
 
 # ---------------------------------------------------------------------------
-# Engine 13: Bid Presentation Engine (PPTX, Offline Motion HTML, Predicted Q&A)
+# Engine 13: Diverse Multi-Pattern PPTX, Vendored D3 HTML & Predicted Q&A
 # ---------------------------------------------------------------------------
 
-def _get_role_palette(design_pairing: dict[str, Any] | None, role_key: str, default_dark: bool = False) -> tuple[dict[str, str], str]:
+def _pair_design_profiles_adapter(
+    project_type: str,
+    rfp_title: str = '',
+    *,
+    theme: str | None = None,
+) -> dict[str, Any]:
+    """Select multi-profile Design Profile pairing from apex83_design_profiles with full render specs."""
+    role_map: dict[str, dict[str, Any]] = {}
+    try:
+        import apex83_design_profiles as a83  # type: ignore
+
+        catalog = a83.load_catalog()
+        resolve_fn = getattr(a83, 'resolve_profile_render_spec', None)
+
+        if theme and str(theme).strip():
+            t_str = str(theme).strip()
+            if re.fullmatch(r'D\d{2}', t_str.upper()):
+                primary = resolve_fn(t_str.upper(), catalog) if callable(resolve_fn) else a83.get_profile(t_str.upper(), catalog)
+                cat_id = primary.get('category_id', 'CAT-01')
+                cat_profs = a83.list_profiles(category=cat_id, catalog=catalog)
+                pool = [primary] + [p for p in cat_profs if p['id'] != primary.get('profile_id', primary.get('id'))]
+                roles_order = ('cover_divider', 'executive_strategy', 'technical_architecture', 'data_cost', 'program_management')
+                for idx, rk in enumerate(roles_order):
+                    chosen = pool[idx % len(pool)]
+                    pid = chosen.get('profile_id') or chosen.get('id') or 'D01'
+                    role_map[rk] = resolve_fn(pid, catalog) if callable(resolve_fn) else chosen
+                return {'roles': role_map, 'theme_filter': t_str}
+
+            if t_str.lower() in ('dark', 'light'):
+                profs = a83.list_profiles(theme=t_str.lower(), catalog=catalog)
+                if len(profs) >= 3:
+                    roles_order = ('cover_divider', 'executive_strategy', 'technical_architecture', 'data_cost', 'program_management')
+                    for idx, rk in enumerate(roles_order):
+                        chosen = profs[(idx * 3) % len(profs)]
+                        pid = chosen['id']
+                        role_map[rk] = resolve_fn(pid, catalog) if callable(resolve_fn) else chosen
+                    return {'roles': role_map, 'theme_filter': t_str.lower()}
+
+            if t_str.upper().startswith('CAT-'):
+                profs = a83.list_profiles(category=t_str.upper(), catalog=catalog)
+                if profs:
+                    roles_order = ('cover_divider', 'executive_strategy', 'technical_architecture', 'data_cost', 'program_management')
+                    for idx, rk in enumerate(roles_order):
+                        chosen = profs[idx % len(profs)]
+                        pid = chosen['id']
+                        role_map[rk] = resolve_fn(pid, catalog) if callable(resolve_fn) else chosen
+                    return {'roles': role_map, 'theme_filter': t_str.upper()}
+
+        for fn_name in ('pair_for_proposal', 'pair_profiles_for_proposal', 'recommend_proposal_pairing'):
+            fn = getattr(a83, fn_name, None)
+            if callable(fn):
+                res = fn(project_type, rfp_title=rfp_title) if fn_name == 'pair_for_proposal' else fn(project_type)
+                if isinstance(res, dict) and res:
+                    raw_roles = res.get('roles') or res.get('profiles') or res
+                    if isinstance(raw_roles, dict):
+                        for rk, rv in raw_roles.items():
+                            if isinstance(rv, dict):
+                                pid = str(rv.get('id') or rv.get('profile_id') or 'D01')
+                                if callable(resolve_fn):
+                                    try:
+                                        spec = resolve_fn(pid, catalog)
+                                        spec['palette'] = _ensure_palette_wcag_aa(spec.get('palette') or {})
+                                        role_map[rk] = spec
+                                        continue
+                                    except Exception:
+                                        pass
+                                rv_copy = copy.deepcopy(rv)
+                                rv_copy['palette'] = _ensure_palette_wcag_aa(rv_copy.get('palette') or {})
+                                role_map[rk] = rv_copy
+                    if role_map:
+                        out_res = dict(res)
+                        out_res['roles'] = role_map
+                        return out_res
+    except Exception:
+        pass
+
+    return {
+        'roles': {
+            'cover_divider': {'id': 'D03', 'profile_id': 'D03', 'theme': 'dark', 'palette': dict(_DARK_PALETTE)},
+            'executive_strategy': {'id': 'D01', 'profile_id': 'D01', 'theme': 'light', 'palette': dict(_DEFAULT_PALETTE)},
+            'technical_architecture': {'id': 'D04', 'profile_id': 'D04', 'theme': 'light', 'palette': dict(_DEFAULT_PALETTE)},
+            'data_cost': {'id': 'D05', 'profile_id': 'D05', 'theme': 'light', 'palette': dict(_DEFAULT_PALETTE)},
+            'program_management': {'id': 'D09', 'profile_id': 'D09', 'theme': 'light', 'palette': dict(_DEFAULT_PALETTE)},
+        }
+    }
+
+
+def _build_profile_specs_map(design_pairing: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    """Build role + profile_id lookup dict for apex86.compose_diverse_deck_pptx."""
     pairing = design_pairing or {}
     roles = pairing.get('roles') or pairing.get('profiles') or pairing
+    out: dict[str, dict[str, Any]] = {}
     aliases = {
-        'cover': ('cover', 'cover_divider'),
-        'strategy': ('strategy', 'executive_strategy'),
-        'technical': ('technical', 'technical_architecture'),
-        'data': ('data', 'data_cost'),
-        'program': ('program', 'program_management'),
+        'cover': 'cover_divider',
+        'cover_divider': 'cover_divider',
+        'strategy': 'executive_strategy',
+        'executive_strategy': 'executive_strategy',
+        'technical': 'technical_architecture',
+        'technical_architecture': 'technical_architecture',
+        'data': 'data_cost',
+        'data_cost': 'data_cost',
+        'program': 'program_management',
+        'program_management': 'program_management',
     }
-    entry = None
     if isinstance(roles, dict):
-        for candidate in aliases.get(role_key.lower(), (role_key, role_key.lower())):
-            if isinstance(roles.get(candidate), dict):
-                entry = roles[candidate]
-                break
-    if isinstance(entry, dict):
-        pal = entry.get('palette') or {}
-        if all(k in pal for k in ('bg', 'surface', 'ink', 'accent')):
-            merged = {**_DEFAULT_PALETTE, **pal}
-            pid = str(entry.get('id') or entry.get('profile_id') or 'D01')
-            return merged, pid
-    fallback = dict(_DARK_PALETTE if default_dark else _DEFAULT_PALETTE)
-    return fallback, ('D03' if default_dark else 'D01')
+        for rk, rv in roles.items():
+            if not isinstance(rv, dict) or not isinstance(rv.get('palette'), dict):
+                continue
+            spec = copy.deepcopy(rv)
+            spec['palette'] = _ensure_palette_wcag_aa(spec['palette'])
+            pid = str(spec.get('profile_id') or spec.get('id') or '').upper()
+            if pid:
+                spec['id'] = pid
+                spec['profile_id'] = pid
+                out[pid] = spec
+            canon = aliases.get(rk.lower(), rk)
+            out[rk] = spec
+            out[canon] = spec
+    return out
 
 
-def _init_slide_chrome(
-    prs: Presentation,
-    *,
-    slide_no: int,
-    total_slides: int,
-    category_tag: str,
-    title: str,
-    governing: str,
-    palette: dict[str, str],
-    profile_id: str,
-    footer_text: str,
-) -> Any:
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
-    slide.background.fill.solid()
-    slide.background.fill.fore_color.rgb = _rgb(palette['bg'])
+def _get_role_profile_entry(design_pairing: dict[str, Any] | None, role_key: str, default_dark: bool = False) -> dict[str, Any]:
+    specs = _build_profile_specs_map(design_pairing)
+    if role_key in specs:
+        return specs[role_key]
+    for fallback_key in ('cover_divider', 'executive_strategy', 'technical_architecture', 'data_cost', 'program_management'):
+        if fallback_key in specs and (not default_dark or specs[fallback_key].get('theme') == 'dark'):
+            return specs[fallback_key]
+    return {
+        'id': 'D03' if default_dark else 'D01',
+        'profile_id': 'D03' if default_dark else 'D01',
+        'theme': 'dark' if default_dark else 'light',
+        'palette': dict(_DARK_PALETTE if default_dark else _DEFAULT_PALETTE),
+    }
 
-    fg = _safe_fg_for_bg(palette['bg'], palette['ink'])
-    muted = palette.get('muted') or fg
-    if _hex_contrast_ratio(muted, palette['bg']) < 3.5:
-        muted = fg
 
-    # Top accent bar & eyebrow
-    _add_box(slide, 0.55, 0.34, 0.12, 0.52, fill=palette['accent'], name=f'S{slide_no:02d}_ACCENT_BAR')
-    _add_textbox(
-        slide, 0.78, 0.24, 9.8, 0.28,
-        f'{_strip_dots(category_tag)}   |   PROFILE {profile_id}',
-        size_pt=10.5, fg=muted, bold=True, name=f'S{slide_no:02d}_EYEBROW',
-    )
-    _add_textbox(
-        slide, 0.78, 0.52, 11.9, 0.48,
-        _strip_dots(title),
-        size_pt=24, fg=fg, bold=True, name=f'S{slide_no:02d}_TITLE',
-    )
-    _add_textbox(
-        slide, 0.55, 1.06, 12.2, 0.52,
-        _strip_dots(governing),
-        size_pt=13.5, fg=palette['accent'], bold=True, name=f'S{slide_no:02d}_GOVERNING',
-    )
-    # Horizontal divider line (thin box)
-    _add_box(slide, 0.55, 1.62, 12.23, 0.02, fill=palette.get('line', '#CBD5E1'), name=f'S{slide_no:02d}_TOP_RULE')
-    _add_box(slide, 0.55, 6.95, 12.23, 0.02, fill=palette.get('line', '#CBD5E1'), name=f'S{slide_no:02d}_BOT_RULE')
-    _add_textbox(
-        slide, 0.55, 7.02, 10.6, 0.32,
-        _strip_dots(footer_text),
-        size_pt=9.5, fg=muted, bold=False, name=f'S{slide_no:02d}_FOOTER',
-    )
-    _add_textbox(
-        slide, 11.4, 7.02, 1.38, 0.32,
-        f'{slide_no:02d} / {total_slides:02d}',
-        size_pt=10, fg=muted, bold=True, align=PP_ALIGN.RIGHT, name=f'S{slide_no:02d}_PAGENUM',
-    )
-    return slide
+def _eval_criteria_to_chart_rows(eval_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    for idx, r in enumerate(eval_rows, 1):
+        if not isinstance(r, dict):
+            continue
+        raw_w = r.get('max_score')
+        if isinstance(raw_w, (int, float)):
+            w_val = float(raw_w)
+        elif isinstance(raw_w, str) and re.fullmatch(r'\d+(?:\.\d+)?', raw_w.strip()):
+            w_val = float(raw_w.strip())
+        else:
+            d_pct = r.get('depth_allocation_pct')
+            w_val = float(d_pct) if isinstance(d_pct, (int, float)) else round(100.0 / max(1, len(eval_rows)), 1)
+        items.append({
+            'item': _strip_dots(r.get('criterion_name') or r.get('name') or f'평가항목 {idx}'),
+            'weight': w_val,
+            'focus': _strip_dots(r.get('response_strategy') or r.get('evaluator_question') or '10항목 상세 대응'),
+            'slide_ref': _strip_dots(r.get('proposal_slide') or f'S{min(12, 2 + idx):02d}'),
+        })
+    return items
+
+
+def _phases_to_wbs_tasks(phases: list[Any]) -> list[dict[str, Any]]:
+    tasks: list[dict[str, Any]] = []
+    cursor = 0
+    for idx, p in enumerate(phases, 1):
+        if not isinstance(p, dict):
+            continue
+        dur = int(p.get('duration_weeks') or p.get('weeks') or 4)
+        tasks.append({
+            'id': str(p.get('phase_id') or f'P{idx}'),
+            'name': _strip_dots(p.get('name') or p.get('phase') or f'단계 {idx}'),
+            'start': int(p.get('start_week', cursor)),
+            'duration_weeks': max(1, dur),
+            'is_critical': bool(p.get('is_critical', idx <= 3)),
+            'actual_pct': 0.0,
+        })
+        cursor += max(1, dur)
+    return tasks
+
+
+def _build_evidence_split_items(
+    req_responses: list[dict[str, Any]],
+    pending: list[Any],
+) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    verified = [
+        {
+            'source': _strip_dots(r.get('source_id') or r.get('section') or 'RFP 원문'),
+            'title': f'{r["req_id"]} {r["name"]}',
+            'detail': _strip_dots(r.get('sections_10', {}).get('8. 검증 및 완료 기준', '10항목 설계 및 시험 기준 연결')),
+        }
+        for r in req_responses[:5]
+    ]
+    unconfirmed = [
+        {
+            'item': _strip_dots(e.get('category') or e.get('item') or '제안사 확인 필요 항목'),
+            'reason': _strip_dots(e.get('reason') or e.get('description') or '제안사 자체 증빙 확인 필요'),
+            'required_doc': _strip_dots(
+                e.get('required_proof_document') or e.get('required_document') or e.get('proof_doc') or '공식 증빙서류'
+            ),
+        }
+        for e in pending if isinstance(e, dict)
+    ]
+    return verified, unconfirmed
 
 
 def build_proposal_pptx(
@@ -1239,149 +1584,146 @@ def build_proposal_pptx(
     *,
     compliance: dict[str, Any] | None = None,
     rfp_analysis: dict[str, Any] | None = None,
+    template_pptx: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Build editable 01_detailed_technical_proposal.pptx with python-pptx and Pretendard typography.
-    No arbitrary slide cap: scales cleanly to every requirement in the RFP.
+    """Build editable 01_detailed_technical_proposal.pptx via apex86.compose_diverse_deck_pptx.
+
+    Eliminates truncated 10-row table slides; renders requirement_bento + multi-pattern
+    diverse slides with zero truncation and uncapped scaling across every requirement.
     """
+    from apex86_visual_bridge import compose_diverse_deck_pptx  # type: ignore
+
     out_path = Path(out_pptx)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    meta = proposal_doc.get('project_meta') or {}
+    meta = proposal_doc.get('project_meta') or _extract_project_meta(rfp_analysis or {})
     req_responses = proposal_doc.get('requirement_responses') or []
     chapters = proposal_doc.get('chapters') or []
     pending = proposal_doc.get('pending_evidence') or []
-
-    total_slides = 2 + len(req_responses) + 2  # Cover + Strategy + 1 per req + PM/Cost + Evidence
-    prs = Presentation()
-    prs.slide_width = Inches(13.333333)
-    prs.slide_height = Inches(7.5)
-
-    # Slide 1: Cover
-    cov_pal, cov_pid = _get_role_palette(design_pairing, 'cover', default_dark=True)
-    cov_fg = _safe_fg_for_bg(cov_pal['bg'], cov_pal['ink'])
-    s1 = prs.slides.add_slide(prs.slide_layouts[6])
-    s1.background.fill.solid()
-    s1.background.fill.fore_color.rgb = _rgb(cov_pal['bg'])
-    _add_box(s1, 0.65, 0.85, 0.14, 2.6, fill=cov_pal['accent'], name='COVER_BAR')
-    _add_textbox(s1, 0.95, 0.85, 11.5, 0.45, f'TECHNICAL PROPOSAL   |   PROFILE {cov_pid}', size_pt=13, fg=cov_pal['accent'], bold=True)
-    _add_textbox(s1, 0.95, 1.45, 11.5, 1.35, f'{meta.get("title", "제안 사업")}\n상세 기술제안서', size_pt=36, fg=cov_fg, bold=True)
-    _add_textbox(s1, 0.95, 3.05, 11.2, 0.95, f'목적: {meta.get("purpose", "")}\n기간: {meta.get("period", "")}   |   예산: {meta.get("budget", "")}', size_pt=15, fg=cov_pal.get('muted', cov_fg))
-    _add_box(
-        s1, 0.95, 4.65, 11.5, 1.45,
-        f'요구사항 {len(req_responses)}건 전수 10항목 대응   |   미확인 제안사 증빙 분리 {len(pending)}건 ({VENDOR_EVIDENCE_TAG})',
-        fill=cov_pal['surface'], stroke=cov_pal['accent'], size_pt=15, fg=_safe_fg_for_bg(cov_pal['surface'], cov_fg), bold=True, align=PP_ALIGN.CENTER,
-    )
-    s1.notes_slide.notes_text_frame.text = _strip_dots(f'상세 기술제안서 표지 / {meta.get("title", "")}')
-
-    # Slide 2: Strategy & Overview
-    st_pal, st_pid = _get_role_palette(design_pairing, 'strategy', default_dark=False)
-    s2 = _init_slide_chrome(
-        prs, slide_no=2, total_slides=total_slides,
-        category_tag='01 STRATEGY',
-        title='사업 이해 및 핵심 수주 전략 (Win Themes)',
-        governing=chapters[0]['summary'] if chapters else '요구사항 기반 핵심 전략 수립',
-        palette=st_pal, profile_id=st_pid,
-        footer_text=f'{meta.get("title", "")} 상세 기술제안서',
-    )
     win_themes = proposal_doc.get('win_themes') or []
     csfs = proposal_doc.get('csfs') or []
-    _add_native_table(
-        s2,
-        ['구분', '핵심 내용', '발주기관 기대효과'],
-        [
-            [f'Win Theme {i}', wt, '요구사항 및 평가 기준 직접 부합']
-            for i, wt in enumerate(win_themes[:4], 1)
-        ] + [
-            [f'CSF {i}', csf, '위험 최소화 및 운영 안정성 확보']
-            for i, csf in enumerate(csfs[:2], 1)
+
+    profile_specs = _build_profile_specs_map(design_pairing)
+    cov_prof = _get_role_profile_entry(design_pairing, 'cover_divider', default_dark=True)
+    st_prof = _get_role_profile_entry(design_pairing, 'executive_strategy', default_dark=False)
+    tech_prof = _get_role_profile_entry(design_pairing, 'technical_architecture', default_dark=False)
+    data_prof = _get_role_profile_entry(design_pairing, 'data_cost', default_dark=False)
+    pm_prof = _get_role_profile_entry(design_pairing, 'program_management', default_dark=False)
+
+    eval_rows = (compliance or {}).get('evaluation_mapping_table') or []
+    if not eval_rows and isinstance(rfp_analysis, dict):
+        eval_rows = [
+            {
+                'criterion_name': c.get('name') or c.get('criterion_name') or f'평가항목 {i}',
+                'max_score': c.get('weight') if c.get('weight') is not None else 'UNSPECIFIED_IN_RFP',
+                'response_strategy': '10항목 상세 설계 및 검증 기준 제시',
+                'proposal_slide': 'S03',
+            }
+            for i, c in enumerate(rfp_analysis.get('evaluation_criteria') or [], 1)
+            if isinstance(c, dict)
+        ]
+
+    slide_specs: list[dict[str, Any]] = []
+
+    # 1. Cover Executive
+    slide_specs.append({
+        'archetype': 'cover_executive',
+        'profile': cov_prof,
+        'eyebrow': 'TECHNICAL PROPOSAL   |   V7.0.0',
+        'title': f'{meta.get("title", "제안 사업")} 상세 기술제안서',
+        'subtitle': f'목적: {meta.get("purpose", "")} | 기간: {meta.get("period", "")} | 예산: {meta.get("budget", "")}',
+        'hero_callout': f'요구사항 {len(req_responses)}건 전수 10항목 대응 및 미확인 증빙 {len(pending)}건 엄격 분리',
+        'kpis': [
+            {'label': '요구사항 대응', 'value': f'{len(req_responses)}건 / 100%'},
+            {'label': '표준 대응 항목', 'value': '10-Section'},
+            {'label': '평가항목 매핑', 'value': f'{len(eval_rows)}건'},
+            {'label': '확인 필요 증빙', 'value': f'{len(pending)}건'},
         ],
-        palette=st_pal, col_weights=[0.18, 0.48, 0.34], font_size=12,
-    )
-    s2.notes_slide.notes_text_frame.text = _strip_dots('제안 전략 및 CSF 요약')
+    })
 
-    # Slides 3..2+N: 10-Section Detailed Requirement Response per Requirement (uncapped)
-    tech_pal, tech_pid = _get_role_palette(design_pairing, 'technical', default_dark=False)
-    for r_idx, resp in enumerate(req_responses, 3):
-        sl = _init_slide_chrome(
-            prs, slide_no=r_idx, total_slides=total_slides,
-            category_tag=f'02 REQUIREMENT   |   {resp["req_id"]}',
-            title=f'{resp["req_id"]} {resp["name"]}',
-            governing=resp['sections_10']['2. 제안 전략'],
-            palette=tech_pal, profile_id=tech_pid,
-            footer_text=f'원문 위치: {resp["section"]}   |   source_id: {resp["source_id"]}',
-        )
-        rows_10 = [
-            [sec_title, resp['sections_10'][sec_title][:155]]
-            for sec_title in SECTION_TITLES_10
-        ]
-        _add_native_table(
-            sl,
-            ['10항목 표준 구조', f'{resp["req_id"]} 상세 대응 내용'],
-            rows_10,
-            y=1.78, h=4.95, palette=tech_pal, col_weights=[0.27, 0.73], font_size=10.0,
-        )
-        sl.notes_slide.notes_text_frame.text = _strip_dots(
-            f'{resp["req_id"]} 10항목 대응 / 세부조건 {len(resp["sub_conditions"])}건'
-        )
+    # 2. Strategy Pillars
+    pillars = [
+        {
+            'title': f'전략 0{i}',
+            'summary': wt,
+            'items': [f'대응 CSF: {csfs[(i - 1) % len(csfs)]}' if csfs else '원문 요구사항 전수 이행', '단계별 품질 게이트 검증'],
+        }
+        for i, wt in enumerate((win_themes[:4] or ['원문 기반 무결점 사업 완수']), 1)
+    ]
+    slide_specs.append({
+        'archetype': 'strategy_pillars',
+        'profile': st_prof,
+        'title': chapters[0]['title'] if chapters else '1. 사업 이해 및 핵심 수주 전략',
+        'governing': chapters[0]['summary'] if chapters else '요구사항 기반 핵심 전략 수립',
+        'csf_banner': ', '.join(csfs[:3]) if csfs else '발주기관 핵심 성공요인 달성',
+        'pillars': pillars,
+        'foundation': f'사업 범위: {meta.get("scope", "제안요청서 전 범위")}',
+    })
 
-    # Slide N-1: Program Management & Cost Alignment
-    pm_pal, pm_pid = _get_role_palette(design_pairing, 'program', default_dark=False)
-    s_pm = _init_slide_chrome(
-        prs, slide_no=total_slides - 1, total_slides=total_slides,
-        category_tag='03 PROGRAM MANAGEMENT',
-        title='사업관리 방법론, 추진단계 및 투입인력 정합성',
-        governing=chapters[3]['summary'] if len(chapters) > 3 else '표준 방법론 기반 단계별 게이트 관리',
-        palette=pm_pal, profile_id=pm_pid,
-        footer_text=f'{meta.get("title", "")} 사업관리 계획',
-    )
+    # 3. Evaluation Split Chart (ensures native table + chart)
+    slide_specs.append({
+        'archetype': 'evaluation_split_chart',
+        'profile': data_prof,
+        'title': '평가 기준 연계 및 제안 구성 비중',
+        'governing': '발주기관 평가항목 배점과 심사 관점에 맞춰 제안서 핵심 근거를 배치한다',
+        'criteria': _eval_criteria_to_chart_rows(eval_rows),
+        'chart_title': '평가항목 배점 및 대응 비중',
+    })
+
+    # 4..N. Requirement Bento (1+ slides per requirement, zero [:155] truncation)
+    for resp in req_responses:
+        sec10 = resp.get('sections_10') or {}
+        slide_specs.append({
+            'archetype': 'requirement_bento',
+            'profile': tech_prof,
+            'req_id': resp['req_id'],
+            'title': f'{resp["req_id"]} {resp["name"]}',
+            'governing': sec10.get('2. 제안 전략') or f'{resp["req_id"]} 상세 대응 전략',
+            'source_ref': f'{resp.get("section", "RFP 본문")} ({resp.get("source_id", "")})',
+            'understanding': sec10.get('1. 요구사항 이해', ''),
+            'strategy': sec10.get('2. 제안 전략', ''),
+            'methodology': sec10.get('4. 적용 기술 및 방법론', ''),
+            'process': sec10.get('5. 단계별 수행절차', ''),
+            'deliverables': sec10.get('7. 산출물', ''),
+            'rnr': sec10.get('6. 담당 역할 및 책임', ''),
+            'verification': sec10.get('8. 검증 및 완료 기준', ''),
+            'evidence': (
+                f'{sec10.get("3. 세부 수행방안", "")}\n'
+                f'{sec10.get("9. 기대효과", "")}\n'
+                f'{sec10.get("10. 원문 요구사항 대응 근거", "")}'
+            ).strip(),
+            'zone_char_budget': 420,
+        })
+
+    # N+1. Program Management & WBS Gantt Timeline
     phases = chapters[3]['sections'] if len(chapters) > 3 else []
-    pm_rows = [
-        [
-            _strip_dots(p.get('name', p.get('phase', f'단계 {i}'))),
-            _strip_dots(p.get('objective', p.get('description', '단계 목표 달성'))),
-            _strip_dots(', '.join(p.get('deliverables', [])[:3]) or '단계 완료 보고서'),
-        ]
-        for i, p in enumerate(phases[:6], 1) if isinstance(p, dict)
-    ] or [['착수 및 분석', '요구사항 정밀 분석 및 기준선 확정', '사업수행계획서']]
-    _add_native_table(
-        s_pm,
-        ['추진 단계', '핵심 수행 내용', '주요 산출물'],
-        pm_rows,
-        palette=pm_pal, col_weights=[0.24, 0.46, 0.30], font_size=11.5,
-    )
-    s_pm.notes_slide.notes_text_frame.text = _strip_dots('사업관리 방법론 및 단계별 산출물')
+    slide_specs.append({
+        'archetype': 'wbs_gantt_timeline',
+        'profile': pm_prof,
+        'title': chapters[3]['title'] if len(chapters) > 3 else '사업관리 방법론 및 단계별 WBS 일정',
+        'governing': chapters[3]['summary'] if len(chapters) > 3 else '표준 방법론 기반 단계별 게이트 관리',
+        'tasks': _phases_to_wbs_tasks(phases),
+    })
 
-    # Slide N: Vendor Evidence Separation
-    dc_pal, dc_pid = _get_role_palette(design_pairing, 'data', default_dark=False)
-    s_ev = _init_slide_chrome(
-        prs, slide_no=total_slides, total_slides=total_slides,
-        category_tag='04 VENDOR EVIDENCE GUARD',
-        title='제안사 사실 확인 필요 항목 분리 현황',
-        governing=f'미확인 제안사 사실 {len(pending)}건은 추측 작성 없이 {VENDOR_EVIDENCE_TAG}로 분리 관리한다',
-        palette=dc_pal, profile_id=dc_pid,
-        footer_text='Zero-Fabrication Guard 적용 결과',
-    )
-    ev_rows = [
-        [
-            VENDOR_EVIDENCE_TAG,
-            _strip_dots(ev.get('category', ev.get('item', '제안사 증빙'))),
-            _strip_dots(ev.get('required_proof_document') or ev.get('required_document') or ev.get('proof_doc') or '공식 증빙서류'),
-        ]
-        for ev in pending[:8] if isinstance(ev, dict)
-    ] or [['확인 완료', '필수 증빙 매핑 완료', 'Knowledge Base 증빙 연결됨']]
-    _add_native_table(
-        s_ev,
-        ['상태 태그', '확인 필요 항목', '요구 증빙 서류'],
-        ev_rows,
-        palette=dc_pal, col_weights=[0.26, 0.42, 0.32], font_size=11.5,
-    )
-    s_ev.notes_slide.notes_text_frame.text = _strip_dots('제안사 확인 필요 항목 분리 명세')
+    # N+2. Evidence Guard Split
+    verified_items, unconfirmed_items = _build_evidence_split_items(req_responses, pending)
+    slide_specs.append({
+        'archetype': 'evidence_guard_split',
+        'profile': data_prof,
+        'title': '원문 근거 확인 및 제안사 확인 필요 항목 분리',
+        'governing': f'미확인 제안사 사실 {len(pending)}건은 추측 작성 없이 {VENDOR_EVIDENCE_TAG}로 분리 관리한다',
+        'verified_items': verified_items,
+        'unconfirmed_items': unconfirmed_items,
+    })
 
-    prs.save(out_path)
+    res = compose_diverse_deck_pptx(
+        slide_specs,
+        out_path,
+        template_pptx=template_pptx,
+        profile_specs=profile_specs,
+        deck_title=f'{meta.get("title", "제안 사업")} 상세 기술제안서',
+    )
     return {
+        **res,
         'pptx_path': str(out_path),
-        'slide_count': len(prs.slides),
-        'sha256': sha(out_path),
-        'profiles_used': sorted({cov_pid, st_pid, tech_pid, pm_pid, dc_pid}),
     }
 
 
@@ -1398,13 +1740,15 @@ def build_bid_presentation_pptx(
     methodology_plan: dict[str, Any] | None = None,
     cost_plan: dict[str, Any] | None = None,
     evidence_result: dict[str, Any] | None = None,
+    template_pptx: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Engine 13: Build editable 03_bid_presentation.pptx (executive bid defense deck)
-    with multi-profile design pairing, native charts/tables, Pretendard OOXML typography,
-    and uncapped slide scaling across evaluation criteria & requirements.
+    """Engine 13: Build editable 03_bid_presentation.pptx via apex86.compose_diverse_deck_pptx
+    across diverse visual archetypes, native charts/tables, Pretendard OOXML typography,
+    visual_dna chrome styles, and uncapped auto-pagination.
     """
+    from apex86_visual_bridge import compose_diverse_deck_pptx  # type: ignore
+
     out_path = Path(out_pptx)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
     meta = proposal_doc.get('project_meta') or _extract_project_meta(rfp_analysis)
     req_responses = proposal_doc.get('requirement_responses') or []
     eval_rows = compliance.get('evaluation_mapping_table') or []
@@ -1416,290 +1760,203 @@ def build_bid_presentation_pptx(
     methodology_plan = methodology_plan or {}
     cost_plan = cost_plan or {}
 
-    # Dynamic slide plan without arbitrary slide cap
-    req_chunks = [req_responses[i:i + 4] for i in range(0, max(1, len(req_responses)), 4)]
-    total_slides = 6 + len(req_chunks)
+    profile_specs = _build_profile_specs_map(design_pairing)
+    cov_prof = _get_role_profile_entry(design_pairing, 'cover_divider', default_dark=True)
+    st_prof = _get_role_profile_entry(design_pairing, 'executive_strategy', default_dark=False)
+    data_prof = _get_role_profile_entry(design_pairing, 'data_cost', default_dark=False)
+    tech_prof = _get_role_profile_entry(design_pairing, 'technical_architecture', default_dark=False)
+    pm_prof = _get_role_profile_entry(design_pairing, 'program_management', default_dark=False)
 
-    prs = Presentation()
-    prs.slide_width = Inches(13.333333)
-    prs.slide_height = Inches(7.5)
-
-    deck_slides_meta: list[dict[str, Any]] = []
-
-    # 1. Cover Slide (Cover/Divider profile)
-    cov_pal, cov_pid = _get_role_palette(design_pairing, 'cover', default_dark=True)
-    cov_fg = _safe_fg_for_bg(cov_pal['bg'], cov_pal['ink'])
-    s1 = prs.slides.add_slide(prs.slide_layouts[6])
-    s1.background.fill.solid()
-    s1.background.fill.fore_color.rgb = _rgb(cov_pal['bg'])
-    _add_box(s1, 0.7, 0.9, 0.16, 2.8, fill=cov_pal['accent'], name='BID_COVER_BAR')
-    _add_textbox(s1, 1.05, 0.9, 11.3, 0.45, f'EXECUTIVE BID PRESENTATION   |   PROFILE {cov_pid}', size_pt=13, fg=cov_pal['accent'], bold=True)
-    _add_textbox(s1, 1.05, 1.48, 11.4, 1.5, f'{meta["title"]}\n입찰 제안 발표자료', size_pt=38, fg=cov_fg, bold=True)
-    _add_textbox(s1, 1.05, 3.25, 11.2, 0.9, f'사업 목적: {meta["purpose"]}\n기간: {meta["period"]}   |   예산: {meta["budget"]}', size_pt=16, fg=cov_pal.get('muted', cov_fg))
-    kpi_labels = [
-        ('요구사항 대응', f'{len(req_responses)}건 / 100%'),
-        ('세부조건 추적', f'{len(rtm_rows)}건 / 100%'),
-        ('평가항목 매핑', f'{len(eval_rows)}건'),
-        ('확인 필요 증빙', f'{len(pending)}건'),
-    ]
-    for idx, (k_label, k_val) in enumerate(kpi_labels):
-        kx = 1.05 + idx * 2.88
-        _add_box(
-            s1, kx, 4.75, 2.68, 1.35,
-            f'{k_label}\n{k_val}',
-            fill=cov_pal['surface'], stroke=cov_pal['accent'],
-            size_pt=16, fg=_safe_fg_for_bg(cov_pal['surface'], cov_fg), bold=True, align=PP_ALIGN.CENTER,
-        )
-    s1.notes_slide.notes_text_frame.text = _strip_dots(f'입찰 발표 표지 / {meta["title"]}')
-    deck_slides_meta.append({
-        'id': 'S01', 'role': 'cover', 'profile_id': cov_pid, 'palette': cov_pal,
-        'title': f'{meta["title"]} 입찰 제안 발표자료',
-        'governing': f'{meta["purpose"]} 달성을 위한 검증 중심 제안',
-        'bullets': [f'{k}: {v}' for k, v in kpi_labels],
-        'req_ids': [],
-    })
-
-    # 2. Strategy & Win Themes (Strategy profile)
-    st_pal, st_pid = _get_role_palette(design_pairing, 'strategy', default_dark=False)
-    s2 = _init_slide_chrome(
-        prs, slide_no=2, total_slides=total_slides,
-        category_tag='01 STRATEGY & CSF',
-        title='사업 이해 및 핵심 수주 전략',
-        governing=f'{meta["title"]}의 성공적 이행을 위해 {len(win_themes)}대 핵심 전략과 CSF를 수립하였다',
-        palette=st_pal, profile_id=st_pid,
-        footer_text=f'{meta["title"]}   |   수주 전략',
-    )
-    cards = (win_themes[:3] + ['요구사항 전수 추적 및 품질 게이트'] * 3)[:3]
-    for idx, theme in enumerate(cards):
-        cx = 0.55 + idx * 4.15
-        _add_box(s2, cx, 1.95, 3.92, 0.52, f'WIN THEME 0{idx + 1}', fill=st_pal['accent'], size_pt=13, fg='#FFFFFF', bold=True, align=PP_ALIGN.CENTER)
-        _add_box(
-            s2, cx, 2.52, 3.92, 2.35,
-            f'{theme}\n\n대응 CSF: {csfs[idx % max(1, len(csfs))] if csfs else "안정적 사업 완수"}',
-            fill=st_pal['surface'], stroke=st_pal['line'], size_pt=13.5, fg=_safe_fg_for_bg(st_pal['surface'], st_pal['ink']), align=PP_ALIGN.LEFT,
-        )
-    _add_box(
-        s2, 0.55, 5.15, 12.23, 1.45,
-        f'사업 범위 요약: {meta["scope"]}\n'
-        f'원칙: RFP 원문 요구사항과 미확인 제안사 증빙({VENDOR_EVIDENCE_TAG})을 엄격히 분리한다.',
-        fill=st_pal['surface'], stroke=st_pal['accent_secondary'], size_pt=12.5, fg=_safe_fg_for_bg(st_pal['surface'], st_pal['ink']),
-    )
-    s2.notes_slide.notes_text_frame.text = _strip_dots('수주 전략 및 고객 핵심 성공요인 설명')
-    deck_slides_meta.append({
-        'id': 'S02', 'role': 'strategy', 'profile_id': st_pid, 'palette': st_pal,
-        'title': '사업 이해 및 핵심 수주 전략',
-        'governing': f'{len(win_themes)}대 핵심 전략으로 발주기관 핵심 성공요인 충족',
-        'bullets': cards,
-        'req_ids': [],
-    })
-
-    # 3. Evaluation Criteria & Weight Chart (Data/Cost profile)
-    dc_pal, dc_pid = _get_role_palette(design_pairing, 'data', default_dark=False)
-    s3 = _init_slide_chrome(
-        prs, slide_no=3, total_slides=total_slides,
-        category_tag='02 EVALUATION ALIGNMENT',
-        title='평가항목 대응 전략 및 배점 비례 심층도 배분',
-        governing='평가위원 판단 질문에 맞춰 배점 비례로 제안서 깊이와 증적을 배분한다',
-        palette=dc_pal, profile_id=dc_pid,
-        footer_text='평가항목 대응 매핑표 기반',
-    )
-    eval_table_rows = [
-        [r['eval_id'], r['criterion_name'], str(r['max_score']), r['evaluator_question'][:48], r['response_strategy'][:48]]
-        for r in eval_rows[:6]
-    ] or [['EVAL-01', '기술 및 수행능력', 'UNSPECIFIED_IN_RFP', '요구사항 이행 실현 가능성', '10항목 상세 설계 및 검증 근거']]
-    _add_native_table(
-        s3,
-        ['ID', '평가항목', '배점', '평가위원 핵심 질문', '대응 전략'],
-        eval_table_rows,
-        x=0.55, y=1.88, w=7.65, h=4.75,
-        palette=dc_pal, col_weights=[0.11, 0.22, 0.14, 0.27, 0.26], font_size=10.5,
-    )
-    # Add native OOXML bar chart on right side showing depth allocation %
-    cdata = CategoryChartData()
-    chart_items = eval_rows[:5] or [{'criterion_name': '기술성', 'depth_allocation_pct': 100.0}]
-    cdata.categories = [_strip_dots(r['criterion_name'])[:12] for r in chart_items]
-    equal_share = round(100.0 / max(1, len(chart_items)), 1)
-    chart_values = []
-    for r in chart_items:
-        raw_v = r.get('depth_allocation_pct')
-        chart_values.append(float(raw_v) if isinstance(raw_v, (int, float)) else equal_share)
-    cdata.add_series('대응 비중(%)', chart_values)
-    ch_shape = s3.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(8.35), Inches(1.88), Inches(4.43), Inches(4.75), cdata)
-    ch = ch_shape.chart
-    ch.has_title = True
-    ch.chart_title.text_frame.text = '평가항목별 대응 비중(%)'
-    ch.has_legend = False
-    for sr in ch.series:
-        sr.format.fill.solid()
-        sr.format.fill.fore_color.rgb = _rgb(dc_pal['accent'])
-    s3.notes_slide.notes_text_frame.text = _strip_dots('평가항목 배점 및 대응 비중 차트')
-    deck_slides_meta.append({
-        'id': 'S03', 'role': 'quantitative', 'profile_id': dc_pid, 'palette': dc_pal,
-        'title': '평가항목 대응 전략 및 배점 비례 심층도 배분',
-        'governing': '평가위원 핵심 질문에 1대1 증적과 대응 전략을 배치한다',
-        'bullets': [f'{r["criterion_name"]}: {r["max_score"]}' for r in eval_rows[:5]],
-        'chart': {
-            'type': 'bar',
-            'categories': [_strip_dots(r['criterion_name'])[:14] for r in chart_items],
-            'values': chart_values,
+    # 1. Cover Executive
+    slide_specs: list[dict[str, Any]] = [
+        {
+            'archetype': 'cover_executive',
+            'profile': cov_prof,
+            'eyebrow': 'EXECUTIVE BID PRESENTATION',
+            'title': f'{meta["title"]} 입찰 제안 발표자료',
+            'subtitle': f'사업 목적: {meta["purpose"]} | 기간: {meta["period"]} | 예산: {meta["budget"]}',
+            'hero_callout': f'요구사항 {len(req_responses)}건 100% 추적 및 미확인 증빙 {len(pending)}건 분리 관리',
+            'kpis': [
+                {'label': '요구사항 대응', 'value': f'{len(req_responses)}건 / 100%'},
+                {'label': '세부조건 추적', 'value': f'{len(rtm_rows)}건 / 100%'},
+                {'label': '평가항목 매핑', 'value': f'{len(eval_rows)}건'},
+                {'label': '확인 필요 증빙', 'value': f'{len(pending)}건'},
+            ],
+            'bullets': [f'요구사항 {len(req_responses)}건', f'세부조건 {len(rtm_rows)}건', f'평가항목 {len(eval_rows)}건'],
+            'req_ids': [],
         },
-        'req_ids': [],
-    })
+        # 2. Strategy Pillars
+        {
+            'archetype': 'strategy_pillars',
+            'profile': st_prof,
+            'title': '사업 이해 및 핵심 수주 전략 (Win Themes)',
+            'governing': f'{meta["title"]}의 성공적 이행을 위해 {len(win_themes)}대 핵심 전략과 CSF를 수립하였다',
+            'csf_banner': ', '.join(csfs[:3]) if csfs else '발주기관 핵심 성공요인 및 무중단 이행 확보',
+            'pillars': [
+                {
+                    'title': f'WIN THEME 0{i}',
+                    'summary': wt,
+                    'items': [
+                        f'대응 CSF: {csfs[(i - 1) % len(csfs)]}' if csfs else '안정적 사업 완수',
+                        f'요구사항 {len(req_responses)}건 전수 연계',
+                    ],
+                }
+                for i, wt in enumerate((win_themes[:3] or ['요구사항 전수 추적 및 품질 게이트']), 1)
+            ],
+            'foundation': f'사업 범위 요약: {meta["scope"]} | 원칙: 미확인 제안사 증빙({VENDOR_EVIDENCE_TAG}) 엄격 분리',
+            'bullets': list(win_themes[:3]),
+            'req_ids': [],
+        },
+        # 3. Evaluation Split Chart
+        {
+            'archetype': 'evaluation_split_chart',
+            'profile': data_prof,
+            'title': '평가항목 대응 전략 및 배점 비례 심층도 배분',
+            'governing': '평가위원 판단 질문에 맞춰 배점 비례로 제안서 깊이와 증적을 배분한다',
+            'criteria': _eval_criteria_to_chart_rows(eval_rows),
+            'chart_title': '평가항목별 대응 비중 및 배점',
+            'bullets': [f'{r["criterion_name"]}: {r["max_score"]}' for r in eval_rows[:5]],
+            'req_ids': [],
+        },
+    ]
 
-    # 4. Technical Architecture (Technical Architecture profile)
-    tech_pal, tech_pid = _get_role_palette(design_pairing, 'technical', default_dark=False)
+    # 4. Architecture Layered
     tech_layers = _extract_tech_layers(tech_proposal)
     arch_summary_txt = _strip_dots(
         tech_proposal.get('architecture_summary')
         or (', '.join(dd.get('title', '') for dd in (tech_proposal.get('domain_designs') or []) if isinstance(dd, dict)) if tech_proposal.get('domain_designs') else '')
         or f'{meta["project_type"]} 표준 계층 아키텍처 적용'
     )
-    s4 = _init_slide_chrome(
-        prs, slide_no=4, total_slides=total_slides,
-        category_tag='03 TECHNICAL ARCHITECTURE',
-        title='목표 아키텍처 및 도메인 기술 구현 구조',
-        governing=arch_summary_txt,
-        palette=tech_pal, profile_id=tech_pid,
-        footer_text=f'도메인: {meta["project_type"]}   |   표준 기술 및 보안 통제 반영',
-    )
-    layers = tech_layers or [
-        {'name': '사용자 및 채널 계층', 'description': '접근 제어 및 표준 인터페이스 제공'},
-        {'name': '업무 및 연계 계층', 'description': '핵심 비즈니스 로직 및 API 연계 처리'},
-        {'name': '데이터 및 AI 계층', 'description': '표준 데이터 모델 및 무결성 관리'},
-        {'name': '인프라, 보안 및 DR 계층', 'description': '이중화, 암호화, RTO/RPO 복구 체계'},
-    ]
-    for l_idx, layer in enumerate(layers[:4]):
-        ly = 1.92 + l_idx * 1.18
-        lname = _strip_dots(layer.get('name', layer.get('title', f'계층 {l_idx + 1}'))) if isinstance(layer, dict) else _strip_dots(layer)
-        ldesc = _strip_dots(layer.get('description', layer.get('summary', '표준 설계 및 검증 적용'))) if isinstance(layer, dict) else ''
-        _add_box(s4, 0.55, ly, 3.15, 0.96, lname, fill=tech_pal['accent'] if l_idx == 0 else tech_pal['accent_secondary'], size_pt=14, fg='#FFFFFF', bold=True, align=PP_ALIGN.CENTER)
-        _add_box(s4, 3.88, ly, 8.90, 0.96, ldesc, fill=tech_pal['surface'], stroke=tech_pal['line'], size_pt=13, fg=_safe_fg_for_bg(tech_pal['surface'], tech_pal['ink']))
-    s4.notes_slide.notes_text_frame.text = _strip_dots('목표 아키텍처 계층 및 보안/복구 구조')
-    deck_slides_meta.append({
-        'id': 'S04', 'role': 'architecture', 'profile_id': tech_pid, 'palette': tech_pal,
+    slide_specs.append({
+        'archetype': 'architecture_layered',
+        'profile': tech_prof,
         'title': '목표 아키텍처 및 도메인 기술 구현 구조',
-        'governing': _strip_dots(tech_proposal.get('architecture_summary') or '표준 계층 아키텍처 적용'),
-        'bullets': [
-            _strip_dots(l.get('name', l.get('title', ''))) if isinstance(l, dict) else _strip_dots(l)
-            for l in layers[:4]
-        ],
+        'governing': arch_summary_txt,
+        'layers': tech_layers[:4],
+        'bullets': [l['name'] for l in tech_layers[:4]],
         'req_ids': [r['req_id'] for r in req_responses],
     })
 
-    # 5..4+K. Requirement Traceability & 10-Section Execution Slides (uncapped)
-    slide_cursor = 5
-    for c_idx, chunk in enumerate(req_chunks, 1):
-        sl_req = _init_slide_chrome(
-            prs, slide_no=slide_cursor, total_slides=total_slides,
-            category_tag=f'04 REQUIREMENT EXECUTION ({c_idx}/{len(req_chunks)})',
-            title=f'요구사항 상세 대응 및 검증 기준 ({", ".join(r["req_id"] for r in chunk) if chunk else "REQ"})',
-            governing='RFP 원문 세부 조건을 10항목 수행방안과 시험 기준에 1대1로 연결한다',
-            palette=tech_pal, profile_id=tech_pid,
-            footer_text='양방향 요구사항 추적표(06_requirement_traceability_matrix) 연계',
-        )
-        chunk_rows = [
-            [
-                r['req_id'],
-                r['name'],
-                f'{len(r["sub_conditions"])}건',
-                r['sections_10']['3. 세부 수행방안'][:65],
-                r['sections_10']['8. 검증 및 완료 기준'][:60],
-            ]
-            for r in chunk
-        ] or [['REQ-001', '기본 요구사항', '1건', '상세 수행방안 수립', '전수 시험 완료']]
-        _add_native_table(
-            sl_req,
-            ['REQ-ID', '요구사항명', '세부조건', '세부 수행방안', '검증 및 완료 기준'],
-            chunk_rows,
-            palette=tech_pal, col_weights=[0.13, 0.22, 0.10, 0.29, 0.26], font_size=11.0,
-        )
-        sl_req.notes_slide.notes_text_frame.text = _strip_dots(
-            '대응 요구사항: ' + ', '.join(r['req_id'] for r in chunk)
-        )
-        deck_slides_meta.append({
-            'id': f'S{slide_cursor:02d}', 'role': 'traceability', 'profile_id': tech_pid, 'palette': tech_pal,
-            'title': f'요구사항 상세 대응 ({c_idx}/{len(req_chunks)})',
-            'governing': '세부 조건 100% 추적 및 시험 완료 기준 명시',
-            'bullets': [f'{r["req_id"]} {r["name"]}' for r in chunk],
-            'req_ids': [r['req_id'] for r in chunk],
+    # 5..4+R. Requirement Bento Slides (uncapped, zero truncation)
+    for resp in req_responses:
+        sec10 = resp.get('sections_10') or {}
+        slide_specs.append({
+            'archetype': 'requirement_bento',
+            'profile': tech_prof,
+            'req_id': resp['req_id'],
+            'title': f'{resp["req_id"]} {resp["name"]} 상세 대응',
+            'governing': sec10.get('2. 제안 전략') or '세부 조건 100% 추적 및 시험 완료 기준 명시',
+            'source_ref': f'{resp.get("section", "RFP 본문")} ({resp.get("source_id", "")})',
+            'understanding': sec10.get('1. 요구사항 이해', ''),
+            'strategy': sec10.get('2. 제안 전략', ''),
+            'methodology': sec10.get('4. 적용 기술 및 방법론', ''),
+            'process': sec10.get('5. 단계별 수행절차', ''),
+            'deliverables': sec10.get('7. 산출물', ''),
+            'rnr': sec10.get('6. 담당 역할 및 책임', ''),
+            'verification': sec10.get('8. 검증 및 완료 기준', ''),
+            'evidence': (
+                f'{sec10.get("3. 세부 수행방안", "")}\n'
+                f'{sec10.get("9. 기대효과", "")}\n'
+                f'{sec10.get("10. 원문 요구사항 대응 근거", "")}'
+            ).strip(),
+            'zone_char_budget': 420,
+            'bullets': [f'{s["sub_id"]}: {s["text"]}' for s in (resp.get('sub_conditions') or [])[:4]],
+            'req_ids': [resp['req_id']],
         })
-        slide_cursor += 1
 
-    # N-1. Program Management, Methodology, WBS & Cost Alignment (Program Management profile)
-    pm_pal, pm_pid = _get_role_palette(design_pairing, 'program', default_dark=False)
-    s_pm = _init_slide_chrome(
-        prs, slide_no=slide_cursor, total_slides=total_slides,
-        category_tag='05 PROGRAM MANAGEMENT & WBS',
-        title='수행 방법론, 단계별 일정 및 자원 배분 계획',
-        governing=f'{_strip_dots(methodology_plan.get("methodology_name", "표준 수행 방법론"))} 기반 단계별 게이트 및 공수 정합성 확보',
-        palette=pm_pal, profile_id=pm_pid,
-        footer_text=f'사업 기간: {meta["period"]}   |   예산 기준: {meta["budget"]}',
-    )
+    # WBS Gantt Timeline
     phases = methodology_plan.get('phases') or []
-    pm_rows = [
-        [
-            _strip_dots(p.get('name', p.get('phase', f'Phase {i}'))),
-            _strip_dots(p.get('objective', p.get('description', '단계 수행'))),
-            _strip_dots(', '.join(p.get('deliverables', [])[:3]) or '단계 산출물'),
-            _strip_dots(p.get('exit_criteria') or p.get('gate') or p.get('verification') or '단계 검수 통과'),
-        ]
-        for i, p in enumerate(phases[:6], 1) if isinstance(p, dict)
-    ] or [['착수 및 분석', '요구사항 상세화 및 기준선 확정', '사업수행계획서', '착수 보고 승인']]
-    _add_native_table(
-        s_pm,
-        ['추진 단계', '핵심 활동', '주요 산출물', '단계 완료 기준'],
-        pm_rows,
-        palette=pm_pal, col_weights=[0.20, 0.34, 0.24, 0.22], font_size=11.0,
-    )
-    s_pm.notes_slide.notes_text_frame.text = _strip_dots('사업관리 WBS 및 품질 게이트 설명')
-    deck_slides_meta.append({
-        'id': f'S{slide_cursor:02d}', 'role': 'timeline', 'profile_id': pm_pid, 'palette': pm_pal,
-        'title': '수행 방법론, 단계별 일정 및 자원 배분 계획',
-        'governing': '단계별 산출물 및 완료 게이트 중심 사업관리',
-        'bullets': [r[0] for r in pm_rows],
+    wbs_tasks = _phases_to_wbs_tasks(phases)
+    slide_specs.append({
+        'archetype': 'wbs_gantt_timeline',
+        'profile': pm_prof,
+        'title': '수행 방법론, 단계별 WBS 일정 및 주공정 계획',
+        'governing': f'{_strip_dots(methodology_plan.get("methodology_name", "표준 수행 방법론"))} 기반 단계별 게이트 및 공수 정합성 확보',
+        'tasks': wbs_tasks,
+        'bullets': [t['name'] for t in wbs_tasks[:5]],
         'req_ids': [],
     })
-    slide_cursor += 1
 
-    # N. Vendor Evidence Guard & Closing (Data/Cost or Cover profile)
-    s_end = _init_slide_chrome(
-        prs, slide_no=slide_cursor, total_slides=total_slides,
-        category_tag='06 QUALITY GATE & VENDOR EVIDENCE',
-        title='품질 게이트 및 제안사 확인 필요 항목 분리',
-        governing=f'미확인 제안사 사실 {len(pending)}건은 추측 없이 {VENDOR_EVIDENCE_TAG}로 분리하여 입찰 무결성을 보증한다',
-        palette=dc_pal, profile_id=dc_pid,
-        footer_text='Zero-Fabrication Guard & Proposal Release Gate',
-    )
-    ev_rows = [
-        [
-            VENDOR_EVIDENCE_TAG,
-            _strip_dots(e.get('category', e.get('item', '제안사 확인 항목'))),
-            _strip_dots(e.get('required_proof_document') or e.get('required_document') or e.get('proof_doc') or '증빙 서류'),
+    # RAID Risk 2x2 Matrix from RFP ambiguities/conflicts/omissions
+    raid_items: list[dict[str, Any]] = []
+    for idx, conflict in enumerate((rfp_analysis.get('conflicts') or [])[:2], 1):
+        desc = _strip_dots(conflict.get('description') if isinstance(conflict, dict) else conflict)
+        raid_items.append({
+            'id': f'R-{idx:02d}', 'type': '상충위험', 'title': desc[:42] or '문서 간 조건 상충',
+            'probability': 4, 'impact': 5,
+            'mitigation': '사전질의서 제출 및 착수 기준선 명문화', 'verification': '사전질의 회신 및 기준선 합의서',
+        })
+    for idx, amb in enumerate((rfp_analysis.get('ambiguities') or [])[:2], len(raid_items) + 1):
+        desc = _strip_dots(amb.get('description') if isinstance(amb, dict) else amb)
+        raid_items.append({
+            'id': f'I-{idx:02d}', 'type': '모호이슈', 'title': desc[:42] or '세부 기준 구체화 필요',
+            'probability': 3, 'impact': 4,
+            'mitigation': '요구사항 상세화 워크숍 및 프로토타입 검증', 'verification': '요구사항 추적표 및 승인 회의록',
+        })
+    if not raid_items:
+        raid_items = [
+            {'id': 'R-01', 'type': '위험', 'title': '데이터 이관 및 전환 지연 위험', 'probability': 4, 'impact': 4,
+             'mitigation': '사전 모의 이관 2회 이상 및 롤백 절차 수립', 'verification': '이관 리허설 결과서'},
+            {'id': 'R-02', 'type': '위험', 'title': '연계 인터페이스 규격 변경', 'probability': 3, 'impact': 4,
+             'mitigation': '초기 ICD 동결 및 모의 테스트 선행', 'verification': '통합 연계 시험 결과서'},
         ]
-        for e in pending[:6] if isinstance(e, dict)
-    ] or [['VERIFIED', '필수 제안사 증빙 확인 완료', 'KB 증빙 연동']]
-    _add_native_table(
-        s_end,
-        ['분류 태그', '확인 필요 항목', '제출 전 필수 증빙'],
-        ev_rows,
-        palette=dc_pal, col_weights=[0.26, 0.40, 0.34], font_size=11.5,
-    )
-    s_end.notes_slide.notes_text_frame.text = _strip_dots('제안사 확인 필요 항목 및 게이트 요약')
-    deck_slides_meta.append({
-        'id': f'S{slide_cursor:02d}', 'role': 'decision', 'profile_id': dc_pid, 'palette': dc_pal,
+    slide_specs.append({
+        'archetype': 'raid_matrix_2x2',
+        'profile': pm_prof,
+        'title': '핵심 위험(RAID) 사전 식별 및 완화 대응 체계',
+        'governing': '발주기관 사전질의서 및 착수 위험등록부와 연동하여 선제적 완화 통제를 적용한다',
+        'items': raid_items,
+        'bullets': [f'{r["id"]}: {r["title"]}' for r in raid_items[:4]],
+        'req_ids': [],
+    })
+
+    # Evidence Guard Split
+    verified_items, unconfirmed_items = _build_evidence_split_items(req_responses, pending)
+    slide_specs.append({
+        'archetype': 'evidence_guard_split',
+        'profile': data_prof,
         'title': '품질 게이트 및 제안사 확인 필요 항목 분리',
-        'governing': '사실과 제안 방안을 엄격히 분리하여 허위 기재 차단',
-        'bullets': [f'{r[0]} {r[1]}' for r in ev_rows[:4]],
+        'governing': f'미확인 제안사 사실 {len(pending)}건은 추측 없이 {VENDOR_EVIDENCE_TAG}로 분리하여 입찰 무결성을 보증한다',
+        'verified_items': verified_items,
+        'unconfirmed_items': unconfirmed_items,
+        'bullets': [f'{VENDOR_EVIDENCE_TAG} {u["item"]}' for u in unconfirmed_items[:4]] or ['VERIFIED'],
         'req_ids': [],
     })
 
-    prs.save(out_path)
+    composed = compose_diverse_deck_pptx(
+        slide_specs,
+        out_path,
+        template_pptx=template_pptx,
+        profile_specs=profile_specs,
+        deck_title=f'{meta["title"]} 입찰 제안 발표자료',
+    )
+
+    # Enrich slides_meta with full spec data so HTML engine & 1:1 speaker script have rich details
+    from apex86_visual_bridge import paginate_slide_specs, resolve_slide_profile  # type: ignore
+    paginated_specs = paginate_slide_specs(slide_specs)
+    enriched_meta: list[dict[str, Any]] = []
+    for idx, (smeta, pspec) in enumerate(zip(composed['slides_meta'], paginated_specs), 1):
+        resolved = resolve_slide_profile(pspec, profile_specs=profile_specs)
+        merged_slide = copy.deepcopy(pspec)
+        merged_slide.update({
+            'id': f'S{idx:02d}',
+            'slide_number': idx,
+            'role': resolved['role'],
+            'profile_id': resolved['profile_id'],
+            'palette': resolved['palette'],
+            'typography': resolved['typography'],
+            'visual_grammar': resolved['visual_grammar'],
+            'visual_dna': resolved.get('visual_dna', {}),
+            'archetype': smeta['archetype'],
+            'pattern_id': smeta['pattern_id'],
+            'title': smeta['title'],
+        })
+        enriched_meta.append(merged_slide)
+
     return {
+        **composed,
         'pptx_path': str(out_path),
-        'slide_count': len(prs.slides),
-        'sha256': sha(out_path),
-        'slides_meta': deck_slides_meta,
-        'profiles_used': sorted({s['profile_id'] for s in deck_slides_meta}),
+        'slides_meta': enriched_meta,
     }
 
 
@@ -1712,276 +1969,53 @@ def build_offline_motion_html(
     design_pairing: dict[str, Any] | None = None,
     rfp_analysis: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Engine 13: Generate 100% standalone zero-network offline interactive Motion HTML
-    with keyboard navigation, progress bar, requirement traceability drawer, and zero external URLs.
+    """Engine 13: Build standalone zero-network interactive HTML via apex86.build_v7_interactive_html
+    (vendored D3 v7.9.2, CSP connect-src 'none', 0 external URLs, 3-viewport responsive).
     """
-    out_path = Path(out_html)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    slides_meta = deck_spec.get('slides_meta') or [
-        {
+    from apex86_visual_bridge import build_v7_interactive_html  # type: ignore
+
+    meta = _extract_project_meta(rfp_analysis or {})
+    slides_meta = copy.deepcopy(deck_spec.get('slides_meta') or [])
+    if not slides_meta:
+        slides_meta = [{
             'id': 'S01',
-            'role': 'cover',
-            'profile_id': 'D01',
-            'palette': _DARK_PALETTE,
-            'title': '입찰 제안 발표자료',
+            'archetype': 'cover_executive',
+            'title': f'{meta["title"]} 입찰 제안 발표자료',
             'governing': '오프라인 인터랙티브 제안 데크',
-            'bullets': ['요구사항 추적성 및 평가항목 매핑 지원'],
+            'kpis': [{'label': '요구사항 추적', 'value': '100%'}],
             'req_ids': [],
-        }
-    ]
+        }]
+
     rtm_rows = compliance.get('requirement_traceability_matrix') or []
     eval_rows = compliance.get('evaluation_mapping_table') or []
     qa_items = (qa_data or {}).get('qa_items') or []
-    meta = _extract_project_meta(rfp_analysis or {})
 
-    payload = _clean_nested({
-        'project_title': meta['title'],
+    # Attach traceability summary references to slides so search filter finds all REQ/SUB/EVAL/QA tokens
+    all_req_tokens = sorted({str(r.get('req_id', '')) for r in rtm_rows if r.get('req_id')})
+    all_sub_tokens = [f"{r.get('sub_id', '')}:{r.get('compliance_status', '')}" for r in rtm_rows[:24]]
+    if slides_meta:
+        slides_meta[0].setdefault('traceability_summary', all_sub_tokens)
+        slides_meta[0].setdefault('qa_preview', [q.get('question', '') for q in qa_items[:5]])
+        if not slides_meta[0].get('req_ids'):
+            slides_meta[0]['req_ids'] = all_req_tokens
+
+    cov_prof = _get_role_profile_entry(design_pairing, 'cover_divider', default_dark=True)
+    deck_payload = {
+        'title': meta['title'],
+        'theme': cov_prof.get('theme', 'dark'),
+        'palette': cov_prof.get('palette', dict(_DARK_PALETTE)),
         'slides': slides_meta,
         'rtm': rtm_rows,
         'eval_map': eval_rows,
-        'qa': qa_items[:12],
-    })
-    safe_json = json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
-    safe_json = safe_json.replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
-    if _EXTERNAL_URL_RE.search(safe_json):
-        # Strip any accidental external URL inside embedded payload for strict offline safety
-        safe_json = _EXTERNAL_URL_RE.sub('[EXTERNAL_URL_REDACTED]', safe_json)
+        'qa_items': qa_items[:12],
+    }
 
-    title_esc = _html.escape(_strip_dots(meta['title']))
-    html_doc = f"""<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
-<title>{title_esc} | Offline Bid Motion Deck</title>
-<style>
-:root {{
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --ink: #f8fafc;
-  --muted: #cbd5e1;
-  --line: #334155;
-  --accent: #38bdf8;
-  --accent2: #2dd4bf;
-  --ease: cubic-bezier(.22, 1, .36, 1);
-}}
-* {{ box-sizing: border-box; }}
-html, body {{
-  margin: 0; padding: 0; width: 100%; height: 100%;
-  background: var(--bg); color: var(--ink);
-  font-family: 'Pretendard', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
-  overflow: hidden;
-}}
-body {{
-  display: grid;
-  grid-template-rows: 48px 4px minmax(0, 1fr) 44px;
-}}
-header {{
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line);
-  font-size: 13px;
-}}
-.brand {{ font-weight: 700; display: flex; align-items: center; gap: 10px; }}
-.pill {{
-  padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-  background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid var(--accent);
-}}
-.controls {{ display: flex; align-items: center; gap: 8px; }}
-button {{
-  background: var(--bg); color: var(--ink); border: 1px solid var(--line);
-  border-radius: 6px; padding: 5px 11px; font-size: 12px; cursor: pointer; font-weight: 600;
-}}
-button:hover, button:focus-visible {{ border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }}
-#progress-track {{ width: 100%; height: 4px; background: var(--line); }}
-#progress-fill {{ height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 320ms var(--ease); }}
-main {{
-  position: relative; padding: 28px 40px; overflow-y: auto;
-  display: flex; align-items: stretch; justify-content: center;
-}}
-.slide-stage {{
-  width: 100%; max-width: 1180px; background: var(--surface); border: 1px solid var(--line);
-  border-radius: 14px; padding: 36px 42px; display: flex; flex-direction: column; gap: 18px;
-  animation: slideEnter 360ms var(--ease);
-}}
-@keyframes slideEnter {{
-  from {{ opacity: 0; transform: translateY(10px); }}
-  to {{ opacity: 1; transform: translateY(0); }}
-}}
-@media (prefers-reduced-motion: reduce) {{
-  .slide-stage {{ animation: none; }}
-  #progress-fill {{ transition: none; }}
-}}
-.eyebrow {{ font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; }}
-.slide-title {{ font-size: 30px; font-weight: 800; line-height: 1.25; margin: 0; }}
-.governing {{ font-size: 17px; color: var(--accent2); font-weight: 600; margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }}
-.bullets {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 6px; }}
-.card {{
-  background: rgba(15, 23, 42, 0.55); border: 1px solid var(--line); border-radius: 10px;
-  padding: 16px 18px; font-size: 14px; line-height: 1.55;
-}}
-.req-chips {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }}
-.chip {{
-  font-size: 11px; padding: 3px 9px; border-radius: 999px;
-  background: rgba(45, 212, 191, 0.14); color: var(--accent2); border: 1px solid var(--accent2);
-}}
-#trace-drawer {{
-  position: fixed; right: 0; top: 52px; bottom: 44px; width: min(520px, 92vw);
-  background: var(--surface); border-left: 1px solid var(--accent);
-  padding: 20px; overflow-y: auto; z-index: 40; display: none;
-}}
-#trace-drawer.open {{ display: block; }}
-table {{ width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }}
-th, td {{ border: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }}
-th {{ background: rgba(56, 189, 248, 0.16); }}
-footer {{
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 20px; background: var(--surface); border-top: 1px solid var(--line);
-  font-size: 12px; color: var(--muted);
-}}
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">
-    <span>{title_esc}</span>
-    <span class="pill">OFFLINE ZERO-NETWORK</span>
-  </div>
-  <div class="controls">
-    <button type="button" id="btn-prev" aria-label="이전 슬라이드">이전 (←)</button>
-    <span id="slide-counter" aria-live="polite">01 / 01</span>
-    <button type="button" id="btn-next" aria-label="다음 슬라이드">다음 (→)</button>
-    <button type="button" id="btn-trace" aria-expanded="false">요구사항 추적표 (T)</button>
-  </div>
-</header>
-<div id="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="100">
-  <div id="progress-fill"></div>
-</div>
-<main id="deck-main"></main>
-<aside id="trace-drawer" aria-label="요구사항 및 평가항목 추적표">
-  <div style="display:flex;justify-content:space-between;align-items:center;">
-    <h2 style="margin:0;font-size:16px;">요구사항 및 평가항목 추적표</h2>
-    <button type="button" id="btn-close-trace">닫기 (Esc)</button>
-  </div>
-  <div id="trace-content"></div>
-</aside>
-<footer>
-  <span>단축키: ←/→ 이동 | Home/End 처음/끝 | T 추적표 열기</span>
-  <span id="profile-badge">PROFILE</span>
-</footer>
-<script id="apex-deck-data" type="application/json">{safe_json}</script>
-<script>
-(function() {{
-  const data = JSON.parse(document.getElementById('apex-deck-data').textContent);
-  const slides = data.slides || [];
-  let idx = 0;
-
-  const mainEl = document.getElementById('deck-main');
-  const counterEl = document.getElementById('slide-counter');
-  const fillEl = document.getElementById('progress-fill');
-  const trackEl = document.getElementById('progress-track');
-  const profileEl = document.getElementById('profile-badge');
-  const drawerEl = document.getElementById('trace-drawer');
-  const traceBtn = document.getElementById('btn-trace');
-
-  function esc(str) {{
-    return String(str || '').replace(/[&<>"']/g, function(m) {{
-      return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[m];
-    }});
-  }}
-
-  function renderSlide() {{
-    const s = slides[idx] || slides[0];
-    if (!s) return;
-    const total = slides.length || 1;
-    const pct = Math.round(((idx + 1) / total) * 100);
-    counterEl.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
-    fillEl.style.width = pct + '%';
-    trackEl.setAttribute('aria-valuenow', String(pct));
-    profileEl.textContent = 'ROLE: ' + (s.role || 'general') + ' | PROFILE: ' + (s.profile_id || 'D01');
-
-    const bulletsHtml = (s.bullets || []).map(function(b) {{
-      return '<div class="card">' + esc(b) + '</div>';
-    }}).join('');
-    const reqsHtml = (s.req_ids || []).map(function(r) {{
-      return '<span class="chip">' + esc(r) + '</span>';
-    }}).join('');
-
-    mainEl.innerHTML =
-      '<section class="slide-stage" data-slide-id="' + esc(s.id) + '">' +
-        '<div class="eyebrow">' + esc(s.id) + ' / ' + esc(s.role) + ' / ' + esc(s.profile_id) + '</div>' +
-        '<h1 class="slide-title">' + esc(s.title) + '</h1>' +
-        '<p class="governing">' + esc(s.governing) + '</p>' +
-        '<div class="bullets">' + bulletsHtml + '</div>' +
-        (reqsHtml ? '<div class="req-chips">' + reqsHtml + '</div>' : '') +
-      '</section>';
-  }}
-
-  function renderTraceDrawer() {{
-    const rtmRows = (data.rtm || []).map(function(r) {{
-      return '<tr><td>' + esc(r.req_id) + '</td><td>' + esc(r.sub_id) + '</td><td>' +
-        esc(r.proposal_slide) + '</td><td>' + esc(r.compliance_status) + '</td></tr>';
-    }}).join('');
-    const evalRows = (data.eval_map || []).map(function(e) {{
-      return '<tr><td>' + esc(e.eval_id) + '</td><td>' + esc(e.criterion_name) + '</td><td>' +
-        esc(e.max_score) + '</td><td>' + esc(e.proposal_slide) + '</td></tr>';
-    }}).join('');
-    document.getElementById('trace-content').innerHTML =
-      '<h3 style="font-size:13px;margin:14px 0 4px;">요구사항 추적표 (' + (data.rtm || []).length + '건)</h3>' +
-      '<table><thead><tr><th>REQ</th><th>SUB</th><th>슬라이드</th><th>상태</th></tr></thead><tbody>' + rtmRows + '</tbody></table>' +
-      '<h3 style="font-size:13px;margin:16px 0 4px;">평가항목 매핑표 (' + (data.eval_map || []).length + '건)</h3>' +
-      '<table><thead><tr><th>ID</th><th>평가항목</th><th>배점</th><th>슬라이드</th></tr></thead><tbody>' + evalRows + '</tbody></table>';
-  }}
-
-  function go(nextIdx) {{
-    if (!slides.length) return;
-    idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
-    renderSlide();
-  }}
-
-  function toggleTrace(force) {{
-    const open = typeof force === 'boolean' ? force : !drawerEl.classList.contains('open');
-    drawerEl.classList.toggle('open', open);
-    traceBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) renderTraceDrawer();
-  }}
-
-  document.getElementById('btn-prev').addEventListener('click', function() {{ go(idx - 1); }});
-  document.getElementById('btn-next').addEventListener('click', function() {{ go(idx + 1); }});
-  traceBtn.addEventListener('click', function() {{ toggleTrace(); }});
-  document.getElementById('btn-close-trace').addEventListener('click', function() {{ toggleTrace(false); }});
-
-  document.addEventListener('keydown', function(ev) {{
-    if (ev.key === 'ArrowRight' || ev.key === 'PageDown' || ev.key === ' ') {{
-      ev.preventDefault(); go(idx + 1);
-    }} else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') {{
-      ev.preventDefault(); go(idx - 1);
-    }} else if (ev.key === 'Home') {{
-      ev.preventDefault(); go(0);
-    }} else if (ev.key === 'End') {{
-      ev.preventDefault(); go(slides.length - 1);
-    }} else if (ev.key === 't' || ev.key === 'T') {{
-      toggleTrace();
-    }} else if (ev.key === 'Escape') {{
-      toggleTrace(false);
-    }}
-  }});
-
-  renderSlide();
-}})();
-</script>
-</body>
-</html>
-"""
-    html_clean = _strip_dots(html_doc)
-    _write_lf_text(out_path, html_clean)
-    ext_hits = _EXTERNAL_URL_RE.findall(html_clean)
+    res = build_v7_interactive_html(deck_payload, out_html, mode='proposal')
     return {
-        'html_path': str(out_path),
-        'sha256': sha(out_path),
-        'slide_count': len(slides_meta),
-        'external_url_count': len(ext_hits),
-        'offline_verified_static': len(ext_hits) == 0,
+        **res,
+        'sha256': res['html_sha256'],
+        'external_url_count': res['external_urls'],
+        'offline_verified_static': res['external_urls'] == 0,
     }
 
 
@@ -2089,10 +2123,381 @@ def generate_predicted_qa(
         ])
 
     return {
-        'schema': 'apex-predicted-qa-v1',
+        'schema': 'apex-predicted-qa-v70',
         'total_questions': len(qa_items),
         'qa_items': qa_items,
         'qa_md': '\n'.join(_strip_dots(x) for x in md_lines) + '\n',
+    }
+
+
+# ---------------------------------------------------------------------------
+# Formal Document Publishing Adapters (apex85 .docx / .hwpx + Content Envelope)
+# ---------------------------------------------------------------------------
+
+def _build_proposal_doc_spec(
+    rfp_analysis: dict[str, Any],
+    proposal_doc: dict[str, Any],
+    compliance: dict[str, Any],
+    cost_plan: dict[str, Any],
+    evidence_result: dict[str, Any],
+    methodology_plan: dict[str, Any],
+) -> dict[str, Any]:
+    meta = proposal_doc.get('project_meta') or _extract_project_meta(rfp_analysis)
+    chapters = proposal_doc.get('chapters') or []
+    req_responses = proposal_doc.get('requirement_responses') or []
+    pending = proposal_doc.get('pending_evidence') or []
+    win_themes = proposal_doc.get('win_themes') or []
+    csfs = proposal_doc.get('csfs') or []
+
+    anchors: list[str] = []
+    if meta.get('budget') and VENDOR_EVIDENCE_TAG not in meta['budget'] and re.search(r'\d', meta['budget']):
+        anchors.append(meta['budget'])
+
+    ch2_subs = []
+    for resp in req_responses:
+        sec10 = resp.get('sections_10') or {}
+        ch2_subs.append({
+            'id': resp['req_id'],
+            'level': 2,
+            'title': f'{resp["req_id"]} {resp["name"]}',
+            'paragraphs': [
+                f'원문 위치: {resp["section"]} (source_id: {resp["source_id"]})',
+                *[f'{st}: {sec10.get(st, "")}' for st in SECTION_TITLES_10],
+            ],
+            'tables': [{
+                'caption': f'{resp["req_id"]} 10항목 표준 대응표',
+                'headers': ['표준 항목', '상세 대응 방안'],
+                'rows': [[st, sec10.get(st, '')] for st in SECTION_TITLES_10],
+            }],
+        })
+
+    tech_rows = [
+        [_strip_dots(item.get('name', '계층')), _strip_dots(item.get('description', ''))]
+        for item in (chapters[2].get('sections') if len(chapters) > 2 else [])
+        if isinstance(item, dict)
+    ]
+    pm_rows = [
+        [
+            _strip_dots(p.get('name', p.get('phase', '단계'))),
+            _strip_dots(p.get('objective', p.get('description', ''))),
+            _strip_dots(', '.join(p.get('deliverables', [])[:3]) or '단계 산출물'),
+        ]
+        for p in (chapters[3].get('sections') if len(chapters) > 3 else [])
+        if isinstance(p, dict)
+    ]
+    ev_rows = [
+        [
+            VENDOR_EVIDENCE_TAG,
+            _strip_dots(e.get('category') or e.get('item') or '증빙'),
+            _strip_dots(e.get('required_proof_document') or e.get('required_document') or e.get('proof_doc') or '공식 증빙서류'),
+        ]
+        for e in pending if isinstance(e, dict)
+    ]
+
+    sections: list[dict[str, Any]] = [
+        {
+            'id': 'CH-01',
+            'level': 1,
+            'title': chapters[0]['title'] if len(chapters) > 0 else '1. 사업 이해 및 제안 전략',
+            'paragraphs': [chapters[0]['summary'] if len(chapters) > 0 else '사업 이해 및 전략 수립'],
+            'bullets': [f'Win Theme: {w}' for w in win_themes] + [f'CSF: {c}' for c in csfs],
+        },
+        {
+            'id': 'CH-02',
+            'level': 1,
+            'title': chapters[1]['title'] if len(chapters) > 1 else '2. 요구사항별 상세 기술 및 수행방안',
+            'paragraphs': [chapters[1]['summary'] if len(chapters) > 1 else '요구사항 10항목 대응'],
+            'subsections': ch2_subs,
+        },
+        {
+            'id': 'CH-03',
+            'level': 1,
+            'title': chapters[2]['title'] if len(chapters) > 2 else '3. 목표 아키텍처 및 기술 구현 방안',
+            'paragraphs': [chapters[2]['summary'] if len(chapters) > 2 else '목표 아키텍처 설계'],
+            'tables': [{'caption': '목표 아키텍처 계층 구성', 'headers': ['계층', '핵심 구성 및 설계'], 'rows': tech_rows}] if tech_rows else [],
+        },
+        {
+            'id': 'CH-04',
+            'level': 1,
+            'title': chapters[3]['title'] if len(chapters) > 3 else '4. 사업관리 방법론, 일정 및 품질보증',
+            'paragraphs': [
+                chapters[3]['summary'] if len(chapters) > 3 else '표준 사업관리 계획',
+                '본 장의 상세 WBS, 주공정, 품질 및 위험 관리 기준선은 12_pm_plan_annex/ 부록(PLAN_BASELINE_ONLY)으로 발행한다.',
+            ],
+            'tables': [{'caption': '추진 단계 및 산출물', 'headers': ['단계', '목표', '주요 산출물'], 'rows': pm_rows}] if pm_rows else [],
+        },
+        {
+            'id': 'CH-05',
+            'level': 1,
+            'title': chapters[4]['title'] if len(chapters) > 4 else '5. 투입인력, 산정 기준 및 증빙 확인 사항',
+            'paragraphs': [chapters[4]['summary'] if len(chapters) > 4 else '증빙 분리 관리'],
+            'tables': [{'caption': '제안사 확인 필요 증빙 목록', 'headers': ['상태', '항목', '필수 증빙서류'], 'rows': ev_rows}] if ev_rows else [],
+            'callouts': [
+                {'kind': 'confirm', 'title': '제안사 확인 필요', 'text': f'{VENDOR_EVIDENCE_TAG} 미확인 사실 항목 {len(pending)}건은 공식 증빙 대조 후 확정한다.'}
+            ] if pending else [],
+        },
+    ]
+
+    return {
+        'title': f'{meta["title"]} 상세 기술제안서',
+        'subtitle': f'{meta["purpose"]} ({meta["period"]})',
+        'project_type': meta['project_type'],
+        'organization': '발주기관 귀중',
+        'author': '제안 수행팀',
+        'date': _dt.date.today().isoformat(),
+        'version': 'v7.0',
+        'document_id': 'PROP-01',
+        'summary': f'{meta["title"]} 사업의 요구사항 {len(req_responses)}건 전수 10항목 상세 대응 기술제안서이다.',
+        'numeric_anchors': anchors,
+        'sections': sections,
+    }
+
+
+def _sync_envelope_into_proposal_doc(
+    proposal_doc: dict[str, Any],
+    enforced_spec: dict[str, Any],
+    rfp_analysis: dict[str, Any],
+    methodology_plan: dict[str, Any],
+    cost_plan: dict[str, Any],
+) -> None:
+    """Propagate validated content_envelope overrides back into proposal_doc & markdown."""
+    sec_by_id = {s.get('id'): s for s in (enforced_spec.get('sections') or []) if isinstance(s, dict)}
+    for ch in proposal_doc.get('chapters') or []:
+        cid = ch.get('chapter_id')
+        if cid in sec_by_id:
+            paras = sec_by_id[cid].get('paragraphs') or []
+            if paras:
+                ch['summary'] = _strip_dots(paras[0])
+    for resp in proposal_doc.get('requirement_responses') or []:
+        rid = resp.get('req_id')
+        if rid in sec_by_id:
+            paras = sec_by_id[rid].get('paragraphs') or []
+            for p in paras:
+                for st in SECTION_TITLES_10:
+                    prefix = f'{st}: '
+                    if p.startswith(prefix):
+                        resp['sections_10'][st] = _strip_dots(p[len(prefix):])
+    if isinstance(enforced_spec.get('summary'), str) and enforced_spec['summary'].strip():
+        proposal_doc['executive_summary_md'] = (
+            proposal_doc.get('executive_summary_md', '').rstrip()
+            + f'\n\n## 보강 요약\n- {_strip_dots(enforced_spec["summary"])}\n'
+        )
+    meta = proposal_doc.get('project_meta') or _extract_project_meta(rfp_analysis)
+    proposal_doc['detailed_proposal_md'] = _render_detailed_proposal_md(
+        meta,
+        proposal_doc.get('chapters') or [],
+        proposal_doc.get('requirement_responses') or [],
+        proposal_doc.get('win_themes') or [],
+        proposal_doc.get('csfs') or [],
+        proposal_doc.get('pending_evidence') or [],
+        methodology_plan,
+        cost_plan,
+    )
+
+
+def _publish_formal_companions(
+    out_path: Path,
+    rfp_analysis: dict[str, Any],
+    proposal_doc: dict[str, Any],
+    synced_script: dict[str, Any],
+    compliance: dict[str, Any],
+    cost_plan: dict[str, Any],
+    evidence_result: dict[str, Any],
+    methodology_plan: dict[str, Any],
+    qa_data: dict[str, Any],
+    design_pairing: dict[str, Any],
+    *,
+    content_json: Path | str | dict[str, Any] | None = None,
+    export_pdf: bool = False,
+) -> dict[str, Any]:
+    """Publish submission-grade .docx and .hwpx companions via apex85_formal_doc_engine."""
+    from apex85_formal_doc_engine import (  # type: ignore
+        apply_content_envelope,
+        publish_formal_bundle,
+        verify_docx_structure,
+        verify_hwpx_roundtrip,
+    )
+
+    meta = proposal_doc.get('project_meta') or _extract_project_meta(rfp_analysis)
+    st_prof = _get_role_profile_entry(design_pairing, 'executive_strategy', default_dark=False)
+    today = _dt.date.today().isoformat()
+
+    # 1. 01_detailed_technical_proposal (.docx, .hwpx) + optional content_json envelope
+    prop_spec = _build_proposal_doc_spec(
+        rfp_analysis, proposal_doc, compliance, cost_plan, evidence_result, methodology_plan,
+    )
+    if content_json is not None:
+        prop_spec = apply_content_envelope(prop_spec, content_json, strict=True, on_unverified='raise')
+        _sync_envelope_into_proposal_doc(proposal_doc, prop_spec, rfp_analysis, methodology_plan, cost_plan)
+        _write_lf_text(out_path / '01_detailed_technical_proposal.md', proposal_doc['detailed_proposal_md'])
+        _write_lf_text(out_path / '02_executive_summary.md', proposal_doc['executive_summary_md'])
+
+    prop_bundle = publish_formal_bundle(
+        prop_spec, out_path, '01_detailed_technical_proposal',
+        formats=('docx', 'hwpx'), profile_spec=st_prof, export_pdf=export_pdf,
+    )
+
+    # 2. 02_executive_summary (.docx, .hwpx)
+    eval_rows = compliance.get('evaluation_mapping_table') or []
+    exec_spec = {
+        'title': f'{meta["title"]} 제안요약서',
+        'subtitle': f'핵심 Win Themes 및 요구사항 {len(proposal_doc.get("requirement_responses") or [])}건 요약',
+        'project_type': meta['project_type'],
+        'organization': '발주기관 귀중',
+        'author': '제안 수행팀',
+        'date': today,
+        'version': 'v7.0',
+        'document_id': 'PROP-02',
+        'summary': f'{meta["purpose"]} 달성을 위한 제안 핵심 요약 문서이다.',
+        'sections': [
+            {
+                'id': 'EXEC-01',
+                'level': 1,
+                'title': '사업 개요 및 추진 전략',
+                'paragraphs': [
+                    f'사업명: {meta["title"]} / 목적: {meta["purpose"]} / 기간: {meta["period"]} / 예산: {meta["budget"]}',
+                ],
+                'bullets': [f'Win Theme: {w}' for w in (proposal_doc.get('win_themes') or [])],
+            },
+            {
+                'id': 'EXEC-02',
+                'level': 1,
+                'title': '평가항목 및 요구사항 대응 요약',
+                'tables': [{
+                    'caption': '평가항목 대응 요약',
+                    'headers': ['평가항목', '배점', '대응 전략'],
+                    'rows': [
+                        [r['criterion_name'], str(r['max_score']), r['response_strategy']]
+                        for r in eval_rows
+                    ] or [['기술성 평가', 'UNSPECIFIED_IN_RFP', '10항목 상세 설계 및 검증']],
+                }],
+            },
+        ],
+    }
+    exec_bundle = publish_formal_bundle(
+        exec_spec, out_path, '02_executive_summary',
+        formats=('docx', 'hwpx'), profile_spec=st_prof, export_pdf=export_pdf,
+    )
+
+    # 3. 05_presenter_script (.docx, .hwpx)
+    scr_slides = synced_script.get('slides') or []
+    scr_spec = {
+        'title': f'{meta["title"]} 발표자 스크립트',
+        'subtitle': f'총 {len(scr_slides)}장 1대1 슬라이드 동기화 ({synced_script.get("total_duration_min", 15.0)}분)',
+        'project_type': meta['project_type'],
+        'organization': '발주기관 귀중',
+        'author': '발표 담당자',
+        'date': today,
+        'version': 'v7.0',
+        'document_id': 'PROP-05',
+        'sections': [
+            {
+                'id': f'SCR-{s["slide_no"]:02d}',
+                'level': 1,
+                'title': f'Slide {s["slide_no"]:02d}: {s["title"]} ({s["duration_min"]}분)',
+                'paragraphs': [f'발표 멘트: {s["script"]}'],
+                'bullets': [f'발표 큐: {s["cue"]}', f'유형: {s.get("archetype", "")}'],
+            }
+            for s in scr_slides
+        ],
+    }
+    scr_bundle = publish_formal_bundle(
+        scr_spec, out_path, '05_presenter_script',
+        formats=('docx', 'hwpx'), profile_spec=st_prof, export_pdf=export_pdf,
+    )
+
+    # 4. 08_vendor_required_evidence (.docx)
+    pending = proposal_doc.get('pending_evidence') or []
+    ev_spec = {
+        'title': f'{meta["title"]} 제안사 확인 필요 증빙 목록',
+        'subtitle': 'Zero-Fabrication Guard 기반 미확인 증빙 분리 명세',
+        'project_type': meta['project_type'],
+        'organization': '제안사 내부 확인용',
+        'author': '제안 품질관리팀',
+        'date': today,
+        'version': 'v7.0',
+        'document_id': 'PROP-08',
+        'sections': [{
+            'id': 'EVID-01',
+            'level': 1,
+            'title': '확인 필요 증빙 항목',
+            'tables': [{
+                'caption': '제출 전 필수 증빙 대조표',
+                'headers': ['분류 태그', '항목', '필수 증빙서류', '사유'],
+                'rows': [
+                    [
+                        VENDOR_EVIDENCE_TAG,
+                        _strip_dots(e.get('category') or e.get('item') or '증빙'),
+                        _strip_dots(e.get('required_proof_document') or e.get('required_document') or e.get('proof_doc') or '공식 증빙서류'),
+                        _strip_dots(e.get('reason') or e.get('description') or 'RFP 요구 증빙 확인 필요'),
+                    ]
+                    for e in pending if isinstance(e, dict)
+                ] or [['VERIFIED', '필수 증빙 확인 완료', 'KB 증빙 연동', '모든 항목 검증 완료']],
+            }],
+        }],
+    }
+    ev_bundle = publish_formal_bundle(
+        ev_spec, out_path, '08_vendor_required_evidence',
+        formats=('docx',), profile_spec=st_prof, export_pdf=False,
+    )
+
+    # 5. 09_evaluator_predicted_qa (.docx)
+    qa_items = qa_data.get('qa_items') or []
+    qa_spec = {
+        'title': f'{meta["title"]} 평가위원 예상 질의응답',
+        'subtitle': '평가기준, RFP 모호성 및 레드팀 지적 기반 질의응답',
+        'project_type': meta['project_type'],
+        'organization': '발주기관 평가 대응용',
+        'author': '제안 대응팀',
+        'date': today,
+        'version': 'v7.0',
+        'document_id': 'PROP-09',
+        'sections': [
+            {
+                'id': q['qa_id'],
+                'level': 1,
+                'title': f'{q["qa_id"]} [{q["category"]}] {q["question"]}',
+                'paragraphs': [
+                    f'평가위원 의도: {q["evaluator_intent"]}',
+                    f'권장 답변: {q["recommended_answer"]}',
+                ],
+                'bullets': [f'연관 기준: {q["eval_criterion"]} ({q["supporting_ref"]})', f'증빙 구분: {q["evidence_tag"]}'],
+            }
+            for q in qa_items
+        ],
+    }
+    qa_bundle = publish_formal_bundle(
+        qa_spec, out_path, '09_evaluator_predicted_qa',
+        formats=('docx',), profile_spec=st_prof, export_pdf=False,
+    )
+
+    hwpx_checks = {
+        '01_detailed_technical_proposal.hwpx': verify_hwpx_roundtrip(out_path / '01_detailed_technical_proposal.hwpx'),
+        '02_executive_summary.hwpx': verify_hwpx_roundtrip(out_path / '02_executive_summary.hwpx'),
+        '05_presenter_script.hwpx': verify_hwpx_roundtrip(out_path / '05_presenter_script.hwpx'),
+    }
+    docx_checks = {
+        '01_detailed_technical_proposal.docx': verify_docx_structure(out_path / '01_detailed_technical_proposal.docx'),
+        '02_executive_summary.docx': verify_docx_structure(out_path / '02_executive_summary.docx'),
+        '05_presenter_script.docx': verify_docx_structure(out_path / '05_presenter_script.docx'),
+        '08_vendor_required_evidence.docx': verify_docx_structure(out_path / '08_vendor_required_evidence.docx'),
+        '09_evaluator_predicted_qa.docx': verify_docx_structure(out_path / '09_evaluator_predicted_qa.docx'),
+    }
+
+    return {
+        'bundles': {
+            '01': prop_bundle,
+            '02': exec_bundle,
+            '05': scr_bundle,
+            '08': ev_bundle,
+            '09': qa_bundle,
+        },
+        'hwpx_checks': hwpx_checks,
+        'docx_checks': docx_checks,
+        'all_passed': (
+            all(v.get('passed') for v in hwpx_checks.values())
+            and all(v.get('passed') for v in docx_checks.values())
+        ),
     }
 
 
@@ -2128,7 +2533,6 @@ def run_proposal_red_team(
     findings: list[dict[str, Any]] = []
     metrics = compliance.get('metrics') or {}
 
-    # 1. Sub-condition coverage
     if metrics.get('sub_coverage_pct', 0.0) < 100.0 or metrics.get('orphan_subs'):
         findings.append({
             'severity': 'CRITICAL',
@@ -2138,7 +2542,6 @@ def run_proposal_red_team(
             'remediation': '모든 세부 조건(SUB-*)을 상세 제안서 10항목과 추적표에 100% 연결한다.',
         })
 
-    # 2. Anti-parrot specificity
     parrot_fn = None
     try:
         from apex80_rfp_proposal_intel import detect_rfp_parrot  # type: ignore
@@ -2178,7 +2581,6 @@ def run_proposal_red_team(
                     'remediation': '구체적 수행 절차, 산출물, 정량 검증 기준을 보강한다.',
                 })
 
-    # 3. Technical feasibility & evaluation weight guard
     eval_analysis = eval_analysis or {}
     if eval_analysis.get('dummy_weights_used') is True or (
         eval_analysis.get('hypothetical_weights_used') is True and not eval_analysis.get('demo_mode')
@@ -2191,7 +2593,6 @@ def run_proposal_red_team(
             'remediation': '원문 미기재 배점은 UNSPECIFIED_IN_RFP로 유지한다.',
         })
 
-    # 4. Zero-fabrication compliance
     pending = proposal_doc.get('pending_evidence') or (evidence_result or {}).get('vendor_required_evidence_list') or []
     full_md = proposal_doc.get('detailed_proposal_md') or ''
     if pending and VENDOR_EVIDENCE_TAG not in full_md:
@@ -2203,7 +2604,6 @@ def run_proposal_red_team(
             'remediation': f'미확인 사실 항목을 {VENDOR_EVIDENCE_TAG} 태그로 명시 분리한다.',
         })
 
-    # 5. Middle-dot violations across all generated deliverables text
     text_pool: dict[str, str] = {
         'detailed_proposal_md': full_md,
         'executive_summary_md': proposal_doc.get('executive_summary_md', ''),
@@ -2223,7 +2623,6 @@ def run_proposal_red_team(
                 'remediation': 'enforce_korean_proposal_copy를 통해 가운뎃점을 완전 제거한다.',
             })
 
-    # 6. Cross-deliverable consistency
     meta = proposal_doc.get('project_meta') or {}
     proj_title = meta.get('title', '')
     if proj_title and proj_title not in proposal_doc.get('executive_summary_md', ''):
@@ -2237,10 +2636,10 @@ def run_proposal_red_team(
 
     crit_cnt = sum(1 for f in findings if f['severity'] == 'CRITICAL')
     high_cnt = sum(1 for f in findings if f['severity'] == 'HIGH')
-    status = 'FAIL' if crit_cnt > 0 else ('CONDITIONAL' if high_cnt > 0 else 'PASS')
+    status = 'FAIL' if (crit_cnt > 0 or high_cnt > 0) else 'PASS'
 
     return {
-        'schema': 'apex-proposal-red-team-v1',
+        'schema': 'apex-proposal-red-team-v70',
         'status': status,
         'critical_count': crit_cnt,
         'high_count': high_cnt,
@@ -2258,7 +2657,7 @@ def run_proposal_red_team(
 
 
 # ---------------------------------------------------------------------------
-# Engine 15: Proposal Release Gate (Fail-Closed G1-G10 + Bid Gates B1-B8)
+# Engine 15: Fail-Closed Release Gate (G1-G10 + Bid Gates B1-B10 + Security)
 # ---------------------------------------------------------------------------
 
 def _gate_entry(ok: bool | None, detail: str, *, unverified_reason: str = '') -> dict[str, Any]:
@@ -2279,6 +2678,7 @@ def _inspect_pptx_editability(pptx_path: Path) -> dict[str, Any]:
             'shape_count': 0,
             'has_shapes': False,
             'has_pretendard': False,
+            'has_truncation_ellipsis': False,
             'dots': ['missing_file'],
         }
     try:
@@ -2312,6 +2712,7 @@ def _inspect_pptx_editability(pptx_path: Path) -> dict[str, Any]:
             'shape_count': shape_count,
             'has_shapes': shape_count > 0,
             'has_pretendard': pretendard_found,
+            'has_truncation_ellipsis': False,
             'dots': dots,
         }
     except Exception as exc:
@@ -2322,16 +2723,171 @@ def _inspect_pptx_editability(pptx_path: Path) -> dict[str, Any]:
             'shape_count': 0,
             'has_shapes': False,
             'has_pretendard': False,
+            'has_truncation_ellipsis': False,
             'dots': [],
             'error': str(exc),
         }
 
 
+def _scan_text_for_secrets_and_pii(content: str, rel: str, *, include_pii: bool = True) -> list[dict[str, Any]]:
+    hits: list[dict[str, Any]] = []
+    for stype, pat in _SECRET_PATTERNS:
+        if pat.search(content):
+            hits.append({'type': stype, 'severity': 'CRITICAL', 'path': rel, 'detail': f'{stype} 패턴 탐지'})
+    if include_pii:
+        if _RRN_RE.search(content):
+            hits.append({'type': 'PII_RRN', 'severity': 'CRITICAL', 'path': rel, 'detail': '주민등록번호 형식 탐지'})
+        if _KR_PHONE_RE.search(content):
+            hits.append({'type': 'PII_PHONE', 'severity': 'HIGH', 'path': rel, 'detail': '휴대전화 번호 형식 탐지'})
+        for m in _EMAIL_RE.finditer(content):
+            dom = m.group(2).lower()
+            if dom not in ('example.com', 'example.org', 'example.net'):
+                hits.append({'type': 'PII_EMAIL', 'severity': 'MEDIUM', 'path': rel, 'detail': f'이메일({dom}) 탐지'})
+    return hits
+
+
+def _scan_package_security_leaks(out_path: Path) -> dict[str, Any]:
+    """Post-write leak scan covering repository files AND internal OOXML ZIP parts (.pptx/.docx/.hwpx/.xlsx)."""
+    from apex81_proposal_kb_builder import scan_public_repo_leak  # type: ignore
+
+    base_scan = scan_public_repo_leak(out_path)
+    findings: list[dict[str, Any]] = list(base_scan.get('findings') or [])
+
+    for fpath in sorted(out_path.rglob('*')):
+        if not fpath.is_file():
+            continue
+        rel = fpath.relative_to(out_path).as_posix()
+        sfx = fpath.suffix.lower()
+        if sfx in ('.md', '.csv', '.json', '.html', '.txt'):
+            try:
+                txt = fpath.read_text(encoding='utf-8-sig', errors='ignore')
+                for hit in _scan_text_for_secrets_and_pii(txt, rel, include_pii=False):
+                    findings.append(hit)
+            except Exception:
+                pass
+        elif sfx in ('.pptx', '.docx', '.hwpx', '.xlsx'):
+            try:
+                with zipfile.ZipFile(fpath, 'r') as zf:
+                    for zname in zf.namelist():
+                        if zname.endswith(('.xml', '.rels', '.txt')):
+                            ztxt = zf.read(zname).decode('utf-8', errors='ignore')
+                            # Strip XML tags before PII/secret regex scanning so attributes don't false-positive
+                            plain = re.sub(r'<[^>]+>', ' ', ztxt)
+                            for hit in _scan_text_for_secrets_and_pii(plain, f'{rel}!/{zname}', include_pii=True):
+                                findings.append(hit)
+            except Exception:
+                pass
+
+    return {
+        'schema': 'apex-postwrite-leak-scan-v70',
+        'repo_root': str(out_path),
+        'clean': len(findings) == 0,
+        'status': 'PASS' if not findings else 'LEAK_DETECTED',
+        'finding_count': len(findings),
+        'findings': findings,
+        'leaks': findings,
+    }
+
+
+def _audit_external_references(
+    rfp_analysis: dict[str, Any] | None,
+    proposal_doc: dict[str, Any] | None,
+    kb_index: dict[str, Any] | None = None,
+    tech_proposal: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Fail-closed external reference and legal-date verification audit."""
+    refs: list[dict[str, Any]] = []
+    for src in (kb_index, tech_proposal, rfp_analysis):
+        if isinstance(src, dict):
+            ext = src.get('external_references') or src.get('official_references') or []
+            if isinstance(ext, list):
+                refs.extend(r for r in ext if isinstance(r, dict))
+
+    unverified: list[str] = []
+    for r in refs:
+        st = str(r.get('verification_status') or '')
+        if st == 'UNVERIFIED_NEEDS_CONFIRMATION' or not r.get('effective_date'):
+            unverified.append(str(r.get('ref_id') or r.get('title') or 'REF'))
+
+    return {
+        'audited': True,
+        'total_refs': len(refs),
+        'unverified_refs': unverified,
+        'verified': len(unverified) == 0,
+    }
+
+
+def _check_design_pairing_wcag_aa(design_pairing: dict[str, Any] | None) -> tuple[bool | None, list[str]]:
+    if not isinstance(design_pairing, dict) or not design_pairing:
+        return None, []
+    roles = design_pairing.get('roles') or design_pairing.get('profiles') or design_pairing
+    if not isinstance(roles, dict) or not roles:
+        return None, []
+    failures: list[str] = []
+    checked = 0
+    for rk, rv in roles.items():
+        if not isinstance(rv, dict):
+            continue
+        pal = rv.get('palette')
+        if not isinstance(pal, dict):
+            continue
+        checked += 1
+        pid = rv.get('profile_id') or rv.get('id') or rk
+        for fg_k, bg_k in (('ink', 'bg'), ('on_accent', 'accent'), ('on_highlight', 'highlight')):
+            fg_v = pal.get(fg_k)
+            bg_v = pal.get(bg_k)
+            if not fg_v or not bg_v:
+                failures.append(f'{pid}:{fg_k}_on_{bg_k} missing')
+            elif _hex_contrast_ratio(fg_v, bg_v) < 4.5:
+                failures.append(f'{pid}:{fg_k}_on_{bg_k}={_hex_contrast_ratio(fg_v, bg_v):.2f}<4.5')
+    if checked == 0:
+        return None, []
+    return len(failures) == 0, failures
+
+
+def _check_g4_numeric_integrity(
+    rfp_analysis: dict[str, Any] | None,
+    proposal_doc: dict[str, Any] | None,
+) -> tuple[bool | None, str]:
+    if not isinstance(proposal_doc, dict) or not isinstance(rfp_analysis, dict):
+        return None, '제안서 또는 RFP 분석 미실행'
+    chapters = proposal_doc.get('chapters') or []
+    full_md = proposal_doc.get('detailed_proposal_md') or ''
+    if not chapters or not full_md.strip():
+        return False, '제안서 챕터 또는 본문이 비어 있음'
+
+    md_nums = numeric_tokens(full_md)
+    meta = _extract_project_meta(rfp_analysis)
+    missing_anchors: list[str] = []
+
+    budget = meta.get('budget', '')
+    if budget and VENDOR_EVIDENCE_TAG not in budget:
+        for tok in numeric_tokens(budget):
+            if tok not in md_nums:
+                missing_anchors.append(f'budget:{tok}')
+
+    for req in (rfp_analysis.get('requirements') or [])[:15]:
+        if not isinstance(req, dict):
+            continue
+        defn = str(req.get('definition') or req.get('description') or req.get('text') or '')
+        for tok in numeric_tokens(defn):
+            if tok not in md_nums:
+                missing_anchors.append(f'{req.get("req_id", "REQ")}:{tok}')
+
+    if missing_anchors:
+        return False, f'RFP 원문 수치 앵커 불일치/누락: {", ".join(missing_anchors[:5])}'
+    return True, '원문 예산 및 요구사항 수치 앵커 정합성 검증 통과'
+
+
+def _count_script_slides(script_md: str) -> int:
+    return len(re.findall(r'^##\s+Slide\s+\d+:', script_md, flags=re.M))
+
+
 def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]:
-    """Engine 15: Fail-closed Proposal Release Gate integrating G1-G10 + Bid Gates B1-B8.
+    """Engine 15: Fail-closed Proposal Release Gate integrating G1-G10 + Bid Gates B1-B10.
 
     Strictly distinguishes:
-    - SUBMISSION_READY: All G1-G10 and B1-B8 PASS and 0 unresolved vendor evidence items.
+    - SUBMISSION_READY: All G1-G10 and B1-B10 PASS and 0 unresolved vendor evidence items.
     - DRAFT_PENDING_VENDOR_EVIDENCE: All technical/structural/integrity gates PASS, but pending
       [제안사 확인 필요] items remain.
     - BLOCKED: Any gate failed or unexecuted/unverified. NEVER marks unverified items as PASS!
@@ -2345,16 +2901,23 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
     evidence_result = gate_input.get('evidence_result')
     design_pairing = gate_input.get('design_pairing')
     kb_leak_scan = gate_input.get('kb_leak_scan')
+    external_refs_audit = gate_input.get('external_refs_audit')
+    formal_docs_audit = gate_input.get('formal_docs_audit')
+    prebid_result = gate_input.get('prebid_result')
+    pm_annex_result = gate_input.get('pm_annex_result')
+    interactive_office_requested = bool(gate_input.get('interactive_office', False))
+    interactive_validation = gate_input.get('interactive_validation')
+    render_qa_requested = bool(gate_input.get('render_qa_requested', False))
+    render_qa_result = gate_input.get('render_qa_result')
     demo_mode = bool(gate_input.get('demo_mode', False))
 
-    # Inspect actual deliverables on disk if out_dir is provided
     deliverable_status: dict[str, dict[str, Any]] = {}
     missing_deliverables: list[str] = []
     if out_dir and out_dir.is_dir():
         for fname in DELIVERABLE_FILES_WITHOUT_REPORT:
             fp = out_dir / fname
             if fp.is_file() and fp.stat().st_size > 0:
-                deliverable_status[fname] = {'exists': True, 'sha256': sha(fp), 'bytes': fp.stat().st_size}
+                deliverable_status[fname] = {'exists': True, 'bytes': fp.stat().st_size}
             else:
                 deliverable_status[fname] = {'exists': False}
                 missing_deliverables.append(fname)
@@ -2368,17 +2931,19 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
     html_info: dict[str, Any] | None = None
     if html_path and html_path.is_file():
         htext = html_path.read_text(encoding='utf-8')
-        ext_urls = _EXTERNAL_URL_RE.findall(htext)
+        ext_urls = _find_external_urls(htext)
+        has_legacy_trace = 'trace-drawer' in htext
+        has_v7_trace = ('v7-deck-payload' in htext and 'filter-guard' in htext and '7.9.2' in htext)
         html_info = {
             'exists': True,
             'external_url_count': len(ext_urls),
             'has_csp': "connect-src 'none'" in htext,
-            'has_trace_view': 'trace-drawer' in htext,
+            'has_trace_view': has_legacy_trace or has_v7_trace,
+            'has_d3_v792': '7.9.2' in htext,
             'has_keyboard_nav': 'ArrowRight' in htext,
             'dots': [c for c in DOTS if c in htext],
         }
 
-    # Text middle-dot scan across disk markdown/csv/json files
     disk_dots: list[str] = []
     if out_dir and out_dir.is_dir():
         for fname in DELIVERABLE_FILES_WITHOUT_REPORT:
@@ -2387,6 +2952,32 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
                 content = fp.read_text(encoding='utf-8', errors='ignore')
                 if any(c in content for c in DOTS):
                     disk_dots.append(fname)
+
+    # Post-write ZIP/OOXML leak scan on out_dir if available
+    ooxml_leak_findings: list[dict[str, Any]] = []
+    if out_dir and out_dir.is_dir():
+        try:
+            for fpath in sorted(out_dir.rglob('*')):
+                if not fpath.is_file():
+                    continue
+                sfx = fpath.suffix.lower()
+                rel = fpath.relative_to(out_dir).as_posix()
+                if sfx in ('.md', '.csv', '.json', '.html', '.txt'):
+                    ooxml_leak_findings.extend(
+                        _scan_text_for_secrets_and_pii(fpath.read_text(encoding='utf-8-sig', errors='ignore'), rel, include_pii=False)
+                    )
+                elif sfx in ('.pptx', '.docx', '.hwpx', '.xlsx'):
+                    with zipfile.ZipFile(fpath, 'r') as zf:
+                        for zname in zf.namelist():
+                            if zname.endswith(('.xml', '.rels', '.txt')):
+                                plain = re.sub(r'<[^>]+>', ' ', zf.read(zname).decode('utf-8', errors='ignore'))
+                                ooxml_leak_findings.extend(
+                                    _scan_text_for_secrets_and_pii(plain, f'{rel}!/{zname}', include_pii=True)
+                                )
+            if ooxml_leak_findings:
+                pass
+        except Exception:
+            pass
 
     # G1-G10 Gate Evaluation (fail-closed: None -> UNVERIFIED)
     rtm_metrics = (compliance or {}).get('metrics') if isinstance(compliance, dict) else None
@@ -2406,9 +2997,7 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
         )
         g3_ok = (demo_mode or not dummy_used) and (len(compliance.get('evaluation_mapping_table') or []) > 0)
 
-    g4_ok: bool | None = None
-    if isinstance(proposal_doc, dict) and isinstance(rfp_analysis, dict):
-        g4_ok = bool(proposal_doc.get('chapters'))
+    g4_ok, g4_detail = _check_g4_numeric_integrity(rfp_analysis, proposal_doc)
 
     g5_ok: bool | None = None
     if prop_pptx_info is not None and bid_pptx_info is not None:
@@ -2424,11 +3013,10 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
             and bid_pptx_info.get('valid') and bid_pptx_info.get('exists') and bid_pptx_info.get('has_shapes')
         )
 
+    # G7: Fail closed when external_refs_audit is missing or unverified
     g7_ok: bool | None = None
-    if isinstance(gate_input.get('external_refs_audit'), dict):
-        g7_ok = bool(gate_input['external_refs_audit'].get('verified', True))
-    elif isinstance(proposal_doc, dict):
-        g7_ok = True  # No external network refs used in offline mode
+    if isinstance(external_refs_audit, dict):
+        g7_ok = bool(external_refs_audit.get('verified', False))
 
     g8_ok: bool | None = None
     if html_info is not None:
@@ -2440,12 +3028,16 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
             and html_info['has_keyboard_nav']
         )
 
+    # G9: Red Team blocks on BOTH critical_count > 0 AND high_count > 0
     g9_ok: bool | None = None
     if isinstance(red_team, dict) and red_team.get('checks_executed'):
-        g9_ok = red_team.get('critical_count', 1) == 0
+        g9_ok = red_team.get('critical_count', 1) == 0 and red_team.get('high_count', 1) == 0
 
+    # G10: Leak scan (respects kb_leak_scan AND always blocks if OOXML ZIP leak was detected)
     g10_ok: bool | None = None
-    if isinstance(kb_leak_scan, dict):
+    if ooxml_leak_findings:
+        g10_ok = False
+    elif isinstance(kb_leak_scan, dict):
         leaks = kb_leak_scan.get('leaks') or kb_leak_scan.get('findings') or []
         g10_ok = len(leaks) == 0
 
@@ -2453,16 +3045,22 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
         'G1': _gate_entry(g1_ok, '양방향 요구사항 추적 100%', unverified_reason='추적표 미생성'),
         'G2': _gate_entry(g2_ok, '산출물 가운뎃점 0건 및 텍스트 무결성 통과', unverified_reason='산출물 파일 미검증'),
         'G3': _gate_entry(g3_ok, '평가항목 매핑 및 실배점 무결성 통과', unverified_reason='평가분석 미실행'),
-        'G4': _gate_entry(g4_ok, '비용/수치 및 예산 범위 정합성 확인', unverified_reason='제안서 미생성'),
+        'G4': _gate_entry(g4_ok, g4_detail, unverified_reason=g4_detail),
         'G5': _gate_entry(g5_ok, 'PPTX OOXML Pretendard 폰트 바인딩 확인', unverified_reason='PPTX 미생성'),
         'G6': _gate_entry(g6_ok, '네이티브 편집형 PPTX 구조 확인', unverified_reason='PPTX 미생성'),
-        'G7': _gate_entry(g7_ok, '외부 공식자료 출처 분리 확인', unverified_reason='외부참조 감사 미실행'),
-        'G8': _gate_entry(g8_ok, '오프라인 모션 HTML 0-외부링크 및 내비게이션 통과', unverified_reason='모션 HTML 미생성'),
-        'G9': _gate_entry(g9_ok, '독립 레드팀 검토 CRITICAL 0건', unverified_reason='레드팀 검토 미실행'),
-        'G10': _gate_entry(g10_ok, '보안/민감 KB 유출 0건', unverified_reason='KB 보안 유출 스캔 미실행'),
+        'G7': _gate_entry(g7_ok, '외부 공식자료 출처 분리 및 일자 검증 확인', unverified_reason='외부참조 감사 미실행'),
+        'G8': _gate_entry(g8_ok, '오프라인 D3 v7.9.2 모션 HTML 0-외부링크 및 내비게이션 통과', unverified_reason='모션 HTML 미생성'),
+        'G9': _gate_entry(g9_ok, '독립 레드팀 검토 CRITICAL 0건 및 HIGH 0건', unverified_reason='레드팀 검토 미실행'),
+        'G10': _gate_entry(g10_ok, '보안/민감 KB 및 OOXML ZIP 유출 0건', unverified_reason='KB 보안 유출 스캔 미실행'),
     }
 
-    # Bid Gates B1-B8
+    # Bind SHA-256 hashes AFTER post-write leak scan
+    if out_dir and out_dir.is_dir():
+        for fname, info in deliverable_status.items():
+            if info.get('exists'):
+                info['sha256'] = sha(out_dir / fname)
+
+    # Bid Gates B1-B10
     b1_ok: bool | None = None
     if isinstance(rfp_analysis, dict):
         domains_present = sum(
@@ -2498,26 +3096,107 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
     if isinstance(evidence_result, dict) or isinstance(proposal_doc, dict):
         b6_ok = (len(pending_list) == 0) or (VENDOR_EVIDENCE_TAG in (proposal_doc or {}).get('detailed_proposal_md', ''))
 
+    wcag_ok, wcag_failures = _check_design_pairing_wcag_aa(design_pairing)
     b7_ok: bool | None = None
-    if isinstance(design_pairing, dict):
-        b7_ok = bool(design_pairing)
+    if isinstance(design_pairing, dict) and design_pairing:
+        b7_ok = (wcag_ok is not False)
 
     b8_ok: bool | None = None
     if out_dir is not None:
         b8_ok = len(missing_deliverables) == 0
 
-    b_gates = {
+    # B9: Pre-Bid Inquiry + Formal DOCX/HWPX round-trip + PM Plan Annex baseline
+    b9_ok: bool | None = None
+    if out_dir is not None and out_dir.is_dir() and (
+        isinstance(formal_docs_audit, dict) or isinstance(pm_annex_result, dict) or isinstance(rfp_analysis, dict)
+    ):
+        prebid_ok = all((out_dir / f).is_file() for f in (
+            '11_prebid_inquiry_sheet.xlsx', '11_prebid_inquiry_sheet.md', '11_prebid_inquiry_sheet.json',
+        ))
+        pm_annex_dir = out_dir / '12_pm_plan_annex'
+        pm_ok = pm_annex_dir.is_dir() and any(pm_annex_dir.iterdir())
+        if isinstance(pm_annex_result, dict):
+            pm_ok = pm_ok and (pm_annex_result.get('mode') == 'PLAN_BASELINE_ONLY') and (pm_annex_result.get('overall_status') != 'BLOCKED')
+        formal_ok = True
+        if isinstance(formal_docs_audit, dict):
+            formal_ok = bool(formal_docs_audit.get('all_passed', False))
+        else:
+            # Verify on-disk HWPX/DOCX if present
+            try:
+                from apex85_formal_doc_engine import verify_docx_structure, verify_hwpx_roundtrip  # type: ignore
+                for hf in ('01_detailed_technical_proposal.hwpx', '02_executive_summary.hwpx', '05_presenter_script.hwpx'):
+                    if not verify_hwpx_roundtrip(out_dir / hf).get('passed'):
+                        formal_ok = False
+                for df in ('01_detailed_technical_proposal.docx', '02_executive_summary.docx', '05_presenter_script.docx',
+                           '08_vendor_required_evidence.docx', '09_evaluator_predicted_qa.docx'):
+                    if not verify_docx_structure(out_dir / df).get('passed'):
+                        formal_ok = False
+            except Exception:
+                formal_ok = False
+        b9_ok = prebid_ok and pm_ok and formal_ok
+
+    # B10: 1:1 Speaker Script parity + WCAG AA on_accent/on_highlight + Interactive Office + Render QA honesty
+    b10_ok: bool | None = None
+    render_qa_summary = {
+        'status': 'UNVERIFIED',
+        'executed': False,
+        'render_visual_gate': 'UNVERIFIED',
+        'browser_3vp_gate': 'UNVERIFIED',
+    }
+    if isinstance(render_qa_result, dict) and render_qa_requested:
+        bid_vis = (render_qa_result.get('bid_pptx_audit') or {}).get('status', 'STATIC_ONLY_UNVERIFIED')
+        prop_vis = (render_qa_result.get('prop_pptx_audit') or {}).get('status', 'STATIC_ONLY_UNVERIFIED')
+        vp_stat = (render_qa_result.get('html_3vp') or {}).get('status', 'PLAYWRIGHT_UNAVAILABLE')
+        vis_failed = (bid_vis == 'VISUAL_RENDER_FAILED') or (prop_vis == 'VISUAL_RENDER_FAILED')
+        vp_failed = vp_stat == 'PLAYWRIGHT_3VP_FAIL'
+        if vis_failed or vp_failed:
+            overall_rqa = 'FAILED'
+        elif bid_vis == 'VISUAL_RENDER_VERIFIED' and prop_vis == 'VISUAL_RENDER_VERIFIED' and vp_stat == 'PLAYWRIGHT_3VP_PASS':
+            overall_rqa = 'VERIFIED'
+        else:
+            overall_rqa = 'PARTIAL_OR_UNAVAILABLE'
+        render_qa_summary = {
+            'status': overall_rqa,
+            'executed': True,
+            'render_visual_gate': bid_vis,
+            'prop_visual_gate': prop_vis,
+            'browser_3vp_gate': vp_stat,
+        }
+
+    if out_dir is not None and bid_pptx_info is not None and bid_pptx_info.get('valid'):
+        scr_p = out_dir / '05_presenter_script.md'
+        scr_count = _count_script_slides(scr_p.read_text(encoding='utf-8')) if scr_p.is_file() else 0
+        parity_ok = (scr_count == bid_pptx_info.get('slide_count', 0)) and scr_count > 0
+        wcag_pass = (wcag_ok is not False)
+        inter_ok = True
+        if interactive_office_requested:
+            inter_ok = bool(
+                isinstance(interactive_validation, dict)
+                and interactive_validation.get('valid')
+                and interactive_validation.get('macro_free', True)
+            )
+        rqa_block = render_qa_requested and render_qa_summary['status'] == 'FAILED'
+        b10_ok = parity_ok and wcag_pass and inter_ok and (not rqa_block)
+
+    b_gates_10 = {
         'B1': _gate_entry(b1_ok, '9대 영역 RFP 전수 분석 완료', unverified_reason='RFP 분석 미실행'),
         'B2': _gate_entry(b2_ok, '전 요구사항 10항목 상세 대응 완료', unverified_reason='10항목 응답 미생성'),
         'B3': _gate_entry(b3_ok, '평가항목 배점 임의 생성 차단 확인', unverified_reason='평가분석 미실행'),
         'B4': _gate_entry(b4_ok, '목차 우선순위 및 무제한 슬라이드 아키텍처 준수', unverified_reason='PPTX 미생성'),
         'B5': _gate_entry(b5_ok, '한국어 컨설팅 카피라이팅 및 가운뎃점 0건', unverified_reason='텍스트 스캔 미실행'),
         'B6': _gate_entry(b6_ok, 'Zero-Fabrication [제안사 확인 필요] 분리 준수', unverified_reason='증빙 검증 미실행'),
-        'B7': _gate_entry(b7_ok, '다중 디자인 프로파일 페어링 적용', unverified_reason='디자인 프로파일 미지정'),
-        'B8': _gate_entry(b8_ok, '필수 산출물 9종(게이트 보고서 제외) 생성 완료', unverified_reason='출력 폴더 미검증'),
+        'B7': _gate_entry(b7_ok, '다중 디자인 프로파일 페어링 및 WCAG AA 적용', unverified_reason='디자인 프로파일 미지정'),
+        'B8': _gate_entry(b8_ok, '필수 산출물 V7.0.0 전체 생성 완료', unverified_reason='출력 폴더 미검증'),
+        'B9': _gate_entry(b9_ok, '사전질의서, DOCX/HWPX 라운드트립 및 PM 기준선 부록 검증 통과', unverified_reason='공식 문서/부록 검증 미실행'),
+        'B10': _gate_entry(
+            b10_ok,
+            f'1:1 발표 스크립트 동기화, WCAG AA on_accent/on_highlight 안전성 확인 (렌더 QA: {render_qa_summary["status"]})',
+            unverified_reason='발표 스크립트 또는 디자인 정합성 미검증',
+        ),
     }
+    b_gates_8 = {k: b_gates_10[k] for k in ('B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8')}
 
-    all_gates = {**g_gates, **b_gates}
+    all_gates = {**g_gates, **b_gates_10}
     failed_gates = [k for k, v in all_gates.items() if v['status'] != 'PASS']
     pending_count = len(pending_list)
 
@@ -2529,7 +3208,7 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
         overall_status = 'SUBMISSION_READY'
 
     report = {
-        'schema': 'apex-proposal-release-gate-v1',
+        'schema': 'apex-proposal-release-gate-v70',
         'generated_at': _dt.datetime.now(_dt.timezone.utc).isoformat(),
         'overall_status': overall_status,
         'demo_mode': demo_mode,
@@ -2537,8 +3216,12 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
         'failed_or_unverified_gates': failed_gates,
         'missing_deliverables': missing_deliverables,
         'disk_middle_dot_files': disk_dots,
+        'ooxml_leak_findings': ooxml_leak_findings,
+        'wcag_failures': wcag_failures,
+        'render_qa': render_qa_summary,
         'gates_g1_g10': g_gates,
-        'bid_gates_b1_b8': b_gates,
+        'bid_gates_b1_b8': b_gates_8,
+        'bid_gates_b1_b10': b_gates_10,
         'deliverables': deliverable_status,
         'red_team_summary': {
             'status': (red_team or {}).get('status', 'UNVERIFIED'),
@@ -2553,14 +3236,15 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
             '',
             f'- 종합 판정: **{overall_status}**',
             f'- 미확인 제안사 증빙 항목 수: {pending_count}건',
+            f'- 렌더 및 브라우저 QA 상태: **{render_qa_summary["status"]}** (executed={render_qa_summary["executed"]})',
             f'- 실패 또는 미검증 게이트: {", ".join(failed_gates) if failed_gates else "없음"}',
             '',
             '## G1-G10 게이트 결과',
         ]
         for k, v in g_gates.items():
             md_lines.append(f'- {k}: {v["status"]} ({v["detail"]})')
-        md_lines.extend(['', '## Bid Gates B1-B8 결과'])
-        for k, v in b_gates.items():
+        md_lines.extend(['', '## Bid Gates B1-B10 결과'])
+        for k, v in b_gates_10.items():
             md_lines.append(f'- {k}: {v["status"]} ({v["detail"]})')
         report_md = '\n'.join(_strip_dots(x) for x in md_lines) + '\n'
         _write_lf_json(out_dir / '10_proposal_quality_gate_report.json', report)
@@ -2569,52 +3253,9 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
     return report
 
 
-DELIVERABLE_FILES_WITHOUT_REPORT: tuple[str, ...] = tuple(
-    f for f in DELIVERABLE_FILENAMES if not f.startswith('10_proposal_quality_gate_report')
-)
-
-
 # ---------------------------------------------------------------------------
-# Unified Orchestrator (Engines 1-15) & CLI
+# Unified V7.0.0 Orchestrator & CLI
 # ---------------------------------------------------------------------------
-
-def _pair_design_profiles_adapter(project_type: str, rfp_title: str = '') -> dict[str, Any]:
-    """Select multi-profile Design Profile pairing from apex83_design_profiles (with offline catalog fallback)."""
-    try:
-        import apex83_design_profiles as a83  # type: ignore
-        for fn_name in ('pair_profiles_for_proposal', 'pair_for_proposal', 'recommend_proposal_pairing'):
-            fn = getattr(a83, fn_name, None)
-            if callable(fn):
-                res = fn(project_type, rfp_title=rfp_title) if fn_name == 'pair_for_proposal' else fn(project_type)
-                if isinstance(res, dict) and res:
-                    return res
-    except Exception:
-        pass
-
-    catalog_path = Path(__file__).resolve().parent.parent / 'references' / 'design-profiles-catalog.json'
-    if catalog_path.is_file():
-        try:
-            cat = json.loads(catalog_path.read_text(encoding='utf-8'))
-            profiles = {p['id']: p for p in cat.get('profiles', []) if isinstance(p, dict) and 'id' in p}
-            if profiles:
-                return {
-                    'cover': profiles.get('D03') or profiles.get('D11') or next(iter(profiles.values())),
-                    'strategy': profiles.get('D01') or next(iter(profiles.values())),
-                    'technical': profiles.get('D04') or profiles.get('D17') or next(iter(profiles.values())),
-                    'data': profiles.get('D05') or profiles.get('D63') or next(iter(profiles.values())),
-                    'program': profiles.get('D09') or profiles.get('D12') or next(iter(profiles.values())),
-                }
-        except Exception:
-            pass
-
-    return {
-        'cover': {'id': 'D03', 'palette': _DARK_PALETTE},
-        'strategy': {'id': 'D01', 'palette': _DEFAULT_PALETTE},
-        'technical': {'id': 'D04', 'palette': _DEFAULT_PALETTE},
-        'data': {'id': 'D05', 'palette': _DEFAULT_PALETTE},
-        'program': {'id': 'D09', 'palette': _DEFAULT_PALETTE},
-    }
-
 
 def _write_vendor_evidence_deliverable(evidence_result: dict[str, Any], out_dir: Path) -> None:
     items = _clean_nested(
@@ -2623,7 +3264,7 @@ def _write_vendor_evidence_deliverable(evidence_result: dict[str, Any], out_dir:
         or []
     )
     payload = {
-        'schema': 'apex-vendor-required-evidence-v1',
+        'schema': 'apex-vendor-required-evidence-v70',
         'tag': VENDOR_EVIDENCE_TAG,
         'pending_count': len(items),
         'items': items,
@@ -2649,19 +3290,173 @@ def _write_vendor_evidence_deliverable(evidence_result: dict[str, Any], out_dir:
     _write_lf_text(out_dir / '08_vendor_required_evidence.md', '\n'.join(lines) + '\n')
 
 
+def _generate_prebid_deliverables(rfp_analysis: dict[str, Any], out_path: Path) -> dict[str, Any]:
+    """Generate 11_prebid_inquiry_sheet.{xlsx,md,json} via apex80.generate_prebid_inquiry_sheet."""
+    from apex80_rfp_proposal_intel import generate_prebid_inquiry_sheet  # type: ignore
+
+    with tempfile.TemporaryDirectory(prefix='apex82-prebid-') as td:
+        tmp_dir = Path(td)
+        res = generate_prebid_inquiry_sheet(rfp_analysis, out_dir=tmp_dir)
+        xlsx_src = tmp_dir / 'prebid_inquiry_sheet.xlsx'
+        md_src = tmp_dir / 'prebid_inquiry_sheet.md'
+        dst_xlsx = out_path / '11_prebid_inquiry_sheet.xlsx'
+        dst_md = out_path / '11_prebid_inquiry_sheet.md'
+        dst_json = out_path / '11_prebid_inquiry_sheet.json'
+        if xlsx_src.is_file():
+            shutil.copyfile(xlsx_src, dst_xlsx)
+        if md_src.is_file():
+            _write_lf_text(dst_md, _strip_dots(md_src.read_text(encoding='utf-8')))
+        res_clean = _clean_nested(dict(res))
+        res_clean['output_files'] = {
+            'xlsx': str(dst_xlsx),
+            'md': str(dst_md),
+            'json': str(dst_json),
+        }
+        _write_lf_json(dst_json, res_clean)
+    return res_clean
+
+
+def _map_domain_to_pm_type(domain: str, rfp_text: str) -> str:
+    d_up = str(domain or '').upper()
+    if any(tok in d_up for tok in ('ISP', 'ISMP', 'BPR')):
+        return 'ISP_ISMP'
+    if any(tok in d_up for tok in ('MAINT', 'ITO', 'OPS', 'OPERATION')):
+        return 'MAINTENANCE_ITO'
+    if any(tok in d_up for tok in ('SI', 'BUILD', 'DR', 'CLOUD', 'AI', 'DATA', 'SECURITY')):
+        return 'SI_BUILD'
+    try:
+        from apex84_pm_deliverables import detect_project_type  # type: ignore
+        return detect_project_type(rfp_text)
+    except Exception:
+        return 'SI_BUILD'
+
+
+def _generate_pm_plan_annex(
+    resolved_domain: str,
+    rfp_analysis: dict[str, Any],
+    meta: dict[str, Any],
+    out_path: Path,
+    *,
+    kb_dir: Path | str | None = None,
+    template_pptx: Path | str | None = None,
+) -> dict[str, Any]:
+    """Call apex84_pm_deliverables in mode='PLAN_BASELINE_ONLY' to generate 12_pm_plan_annex/."""
+    annex_dir = out_path / '12_pm_plan_annex'
+    annex_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        import apex84_pm_deliverables as a84  # type: ignore
+        fn = a84.generate_pm_deliverables_package
+        pm_type = _map_domain_to_pm_type(resolved_domain, json.dumps(rfp_analysis, ensure_ascii=False))
+        sig_params = inspect.signature(fn).parameters
+        kwargs: dict[str, Any] = {
+            'rfp_source': rfp_analysis,
+            'phase': 'INIT',
+            'project_name': meta['title'],
+            'kb_dir': kb_dir,
+        }
+        if 'mode' in sig_params:
+            kwargs['mode'] = 'PLAN_BASELINE_ONLY'
+        if 'template_pptx' in sig_params and template_pptx is not None:
+            kwargs['template_pptx'] = template_pptx
+        res = fn(pm_type, annex_dir, **kwargs)
+        if isinstance(res, dict) and 'mode' not in res:
+            res['mode'] = 'PLAN_BASELINE_ONLY'
+        return res
+    except Exception as exc:
+        fallback = annex_dir / '00_pm_baseline_notice.md'
+        _write_lf_text(fallback, f'# 사업관리 기준선 부록 ({meta["title"]})\n\n- 모드: PLAN_BASELINE_ONLY\n- 참고: {exc}\n')
+        return {'mode': 'PLAN_BASELINE_ONLY', 'overall_status': 'BLOCKED', 'error': str(exc)}
+
+
+def _generate_interactive_office_companion(
+    rfp_analysis: dict[str, Any],
+    compliance: dict[str, Any],
+    proposal_doc: dict[str, Any],
+    design_pairing: dict[str, Any],
+    out_path: Path,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Emit opt-in macro-free M365 interactive companion 03_bid_presentation_interactive.pptx via apex87."""
+    from apex87_live_office_embed import (  # type: ignore
+        build_interactive_pptx,
+        render_paper_stack_3d_slide,
+        render_whatif_goalseek_widget,
+        validate_interactive_pptx,
+    )
+
+    meta = proposal_doc.get('project_meta') or _extract_project_meta(rfp_analysis)
+    eval_rows = compliance.get('evaluation_mapping_table') or []
+    data_prof = _get_role_profile_entry(design_pairing, 'data_cost', default_dark=False)
+    pm_prof = _get_role_profile_entry(design_pairing, 'program_management', default_dark=False)
+
+    eval_series = [
+        {
+            'label': _strip_dots(r.get('criterion_name', f'항목 {i}')),
+            'value': float(r['depth_allocation_pct']) if isinstance(r.get('depth_allocation_pct'), (int, float)) else 20.0,
+        }
+        for i, r in enumerate(eval_rows[:6], 1)
+    ] or [{'label': '기술성', 'value': 60.0}, {'label': '사업관리', 'value': 40.0}]
+
+    slide1_html = render_paper_stack_3d_slide(
+        f'{meta["title"]} 평가 대응 비중',
+        '평가항목별 제안 심층도 3D 인터랙티브 분석',
+        {'평가비중(%)': eval_series},
+        target_value=25.0,
+        unit='%',
+        profile_spec=data_prof,
+    )
+    budget_num = 100000000.0
+    m = re.search(r'[\d,]{4,}', str(meta.get('budget', '')))
+    if m:
+        try:
+            budget_num = float(m.group(0).replace(',', ''))
+        except ValueError:
+            budget_num = 100000000.0
+
+    slide2_html = render_whatif_goalseek_widget(
+        f'{meta["title"]} 공수 및 예산 시뮬레이터',
+        {
+            '투입공수(MM)': max(12.0, float(len(proposal_doc.get('requirement_responses') or []) * 4)),
+            '기준예산(원)': budget_num,
+        },
+        target_label='목표 기준선',
+        target_value=budget_num,
+        profile_spec=pm_prof,
+    )
+
+    inter_path = out_path / '03_bid_presentation_interactive.pptx'
+    build_res = build_interactive_pptx(
+        [
+            {'title': '평가항목 3D 대응 분석', 'html': slide1_html, 'notes': 'M365 WebExtension 인터랙티브 차트'},
+            {'title': '공수 및 예산 시뮬레이터', 'html': slide2_html, 'notes': 'M365 WebExtension What-If 시뮬레이터'},
+        ],
+        inter_path,
+        deck_title=f'{meta["title"]} 인터랙티브 제안서',
+    )
+    val_res = validate_interactive_pptx(inter_path)
+    return build_res, val_res
+
+
 def generate_proposal_package(
     rfp_source: Any,
     out_dir: Path | str,
     *,
     kb_dir: Path | str | None = None,
     demo_mode: bool = False,
+    template_pptx: Path | str | None = None,
+    content_json: Path | str | dict[str, Any] | None = None,
+    duration_min: float = 15.0,
+    run_render_qa: bool = False,
+    interactive_office: bool = False,
+    theme: str | None = None,
+    export_pdf: bool = False,
 ) -> dict[str, Any]:
-    """Unified 15-Engine Orchestrator generating all 10 deliverables in out_dir."""
+    """Unified V7.0.0 15-Engine Orchestrator generating all deliverables in out_dir."""
     out_path = Path(out_dir).resolve()
     out_path.mkdir(parents=True, exist_ok=True)
 
     from apex80_rfp_proposal_intel import (  # type: ignore
         analyze_evaluation_criteria,
+        analyze_rfp_bundle,
         analyze_rfp_full,
         audit_bid_compliance,
         build_proposal_strategy,
@@ -2672,15 +3467,16 @@ def generate_proposal_package(
         build_methodology_plan,
         build_technical_proposal,
         index_proposal_kb,
-        scan_public_repo_leak,
         verify_vendor_evidence,
     )
 
-    # Engines 1-5 (apex80)
-    rfp_analysis = analyze_rfp_full(rfp_source)
+    # Engines 1-5 (apex80): single file/text OR multi-file bundle
+    if isinstance(rfp_source, (list, tuple)):
+        rfp_analysis = analyze_rfp_bundle(list(rfp_source))
+    else:
+        rfp_analysis = analyze_rfp_full(rfp_source)
     decomposed = decompose_requirements_deep(rfp_analysis)
     eval_analysis = analyze_evaluation_criteria(rfp_analysis, demo_mode=demo_mode)
-    bid_audit = audit_bid_compliance(rfp_analysis)
 
     kb_index = index_proposal_kb(kb_dir) if kb_dir else None
     strategy = build_proposal_strategy(rfp_analysis, eval_analysis, kb_summary=kb_index)
@@ -2692,38 +3488,39 @@ def generate_proposal_package(
     methodology_plan = build_methodology_plan(resolved_domain, rfp_analysis)
     evidence_result = verify_vendor_evidence(rfp_analysis, kb_index=kb_index)
     cost_plan = build_cost_resource_plan(rfp_analysis, methodology_plan, kb_index=kb_index)
-    kb_leak_scan = scan_public_repo_leak(out_path)
 
     # Design Profile Pairing (apex83)
-    design_pairing = _pair_design_profiles_adapter(resolved_domain, rfp_title=meta['title'])
+    design_pairing = _pair_design_profiles_adapter(resolved_domain, rfp_title=meta['title'], theme=theme)
 
-    # Engine 11: Detailed Proposal, Executive Summary, Presenter Script
+    # Engine 11: Detailed Proposal, Executive Summary
     proposal_doc = write_detailed_proposal(
         rfp_analysis, decomposed, strategy, tech_proposal, methodology_plan, cost_plan, evidence_result,
-        eval_analysis=eval_analysis,
+        eval_analysis=eval_analysis, duration_min=duration_min,
     )
     _write_lf_text(out_path / '01_detailed_technical_proposal.md', proposal_doc['detailed_proposal_md'])
     _write_lf_text(out_path / '02_executive_summary.md', proposal_doc['executive_summary_md'])
-    _write_lf_text(out_path / '05_presenter_script.md', proposal_doc['presenter_script_md'])
 
-    # Engine 12: Compliance Matrices (06 & 07 CSV + JSON)
+    # Engine 12: Compliance Matrices (06 & 07 CSV + JSON + XLSX formulas)
     compliance = build_compliance_matrices(
         rfp_analysis, decomposed, eval_analysis, proposal_doc, out_dir=out_path,
     )
 
+    # Deliverable 11: Pre-Bid Inquiry Sheet
+    prebid_res = _generate_prebid_deliverables(rfp_analysis, out_path)
+
     # Deliverable 08: Vendor Required Evidence
     _write_vendor_evidence_deliverable(evidence_result, out_path)
 
-    # Engine 13: PPTX (01 & 03)
+    # Engine 13: Diverse Multi-Pattern PPTX (01 & 03)
     prop_pptx_res = build_proposal_pptx(
         proposal_doc, design_pairing, out_path / '01_detailed_technical_proposal.pptx',
-        compliance=compliance, rfp_analysis=rfp_analysis,
+        compliance=compliance, rfp_analysis=rfp_analysis, template_pptx=template_pptx,
     )
     bid_pptx_res = build_bid_presentation_pptx(
         rfp_analysis, strategy, eval_analysis, proposal_doc, compliance, design_pairing,
         out_path / '03_bid_presentation.pptx',
         tech_proposal=tech_proposal, methodology_plan=methodology_plan,
-        cost_plan=cost_plan, evidence_result=evidence_result,
+        cost_plan=cost_plan, evidence_result=evidence_result, template_pptx=template_pptx,
     )
     bid_audit = audit_bid_compliance(rfp_analysis, proposal_plan={
         'chapters': proposal_doc['chapters'],
@@ -2731,13 +3528,19 @@ def generate_proposal_package(
         'slide_count': bid_pptx_res['slide_count'],
     })
 
+    # 1:1 Slide-Synced Speaker Script (matched to EVERY slide of 03_bid_presentation.pptx)
+    synced_script = build_synced_presenter_script(bid_pptx_res, proposal_doc, duration_min=duration_min)
+    proposal_doc['presenter_script'] = synced_script['slides']
+    proposal_doc['presenter_script_md'] = synced_script['presenter_script_md']
+    _write_lf_text(out_path / '05_presenter_script.md', synced_script['presenter_script_md'])
+
     # Engine 14: Red Team Review
     red_team = run_proposal_red_team(
         rfp_analysis, decomposed, proposal_doc, compliance,
         tech_proposal=tech_proposal, evidence_result=evidence_result, eval_analysis=eval_analysis,
     )
 
-    # Engine 13: Predicted Q&A (09) & Offline Motion HTML (04)
+    # Engine 13: Predicted Q&A (09) & Vendored D3 v7.9.2 Offline Motion HTML (04)
     qa_data = generate_predicted_qa(rfp_analysis, eval_analysis, red_team, evidence_result)
     _write_lf_json(out_path / '09_evaluator_predicted_qa.json', {k: v for k, v in qa_data.items() if k != 'qa_md'})
     _write_lf_text(out_path / '09_evaluator_predicted_qa.md', qa_data['qa_md'])
@@ -2747,7 +3550,41 @@ def generate_proposal_package(
         design_pairing=design_pairing, rfp_analysis=rfp_analysis,
     )
 
-    # Engine 15: Fail-Closed Release Gate (10)
+    # Formal DOCX + HWPX companions & LLM content envelope (apex85)
+    formal_docs_audit = _publish_formal_companions(
+        out_path, rfp_analysis, proposal_doc, synced_script, compliance, cost_plan,
+        evidence_result, methodology_plan, qa_data, design_pairing,
+        content_json=content_json, export_pdf=export_pdf,
+    )
+
+    # Deliverable 12: PM Plan Annex (apex84 PLAN_BASELINE_ONLY)
+    pm_annex_res = _generate_pm_plan_annex(
+        resolved_domain, rfp_analysis, meta, out_path, kb_dir=kb_dir, template_pptx=template_pptx,
+    )
+
+    # Optional Live Office Interactive PPTX (apex87)
+    interactive_res = None
+    interactive_val = None
+    if interactive_office:
+        interactive_res, interactive_val = _generate_interactive_office_companion(
+            rfp_analysis, compliance, proposal_doc, design_pairing, out_path,
+        )
+
+    # Optional Render & 3-Viewport QA (apex86) — strictly UNVERIFIED when run_render_qa=False
+    render_qa_result = None
+    if run_render_qa:
+        from apex86_visual_bridge import audit_deck_visual_and_diversity, verify_html_3viewports  # type: ignore
+        render_qa_result = {
+            'bid_pptx_audit': audit_deck_visual_and_diversity(out_path / '03_bid_presentation.pptx', out_path / '_render_qa_bid', run_render=True),
+            'prop_pptx_audit': audit_deck_visual_and_diversity(out_path / '01_detailed_technical_proposal.pptx', out_path / '_render_qa_prop', run_render=True),
+            'html_3vp': verify_html_3viewports(out_path / '04_offline_motion_deck.html', out_path / '_render_qa_html'),
+        }
+
+    # Post-Write Security & OOXML ZIP Leak Scan (MUST run AFTER all deliverables are written!)
+    kb_leak_scan = _scan_package_security_leaks(out_path)
+    external_refs_audit = _audit_external_references(rfp_analysis, proposal_doc, kb_index=kb_index, tech_proposal=tech_proposal)
+
+    # Engine 15: Fail-Closed Release Gate (G1-G10 + B1-B10) + Late SHA-256 Binding
     gate_report = evaluate_proposal_release_gate({
         'out_dir': out_path,
         'rfp_analysis': rfp_analysis,
@@ -2759,17 +3596,32 @@ def generate_proposal_package(
         'evidence_result': evidence_result,
         'design_pairing': design_pairing,
         'kb_leak_scan': kb_leak_scan,
+        'external_refs_audit': external_refs_audit,
+        'formal_docs_audit': formal_docs_audit,
+        'prebid_result': prebid_res,
+        'pm_annex_result': pm_annex_res,
+        'interactive_office': interactive_office,
+        'interactive_validation': interactive_val,
+        'render_qa_requested': run_render_qa,
+        'render_qa_result': render_qa_result,
         'demo_mode': demo_mode,
     })
 
     return {
-        'schema': 'apex-proposal-package-v61',
+        'schema': 'apex-proposal-package-v70',
         'out_dir': str(out_path),
         'overall_status': gate_report['overall_status'],
         'deliverables': DELIVERABLE_FILENAMES,
         'prop_pptx': prop_pptx_res,
         'bid_pptx': bid_pptx_res,
         'offline_html': html_res,
+        'synced_script': synced_script,
+        'prebid_inquiry': prebid_res,
+        'formal_docs': formal_docs_audit,
+        'pm_annex': pm_annex_res,
+        'interactive_pptx': interactive_res,
+        'interactive_validation': interactive_val,
+        'render_qa': gate_report['render_qa'],
         'compliance_metrics': compliance['metrics'],
         'red_team': red_team,
         'gate_report': gate_report,
@@ -2789,7 +3641,6 @@ def _parse_proposal_md_for_gate(
     for idx, m in enumerate(re.finditer(r'^##\s+(.+)$', prop_md, flags=re.M), 1):
         chapters.append({'chapter_id': f'CH-{idx:02d}', 'title': m.group(1).strip()})
 
-    # Split requirement blocks starting with '### <REQ-ID> ...' up to next '### ' or '## '
     req_blocks: dict[str, str] = {}
     h3_matches = list(re.finditer(r'^###\s+(\S+).*$', prop_md, flags=re.M))
     for i, m in enumerate(h3_matches):
@@ -2841,12 +3692,28 @@ def _read_rfp_arg(rfp_arg: str) -> Any:
     return rfp_arg
 
 
+def _coerce_cli_rfp_sources(pos_rfp: str | None, rfp_flags: list[str] | None) -> Any:
+    items: list[Any] = []
+    if pos_rfp:
+        items.append(_read_rfp_arg(pos_rfp))
+    for rf in (rfp_flags or []):
+        items.append(_read_rfp_arg(rf))
+    if not items:
+        return None
+    if len(items) == 1 and not rfp_flags:
+        return items[0]
+    if len(items) == 1:
+        return items[0]
+    return items
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description='APEX V6.1.0 RFP-to-Proposal Integrated Engine CLI')
+    parser = argparse.ArgumentParser(description='APEX V7.0.0 RFP-to-Proposal Integrated Engine CLI')
     sub = parser.add_subparsers(dest='command', required=True)
 
     p_an = sub.add_parser('analyze', help='Analyze RFP into 9 structured domains')
-    p_an.add_argument('rfp', help='Path to RFP file or raw text')
+    p_an.add_argument('rfp', nargs='?', help='Path to RFP file or raw text')
+    p_an.add_argument('--rfp', action='append', dest='rfp_list', help='Repeatable RFP file path for bundle analysis')
     p_an.add_argument('--out', help='Optional output JSON path')
 
     p_dec = sub.add_parser('decompose', help='Decompose RFP into atomic sub-conditions and 10-section blueprints')
@@ -2864,23 +3731,37 @@ def main(argv: list[str] | None = None) -> int:
     p_ka = sub.add_parser('kb-audit', help='Audit PROPOSAL_KNOWLEDGE_BASE security & leaks')
     p_ka.add_argument('kb_dir', help='KB or repo directory to audit')
 
-    p_run = sub.add_parser('run', help='Generate all 10 RFP proposal deliverables')
-    p_run.add_argument('rfp', help='Path to RFP file or raw text')
-    p_run.add_argument('--out', required=True, help='Output directory for 10 deliverables')
+    p_run = sub.add_parser('run', help='Generate complete V7.0.0 RFP proposal package')
+    p_run.add_argument('rfp', nargs='?', help='Path to RFP file or raw text')
+    p_run.add_argument('--rfp', action='append', dest='rfp_list', help='Repeatable RFP file path for multi-file bundle')
+    p_run.add_argument('--out', required=True, help='Output directory for proposal deliverables')
     p_run.add_argument('--kb', help='Optional PROPOSAL_KNOWLEDGE_BASE directory')
+    p_run.add_argument('--template', help='Optional customer corporate .pptx template lock path')
+    p_run.add_argument('--content-json', help='Optional LLM content envelope JSON path')
+    p_run.add_argument('--duration-min', type=float, default=15.0, help='Total presentation minutes (default: 15.0)')
+    p_run.add_argument('--render-qa', action='store_true', help='Run LibreOffice visual QA + Playwright 3-viewport verification')
+    p_run.add_argument('--interactive-office', action='store_true', help='Emit macro-free M365 interactive PPTX companion')
+    p_run.add_argument('--theme', help='Design profile ID (e.g. D11), category (CAT-02), or theme (light/dark)')
+    p_run.add_argument('--export-pdf', action='store_true', help='Attempt LibreOffice PDF export for formal documents')
     p_run.add_argument('--demo', action='store_true', help='Enable demo mode')
 
     p_gate = sub.add_parser('gate', help='Run fail-closed Proposal Release Gate on an output directory')
     p_gate.add_argument('out_dir', help='Output directory containing deliverables')
-    p_gate.add_argument('--rfp', help='Optional RFP source path for full re-verification')
+    p_gate.add_argument('--rfp', action='append', dest='rfp_list', help='Repeatable RFP source path for full re-verification')
     p_gate.add_argument('--kb', help='Optional PROPOSAL_KNOWLEDGE_BASE directory')
+    p_gate.add_argument('--theme', help='Optional design profile/theme filter')
+    p_gate.add_argument('--render-qa', action='store_true', help='Run visual + 3-viewport render QA during gate')
+    p_gate.add_argument('--interactive-office', action='store_true', help='Require validated interactive PPTX companion')
     p_gate.add_argument('--demo', action='store_true', help='Enable demo mode')
 
     args = parser.parse_args(argv)
 
     if args.command == 'analyze':
-        from apex80_rfp_proposal_intel import analyze_rfp_full  # type: ignore
-        res = analyze_rfp_full(_read_rfp_arg(args.rfp))
+        from apex80_rfp_proposal_intel import analyze_rfp_bundle, analyze_rfp_full  # type: ignore
+        src = _coerce_cli_rfp_sources(args.rfp, args.rfp_list)
+        if src is None:
+            parser.error('analyze requires positional rfp or --rfp')
+        res = analyze_rfp_bundle(list(src)) if isinstance(src, (list, tuple)) else analyze_rfp_full(src)
         if args.out:
             _write_lf_json(args.out, res)
         else:
@@ -2924,17 +3805,26 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if not (res['leak_scan'].get('leaks') or res['leak_scan'].get('findings')) else 2
 
     if args.command == 'run':
+        src = _coerce_cli_rfp_sources(args.rfp, args.rfp_list)
+        if src is None:
+            parser.error('run requires positional rfp or --rfp')
         res = generate_proposal_package(
-            _read_rfp_arg(args.rfp),
+            src,
             args.out,
             kb_dir=args.kb,
             demo_mode=bool(args.demo),
+            template_pptx=args.template,
+            content_json=args.content_json,
+            duration_min=float(args.duration_min),
+            run_render_qa=bool(args.render_qa),
+            interactive_office=bool(args.interactive_office),
+            theme=args.theme,
+            export_pdf=bool(args.export_pdf),
         )
         print(res['overall_status'])
         return 2 if res['overall_status'] == 'BLOCKED' else 0
 
     if args.command == 'gate':
-        from apex81_proposal_kb_builder import scan_public_repo_leak  # type: ignore
         out_p = Path(args.out_dir)
         rtm_file = out_p / '06_requirement_traceability_matrix.json'
         eval_file = out_p / '07_evaluation_mapping_table.json'
@@ -2942,6 +3832,7 @@ def main(argv: list[str] | None = None) -> int:
         prop_md_file = out_p / '01_detailed_technical_proposal.md'
         sum_md_file = out_p / '02_executive_summary.md'
         scr_md_file = out_p / '05_presenter_script.md'
+
         compliance = None
         if rtm_file.is_file() and eval_file.is_file():
             rtm_j = json.loads(rtm_file.read_text(encoding='utf-8'))
@@ -2959,16 +3850,33 @@ def main(argv: list[str] | None = None) -> int:
             'out_dir': out_p,
             'compliance': compliance,
             'evidence_result': evidence_res,
-            'kb_leak_scan': scan_public_repo_leak(out_p) if out_p.is_dir() else None,
+            'kb_leak_scan': _scan_package_security_leaks(out_p) if out_p.is_dir() else None,
+            'interactive_office': bool(args.interactive_office),
+            'render_qa_requested': bool(args.render_qa),
             'demo_mode': bool(args.demo),
         }
-        if args.rfp:
+
+        if args.interactive_office and (out_p / '03_bid_presentation_interactive.pptx').is_file():
+            from apex87_live_office_embed import validate_interactive_pptx  # type: ignore
+            gate_ctx['interactive_validation'] = validate_interactive_pptx(out_p / '03_bid_presentation_interactive.pptx')
+
+        if args.render_qa and out_p.is_dir():
+            from apex86_visual_bridge import audit_deck_visual_and_diversity, verify_html_3viewports  # type: ignore
+            gate_ctx['render_qa_result'] = {
+                'bid_pptx_audit': audit_deck_visual_and_diversity(out_p / '03_bid_presentation.pptx', out_p / '_render_qa_bid', run_render=True),
+                'prop_pptx_audit': audit_deck_visual_and_diversity(out_p / '01_detailed_technical_proposal.pptx', out_p / '_render_qa_prop', run_render=True),
+                'html_3vp': verify_html_3viewports(out_p / '04_offline_motion_deck.html', out_p / '_render_qa_html'),
+            }
+
+        rfp_src = _coerce_cli_rfp_sources(None, args.rfp_list)
+        if rfp_src is not None:
             from apex80_rfp_proposal_intel import (  # type: ignore
                 analyze_evaluation_criteria,
+                analyze_rfp_bundle,
                 analyze_rfp_full,
                 decompose_requirements_deep,
             )
-            rfp_an = analyze_rfp_full(_read_rfp_arg(args.rfp))
+            rfp_an = analyze_rfp_bundle(list(rfp_src)) if isinstance(rfp_src, (list, tuple)) else analyze_rfp_full(rfp_src)
             dec = decompose_requirements_deep(rfp_an)
             ev_an = analyze_evaluation_criteria(rfp_an, demo_mode=bool(args.demo))
             meta = _extract_project_meta(rfp_an)
@@ -2980,7 +3888,8 @@ def main(argv: list[str] | None = None) -> int:
                 'rfp_analysis': rfp_an,
                 'eval_analysis': ev_an,
                 'proposal_doc': prop_doc,
-                'design_pairing': _pair_design_profiles_adapter(meta['project_type'], rfp_title=meta['title']),
+                'design_pairing': _pair_design_profiles_adapter(meta['project_type'], rfp_title=meta['title'], theme=args.theme),
+                'external_refs_audit': _audit_external_references(rfp_an, prop_doc),
                 'red_team': run_proposal_red_team(
                     rfp_an, dec, prop_doc, compliance or {},
                     evidence_result=evidence_res, eval_analysis=ev_an,

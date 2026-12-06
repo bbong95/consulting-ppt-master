@@ -1,17 +1,17 @@
-# Runtime dependencies for Consulting PPT Master V6.1.0
-python-pptx
-Pillow
+# Runtime dependencies for Consulting PPT Master V7.0.0
+python-pptx>=1.0.0,<2.0
+Pillow>=10.0,<13.0
 PyMuPDF>=1.24,<2.0
-fonttools
-lxml
-playwright
-python-docx
-defusedxml
-numpy
+fonttools>=4.50,<5.0
+lxml>=5.0,<7.0
+playwright>=1.45,<2.0
+python-docx>=1.1,<2.0
+defusedxml>=0.7.1,<1.0
+numpy>=1.26,<3.0
 openpyxl>=3.1.2,<4.0
-beautifulsoup4
-olefile
-packaging
-openai
-google-genai
-pywin32; sys_platform == "win32"
+beautifulsoup4>=4.12,<5.0
+olefile>=0.47,<1.0
+packaging>=24.0,<27.0
+openai>=1.50,<3.0
+google-genai>=1.0,<3.0
+pywin32>=306,<400; sys_platform == "win32"
