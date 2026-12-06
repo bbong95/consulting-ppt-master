@@ -105,3 +105,12 @@ python skills/consulting-ppt-master/scripts/apex84_pm_deliverables.py validate .
 python skills/consulting-ppt-master/scripts/apex84_pm_deliverables.py wbs --type ISP_ISMP --mode PLAN_BASELINE_ONLY
 python skills/consulting-ppt-master/scripts/apex84_pm_deliverables.py sla --mode PLAN_BASELINE_ONLY
 ```
+
+---
+
+## 6. APEX V7.1.0 NIA 공공 프로세스 및 방법론 하위 트랙 연계
+기존 3대 사업 유형(`SI_BUILD`, `ISP_ISMP`, `MAINTENANCE_ITO`) 및 `PM1`~`PM8` 계약을 그대로 유지하면서, 대한민국 공공 정보화사업(NIA/행안부 기준)일 경우에만 다음 전문 스킬 및 엔진을 조건부로 연계한다(사기업 및 해외 프로젝트에는 불필요한 NIA 규칙을 자동 강제하지 않는다).
+- **ISP 및 ISMP 방법론 트랙**: `public-isp-methodology`, `public-ismp-methodology`, `isp-final-review-auditor` (`apex97_isp_ismp_methodology.py`, `apex_cli.py public-plan`)
+- **공공 36개 생애주기 및 변경영향 트랙**: `public-project-lifecycle`, `contract-change-impact-engine`, `deliverable-orchestrator` (`apex98_public_lifecycle.py`, `PM.A01`~`PM.F03` 네임스페이스, `apex_cli.py public-lifecycle`)
+- **공식 서식 및 오프라인 검사증적 트랙**: `official-form-registry`, `inspection-evidence-engine` (`apex99_official_form_engine.py`, `apex100_inspection_evidence.py`, `apex_cli.py public-form`, `apex_cli.py public-audit`)
+- **공공 비용/감리대가 및 규정/운영안정성 트랙**: `government-cost-estimator`, `regulatory-compliance-engine` (`apex96`, `apex101`, `apex102`, `apex_cli.py standards`, `public-cost`, `public-ops`, `public-gate`)
