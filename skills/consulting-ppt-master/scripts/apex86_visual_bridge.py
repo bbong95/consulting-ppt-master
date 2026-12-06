@@ -2398,7 +2398,10 @@ def compose_diverse_deck_pptx(
     template_bg_hint: str | None = None
     existing_count = 0
     if template_pptx is not None:
-        tpl_path = Path(template_pptx).resolve()
+        raw_tpl = Path(template_pptx)
+        if is_reparse_link(raw_tpl):
+            raise FileNotFoundError(f'Missing or unsafe template_pptx: {raw_tpl}')
+        tpl_path = raw_tpl.resolve()
         if is_reparse_link(tpl_path) or not tpl_path.is_file():
             raise FileNotFoundError(f'Missing or unsafe template_pptx: {tpl_path}')
         with zipfile.ZipFile(tpl_path, 'r'):
@@ -2546,7 +2549,10 @@ def audit_deck_visual_and_diversity(
     - Returns 'VISUAL_RENDER_FAILED' on render error or critical/overlap/occlusion defects.
     - Returns 'VISUAL_RENDER_VERIFIED' only after actual PDF render & scan pass cleanly.
     """
-    ppt = Path(pptx_path).resolve()
+    raw_ppt = Path(pptx_path)
+    if is_reparse_link(raw_ppt):
+        raise FileNotFoundError(f'Missing or unsafe PPTX file: {raw_ppt}')
+    ppt = raw_ppt.resolve()
     if is_reparse_link(ppt) or not ppt.is_file():
         raise FileNotFoundError(f'Missing or unsafe PPTX file: {ppt}')
     out_p = Path(out_dir).resolve()
@@ -3640,7 +3646,10 @@ def verify_html_3viewports(
     chromium: str | None = None,
 ) -> dict[str, Any]:
     """Verify standalone HTML across 1440x900, 1024x768, 390x844 using Playwright Chromium."""
-    hp = Path(html_path).resolve()
+    raw_hp = Path(html_path)
+    if is_reparse_link(raw_hp):
+        raise FileNotFoundError(f'Missing or unsafe HTML file: {raw_hp}')
+    hp = raw_hp.resolve()
     if is_reparse_link(hp) or not hp.is_file():
         raise FileNotFoundError(f'Missing or unsafe HTML file: {hp}')
     out_p = Path(out_dir).resolve()
