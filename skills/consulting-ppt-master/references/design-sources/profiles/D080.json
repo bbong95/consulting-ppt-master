@@ -1,0 +1,103 @@
+{
+  "profile_id": "D80",
+  "padded_id": "D080",
+  "name": "Dual-Site Resilience",
+  "name_ko": "이중화 DR 복원력",
+  "category_id": "CAT-14",
+  "reference_ids": [
+    "S14",
+    "S15",
+    "S08"
+  ],
+  "motion_track_ids": [
+    "M17",
+    "M18"
+  ],
+  "pattern_ids": [
+    "P23",
+    "P25",
+    "P24"
+  ],
+  "design_dna": {
+    "chrome_style": "floating_header",
+    "header_layout": "full-width-band",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 4,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "precision-12-col",
+    "bg_motif": "dark-horizon"
+  },
+  "bindings": [
+    {
+      "profile_id": "D80",
+      "source_id": "S14",
+      "effective_source_id": "S14",
+      "role": "composition",
+      "publisher": "AWS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://aws.amazon.com/architecture/icons/",
+      "exact_example_url": "https://aws.amazon.com/architecture/icons/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "AWS Architecture Icons Trademark Guidelines (Brand-neutral default)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D80 (이중화 DR 복원력) composition 역할에 대해 S14 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D80",
+      "source_id": "S15",
+      "effective_source_id": "S15",
+      "role": "relationship_data",
+      "publisher": "Microsoft Azure",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "exact_example_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Azure Icon Terms (Brand-neutral default)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D80 (이중화 DR 복원력) relationship_data 역할에 대해 S15 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D80",
+      "source_id": "S08",
+      "effective_source_id": "S08",
+      "role": "motion_interaction",
+      "publisher": "Three.js",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://threejs.org/examples/",
+      "exact_example_url": "examples/css3d_molecules.html",
+      "file_path": "examples/css3d_molecules.html",
+      "commit_sha": "6ee26cd7974b48312c653304a7df6d34dc2e9081",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D80 (이중화 DR 복원력) motion_interaction 역할에 대해 S08 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

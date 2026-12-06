@@ -1,0 +1,103 @@
+{
+  "profile_id": "D134",
+  "padded_id": "D134",
+  "name": "Multi-Vendor Delivery Network",
+  "name_ko": "협력사 다자 이행 네트워크",
+  "category_id": "CAT-23",
+  "reference_ids": [
+    "S07",
+    "S04",
+    "S17"
+  ],
+  "motion_track_ids": [
+    "M20",
+    "M15"
+  ],
+  "pattern_ids": [
+    "P20",
+    "P26",
+    "P49"
+  ],
+  "design_dna": {
+    "chrome_style": "split_panel",
+    "header_layout": "left-accent-bar",
+    "card_style": "frosted-inset",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "top-hairline",
+    "grid_system": "hero-3-panel",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D134",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "composition",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/basic-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D134 (협력사 다자 이행 네트워크) composition 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D134",
+      "source_id": "S04",
+      "effective_source_id": "S04",
+      "role": "relationship_data",
+      "publisher": "Observable / D3",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://observablehq.com/@d3/-/collection/gallery",
+      "exact_example_url": "docs/d3-chord/chord.md",
+      "file_path": "docs/d3-chord/chord.md",
+      "commit_sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "ISC",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D134 (협력사 다자 이행 네트워크) relationship_data 역할에 대해 S04 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D134",
+      "source_id": "S17",
+      "effective_source_id": "S17",
+      "role": "motion_interaction",
+      "publisher": "FEMA",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "exact_example_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "US Government Public Domain (FEMA HSEEP)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D134 (협력사 다자 이행 네트워크) motion_interaction 역할에 대해 S17 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

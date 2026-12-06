@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D67",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D67",
+      "source_manifest_sha256": "5b91fa567ccc3e8682af70548586d091b5e88829724c86fc9fd5ac271ac7674a",
+      "scene_id": "D67-sample-01-hero",
+      "governing_claim_id": "CLM-D67-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D67",
+      "pattern_id": "P15",
+      "archetype": "service_journey",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D67-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D67-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D67-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D67-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D67 인포그래픽 일러스트 설명 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D67-hero-node-1",
+          "target": "D67-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D67-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 68
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 37
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M03",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D67-hero-node-1",
+          "D67-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D67-hero-title",
+          "D67-hero-node-1",
+          "D67-hero-node-2"
+        ],
+        "text_equivalent": "D67 인포그래픽 일러스트 설명 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0B1B2B",
+          "surface": "#142B42",
+          "ink": "#F0F9FF",
+          "muted": "#BAE6FD",
+          "line": "#244A6E",
+          "accent": "#FF7A90",
+          "accent_secondary": "#38BDF8",
+          "highlight": "#FACC15",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "ba18c8a98b78044392e89c0b6dbf46faff48e11a5db903362b9eabf26c2b792c"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D67",
+      "source_manifest_sha256": "5b91fa567ccc3e8682af70548586d091b5e88829724c86fc9fd5ac271ac7674a",
+      "scene_id": "D67-sample-02-semantic",
+      "governing_claim_id": "CLM-D67-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D67",
+      "pattern_id": "P16",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D67-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D67-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D67-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D67-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D67 인포그래픽 일러스트 설명 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D67-relationship-node-1",
+          "target": "D67-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D67-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 68
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 37
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M03",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D67-relationship-node-1",
+          "D67-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D67-relationship-title",
+          "D67-relationship-node-1",
+          "D67-relationship-node-2"
+        ],
+        "text_equivalent": "D67 인포그래픽 일러스트 설명 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0B1B2B",
+          "surface": "#142B42",
+          "ink": "#F0F9FF",
+          "muted": "#BAE6FD",
+          "line": "#244A6E",
+          "accent": "#FF7A90",
+          "accent_secondary": "#38BDF8",
+          "highlight": "#FACC15",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "761dbc6d0b8cb98e56a6bd13ecd73a9bdefc440cce708b479b7a45ae97f2948d"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D67",
+      "source_manifest_sha256": "5b91fa567ccc3e8682af70548586d091b5e88829724c86fc9fd5ac271ac7674a",
+      "scene_id": "D67-sample-03-evidence",
+      "governing_claim_id": "CLM-D67-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D67",
+      "pattern_id": "P11",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D67-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D67-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D67-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D67-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D67 인포그래픽 일러스트 설명 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D67-evidence-node-1",
+          "target": "D67-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D67-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 68
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 37
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M08",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D67-evidence-node-1",
+          "D67-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D67-evidence-title",
+          "D67-evidence-node-1",
+          "D67-evidence-node-2"
+        ],
+        "text_equivalent": "D67 인포그래픽 일러스트 설명 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0B1B2B",
+          "surface": "#142B42",
+          "ink": "#F0F9FF",
+          "muted": "#BAE6FD",
+          "line": "#244A6E",
+          "accent": "#FF7A90",
+          "accent_secondary": "#38BDF8",
+          "highlight": "#FACC15",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "48d53845456b66b4049841b3bf53fdd3ad81c2f28bd9cf83990a0f52abea66f0"
+    }
+  ]
+}

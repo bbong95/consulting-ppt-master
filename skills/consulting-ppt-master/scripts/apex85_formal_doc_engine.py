@@ -938,6 +938,8 @@ def verify_hwpx_roundtrip(hwpx_path: str | Path) -> dict[str, Any]:
     passed = len(errors) == 0
     return {
         'status': 'PASS' if passed else 'FAIL',
+        'structure_status': 'VALID_XML_SCHEMA' if passed else 'INVALID_STRUCTURE',
+        'host_typesetting_status': 'UNVERIFIED_HOST',
         'passed': passed,
         'hwpx_path': str(p),
         'sha256': file_sha,
@@ -1435,6 +1437,9 @@ def verify_docx_structure(docx_path: str | Path) -> dict[str, Any]:
     table_cell_count = 0
     header_count = 0
     footer_count = 0
+    merged_cell_count = 0
+    repeating_header_rows = 0
+    revision_history_present = False
 
     try:
         doc = Document(str(p))
@@ -1442,12 +1447,27 @@ def verify_docx_structure(docx_path: str | Path) -> dict[str, Any]:
             txt = para.text.strip()
             if txt:
                 para_texts.append(txt)
+                if any(k in txt for k in ('변경 이력', '개정 이력', 'Revision History', '문서 통제')):
+                    revision_history_present = True
             if para.style and para.style.name and para.style.name.startswith('Heading'):
                 heading_count += 1
         for tbl in doc.tables:
             table_count += 1
+            if tbl.rows:
+                try:
+                    trPr = tbl.rows[0]._tr.trPr
+                    if trPr is not None and trPr.find(qn('w:tblHeader')) is not None:
+                        repeating_header_rows += 1
+                except Exception:
+                    pass
+            seen_tcs: set[int] = set()
             for row in tbl.rows:
                 for cell in row.cells:
+                    tc_id = id(cell._tc)
+                    if tc_id in seen_tcs:
+                        merged_cell_count += 1
+                        continue
+                    seen_tcs.add(tc_id)
                     table_cell_count += 1
                     c_txt = cell.text.strip()
                     if c_txt:
@@ -1473,6 +1493,8 @@ def verify_docx_structure(docx_path: str | Path) -> dict[str, Any]:
     passed = len(errors) == 0
     return {
         'status': 'PASS' if passed else 'FAIL',
+        'structure_status': 'VALID_XML_SCHEMA' if passed else 'INVALID_STRUCTURE',
+        'host_typesetting_status': 'UNVERIFIED_HOST',
         'passed': passed,
         'docx_path': str(p),
         'sha256': file_sha,
@@ -1480,6 +1502,9 @@ def verify_docx_structure(docx_path: str | Path) -> dict[str, Any]:
         'heading_count': heading_count,
         'table_count': table_count,
         'table_cell_count': table_cell_count,
+        'merged_cell_count': merged_cell_count,
+        'repeating_header_rows': repeating_header_rows,
+        'revision_history_present': revision_history_present,
         'header_count': header_count,
         'footer_count': footer_count,
         'has_page_number_field': has_page_num_field,
@@ -1487,6 +1512,95 @@ def verify_docx_structure(docx_path: str | Path) -> dict[str, Any]:
         'middle_dots_found': dots_found,
         'errors': errors,
     }
+
+
+def verify_host_typesetting(source_path: str | Path, *, timeout_sec: int = 90) -> dict[str, Any]:
+    """Verify real host typesetting separately from XML structure check (LO for DOCX, Hancom COM for HWPX)."""
+    src = Path(source_path).resolve()
+    if not src.is_file():
+        return {'host_typesetting_status': 'MISSING_FILE', 'verified': False, 'errors': [str(src)]}
+    sfx = src.suffix.lower()
+    if sfx == '.docx':
+        with tempfile.TemporaryDirectory(prefix='apex85-typeset-') as td:
+            out_pdf = Path(td) / f'{src.stem}.pdf'
+            res = export_document_pdf(src, out_pdf)
+            if res.get('status') == 'RENDERED' and out_pdf.is_file():
+                try:
+                    import fitz  # PyMuPDF
+                    with fitz.open(str(out_pdf)) as pdf_doc:
+                        pages = len(pdf_doc)
+                        txt_len = sum(len(pdf_doc[i].get_text('text')) for i in range(pages))
+                    ok = pages > 0 and txt_len > 0
+                    return {
+                        'host_typesetting_status': 'VERIFIED_HOST_RENDER' if ok else 'HOST_RENDER_EMPTY',
+                        'verified': ok,
+                        'provider': 'libreoffice',
+                        'page_count': pages,
+                        'extracted_chars': txt_len,
+                        'pdf_sha256': res.get('sha256'),
+                    }
+                except Exception as exc:
+                    return {'host_typesetting_status': 'HOST_INSPECT_FAILED', 'verified': False, 'errors': [str(exc)]}
+            return {
+                'host_typesetting_status': 'BLOCKED_HOST' if res.get('status') == 'LIBREOFFICE_UNAVAILABLE' else 'HOST_RENDER_FAILED',
+                'verified': False,
+                'provider': 'libreoffice',
+                'detail': res,
+            }
+    if sfx in ('.hwpx', '.hwp'):
+        if sys.platform != 'win32':
+            return {'host_typesetting_status': 'UNVERIFIED_HOST', 'verified': False, 'reason': 'Hancom COM requires Windows'}
+        with tempfile.TemporaryDirectory(prefix='apex85-hwp-host-') as td:
+            clone_p = Path(td) / src.name
+            out_pdf = Path(td) / f'{src.stem}.pdf'
+            shutil.copyfile(src, clone_p)
+            hwp_script = (
+                "import sys, json, win32com.client\n"
+                "src_p, pdf_p = sys.argv[1], sys.argv[2]\n"
+                "hwp = win32com.client.DispatchEx('HWPFrame.HwpObject')\n"
+                "try:\n"
+                "    try:\n"
+                "        hwp.RegisterModule('FilePathCheckDLL', 'FilePathCheckerModuleExample')\n"
+                "    except Exception:\n"
+                "        pass\n"
+                "    opened = bool(hwp.Open(src_p))\n"
+                "    pages = int(getattr(hwp, 'PageCount', 0) or 0)\n"
+                "    saved_pdf = False\n"
+                "    try:\n"
+                "        saved_pdf = bool(hwp.SaveAs(pdf_p, 'PDF'))\n"
+                "    except Exception:\n"
+                "        saved_pdf = False\n"
+                "    print(json.dumps({'opened': opened, 'page_count': pages, 'saved_pdf': saved_pdf}))\n"
+                "finally:\n"
+                "    try:\n"
+                "        hwp.Clear(1)\n"
+                "    except Exception:\n"
+                "        pass\n"
+                "    hwp.Quit()\n"
+            )
+            try:
+                cp = subprocess.run(
+                    [sys.executable, '-c', hwp_script, str(clone_p), str(out_pdf)],
+                    capture_output=True, text=True, timeout=timeout_sec,
+                )
+                if cp.returncode == 0 and cp.stdout.strip():
+                    data = json.loads(cp.stdout.strip().splitlines()[-1])
+                    ok = bool(data.get('opened')) and (int(data.get('page_count', 0)) > 0 or bool(data.get('saved_pdf')))
+                    return {
+                        'host_typesetting_status': 'VERIFIED_HOST_RENDER' if ok else 'UNVERIFIED_HOST',
+                        'verified': ok,
+                        'provider': 'hancom_com',
+                        **data,
+                    }
+                return {
+                    'host_typesetting_status': 'BLOCKED_HOST',
+                    'verified': False,
+                    'provider': 'hancom_com',
+                    'reason': (cp.stderr or cp.stdout or f'rc={cp.returncode}').strip()[:300],
+                }
+            except Exception as exc:
+                return {'host_typesetting_status': 'BLOCKED_HOST', 'verified': False, 'provider': 'hancom_com', 'reason': str(exc)}
+    return {'host_typesetting_status': 'UNSUPPORTED_FORMAT', 'verified': False}
 
 
 # ---------------------------------------------------------------------------

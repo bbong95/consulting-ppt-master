@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D01",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D01",
+      "source_manifest_sha256": "a720e1e96b4f9750228a8c97cc2a0cdfd59c8a942329038c51218246cb9d95bf",
+      "scene_id": "D01-sample-01-hero",
+      "governing_claim_id": "CLM-D01-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D01",
+      "pattern_id": "P02",
+      "archetype": "executive_summary",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D01-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D01-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D01-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D01-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D01 임원 보고 에디토리얼 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D01-hero-node-1",
+          "target": "D01-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D01-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 42
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 31
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M01",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D01-hero-node-1",
+          "D01-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D01-hero-title",
+          "D01-hero-node-1",
+          "D01-hero-node-2"
+        ],
+        "text_equivalent": "D01 임원 보고 에디토리얼 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFFFFF",
+          "surface": "#F4F5F7",
+          "ink": "#101D35",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#2563EB",
+          "accent_secondary": "#0F766E",
+          "highlight": "#D97706",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "a97aad26a7df2be20acb5790d75b8c2706e658644a2b942522a47bcdeef82aba"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D01",
+      "source_manifest_sha256": "a720e1e96b4f9750228a8c97cc2a0cdfd59c8a942329038c51218246cb9d95bf",
+      "scene_id": "D01-sample-02-semantic",
+      "governing_claim_id": "CLM-D01-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D01",
+      "pattern_id": "P03",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D01-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D01-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D01-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D01-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D01 임원 보고 에디토리얼 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D01-relationship-node-1",
+          "target": "D01-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D01-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 42
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 31
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M01",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D01-relationship-node-1",
+          "D01-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D01-relationship-title",
+          "D01-relationship-node-1",
+          "D01-relationship-node-2"
+        ],
+        "text_equivalent": "D01 임원 보고 에디토리얼 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFFFFF",
+          "surface": "#F4F5F7",
+          "ink": "#101D35",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#2563EB",
+          "accent_secondary": "#0F766E",
+          "highlight": "#D97706",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "38a8b266e828f1e1fee823f96c0d0a73f53451f774ff982f58f74fdd52c6bb06"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D01",
+      "source_manifest_sha256": "a720e1e96b4f9750228a8c97cc2a0cdfd59c8a942329038c51218246cb9d95bf",
+      "scene_id": "D01-sample-03-evidence",
+      "governing_claim_id": "CLM-D01-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D01",
+      "pattern_id": "P41",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D01-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D01-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D01-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D01-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D01 임원 보고 에디토리얼 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D01-evidence-node-1",
+          "target": "D01-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D01-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 42
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 31
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M06",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D01-evidence-node-1",
+          "D01-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D01-evidence-title",
+          "D01-evidence-node-1",
+          "D01-evidence-node-2"
+        ],
+        "text_equivalent": "D01 임원 보고 에디토리얼 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FFFFFF",
+          "surface": "#F4F5F7",
+          "ink": "#101D35",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#2563EB",
+          "accent_secondary": "#0F766E",
+          "highlight": "#D97706",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "e0c7de08d4e2142424afa7737897a94c9cf5dc30c32d0acc2609f5f55bb85bea"
+    }
+  ]
+}

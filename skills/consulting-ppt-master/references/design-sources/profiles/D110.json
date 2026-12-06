@@ -1,0 +1,102 @@
+{
+  "profile_id": "D110",
+  "padded_id": "D110",
+  "name": "Care Journey Blueprint",
+  "name_ko": "환자 돌봄 여정 블루프린트",
+  "category_id": "CAT-19",
+  "reference_ids": [
+    "S33",
+    "S24",
+    "S07"
+  ],
+  "motion_track_ids": [
+    "M20",
+    "M19"
+  ],
+  "pattern_ids": [
+    "P20",
+    "P19",
+    "P28"
+  ],
+  "design_dna": {
+    "chrome_style": "top_banner",
+    "header_layout": "left-accent-bar",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "hero-3-panel",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D110",
+      "source_id": "S33",
+      "effective_source_id": "S33",
+      "role": "composition",
+      "publisher": "Design Council",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+      "exact_example_url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Design Council Double Diamond (Design methodology observation)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D110 (환자 돌봄 여정 블루프린트) composition 역할에 대해 S33 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D110",
+      "source_id": "S24",
+      "effective_source_id": "S24",
+      "role": "relationship_data",
+      "publisher": "WHO",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.who.int/about/datadot/data-design-language",
+      "exact_example_url": "https://data.who.int/about/datadot/data-design-language",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY-NC-SA 3.0 IGO (Design pattern observation only)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D110 (환자 돌봄 여정 블루프린트) relationship_data 역할에 대해 S24 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D110",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "motion_interaction",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/complex-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D110 (환자 돌봄 여정 블루프린트) motion_interaction 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

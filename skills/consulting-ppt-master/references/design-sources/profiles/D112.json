@@ -1,0 +1,102 @@
+{
+  "profile_id": "D112",
+  "padded_id": "D112",
+  "name": "Health Data Interoperability",
+  "name_ko": "의료 데이터 상호운용성",
+  "category_id": "CAT-19",
+  "reference_ids": [
+    "S25",
+    "S07",
+    "S15"
+  ],
+  "motion_track_ids": [
+    "M15",
+    "M20"
+  ],
+  "pattern_ids": [
+    "P26",
+    "P24",
+    "P28"
+  ],
+  "design_dna": {
+    "chrome_style": "split_panel",
+    "header_layout": "left-accent-bar",
+    "card_style": "outline-accent",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "grid-crosshair",
+    "grid_system": "precision-12-col",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D112",
+      "source_id": "S25",
+      "effective_source_id": "S25",
+      "role": "composition",
+      "publisher": "HL7 FHIR",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://hl7.org/fhir/overview.html",
+      "exact_example_url": "https://hl7.org/fhir/overview.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC0-1.0 (HL7 FHIR Specification)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D112 (의료 데이터 상호운용성) composition 역할에 대해 S25 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D112",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "relationship_data",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/basic-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D112 (의료 데이터 상호운용성) relationship_data 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D112",
+      "source_id": "S15",
+      "effective_source_id": "S15",
+      "role": "motion_interaction",
+      "publisher": "Microsoft Azure",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "exact_example_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Azure Icon Terms (Brand-neutral default)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D112 (의료 데이터 상호운용성) motion_interaction 역할에 대해 S15 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

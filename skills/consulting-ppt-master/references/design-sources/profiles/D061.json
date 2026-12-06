@@ -1,0 +1,104 @@
+{
+  "profile_id": "D61",
+  "padded_id": "D061",
+  "name": "Retail Pop Campaign",
+  "name_ko": "리테일 프로모션 캠페인",
+  "category_id": "CAT-10",
+  "reference_ids": [
+    "S01",
+    "S05",
+    "S11"
+  ],
+  "motion_track_ids": [
+    "M29"
+  ],
+  "pattern_ids": [
+    "P33",
+    "P35",
+    "P31",
+    "P01",
+    "P43"
+  ],
+  "design_dna": {
+    "chrome_style": "agency_split",
+    "header_layout": "split-editorial-header",
+    "card_style": "asymmetric-float",
+    "corner_radius_pt": 10,
+    "border_width_pt": 1.0,
+    "accent_motif": "split-divider",
+    "grid_system": "bento-modular",
+    "bg_motif": "editorial-split"
+  },
+  "bindings": [
+    {
+      "profile_id": "D61",
+      "source_id": "S01",
+      "effective_source_id": "S01",
+      "role": "composition",
+      "publisher": "Microsoft Create",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/",
+      "exact_example_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/infographics",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Services Agreement (Design observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D61 (리테일 프로모션 캠페인) composition 역할에 대해 S01 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D61",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "relationship_data",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/radial-tree-layout.vg.json",
+      "file_path": "docs/examples/radial-tree-layout.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D61 (리테일 프로모션 캠페인) relationship_data 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D61",
+      "source_id": "S11",
+      "effective_source_id": "S11",
+      "role": "motion_interaction",
+      "publisher": "GSAP",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://gsap.com/docs/v3/GSAP/Timeline/",
+      "exact_example_url": "dist/CSSRulePlugin.min.js",
+      "file_path": "dist/CSSRulePlugin.min.js",
+      "commit_sha": "5e6c35ff8eedea12d4f229129def635277d8b0f2",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "GSAP-Standard-No-Charge (Non-OSI; observe API/exclude from OSI bundle)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D61 (리테일 프로모션 캠페인) motion_interaction 역할에 대해 S11 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

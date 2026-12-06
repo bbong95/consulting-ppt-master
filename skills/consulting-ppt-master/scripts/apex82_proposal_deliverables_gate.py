@@ -194,7 +194,7 @@ _DARK_PALETTE: dict[str, str] = {
 
 def _strip_dots(text: Any) -> str:
     """Remove prohibited middle dots cleanly without modifying numbers or identifiers."""
-    s = str(text or '')
+    s = str(text or '').replace('\u00ad', ' ').replace('\u200b', '')
     for ch in DOTS:
         s = s.replace(ch, ', ')
     s = re.sub(r'\s*,\s*,\s*', ', ', s)
@@ -889,14 +889,22 @@ def _distribute_duration(total_min: float, weights: list[float]) -> list[float]:
     return raw
 
 
-def _format_presenter_script_md(project_title: str, script_slides: list[dict[str, Any]], total_min: float) -> str:
+def _format_presenter_script_md(
+    project_title: str,
+    script_slides: list[dict[str, Any]],
+    total_min: float,
+    *,
+    rehearsal_min: float | None = None,
+) -> str:
     lines = [
         f'# {_strip_dots(project_title)} 발표자 스크립트',
         '',
         f'- 총 슬라이드 수: {len(script_slides)}장 (03_bid_presentation.pptx 1대1 동기화)',
-        f'- 총 발표 시간: {round(total_min, 1)}분',
-        '',
+        f'- 제출용 RFP 공식 발표 시간: {round(total_min, 1)}분',
     ]
+    if rehearsal_min is not None:
+        lines.append(f'- 내부 리허설 권장 시간 (별도 관리): {round(float(rehearsal_min), 1)}분')
+    lines.append('')
     for item in script_slides:
         dur_val = item['duration_min']
         sec_total = int(round(float(dur_val) * 60))
@@ -916,6 +924,7 @@ def build_synced_presenter_script(
     proposal_doc: dict[str, Any],
     *,
     duration_min: float = 15.0,
+    rehearsal_minutes: float | None = None,
 ) -> dict[str, Any]:
     """Build 1:1 slide-synced speaker script matching EVERY slide of 03_bid_presentation.pptx."""
     meta = proposal_doc.get('project_meta') or {}
@@ -1033,14 +1042,19 @@ def build_synced_presenter_script(
             'req_ids': req_ids,
         })
 
-    md_text = _format_presenter_script_md(proj_title, synced_slides, total_dur)
-    return {
+    md_text = _format_presenter_script_md(
+        proj_title, synced_slides, total_dur, rehearsal_min=rehearsal_minutes
+    )
+    res: dict[str, Any] = {
         'schema': 'apex-synced-speaker-script-v70',
         'slide_count': len(synced_slides),
         'total_duration_min': round(total_dur, 1),
+        'submission_duration_min': round(total_dur, 1),
+        'rehearsal_duration_min': round(float(rehearsal_minutes), 1) if rehearsal_minutes is not None else None,
         'slides': synced_slides,
         'presenter_script_md': md_text,
     }
+    return res
 
 
 # ---------------------------------------------------------------------------
@@ -1643,19 +1657,23 @@ def build_proposal_pptx(
     pillars = [
         {
             'title': f'전략 0{i}',
-            'summary': wt,
-            'items': [f'대응 CSF: {csfs[(i - 1) % len(csfs)]}' if csfs else '원문 요구사항 전수 이행', '단계별 품질 게이트 검증'],
+            'summary': _strip_dots(wt)[:65],
+            'items': [
+                _strip_dots(f'대응 CSF: {str(csfs[(i - 1) % len(csfs)])[:34]}') if csfs else '원문 요구사항 전수 이행',
+                '단계별 품질 게이트 검증',
+            ],
         }
         for i, wt in enumerate((win_themes[:4] or ['원문 기반 무결점 사업 완수']), 1)
     ]
+    scope_brief = re.sub(r'\s+', ' ', _strip_dots(meta.get('scope') or '제안요청서 전 범위')).strip()[:72]
     slide_specs.append({
         'archetype': 'strategy_pillars',
         'profile': st_prof,
         'title': chapters[0]['title'] if chapters else '1. 사업 이해 및 핵심 수주 전략',
-        'governing': chapters[0]['summary'] if chapters else '요구사항 기반 핵심 전략 수립',
-        'csf_banner': ', '.join(csfs[:3]) if csfs else '발주기관 핵심 성공요인 달성',
+        'governing': _strip_dots(chapters[0]['summary'])[:110] if chapters else '요구사항 기반 핵심 전략 수립',
+        'csf_banner': _strip_dots(', '.join(str(c)[:34] for c in csfs[:3])) if csfs else '발주기관 핵심 성공요인 달성',
         'pillars': pillars,
-        'foundation': f'사업 범위: {meta.get("scope", "제안요청서 전 범위")}',
+        'foundation': f'사업 범위 요약: {scope_brief}',
     })
 
     # 3. Evaluation Split Chart (ensures native table + chart)
@@ -1790,20 +1808,20 @@ def build_bid_presentation_pptx(
             'archetype': 'strategy_pillars',
             'profile': st_prof,
             'title': '사업 이해 및 핵심 수주 전략 (Win Themes)',
-            'governing': f'{meta["title"]}의 성공적 이행을 위해 {len(win_themes)}대 핵심 전략과 CSF를 수립하였다',
-            'csf_banner': ', '.join(csfs[:3]) if csfs else '발주기관 핵심 성공요인 및 무중단 이행 확보',
+            'governing': _strip_dots(f'{meta["title"]}의 성공적 이행을 위해 {len(win_themes)}대 핵심 전략과 CSF를 수립하였다')[:115],
+            'csf_banner': _strip_dots(', '.join(str(c)[:34] for c in csfs[:3])) if csfs else '발주기관 핵심 성공요인 및 무중단 이행 확보',
             'pillars': [
                 {
                     'title': f'WIN THEME 0{i}',
-                    'summary': wt,
+                    'summary': _strip_dots(wt)[:65],
                     'items': [
-                        f'대응 CSF: {csfs[(i - 1) % len(csfs)]}' if csfs else '안정적 사업 완수',
+                        _strip_dots(f'대응 CSF: {str(csfs[(i - 1) % len(csfs)])[:34]}') if csfs else '안정적 사업 완수',
                         f'요구사항 {len(req_responses)}건 전수 연계',
                     ],
                 }
                 for i, wt in enumerate((win_themes[:3] or ['요구사항 전수 추적 및 품질 게이트']), 1)
             ],
-            'foundation': f'사업 범위 요약: {meta["scope"]} | 원칙: 미확인 제안사 증빙({VENDOR_EVIDENCE_TAG}) 엄격 분리',
+            'foundation': f'사업 범위 요약: {re.sub(chr(92) + "s+", " ", _strip_dots(meta["scope"])).strip()[:64]} | 원칙: {VENDOR_EVIDENCE_TAG} 분리',
             'bullets': list(win_themes[:3]),
             'req_ids': [],
         },
@@ -1837,32 +1855,80 @@ def build_bid_presentation_pptx(
         'req_ids': [r['req_id'] for r in req_responses],
     })
 
-    # 5..4+R. Requirement Bento Slides (uncapped, zero truncation)
-    for resp in req_responses:
-        sec10 = resp.get('sections_10') or {}
-        slide_specs.append({
-            'archetype': 'requirement_bento',
-            'profile': tech_prof,
-            'req_id': resp['req_id'],
-            'title': f'{resp["req_id"]} {resp["name"]} 상세 대응',
-            'governing': sec10.get('2. 제안 전략') or '세부 조건 100% 추적 및 시험 완료 기준 명시',
-            'source_ref': f'{resp.get("section", "RFP 본문")} ({resp.get("source_id", "")})',
-            'understanding': sec10.get('1. 요구사항 이해', ''),
-            'strategy': sec10.get('2. 제안 전략', ''),
-            'methodology': sec10.get('4. 적용 기술 및 방법론', ''),
-            'process': sec10.get('5. 단계별 수행절차', ''),
-            'deliverables': sec10.get('7. 산출물', ''),
-            'rnr': sec10.get('6. 담당 역할 및 책임', ''),
-            'verification': sec10.get('8. 검증 및 완료 기준', ''),
-            'evidence': (
-                f'{sec10.get("3. 세부 수행방안", "")}\n'
-                f'{sec10.get("9. 기대효과", "")}\n'
-                f'{sec10.get("10. 원문 요구사항 대응 근거", "")}'
-            ).strip(),
-            'zone_char_budget': 420,
-            'bullets': [f'{s["sub_id"]}: {s["text"]}' for s in (resp.get('sub_conditions') or [])[:4]],
-            'req_ids': [resp['req_id']],
-        })
+    # 5..4+R. Requirement Bento Slides (respect explicit RFP presentation_max_pages if constrained; otherwise uncapped)
+    wg_pres = rfp_analysis.get('writing_guidelines') or {}
+    pres_limit_raw = wg_pres.get('presentation_max_pages')
+    pres_limit = int(pres_limit_raw) if isinstance(pres_limit_raw, (int, float)) and int(pres_limit_raw) >= 12 else None
+
+    if pres_limit is not None and (len(req_responses) + 7) > pres_limit and req_responses:
+        avail_req_slots = max(1, pres_limit - 9)
+        by_cat: dict[str, list[dict[str, Any]]] = {}
+        for r_item in req_responses:
+            cat_k = _strip_dots(r_item.get('category') or r_item.get('section') or '일반 요구사항')
+            by_cat.setdefault(cat_k, []).append(r_item)
+
+        groups: list[tuple[str, list[dict[str, Any]]]] = []
+        max_per_slide = max(4, (len(req_responses) + avail_req_slots - 1) // avail_req_slots)
+        for cat_k, items in by_cat.items():
+            for i in range(0, len(items), max_per_slide):
+                groups.append((cat_k, items[i:i + max_per_slide]))
+        if len(groups) > avail_req_slots:
+            groups = []
+            step = max(2, (len(req_responses) + avail_req_slots - 1) // avail_req_slots)
+            for i in range(0, len(req_responses), step):
+                chunk = req_responses[i:i + step]
+                groups.append((_strip_dots(chunk[0].get('category') or '핵심 요구사항'), chunk))
+
+        for g_idx, (cat_k, chunk) in enumerate(groups, 1):
+            rep = chunk[0]
+            sec10 = rep.get('sections_10') or {}
+            req_ids = [r['req_id'] for r in chunk]
+            req_summary = '; '.join(f"{r['req_id']}({_strip_dots(r.get('name', ''))[:18]})" for r in chunk)
+            slide_specs.append({
+                'archetype': 'requirement_bento',
+                'profile': tech_prof,
+                'req_id': req_ids[0],
+                'title': f'{cat_k} ({g_idx}) | {", ".join(req_ids[:4])}{" 외" if len(req_ids) > 4 else ""}',
+                'governing': _strip_dots(f'{cat_k} 영역 {len(chunk)}건 요구사항을 단일 아키텍처와 검증 기준으로 통합 이행한다')[:140],
+                'source_ref': f'RFP {cat_k} ({len(chunk)}건 통합)',
+                'understanding': _strip_dots(f'포함 항목: {req_summary}')[:220],
+                'strategy': _strip_dots(sec10.get('2. 제안 전략') or '요구사항 전수 추적 및 무중단 이행')[:200],
+                'methodology': _strip_dots(sec10.get('4. 적용 기술 및 방법론') or '표준 아키텍처 및 자동 검증')[:200],
+                'process': _strip_dots(sec10.get('5. 단계별 수행절차') or '분석-설계-검증-전환')[:180],
+                'deliverables': _strip_dots(sec10.get('7. 산출물') or '추적표 및 검증 결과서')[:180],
+                'rnr': _strip_dots(sec10.get('6. 담당 역할 및 책임') or 'PM 총괄 / 영역별 PL 검증')[:180],
+                'verification': _strip_dots(sec10.get('8. 검증 및 완료 기준') or '정량 SLA 및 시험 통과 기준 준수')[:200],
+                'evidence': _strip_dots(f'대응 요구사항 ID: {", ".join(req_ids)}')[:240],
+                'zone_char_budget': 280,
+                'bullets': [f"{r['req_id']}: {_strip_dots(r.get('name', ''))[:32]}" for r in chunk[:4]],
+                'req_ids': req_ids,
+            })
+    else:
+        for resp in req_responses:
+            sec10 = resp.get('sections_10') or {}
+            slide_specs.append({
+                'archetype': 'requirement_bento',
+                'profile': tech_prof,
+                'req_id': resp['req_id'],
+                'title': f'{resp["req_id"]} {resp["name"]} 상세 대응',
+                'governing': sec10.get('2. 제안 전략') or '세부 조건 100% 추적 및 시험 완료 기준 명시',
+                'source_ref': f'{resp.get("section", "RFP 본문")} ({resp.get("source_id", "")})',
+                'understanding': sec10.get('1. 요구사항 이해', ''),
+                'strategy': sec10.get('2. 제안 전략', ''),
+                'methodology': sec10.get('4. 적용 기술 및 방법론', ''),
+                'process': sec10.get('5. 단계별 수행절차', ''),
+                'deliverables': sec10.get('7. 산출물', ''),
+                'rnr': sec10.get('6. 담당 역할 및 책임', ''),
+                'verification': sec10.get('8. 검증 및 완료 기준', ''),
+                'evidence': (
+                    f'{sec10.get("3. 세부 수행방안", "")}\n'
+                    f'{sec10.get("9. 기대효과", "")}\n'
+                    f'{sec10.get("10. 원문 요구사항 대응 근거", "")}'
+                ).strip(),
+                'zone_char_budget': 420,
+                'bullets': [f'{s["sub_id"]}: {s["text"]}' for s in (resp.get('sub_conditions') or [])[:4]],
+                'req_ids': [resp['req_id']],
+            })
 
     # WBS Gantt Timeline
     phases = methodology_plan.get('phases') or []
@@ -2747,8 +2813,9 @@ def _scan_text_for_secrets_and_pii(content: str, rel: str, *, include_pii: bool 
 
 
 def _scan_package_security_leaks(out_path: Path) -> dict[str, Any]:
-    """Post-write leak scan covering repository files AND internal OOXML ZIP parts (.pptx/.docx/.hwpx/.xlsx)."""
+    """Post-write leak & ZIP safety scan covering repository files AND OOXML/HWPX packages (fail-closed)."""
     from apex81_proposal_kb_builder import scan_public_repo_leak  # type: ignore
+    import apex89_evidence_gate as _a89  # type: ignore
 
     base_scan = scan_public_repo_leak(out_path)
     findings: list[dict[str, Any]] = list(base_scan.get('findings') or [])
@@ -2763,23 +2830,32 @@ def _scan_package_security_leaks(out_path: Path) -> dict[str, Any]:
                 txt = fpath.read_text(encoding='utf-8-sig', errors='ignore')
                 for hit in _scan_text_for_secrets_and_pii(txt, rel, include_pii=False):
                     findings.append(hit)
-            except Exception:
-                pass
+            except Exception as exc:
+                findings.append({'type': 'TEXT_READ_ERROR', 'severity': 'HIGH', 'path': rel, 'detail': str(exc)})
         elif sfx in ('.pptx', '.docx', '.hwpx', '.xlsx'):
+            z_res = _a89.safe_inspect_zip(fpath)
+            if not z_res.get('safe'):
+                for fitem in z_res.get('findings', []):
+                    findings.append({
+                        'type': fitem.get('code', 'ZIP_SAFETY_ERROR'),
+                        'severity': fitem.get('severity', 'CRITICAL'),
+                        'path': rel,
+                        'detail': fitem.get('detail', ''),
+                    })
+                continue
             try:
                 with zipfile.ZipFile(fpath, 'r') as zf:
                     for zname in zf.namelist():
                         if zname.endswith(('.xml', '.rels', '.txt')):
                             ztxt = zf.read(zname).decode('utf-8', errors='ignore')
-                            # Strip XML tags before PII/secret regex scanning so attributes don't false-positive
                             plain = re.sub(r'<[^>]+>', ' ', ztxt)
                             for hit in _scan_text_for_secrets_and_pii(plain, f'{rel}!/{zname}', include_pii=True):
                                 findings.append(hit)
-            except Exception:
-                pass
+            except Exception as exc:
+                findings.append({'type': 'ZIP_SCAN_ERROR', 'severity': 'CRITICAL', 'path': rel, 'detail': str(exc)})
 
     return {
-        'schema': 'apex-postwrite-leak-scan-v70',
+        'schema': 'apex-postwrite-leak-scan-v71',
         'repo_root': str(out_path),
         'clean': len(findings) == 0,
         'status': 'PASS' if not findings else 'LEAK_DETECTED',
@@ -2953,20 +3029,34 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
                 if any(c in content for c in DOTS):
                     disk_dots.append(fname)
 
-    # Post-write ZIP/OOXML leak scan on out_dir if available
+    # Post-write ZIP/OOXML leak & integrity scan on out_dir if available (fail-closed)
+    import apex89_evidence_gate as _a89  # type: ignore
     ooxml_leak_findings: list[dict[str, Any]] = []
     if out_dir and out_dir.is_dir():
-        try:
-            for fpath in sorted(out_dir.rglob('*')):
-                if not fpath.is_file():
-                    continue
-                sfx = fpath.suffix.lower()
-                rel = fpath.relative_to(out_dir).as_posix()
-                if sfx in ('.md', '.csv', '.json', '.html', '.txt'):
+        for fpath in sorted(out_dir.rglob('*')):
+            if not fpath.is_file():
+                continue
+            sfx = fpath.suffix.lower()
+            rel = fpath.relative_to(out_dir).as_posix()
+            if sfx in ('.md', '.csv', '.json', '.html', '.txt'):
+                try:
                     ooxml_leak_findings.extend(
                         _scan_text_for_secrets_and_pii(fpath.read_text(encoding='utf-8-sig', errors='ignore'), rel, include_pii=False)
                     )
-                elif sfx in ('.pptx', '.docx', '.hwpx', '.xlsx'):
+                except Exception as exc:
+                    ooxml_leak_findings.append({'type': 'TEXT_READ_ERROR', 'severity': 'HIGH', 'path': rel, 'detail': str(exc)})
+            elif sfx in ('.pptx', '.docx', '.hwpx', '.xlsx'):
+                z_res = _a89.safe_inspect_zip(fpath)
+                if not z_res.get('safe'):
+                    for fitem in z_res.get('findings', []):
+                        ooxml_leak_findings.append({
+                            'type': fitem.get('code', 'ZIP_SAFETY_ERROR'),
+                            'severity': fitem.get('severity', 'CRITICAL'),
+                            'path': rel,
+                            'detail': fitem.get('detail', ''),
+                        })
+                    continue
+                try:
                     with zipfile.ZipFile(fpath, 'r') as zf:
                         for zname in zf.namelist():
                             if zname.endswith(('.xml', '.rels', '.txt')):
@@ -2974,10 +3064,8 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
                                 ooxml_leak_findings.extend(
                                     _scan_text_for_secrets_and_pii(plain, f'{rel}!/{zname}', include_pii=True)
                                 )
-            if ooxml_leak_findings:
-                pass
-        except Exception:
-            pass
+                except Exception as exc:
+                    ooxml_leak_findings.append({'type': 'ZIP_SCAN_ERROR', 'severity': 'CRITICAL', 'path': rel, 'detail': str(exc)})
 
     # G1-G10 Gate Evaluation (fail-closed: None -> UNVERIFIED)
     rtm_metrics = (compliance or {}).get('metrics') if isinstance(compliance, dict) else None
@@ -3080,9 +3168,9 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
     b3_ok: bool | None = g3_ok
 
     b4_ok: bool | None = None
-    if bid_pptx_info is not None and prop_pptx_info is not None:
-        bid_audit = gate_input.get('bid_audit')
-        audit_ok = True if bid_audit is None else bool(bid_audit.get('compliant', True))
+    bid_audit = gate_input.get('bid_audit')
+    if bid_pptx_info is not None and prop_pptx_info is not None and isinstance(bid_audit, dict):
+        audit_ok = bool(bid_audit.get('compliant', False))
         b4_ok = audit_ok and bid_pptx_info.get('slide_count', 0) >= 6 and prop_pptx_info.get('slide_count', 0) >= 4
 
     b5_ok: bool | None = g2_ok
@@ -3099,7 +3187,7 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
     wcag_ok, wcag_failures = _check_design_pairing_wcag_aa(design_pairing)
     b7_ok: bool | None = None
     if isinstance(design_pairing, dict) and design_pairing:
-        b7_ok = (wcag_ok is not False)
+        b7_ok = None if wcag_ok is None else bool(wcag_ok)
 
     b8_ok: bool | None = None
     if out_dir is not None:
@@ -3167,7 +3255,7 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
         scr_p = out_dir / '05_presenter_script.md'
         scr_count = _count_script_slides(scr_p.read_text(encoding='utf-8')) if scr_p.is_file() else 0
         parity_ok = (scr_count == bid_pptx_info.get('slide_count', 0)) and scr_count > 0
-        wcag_pass = (wcag_ok is not False)
+        wcag_pass = (wcag_ok is True)
         inter_ok = True
         if interactive_office_requested:
             inter_ok = bool(
@@ -3175,8 +3263,11 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
                 and interactive_validation.get('valid')
                 and interactive_validation.get('macro_free', True)
             )
-        rqa_block = render_qa_requested and render_qa_summary['status'] == 'FAILED'
-        b10_ok = parity_ok and wcag_pass and inter_ok and (not rqa_block)
+        rqa_block = render_qa_requested and render_qa_summary['status'] != 'VERIFIED'
+        if wcag_ok is None:
+            b10_ok = None
+        else:
+            b10_ok = parity_ok and wcag_pass and inter_ok and (not rqa_block)
 
     b_gates_10 = {
         'B1': _gate_entry(b1_ok, '9대 영역 RFP 전수 분석 완료', unverified_reason='RFP 분석 미실행'),
@@ -3207,10 +3298,38 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
     else:
         overall_status = 'SUBMISSION_READY'
 
+    gates_namespaced = _a89.build_namespaced_gate_map(
+        g_gates=g_gates,
+        b_gates=b_gates_10,
+        security_findings=ooxml_leak_findings,
+    )
+    # V7.1 strict proposal.B10 unconditionally requires VERIFIED render QA (legacy bid_gates_b1_b10 preserves V7.0 non-render behavior)
+    if render_qa_summary['status'] != 'VERIFIED':
+        gates_namespaced['proposal.B10'] = {
+            'status': 'FAIL' if render_qa_summary['status'] == 'FAILED' else 'UNVERIFIED',
+            'passed': False,
+            'detail': f'V7.1 release requires VERIFIED render & browser QA (current={render_qa_summary["status"]})',
+        }
+
+    evidence_records = [
+        _a89.make_evidence_record(
+            run_id=str(gate_input.get('run_id', 'ad-hoc')),
+            gate_id=gk,
+            status=('PASS' if gv.get('passed') else ('UNVERIFIED' if gv.get('status') == 'UNVERIFIED' else 'FAIL')),
+            mandatory=True,
+            observations=[str(gv.get('detail', ''))],
+            blocking_reasons=[] if gv.get('passed') else [str(gv.get('detail', ''))],
+        )
+        for gk, gv in gates_namespaced.items()
+        if not gk.startswith('legacy.')
+    ]
+    v71_verdict = _a89.evaluate_release_eligibility(evidence_records)
+
     report = {
         'schema': 'apex-proposal-release-gate-v70',
         'generated_at': _dt.datetime.now(_dt.timezone.utc).isoformat(),
         'overall_status': overall_status,
+        'v71_release_verdict': v71_verdict,
         'demo_mode': demo_mode,
         'vendor_evidence_pending_count': pending_count,
         'failed_or_unverified_gates': failed_gates,
@@ -3222,6 +3341,7 @@ def evaluate_proposal_release_gate(gate_input: dict[str, Any]) -> dict[str, Any]
         'gates_g1_g10': g_gates,
         'bid_gates_b1_b8': b_gates_8,
         'bid_gates_b1_b10': b_gates_10,
+        'gates_namespaced': gates_namespaced,
         'deliverables': deliverable_status,
         'red_team_summary': {
             'status': (red_team or {}).get('status', 'UNVERIFIED'),
@@ -3444,7 +3564,8 @@ def generate_proposal_package(
     demo_mode: bool = False,
     template_pptx: Path | str | None = None,
     content_json: Path | str | dict[str, Any] | None = None,
-    duration_min: float = 15.0,
+    duration_min: float | None = None,
+    rehearsal_minutes: float | None = None,
     run_render_qa: bool = False,
     interactive_office: bool = False,
     theme: str | None = None,
@@ -3492,10 +3613,14 @@ def generate_proposal_package(
     # Design Profile Pairing (apex83)
     design_pairing = _pair_design_profiles_adapter(resolved_domain, rfp_title=meta['title'], theme=theme)
 
+    # Resolve submission duration from RFP writing_guidelines if caller didn't override
+    rfp_pres_min = (rfp_analysis.get('writing_guidelines') or {}).get('max_presentation_minutes')
+    effective_duration_min = float(duration_min) if duration_min is not None else (float(rfp_pres_min) if rfp_pres_min else 15.0)
+
     # Engine 11: Detailed Proposal, Executive Summary
     proposal_doc = write_detailed_proposal(
         rfp_analysis, decomposed, strategy, tech_proposal, methodology_plan, cost_plan, evidence_result,
-        eval_analysis=eval_analysis, duration_min=duration_min,
+        eval_analysis=eval_analysis, duration_min=effective_duration_min,
     )
     _write_lf_text(out_path / '01_detailed_technical_proposal.md', proposal_doc['detailed_proposal_md'])
     _write_lf_text(out_path / '02_executive_summary.md', proposal_doc['executive_summary_md'])
@@ -3529,7 +3654,12 @@ def generate_proposal_package(
     })
 
     # 1:1 Slide-Synced Speaker Script (matched to EVERY slide of 03_bid_presentation.pptx)
-    synced_script = build_synced_presenter_script(bid_pptx_res, proposal_doc, duration_min=duration_min)
+    synced_script = build_synced_presenter_script(
+        bid_pptx_res,
+        proposal_doc,
+        duration_min=effective_duration_min,
+        rehearsal_minutes=rehearsal_minutes,
+    )
     proposal_doc['presenter_script'] = synced_script['slides']
     proposal_doc['presenter_script_md'] = synced_script['presenter_script_md']
     _write_lf_text(out_path / '05_presenter_script.md', synced_script['presenter_script_md'])
@@ -3874,6 +4004,7 @@ def main(argv: list[str] | None = None) -> int:
                 analyze_evaluation_criteria,
                 analyze_rfp_bundle,
                 analyze_rfp_full,
+                audit_bid_compliance,
                 decompose_requirements_deep,
             )
             rfp_an = analyze_rfp_bundle(list(rfp_src)) if isinstance(rfp_src, (list, tuple)) else analyze_rfp_full(rfp_src)
@@ -3884,9 +4015,17 @@ def main(argv: list[str] | None = None) -> int:
             sum_md = sum_md_file.read_text(encoding='utf-8') if sum_md_file.is_file() else ''
             scr_md = scr_md_file.read_text(encoding='utf-8') if scr_md_file.is_file() else ''
             prop_doc = _parse_proposal_md_for_gate(prop_md, dec, meta, sum_md, scr_md, evidence_res)
+            bid_pptx_fp = out_p / '03_bid_presentation.pptx'
+            bid_slide_cnt = _inspect_pptx_editability(bid_pptx_fp).get('slide_count', 0) if bid_pptx_fp.is_file() else 0
+            bid_audit = audit_bid_compliance(rfp_an, proposal_plan={
+                'chapters': prop_doc.get('chapters', []),
+                'toc': [c.get('title', '') for c in prop_doc.get('chapters', [])],
+                'slide_count': bid_slide_cnt,
+            })
             gate_ctx.update({
                 'rfp_analysis': rfp_an,
                 'eval_analysis': ev_an,
+                'bid_audit': bid_audit,
                 'proposal_doc': prop_doc,
                 'design_pairing': _pair_design_profiles_adapter(meta['project_type'], rfp_title=meta['title'], theme=args.theme),
                 'external_refs_audit': _audit_external_references(rfp_an, prop_doc),

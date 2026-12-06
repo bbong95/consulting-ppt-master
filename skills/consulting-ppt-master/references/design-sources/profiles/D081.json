@@ -1,0 +1,102 @@
+{
+  "profile_id": "D81",
+  "padded_id": "D081",
+  "name": "Incident Recovery Runbook",
+  "name_ko": "장애 복구 런북",
+  "category_id": "CAT-14",
+  "reference_ids": [
+    "S07",
+    "S17",
+    "S11"
+  ],
+  "motion_track_ids": [
+    "M17",
+    "M19"
+  ],
+  "pattern_ids": [
+    "P19",
+    "P20",
+    "P28"
+  ],
+  "design_dna": {
+    "chrome_style": "dark_cosmos",
+    "header_layout": "left-accent-bar",
+    "card_style": "elevated-flat",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "step-pills",
+    "grid_system": "bento-weighted",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D81",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "composition",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D81 (장애 복구 런북) composition 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D81",
+      "source_id": "S17",
+      "effective_source_id": "S17",
+      "role": "relationship_data",
+      "publisher": "FEMA",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "exact_example_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "US Government Public Domain (FEMA HSEEP)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D81 (장애 복구 런북) relationship_data 역할에 대해 S17 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D81",
+      "source_id": "S11",
+      "effective_source_id": "S11",
+      "role": "motion_interaction",
+      "publisher": "GSAP",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://gsap.com/docs/v3/GSAP/Timeline/",
+      "exact_example_url": "dist/EaselPlugin.js",
+      "file_path": "dist/EaselPlugin.js",
+      "commit_sha": "5e6c35ff8eedea12d4f229129def635277d8b0f2",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "GSAP-Standard-No-Charge (Non-OSI; observe API/exclude from OSI bundle)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D81 (장애 복구 런북) motion_interaction 역할에 대해 S11 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

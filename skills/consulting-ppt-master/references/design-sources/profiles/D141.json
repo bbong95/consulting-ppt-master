@@ -1,0 +1,104 @@
+{
+  "profile_id": "D141",
+  "padded_id": "D141",
+  "name": "Architectural Monochrome",
+  "name_ko": "건축 모노크롬 도면",
+  "category_id": "CAT-24",
+  "reference_ids": [
+    "S01",
+    "S35",
+    "S08"
+  ],
+  "motion_track_ids": [
+    "M16",
+    "M25"
+  ],
+  "pattern_ids": [
+    "P25",
+    "P30",
+    "P57"
+  ],
+  "design_dna": {
+    "chrome_style": "precision_grid",
+    "header_layout": "left-accent-bar",
+    "card_style": "elevated-flat",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "step-pills",
+    "grid_system": "matrix-2x2",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D141",
+      "source_id": "S01",
+      "effective_source_id": "S01",
+      "role": "composition",
+      "publisher": "Microsoft Create",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/",
+      "exact_example_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/business",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Services Agreement (Design observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D141 (건축 모노크롬 도면) composition 역할에 대해 S01 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D141",
+      "source_id": "S35",
+      "effective_source_id": "S35",
+      "role": "relationship_data",
+      "publisher": "The Met Museum",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://www.metmuseum.org/hubs/open-access",
+      "exact_example_url": "MetObjects.csv",
+      "file_path": "MetObjects.csv",
+      "commit_sha": "edaffe3e7c98210368be25e6e6be89c1e0776e37",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "CC0-1.0 (Met Open Access via official GitHub repo)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D141 (건축 모노크롬 도면) relationship_data 역할에 대해 S35 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D141",
+      "source_id": "S08",
+      "effective_source_id": "S08",
+      "role": "motion_interaction",
+      "publisher": "Three.js",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://threejs.org/examples/",
+      "exact_example_url": "examples/webgl_buffergeometry_drawrange.html",
+      "file_path": "examples/webgl_buffergeometry_drawrange.html",
+      "commit_sha": "6ee26cd7974b48312c653304a7df6d34dc2e9081",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D141 (건축 모노크롬 도면) motion_interaction 역할에 대해 S08 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

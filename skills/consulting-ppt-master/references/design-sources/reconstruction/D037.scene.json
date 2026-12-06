@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D37",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D37",
+      "source_manifest_sha256": "27788de30033623403551cb89fcae088d1cda0e8fe4be2428c433b50b08b5588",
+      "scene_id": "D37-sample-01-hero",
+      "governing_claim_id": "CLM-D37-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D37",
+      "pattern_id": "P35",
+      "archetype": "data_kpi",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D37-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D37-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D37-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D37-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D37 네이처 학술 연구 저널 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D37-hero-node-1",
+          "target": "D37-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D37-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 78
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 37
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M05",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D37-hero-node-1",
+          "D37-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D37-hero-title",
+          "D37-hero-node-1",
+          "D37-hero-node-2"
+        ],
+        "text_equivalent": "D37 네이처 학술 연구 저널 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EEF2ED",
+          "surface": "#F8FAF7",
+          "ink": "#152017",
+          "muted": "#465949",
+          "line": "#C8D4C7",
+          "accent": "#166534",
+          "accent_secondary": "#0F4C81",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "250ebd031005d97a1c26cde59408f9f0f9ce91e7b7ba02f1d136c16ae2b6fec2"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D37",
+      "source_manifest_sha256": "27788de30033623403551cb89fcae088d1cda0e8fe4be2428c433b50b08b5588",
+      "scene_id": "D37-sample-02-semantic",
+      "governing_claim_id": "CLM-D37-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D37",
+      "pattern_id": "P37",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D37-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D37-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D37-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D37-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D37 네이처 학술 연구 저널 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D37-relationship-node-1",
+          "target": "D37-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D37-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 78
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 37
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M05",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D37-relationship-node-1",
+          "D37-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D37-relationship-title",
+          "D37-relationship-node-1",
+          "D37-relationship-node-2"
+        ],
+        "text_equivalent": "D37 네이처 학술 연구 저널 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EEF2ED",
+          "surface": "#F8FAF7",
+          "ink": "#152017",
+          "muted": "#465949",
+          "line": "#C8D4C7",
+          "accent": "#166534",
+          "accent_secondary": "#0F4C81",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "a0f85c0d1c517e10c0ba5a80c07622053b11820e34fdac7f071a9ca0353c3925"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D37",
+      "source_manifest_sha256": "27788de30033623403551cb89fcae088d1cda0e8fe4be2428c433b50b08b5588",
+      "scene_id": "D37-sample-03-evidence",
+      "governing_claim_id": "CLM-D37-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S01",
+        "S05",
+        "S11"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D37",
+      "pattern_id": "P31",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D37-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D37-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D37-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D37-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D37 네이처 학술 연구 저널 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D37-evidence-node-1",
+          "target": "D37-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D37-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 78
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 37
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M10",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D37-evidence-node-1",
+          "D37-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D37-evidence-title",
+          "D37-evidence-node-1",
+          "D37-evidence-node-2"
+        ],
+        "text_equivalent": "D37 네이처 학술 연구 저널 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#EEF2ED",
+          "surface": "#F8FAF7",
+          "ink": "#152017",
+          "muted": "#465949",
+          "line": "#C8D4C7",
+          "accent": "#166534",
+          "accent_secondary": "#0F4C81",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "003ebdc9d1fb984bb2e61518fb5473f0a5ad0affd69324cf2515e7bc589f425d"
+    }
+  ]
+}

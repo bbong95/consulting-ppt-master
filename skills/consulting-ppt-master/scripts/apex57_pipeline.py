@@ -42,8 +42,9 @@ def render_pdf(ppt,pdf):
  from apex65_provenance import safe_render_input
  safe_render_input(ppt)
  lo=find_libreoffice();require(lo,'real renderer not installed');require(not pdf.exists(),'PDF target exists')
- with tempfile.TemporaryDirectory(prefix='apex57-render-') as t,tempfile.TemporaryDirectory(prefix='apex57-profile-') as prof:
-  proc=subprocess.run([lo,'-env:UserInstallation='+Path(prof).as_uri(),'--headless','--convert-to','pdf','--outdir',t,str(ppt)],capture_output=True,text=True,timeout=300);f=Path(t)/(ppt.stem+'.pdf');require(proc.returncode==0 and f.is_file(),'render failed: '+proc.stderr[-1000:]);shutil.copyfile(f,pdf)
+ from apex93_render_critic import export_pptx_pdf_chunked
+ ok, err = export_pptx_pdf_chunked(Path(ppt), Path(pdf), lo, chunk_size=25)
+ require(ok and Path(pdf).is_file(), 'render failed: ' + err)
 
 def archive_failed_gate_attempt(root, result):
  root=Path(root).resolve();gdir=root/'gates'

@@ -1,0 +1,104 @@
+{
+  "profile_id": "D135",
+  "padded_id": "D135",
+  "name": "Milestone Critical Path",
+  "name_ko": "마일스톤 임계경로",
+  "category_id": "CAT-23",
+  "reference_ids": [
+    "S05",
+    "S04",
+    "S11"
+  ],
+  "motion_track_ids": [
+    "M21",
+    "M22"
+  ],
+  "pattern_ids": [
+    "P18",
+    "P17",
+    "P28"
+  ],
+  "design_dna": {
+    "chrome_style": "corner_rule",
+    "header_layout": "left-accent-bar",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "asymmetric-8-4",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D135",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "composition",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/population-pyramid.vg.json",
+      "file_path": "docs/examples/population-pyramid.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D135 (마일스톤 임계경로) composition 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D135",
+      "source_id": "S04",
+      "effective_source_id": "S04",
+      "role": "relationship_data",
+      "publisher": "Observable / D3",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://observablehq.com/@d3/-/collection/gallery",
+      "exact_example_url": "docs/d3-chord/ribbon.md",
+      "file_path": "docs/d3-chord/ribbon.md",
+      "commit_sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "ISC",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D135 (마일스톤 임계경로) relationship_data 역할에 대해 S04 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D135",
+      "source_id": "S11",
+      "effective_source_id": "S11",
+      "role": "motion_interaction",
+      "publisher": "GSAP",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://gsap.com/docs/v3/GSAP/Timeline/",
+      "exact_example_url": "dist/DrawSVGPlugin.js",
+      "file_path": "dist/DrawSVGPlugin.js",
+      "commit_sha": "5e6c35ff8eedea12d4f229129def635277d8b0f2",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "GSAP-Standard-No-Charge (Non-OSI; observe API/exclude from OSI bundle)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D135 (마일스톤 임계경로) motion_interaction 역할에 대해 S11 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

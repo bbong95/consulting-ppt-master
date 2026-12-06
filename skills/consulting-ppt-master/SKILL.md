@@ -1,7 +1,15 @@
 ---
 name: consulting-ppt-master
-description: 컨설팅, ISP, 공공 IT, 전략, 금융 IT, 데이터 거버넌스 장표 분석과 편집형 PPTX 및 오프라인 HTML 제작. APEX V7.0.0(42스킬, 43테스트 스위트, 237수락 ID): 다중 파일 및 .docx RFP/사전질의서(apex80), 5포맷 바이너리 KB 및 법령 검증(apex81), B1~B10/G1~G10 제안 패키지(apex82), 12카테고리 72프로파일 Visual DNA 및 8쌍 WCAG AA/CVD(apex83), 3트랙 기준선 안전 PM 산출물 및 정적 AST 수식 감사(apex84), 공식 .docx/.hwpx/PDF 발행(apex85), 9대 아키텍처 PPTX 및 D3 v7.9.2 시각 브리지(apex86), 옵트인 무매크로 라이브 오피스 임베드(apex87) 및 apex_cli.py doctor 지원. V6.1.0/V6.0.0/RC/V4-V5 보호 계약 전체 유지.
+description: 컨설팅, ISP, 공공 IT, 전략, 금융 IT, 데이터 거버넌스 장표 분석과 편집형 PPTX 및 오프라인 HTML 제작. APEX V7.0.0(42스킬, 43테스트 스위트, 237수락 ID) 보존 및 V7.1.0 + NIA 공공 정보화사업 전문 엔진(52스킬, 58테스트 스위트, 333수락 ID, apex88..apex102, 8개 신규 NIA CLI 서브커맨드) 지원. 다중 파일 RFP, 5포맷 KB, B1~B10/G1~G10, 144 Visual DNA, 3트랙 PM, 공식 .docx/.hwpx/PDF, 9대 아키타입 PPTX, 무매크로 라이브 오피스 및 NIA 표준/방법론/공공생애주기/서식/검사/비용/운영안정성/공공AI/릴리스 게이트 통합. V6.1.0/V6.0.0/RC/V4-V5 보호 계약 전체 유지.
 ---
+
+## V7.1.0 + NIA 공공 정보화사업 전문 엔진 실행 계약
+`references/v71-nia-contract.md` 및 `references/v71-nia-acceptance-checklist.json`을 V7.1.0 NIA 공공 정보화사업 작업의 확장 계약으로 적용한다(기존 V7.0.0 `plugin.json` `"7.0.0"`, `assets/` 7개 파일, 42개 기본 스킬, 237/237 V7.0 및 285 V7.1 수락 ID, 가운뎃점 0건 및 무창작 보호 계약 전체 보존; 총 **52개 스킬**, **58개 시험 스위트**, **333개 수락 ID** `NI01`~`NI48` 추가).
+- **NIA 표준 KB 및 현행 법령 분리 (`regulatory-compliance-engine`, `apex96`)**: `apex_cli.py standards {discover|sync|verify-local|status}`로 NIA 게시판(`99852`, `99860`, `99953`) 및 로컬 PDF(`LOC-01`~`LOC-03`)를 수집 및 검증하며, 6단계 생명주기 불리언과 8종 상태 열거형을 강제하여 미확보 첨부, 입안예고, 구판 지침, 깨진 CID 문자 규칙 등록을 차단한다.
+- **ISP/ISMP 방법론 및 최종검토 (`public-isp-methodology`, `public-ismp-methodology`, `isp-final-review-auditor`, `apex97`)**: `apex_cli.py public-plan {classify|ismp|isp|final-review}`로 `ISP-01`~`17`, `ISMP-01`~`20`, `ISP-R01`~`12`(2025.12 제9판 일부개정 클라우드 우선 적용 반영)를 실행하며 20억원 미만 소규모 사업 자동 면제를 차단(`CONDITIONAL_REVIEW_REQUIRED`)한다.
+- **공공사업 전 생애주기 및 변경영향 (`public-project-lifecycle`, `contract-change-impact-engine`, `deliverable-orchestrator`, `apex98`)**: `apex_cli.py public-lifecycle {select|raci|freeze|change-impact}`로 디자인 프로파일 `D01`~`D144`와 충돌 없는 `PM.A01`~`PM.F03` 36개 프로세스(`F00` 상시 트랙 포함), 불변 기준선 동결 및 `STALE` 연쇄 전파를 수행한다.
+- **공식 서식 28종 및 오프라인 No-AI 검사증적 (`official-form-registry`, `inspection-evidence-engine`, `apex99`, `apex100`)**: `apex_cli.py public-form {list|render|compare}`와 `public-audit {inspect|retest}`로 `FORM-2018-01`~`28` 4종 출처 모드, PII 마스킹, 서명 위조 차단(`[서명 필요 / HUMAN_APPROVAL_REQUIRED]`), 8개 포맷 오프라인 검사증적, 분모 분리 및 `SHA-256` 변경 시 `STALE` 재시험을 수행한다.
+- **순수 Decimal 비용/감리대가 및 컴플라이언스 게이트 (`government-cost-estimator`, `apex101`, `apex102`)**: `apex_cli.py public-cost {estimate|audit-fee|compare-xlsx|reconcile}`, `public-audit audit`, `public-ops {playbook|sla|ai-check|visualize}`, `public-gate {verify|acceptance}`로 비용 버킷 분리, `2024.5`/`2025.1`/`2026.1` 단가표 버전 추적, `apex94` AST/Excel COM 오라클 대조, 5대 감리 역할 분리, `BASELINE_ONLY` SLA, 공공 AI 분리, `D73`~`D138` N13 시각화 및 `NI01`~`NI48` 게이트를 검증한다.
 
 ## V7.0.0 통합 엔터프라이즈 실행 계약
 `references/v70-contract.md` 및 `templates/rfp-master-prompt-v70.md`를 V7.0.0 RFP 제안, 공식 문서 발행, Visual DNA 렌더링, 사업관리 산출물, 옵트인 라이브 오피스 임베드 작업의 최우선 계약으로 적용한다(기존 V6.1.0 207개 및 V6.0.0 182/182, G1~G10, 원문, 고객 템플릿, Pretendard, 가운뎃점 0건 보호 계약 전체 유지; V7.0.0 총 **42개 스킬**, **43개 시험 스위트**, **237개 수락 ID** `V70-001`~`V70-030` 추가).

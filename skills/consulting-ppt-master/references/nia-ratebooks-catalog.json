@@ -1,0 +1,385 @@
+{
+  "schema": "apex-nia-ratebooks-v71",
+  "version": "1.1.0",
+  "updated_at": "2026-12-07T01:15:00+09:00",
+  "currency": "KRW",
+  "vat_rate": "0.10",
+  "source_verification_status": "OFFICIAL_XLSX_CELLS_VERIFIED",
+  "verification_note": "NIA 공식 감리대가 산정계산기 XLSX(AUD-01,02,03,04,07,08,10,11) 원본 시트 및 수식 셀 좌표(F10, F11, F17:F20, C39, E39, C44, F44, C53, F53) 실측 검증 반영.",
+  "cost_buckets": [
+    "build_cost",
+    "ops_cost",
+    "tco",
+    "audit_fee",
+    "proposal_price",
+    "contract_price"
+  ],
+  "cost_bucket_rules": {
+    "build_cost": {
+      "label_ko": "구축비",
+      "description": "HW, SW개발비(FP 또는 예외 MM), 상용SW, DB구축, 운용환경, 이전, 기타 구축 관련 비용. 운영유지관리비와 분리.",
+      "mutually_exclusive_with": ["ops_cost", "audit_fee"]
+    },
+    "ops_cost": {
+      "label_ko": "운영유지관리비",
+      "description": "반복성 운영, 유지보수, 임차, 라이선스 갱신 비용. 국고 구축비에서 제외 구분.",
+      "mutually_exclusive_with": ["build_cost", "audit_fee"]
+    },
+    "tco": {
+      "label_ko": "총소유비용(TCO)",
+      "description": "구축비와 다년도 운영비의 명시적 합산 매핑이 있는 경우에만 허용되는 집계 버킷.",
+      "requires_explicit_mapping": true
+    },
+    "audit_fee": {
+      "label_ko": "정보시스템 감리대가",
+      "description": "행정안전부 고시 및 NIA 감리대가 산정계산기 기준 별도 용역 대가. SW개발비와 동일시 금지.",
+      "mutually_exclusive_with": ["build_cost", "ops_cost"]
+    },
+    "proposal_price": {
+      "label_ko": "제안가격",
+      "description": "입찰 시 제안사 제출 가격 버킷. 예산 요구 및 계약 금액과 상태 분리."
+    },
+    "contract_price": {
+      "label_ko": "계약금액",
+      "description": "협상 및 계약 체결로 확정된 계약 기준선 금액."
+    }
+  },
+  "fp_weights": {
+    "ILF": {"LOW": "7", "MID": "10", "HIGH": "15"},
+    "EIF": {"LOW": "5", "MID": "7", "HIGH": "10"},
+    "EI": {"LOW": "3", "MID": "4", "HIGH": "6"},
+    "EO": {"LOW": "4", "MID": "5", "HIGH": "7"},
+    "EQ": {"LOW": "3", "MID": "4", "HIGH": "6"}
+  },
+  "official_formula_spec": {
+    "sheet_name": "계산 프로그램",
+    "cells": {
+      "fp_unit_price": "F10",
+      "audit_md_unit_price": "F11",
+      "vat_mode": "AJ14",
+      "sw_cost_input": "G17",
+      "hw_cost_input": "G18",
+      "db_cost_input": "G19",
+      "other_cost_input": "G20",
+      "corrected_project_cost_ex_vat": "G21",
+      "stage_mode": "AJ25",
+      "new_tech_level": "AJ30",
+      "multi_site_level": "AJ33",
+      "overhead_rate": "C39",
+      "tech_fee_rate": "E39",
+      "direct_expense_krw": "G39",
+      "base_audit_fee_ex_vat": "C44",
+      "standard_md": "F44",
+      "resident_md": "D48",
+      "resident_wage": "F48",
+      "additional_md": "D49",
+      "additional_wage": "F49",
+      "total_audit_fee_ex_vat": "C53",
+      "total_audit_fee_inc_vat": "F53"
+    },
+    "correction_weights": {
+      "sw": "1",
+      "hw": "0.456",
+      "db": "0.422",
+      "other": "0"
+    },
+    "exponent": "0.6385",
+    "stage_coefficients": {
+      "TWO_STAGE": "0.8516",
+      "THREE_STAGE": "0.9307",
+      "SINGLE_STAGE": "0.4500",
+      "OPERATION": "0.6000"
+    },
+    "difficulty_levels": {
+      "1": "0",
+      "2": "0.05",
+      "3": "0.1"
+    },
+    "default_overhead_rate": "1.1",
+    "default_tech_fee_rate": "0.2"
+  },
+  "latest_version": "2026.1",
+  "ratebooks": {
+    "2026.1": {
+      "version": "2026.1",
+      "calculator_version": "ver.2.6",
+      "source_id": "AUD-01",
+      "source_title": "감리대가 산정계산기 2026.1 ver.2.6",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=28959&cbIdx=99860",
+      "published_date": "2026-01-05",
+      "effective_from": "2026-01-05",
+      "formula_version": "2026.1",
+      "is_latest": true,
+      "historical_only": false,
+      "auto_select_allowed": true,
+      "fp_unit_price_krw": "605784",
+      "audit_md_unit_price_krw": "572934",
+      "prev_audit_md_unit_price_krw": "502494",
+      "audit_md_delta_note": "IT감리 평균임금 MD 502,494원 -> 572,934원 반영",
+      "sw_mm_daily_rates_krw": {
+        "ITPM": "572934",
+        "ARCHITECT": "515640",
+        "SENIOR_DEV": "440718",
+        "MID_DEV": "352574",
+        "JUNIOR_DEV": "282059"
+      },
+      "working_days_per_month": "20.6",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
+      "rounding_policy": {
+        "mode": "ROUND_HALF_UP",
+        "step_krw": "1",
+        "summary_step_krw": "1000"
+      },
+      "workbook_verification": {
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "expected_file_hint": "감리대가_산정_계산기(2026.1)_ver.2.6.xlsx",
+        "sha256": "7ad0703faa3c36edf223e67957f627985dd7bdbe8cd2485a07dd320b8f1053c3",
+        "verified_cells": {
+          "H5": "Ver 2.6 (2026.1)",
+          "F10": "605784",
+          "F11": "572934",
+          "F17:F20": ["1", "0.456", "0.422", "0"],
+          "C39": "1.1",
+          "E39": "0.2"
+        }
+      },
+      "audit_stage_coefficients": {
+        "TWO_STAGE": "0.8516",
+        "THREE_STAGE": "0.9307",
+        "SINGLE_STAGE": "0.4500",
+        "OPERATION": "0.6000"
+      }
+    },
+    "2025.1": {
+      "version": "2025.1",
+      "calculator_version": "ver.2.5",
+      "source_id": "AUD-02",
+      "source_title": "감리대가 산정계산기 2025.1 ver.2.5",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=27626&cbIdx=99860",
+      "published_date": "2025-01-06",
+      "effective_from": "2025-01-06",
+      "effective_to": "2026-01-04",
+      "formula_version": "2025.1",
+      "is_latest": false,
+      "historical_only": true,
+      "auto_select_allowed": false,
+      "fp_unit_price_krw": "605784",
+      "audit_md_unit_price_krw": "502494",
+      "prev_audit_md_unit_price_krw": "485624",
+      "audit_md_delta_note": "IT감리 평균임금 MD 485,624원 -> 502,494원 반영",
+      "sw_mm_daily_rates_krw": {
+        "ITPM": "502494",
+        "ARCHITECT": "452245",
+        "SENIOR_DEV": "386534",
+        "MID_DEV": "309227",
+        "JUNIOR_DEV": "247382"
+      },
+      "working_days_per_month": "20.6",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
+      "rounding_policy": {
+        "mode": "ROUND_HALF_UP",
+        "step_krw": "1",
+        "summary_step_krw": "1000"
+      },
+      "workbook_verification": {
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "expected_file_hint": "감리대가_산정_계산기(2025.1)_ver.2.5.xlsx",
+        "sha256": "9f17a1dea64a1802d200b6a99de697e2bef95690c7745d4a767a41f79b26e267",
+        "verified_cells": {
+          "H5": "Ver 2.5 (2025.1)",
+          "F10": "605784",
+          "F11": "502494"
+        }
+      },
+      "audit_stage_coefficients": {
+        "TWO_STAGE": "0.8516",
+        "THREE_STAGE": "0.9307",
+        "SINGLE_STAGE": "0.4500",
+        "OPERATION": "0.6000"
+      }
+    },
+    "2024.5": {
+      "version": "2024.5",
+      "calculator_version": "ver.2.4",
+      "source_id": "AUD-03",
+      "source_title": "감리대가 산정계산기 2024.5 ver.2.4",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=26734&cbIdx=99860",
+      "published_date": "2024-05-14",
+      "effective_from": "2024-05-14",
+      "effective_to": "2025-01-05",
+      "formula_version": "2024.5",
+      "is_latest": false,
+      "historical_only": true,
+      "auto_select_allowed": false,
+      "fp_unit_price_krw": "605784",
+      "prev_fp_unit_price_krw": "553114",
+      "fp_delta_note": "SW 기능점수(FP) 단가 553,114원 -> 605,784원 반영",
+      "audit_md_unit_price_krw": "485624",
+      "sw_mm_daily_rates_krw": {
+        "ITPM": "485624",
+        "ARCHITECT": "437062",
+        "SENIOR_DEV": "373557",
+        "MID_DEV": "298846",
+        "JUNIOR_DEV": "239076"
+      },
+      "working_days_per_month": "20.6",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
+      "rounding_policy": {
+        "mode": "ROUND_HALF_UP",
+        "step_krw": "1",
+        "summary_step_krw": "1000"
+      },
+      "workbook_verification": {
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "expected_file_hint": "감리대가_산정_계산기(2024.5_ver.2.4).xlsx",
+        "sha256": "f84276d9d5a579c8682e928f235f71567bf014b95ddc1ee8f033de73718e7401",
+        "verified_cells": {
+          "H5": "Ver 2.4 (2024.5)",
+          "F10": "605784",
+          "F11": "485624"
+        }
+      },
+      "audit_stage_coefficients": {
+        "TWO_STAGE": "0.8516",
+        "THREE_STAGE": "0.9307",
+        "SINGLE_STAGE": "0.4500",
+        "OPERATION": "0.6000"
+      }
+    },
+    "2024.1": {
+      "version": "2024.1",
+      "calculator_version": "ver.2.3",
+      "source_id": "AUD-04",
+      "source_title": "감리대가 산정계산기 2024.1",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=99860",
+      "published_date": "2024-01-08",
+      "effective_from": "2024-01-08",
+      "effective_to": "2024-05-13",
+      "formula_version": "2024.1",
+      "is_latest": false,
+      "historical_only": true,
+      "auto_select_allowed": false,
+      "fp_unit_price_krw": "553114",
+      "audit_md_unit_price_krw": "485624",
+      "working_days_per_month": "20.6",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
+      "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
+      "workbook_verification": {
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "sha256": "01ca8c31e4eec27d0acd92af12306aec338617f33d1fa3ac270c6a5af7a09512",
+        "verified_cells": {"H5": "Ver 2.3 (2024.1)", "F10": "553114", "F11": "485624"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
+    },
+    "2023.1_CORRECTED": {
+      "version": "2023.1_CORRECTED",
+      "calculator_version": "ver.2.1",
+      "source_id": "AUD-07",
+      "source_title": "2023 감리대가 계산기 정정",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=99860",
+      "published_date": "2023-01-11",
+      "supersedes": "2023.1_INITIAL",
+      "formula_version": "2023.1_CORRECTED",
+      "is_latest": false,
+      "historical_only": true,
+      "auto_select_allowed": false,
+      "fp_unit_price_krw": "553114",
+      "audit_md_unit_price_krw": "456540",
+      "working_days_per_month": "20.6",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
+      "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
+      "workbook_verification": {
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "sha256": "b511d5b7c087afb5c3e2dbc6aeb287858aba343c96f151ad5e5fa071bf51609e",
+        "verified_cells": {"H5": "Ver 2.1 (2023.1)", "F10": "553114", "F11": "456540", "C38_range": "110%~120%"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
+    },
+    "2023.1_INITIAL": {
+      "version": "2023.1_INITIAL",
+      "calculator_version": "ver.2.1_initial",
+      "source_id": "AUD-08",
+      "source_title": "2023 감리대가 계산기 최초 공지",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=99860",
+      "published_date": "2023-01-02",
+      "superseded_by": "2023.1_CORRECTED",
+      "formula_version": "2023.1_INITIAL",
+      "is_latest": false,
+      "historical_only": true,
+      "auto_select_allowed": false,
+      "fp_unit_price_krw": "553114",
+      "audit_md_unit_price_krw": "456540",
+      "working_days_per_month": "20.6",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
+      "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
+      "workbook_verification": {
+        "status": "SUPERSEDED_BY_AUD07",
+        "sha256": "2a308b755a6b69c7602a64a3f3897156e16f57e7806fd5c32dd69e2c9b68ea1d",
+        "verified_cells": {"H5": "Ver 2.1 (2023.1)", "F10": "553114", "F11": "456540", "C38_range": "140%~150%"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
+    },
+    "2022.1": {
+      "version": "2022.1",
+      "calculator_version": "ver.2.0",
+      "source_id": "AUD-10",
+      "source_title": "감리대가 산정계산기 2022.1",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=99860",
+      "published_date": "2022-01-11",
+      "formula_version": "2022.1",
+      "is_latest": false,
+      "historical_only": true,
+      "auto_select_allowed": false,
+      "fp_unit_price_krw": "553114",
+      "audit_md_unit_price_krw": "424481",
+      "working_days_per_month": "20.6",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
+      "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
+      "workbook_verification": {
+        "status": "OFFICIAL_XLSX_VERIFIED",
+        "sha256": "fc6b230a1c97ccbb9c20c3dfcdd72f4d056eabd161be7734e7f60994025b941b",
+        "verified_cells": {"H5": "Ver 2.0 (2022.1)", "F10": "553114", "F11": "424481"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
+    },
+    "2021.1": {
+      "version": "2021.1",
+      "calculator_version": "ver.1.0",
+      "source_id": "AUD-11",
+      "source_title": "감리대가 산정 해설서 및 계산기",
+      "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=22936&cbIdx=99860",
+      "published_date": "2021-01-25",
+      "formula_version": "2021.1",
+      "is_latest": false,
+      "historical_only": true,
+      "auto_select_allowed": false,
+      "fp_unit_price_krw": "553114",
+      "audit_md_unit_price_krw": "391741",
+      "working_days_per_month": "20.6",
+      "overhead_rate": "1.1",
+      "tech_fee_rate": "0.2",
+      "direct_expense_rate": "0",
+      "rounding_policy": {"mode": "ROUND_HALF_UP", "step_krw": "1", "summary_step_krw": "1000"},
+      "workbook_verification": {
+        "status": "HISTORICAL_2021_LAW03_VERIFIED",
+        "sha256": "2ad3a1e8feb42c29a18bd56c3b0b8728ed67245be4b3b93169231124f13f2f59",
+        "verified_cells": {"H5": "Ver 1.0 (2020.12)", "F10": "553114", "F11": "391741"}
+      },
+      "audit_stage_coefficients": {"TWO_STAGE": "0.8516", "THREE_STAGE": "0.9307", "SINGLE_STAGE": "0.4500", "OPERATION": "0.6000"}
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "profile_id": "D56",
+  "padded_id": "D056",
+  "name": "Mobility & Fleet Dispatch",
+  "name_ko": "모빌리티 관제 및 물류",
+  "category_id": "CAT-09",
+  "reference_ids": [
+    "S02",
+    "S06",
+    "S12"
+  ],
+  "motion_track_ids": [
+    "M24"
+  ],
+  "pattern_ids": [
+    "P25",
+    "P31",
+    "P11",
+    "P30",
+    "P24"
+  ],
+  "design_dna": {
+    "chrome_style": "brutalist_frame",
+    "header_layout": "heavy-block-header",
+    "card_style": "brutalist-hard-box",
+    "corner_radius_pt": 0,
+    "border_width_pt": 2.0,
+    "accent_motif": "hazard-stripe",
+    "grid_system": "cockpit-4tile",
+    "bg_motif": "concrete-matte"
+  },
+  "bindings": [
+    {
+      "profile_id": "D56",
+      "source_id": "S02",
+      "effective_source_id": "S02",
+      "role": "composition",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/outline/outline_05.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/outline/outline_04.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS Design System Guidelines)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D56 (모빌리티 관제 및 물류) composition 역할에 대해 S02 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D56",
+      "source_id": "S06",
+      "effective_source_id": "S06",
+      "role": "relationship_data",
+      "publisher": "Apache ECharts",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/apache/echarts-examples",
+      "exact_example_url": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/calendar-pie.ts",
+      "file_path": "public/examples/ts/calendar-pie.ts",
+      "commit_sha": "88ca004030e999073a15303e5fe32462b8fefae2",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "Apache-2.0",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D56 (모빌리티 관제 및 물류) relationship_data 역할에 대해 S06 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D56",
+      "source_id": "S12",
+      "effective_source_id": "S12",
+      "role": "motion_interaction",
+      "publisher": "iart-ai",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/iart-ai/motion-skills",
+      "exact_example_url": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/tools/verify/probe-mp4.sh",
+      "file_path": "tools/verify/probe-mp4.sh",
+      "commit_sha": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT-Check (License file recorded)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D56 (모빌리티 관제 및 물류) motion_interaction 역할에 대해 S12 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

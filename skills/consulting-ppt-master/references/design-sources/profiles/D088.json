@@ -1,0 +1,102 @@
+{
+  "profile_id": "D88",
+  "padded_id": "D088",
+  "name": "Cyber Risk Control Matrix",
+  "name_ko": "사이버 위험 통제 매트릭스",
+  "category_id": "CAT-15",
+  "reference_ids": [
+    "S18",
+    "S05",
+    "S03"
+  ],
+  "motion_track_ids": [
+    "M14"
+  ],
+  "pattern_ids": [
+    "P37",
+    "P44",
+    "P47"
+  ],
+  "design_dna": {
+    "chrome_style": "top_banner",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "vertical-rule",
+    "grid_system": "precision-12-col",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D88",
+      "source_id": "S18",
+      "effective_source_id": "S18",
+      "role": "composition",
+      "publisher": "NIST",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "exact_example_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "NIST Public Domain (SP 800-207 Zero Trust)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D88 (사이버 위험 통제 매트릭스) composition 역할에 대해 S18 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D88",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "relationship_data",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/binned-scatter-plot.vg.json",
+      "file_path": "docs/examples/binned-scatter-plot.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D88 (사이버 위험 통제 매트릭스) relationship_data 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D88",
+      "source_id": "S03",
+      "effective_source_id": "S03",
+      "role": "motion_interaction",
+      "publisher": "USWDS",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://designsystem.digital.gov/components/data-visualizations/",
+      "exact_example_url": "https://designsystem.digital.gov/components/data-visualizations/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC0-1.0 / US Federal Public Domain",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D88 (사이버 위험 통제 매트릭스) motion_interaction 역할에 대해 S03 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

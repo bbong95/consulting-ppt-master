@@ -1,0 +1,104 @@
+{
+  "profile_id": "D53",
+  "padded_id": "D053",
+  "name": "Aerospace & SpaceX Telemetry",
+  "name_ko": "항공우주 텔레메트리",
+  "category_id": "CAT-09",
+  "reference_ids": [
+    "S14",
+    "S19",
+    "S08"
+  ],
+  "motion_track_ids": [
+    "M21"
+  ],
+  "pattern_ids": [
+    "P59",
+    "P25",
+    "P31",
+    "P09",
+    "P60"
+  ],
+  "design_dna": {
+    "chrome_style": "brutalist_frame",
+    "header_layout": "heavy-block-header",
+    "card_style": "brutalist-hard-box",
+    "corner_radius_pt": 0,
+    "border_width_pt": 2.0,
+    "accent_motif": "hazard-stripe",
+    "grid_system": "cockpit-4tile",
+    "bg_motif": "concrete-matte"
+  },
+  "bindings": [
+    {
+      "profile_id": "D53",
+      "source_id": "S14",
+      "effective_source_id": "S14",
+      "role": "composition",
+      "publisher": "AWS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://aws.amazon.com/architecture/icons/",
+      "exact_example_url": "https://aws.amazon.com/architecture/well-architected/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "AWS Architecture Icons Trademark Guidelines (Brand-neutral default)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D53 (항공우주 텔레메트리) composition 역할에 대해 S14 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D53",
+      "source_id": "S19",
+      "effective_source_id": "S19",
+      "role": "relationship_data",
+      "publisher": "OpenTelemetry",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://opentelemetry.io/docs/concepts/signals/",
+      "exact_example_url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (CNCF OpenTelemetry Specs)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D53 (항공우주 텔레메트리) relationship_data 역할에 대해 S19 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D53",
+      "source_id": "S08",
+      "effective_source_id": "S08",
+      "role": "motion_interaction",
+      "publisher": "Three.js",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://threejs.org/examples/",
+      "exact_example_url": "examples/webgl_animation_skinning_ik.html",
+      "file_path": "examples/webgl_animation_skinning_ik.html",
+      "commit_sha": "6ee26cd7974b48312c653304a7df6d34dc2e9081",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D53 (항공우주 텔레메트리) motion_interaction 역할에 대해 S08 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "profile_id": "D91",
+  "padded_id": "D091",
+  "name": "Data Lineage Observatory",
+  "name_ko": "데이터 계보 관측소",
+  "category_id": "CAT-16",
+  "reference_ids": [
+    "S20",
+    "S07",
+    "S04"
+  ],
+  "motion_track_ids": [
+    "M15",
+    "M20"
+  ],
+  "pattern_ids": [
+    "P26",
+    "P28",
+    "P22"
+  ],
+  "design_dna": {
+    "chrome_style": "floating_header",
+    "header_layout": "left-accent-bar",
+    "card_style": "elevated-flat",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "step-pills",
+    "grid_system": "rail-left-3-9",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D91",
+      "source_id": "S20",
+      "effective_source_id": "S20",
+      "role": "composition",
+      "publisher": "OpenLineage",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/OpenLineage/OpenLineage/blob/main/spec/OpenLineage.md",
+      "exact_example_url": "https://github.com/OpenLineage/OpenLineage/blob/eb2313393cde2fd798ea6dd589e3fc7d9103fd18/client/python/tests/nominal_time_without_end.json",
+      "file_path": "client/python/tests/nominal_time_without_end.json",
+      "commit_sha": "eb2313393cde2fd798ea6dd589e3fc7d9103fd18",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "Apache-2.0",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D91 (데이터 계보 관측소) composition 역할에 대해 S20 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D91",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "relationship_data",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/basic-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D91 (데이터 계보 관측소) relationship_data 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D91",
+      "source_id": "S04",
+      "effective_source_id": "S04",
+      "role": "motion_interaction",
+      "publisher": "Observable / D3",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://observablehq.com/@d3/-/collection/gallery",
+      "exact_example_url": "docs/d3-brush.md",
+      "file_path": "docs/d3-brush.md",
+      "commit_sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "ISC",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D91 (데이터 계보 관측소) motion_interaction 역할에 대해 S04 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

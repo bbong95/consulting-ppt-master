@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D126",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D126",
+      "source_manifest_sha256": "54b898925e7124c418730d03056dfe4fbf318e7c6bc23ad6b7f8e53fb8d94755",
+      "scene_id": "D126-sample-01-hero",
+      "governing_claim_id": "CLM-D126-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S21",
+        "S38",
+        "S22"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D126",
+      "pattern_id": "P42",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D126-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D126-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D126-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D126-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D126 재무 내부통제 감사 원장 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D126-hero-node-1",
+          "target": "D126-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D126-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 47
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 36
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M28",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D126-hero-node-1",
+          "D126-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D126-hero-title",
+          "D126-hero-node-1",
+          "D126-hero-node-2"
+        ],
+        "text_equivalent": "D126 재무 내부통제 감사 원장 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F4F5F7",
+          "surface": "#EAEBEF",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#334155",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "9387ba41f45eacf02e3162f801ff6ca473b158a523c48b3e19ff43c15de875cd"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D126",
+      "source_manifest_sha256": "54b898925e7124c418730d03056dfe4fbf318e7c6bc23ad6b7f8e53fb8d94755",
+      "scene_id": "D126-sample-02-semantic",
+      "governing_claim_id": "CLM-D126-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S21",
+        "S38",
+        "S22"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D126",
+      "pattern_id": "P48",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D126-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D126-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D126-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D126-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D126 재무 내부통제 감사 원장 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D126-relationship-node-1",
+          "target": "D126-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D126-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 47
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 36
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M28",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D126-relationship-node-1",
+          "D126-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D126-relationship-title",
+          "D126-relationship-node-1",
+          "D126-relationship-node-2"
+        ],
+        "text_equivalent": "D126 재무 내부통제 감사 원장 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F4F5F7",
+          "surface": "#EAEBEF",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#334155",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "0737d573d6ded5a085df66d43eca33ff4c5ff452e6ecb9f3346480ce9f1f5a43"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D126",
+      "source_manifest_sha256": "54b898925e7124c418730d03056dfe4fbf318e7c6bc23ad6b7f8e53fb8d94755",
+      "scene_id": "D126-sample-03-evidence",
+      "governing_claim_id": "CLM-D126-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S21",
+        "S38",
+        "S22"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D126",
+      "pattern_id": "P50",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D126-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D126-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D126-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D126-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D126 재무 내부통제 감사 원장 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D126-evidence-node-1",
+          "target": "D126-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D126-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 47
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 36
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M03",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D126-evidence-node-1",
+          "D126-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D126-evidence-title",
+          "D126-evidence-node-1",
+          "D126-evidence-node-2"
+        ],
+        "text_equivalent": "D126 재무 내부통제 감사 원장 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F4F5F7",
+          "surface": "#EAEBEF",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#334155",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "eaa0351ea61526fcb7c60bf0f46b896edaefc59fcb9dcb0536ca123770e26ddc"
+    }
+  ]
+}

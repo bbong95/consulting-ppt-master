@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D136",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D136",
+      "source_manifest_sha256": "ec1f6c84924f723e6b1e12313e380c0986a0809514b353eee3c9b4d227499bb6",
+      "scene_id": "D136-sample-01-hero",
+      "governing_claim_id": "CLM-D136-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S38",
+        "S22",
+        "S07"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D136",
+      "pattern_id": "P42",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D136-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D136-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D136-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D136-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D136 품질 검사 증적 추적 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D136-hero-node-1",
+          "target": "D136-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D136-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 57
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 46
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M28",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D136-hero-node-1",
+          "D136-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D136-hero-title",
+          "D136-hero-node-1",
+          "D136-hero-node-2"
+        ],
+        "text_equivalent": "D136 품질 검사 증적 추적 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F7FAF7",
+          "surface": "#EDF0EF",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#166534",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "a4a04bc9a46481ac69cc642fafa36ddd7b7e84ce1bd645ea304623007b5a5480"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D136",
+      "source_manifest_sha256": "ec1f6c84924f723e6b1e12313e380c0986a0809514b353eee3c9b4d227499bb6",
+      "scene_id": "D136-sample-02-semantic",
+      "governing_claim_id": "CLM-D136-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S38",
+        "S22",
+        "S07"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D136",
+      "pattern_id": "P48",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D136-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D136-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D136-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D136-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D136 품질 검사 증적 추적 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D136-relationship-node-1",
+          "target": "D136-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D136-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 57
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 46
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M28",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D136-relationship-node-1",
+          "D136-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D136-relationship-title",
+          "D136-relationship-node-1",
+          "D136-relationship-node-2"
+        ],
+        "text_equivalent": "D136 품질 검사 증적 추적 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F7FAF7",
+          "surface": "#EDF0EF",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#166534",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "df983e7a6aa8a33a1ff4262830dc95c6e0f5b509eb777af353e9e8fa6add9f26"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D136",
+      "source_manifest_sha256": "ec1f6c84924f723e6b1e12313e380c0986a0809514b353eee3c9b4d227499bb6",
+      "scene_id": "D136-sample-03-evidence",
+      "governing_claim_id": "CLM-D136-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S38",
+        "S22",
+        "S07"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D136",
+      "pattern_id": "P50",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D136-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D136-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D136-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D136-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D136 품질 검사 증적 추적 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D136-evidence-node-1",
+          "target": "D136-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D136-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 57
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 46
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M13",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D136-evidence-node-1",
+          "D136-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D136-evidence-title",
+          "D136-evidence-node-1",
+          "D136-evidence-node-2"
+        ],
+        "text_equivalent": "D136 품질 검사 증적 추적 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F7FAF7",
+          "surface": "#EDF0EF",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#166534",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "4f278d49a3cd00a7488bc69d472a53c5c8404601573fa7eadd04d04f39e9578d"
+    }
+  ]
+}

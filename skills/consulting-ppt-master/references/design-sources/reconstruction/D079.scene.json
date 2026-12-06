@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D79",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D79",
+      "source_manifest_sha256": "f966d90a05a7e8313c6486bdefaf2581d6362e3c6e2ee86f7166fc942a207325",
+      "scene_id": "D79-sample-01-hero",
+      "governing_claim_id": "CLM-D79-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S37",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D79",
+      "pattern_id": "P29",
+      "archetype": "cover_executive",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D79-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D79-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D79-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D79-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D79 재난상황 지휘 파노라마 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D79-hero-node-1",
+          "target": "D79-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D79-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 80
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 49
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M02",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D79-hero-node-1",
+          "D79-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D79-hero-title",
+          "D79-hero-node-1",
+          "D79-hero-node-2"
+        ],
+        "text_equivalent": "D79 재난상황 지휘 파노라마 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#081A2D",
+          "surface": "#162C45",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#38BDF8",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "e3113dd7a58ff43cd8b7b05c1b021c8cfaf33c537667a684699d1d08808f7009"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D79",
+      "source_manifest_sha256": "f966d90a05a7e8313c6486bdefaf2581d6362e3c6e2ee86f7166fc942a207325",
+      "scene_id": "D79-sample-02-semantic",
+      "governing_claim_id": "CLM-D79-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S37",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D79",
+      "pattern_id": "P46",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D79-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D79-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D79-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D79-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D79 재난상황 지휘 파노라마 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D79-relationship-node-1",
+          "target": "D79-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D79-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 80
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 49
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D79-relationship-node-1",
+          "D79-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D79-relationship-title",
+          "D79-relationship-node-1",
+          "D79-relationship-node-2"
+        ],
+        "text_equivalent": "D79 재난상황 지휘 파노라마 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#081A2D",
+          "surface": "#162C45",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#38BDF8",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "44f2918ed2198d06bfab4af917dc90247c7abc26a33953c8fcc30dff41d9a2eb"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D79",
+      "source_manifest_sha256": "f966d90a05a7e8313c6486bdefaf2581d6362e3c6e2ee86f7166fc942a207325",
+      "scene_id": "D79-sample-03-evidence",
+      "governing_claim_id": "CLM-D79-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S37",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D79",
+      "pattern_id": "P59",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D79-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D79-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D79-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D79-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D79 재난상황 지휘 파노라마 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D79-evidence-node-1",
+          "target": "D79-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D79-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 80
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 49
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M20",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D79-evidence-node-1",
+          "D79-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D79-evidence-title",
+          "D79-evidence-node-1",
+          "D79-evidence-node-2"
+        ],
+        "text_equivalent": "D79 재난상황 지휘 파노라마 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#081A2D",
+          "surface": "#162C45",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#38BDF8",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "f2f29d715199c3db4cafebb94e6ab166333da848712e2ef7629419033f40b3a2"
+    }
+  ]
+}

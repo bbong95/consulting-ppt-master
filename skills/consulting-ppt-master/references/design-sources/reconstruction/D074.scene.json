@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D74",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D74",
+      "source_manifest_sha256": "2910646f47f758ae6fd740c1baf30718348cd4f9d7d502209f8643d4a28fff09",
+      "scene_id": "D74-sample-01-hero",
+      "governing_claim_id": "CLM-D74-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S05",
+        "S38"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D74",
+      "pattern_id": "P27",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D74-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D74-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D74-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D74-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D74 ISMP 요구사항 블루프린트 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D74-hero-node-1",
+          "target": "D74-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D74-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 75
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 44
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M28",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D74-hero-node-1",
+          "D74-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D74-hero-title",
+          "D74-hero-node-1",
+          "D74-hero-node-2"
+        ],
+        "text_equivalent": "D74 ISMP 요구사항 블루프린트 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F8FAFC",
+          "surface": "#EEF0F4",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#0F766E",
+          "accent_secondary": "#6D28D9",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "e946540a6b9ec8be159d528a81740e80054e17e482ba00e0d66940fc878c95d5"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D74",
+      "source_manifest_sha256": "2910646f47f758ae6fd740c1baf30718348cd4f9d7d502209f8643d4a28fff09",
+      "scene_id": "D74-sample-02-semantic",
+      "governing_claim_id": "CLM-D74-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S05",
+        "S38"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D74",
+      "pattern_id": "P42",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D74-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D74-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D74-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D74-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D74 ISMP 요구사항 블루프린트 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D74-relationship-node-1",
+          "target": "D74-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D74-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 75
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 44
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M28",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D74-relationship-node-1",
+          "D74-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D74-relationship-title",
+          "D74-relationship-node-1",
+          "D74-relationship-node-2"
+        ],
+        "text_equivalent": "D74 ISMP 요구사항 블루프린트 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F8FAFC",
+          "surface": "#EEF0F4",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#0F766E",
+          "accent_secondary": "#6D28D9",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "c7e28eabfb878472326da793bbc30b3e5f02b6b18ac7603ea4c198af130bd6e9"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D74",
+      "source_manifest_sha256": "2910646f47f758ae6fd740c1baf30718348cd4f9d7d502209f8643d4a28fff09",
+      "scene_id": "D74-sample-03-evidence",
+      "governing_claim_id": "CLM-D74-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S05",
+        "S38"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D74",
+      "pattern_id": "P04",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D74-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D74-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D74-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D74-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D74 ISMP 요구사항 블루프린트 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D74-evidence-node-1",
+          "target": "D74-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D74-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 75
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 44
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M15",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D74-evidence-node-1",
+          "D74-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D74-evidence-title",
+          "D74-evidence-node-1",
+          "D74-evidence-node-2"
+        ],
+        "text_equivalent": "D74 ISMP 요구사항 블루프린트 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F8FAFC",
+          "surface": "#EEF0F4",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#0F766E",
+          "accent_secondary": "#6D28D9",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "d6d082e3990fd559a2ddd121b06cdfc8318abb608ddbabb792fc1500487243f2"
+    }
+  ]
+}

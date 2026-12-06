@@ -25,6 +25,7 @@ CATALOG_VERSION = "7.0.0"
 SCRIPTS_DIR = Path(__file__).resolve().parent
 SKILL_ROOT = SCRIPTS_DIR.parent
 DEFAULT_CATALOG_PATH = SKILL_ROOT / "references" / "design-profiles-catalog.json"
+V71_CATALOG_PATH = SKILL_ROOT / "references" / "design-profiles-catalog-v71.json"
 DEFAULT_ELITE_PATH = SKILL_ROOT / "references" / "elite-design-profiles.json"
 DEFAULT_PATTERNS_PATH = SKILL_ROOT / "references" / "visual-patterns.json"
 
@@ -338,9 +339,14 @@ def check_profile_contrast(profile: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def load_catalog(catalog_path: str | Path | None = None) -> dict[str, Any]:
-    """Load the 12-category / 72-profile design catalog JSON."""
-    path = Path(catalog_path) if catalog_path is not None else DEFAULT_CATALOG_PATH
+def load_catalog(catalog_path: str | Path | None = None, *, include_v71: bool = False) -> dict[str, Any]:
+    """Load the 12-category/72-profile V7.0 catalog or opt-in 24-category/144-profile V7.1 catalog."""
+    if catalog_path is not None:
+        path = Path(catalog_path)
+    elif include_v71 and V71_CATALOG_PATH.is_file():
+        path = V71_CATALOG_PATH
+    else:
+        path = DEFAULT_CATALOG_PATH
     return json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -2050,8 +2056,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_st.add_argument("profile_id", help="Profile ID (D01..D72)")
     p_st.add_argument("--output", type=Path, help="Write output JSON to file (LF, UTF-8)")
 
-    p_sc = sub.add_parser("showcase", help="Generate offline HTML and editable PPTX showcase for all 72 profiles")
+    p_sc = sub.add_parser("showcase", help="Generate offline HTML and editable PPTX showcase (72 V7.0 profiles default; 144 V7.1 Atlas with --all)")
     p_sc.add_argument("--out-dir", type=Path, required=True, help="Directory to write showcase HTML and PPTX")
+    p_sc.add_argument("--all", action="store_true", help="Include V7.1 24-category / 144-profile Atlas & 60-Pattern Gallery")
+    p_sc.add_argument("--render-qa", action="store_true", help="Run real LibreOffice + PyMuPDF render critic on generated PPTX")
     p_sc.add_argument("--json", action="store_true", help="Output JSON")
 
     return parser
@@ -2157,14 +2165,34 @@ def _dispatch_cli(args: argparse.Namespace) -> int:
     if args.command == "showcase":
         out_dir = Path(args.out_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
-        html_res = build_profile_showcase_html(out_dir / "design-profiles-showcase.html")
-        pptx_res = build_profile_showcase_pptx(out_dir / "design-profiles-showcase.pptx")
-        summary = {"html": html_res, "pptx": pptx_res}
+        if getattr(args, "all", False):
+            import apex91_atlas_builder as a91b
+
+            atlas_res = a91b.build_v71_visual_atlas_and_galleries(
+                deliverables_dir=out_dir,
+                renders_dir=out_dir / "renders",
+                reports_dir=out_dir / "reports",
+            )
+            summary = {"mode": "v71_all_144_atlas", **atlas_res}
+        else:
+            html_res = build_profile_showcase_html(out_dir / "design-profiles-showcase.html")
+            pptx_res = build_profile_showcase_pptx(out_dir / "design-profiles-showcase.pptx")
+            summary = {"html": html_res, "pptx": pptx_res}
+            if getattr(args, "render_qa", False):
+                import apex93_render_critic as a93
+
+                summary["render_qa"] = a93.render_and_critique_pptx(
+                    out_dir / "design-profiles-showcase.pptx",
+                    out_dir / "render_qa",
+                    dpi=100,
+                )
         if args.json:
             print(json.dumps(summary, ensure_ascii=False, indent=2))
+        elif getattr(args, "all", False):
+            print(f"ATLAS PPTX: {summary['atlas_pptx']} ({summary['atlas_slide_count']} slides)")
         else:
-            print(f"HTML: {html_res['html_path']} ({html_res['profile_count']} profiles)")
-            print(f"PPTX: {pptx_res['pptx_path']} ({pptx_res['slide_count']} slides)")
+            print(f"HTML: {summary['html']['html_path']} ({summary['html']['profile_count']} profiles)")
+            print(f"PPTX: {summary['pptx']['pptx_path']} ({summary['pptx']['slide_count']} slides)")
         return 0
 
     return 2

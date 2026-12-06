@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D33",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D33",
+      "source_manifest_sha256": "03ecfc43668496da47437466a3bdb4161d191c16719edd800c6ead473f5e1e30",
+      "scene_id": "D33-sample-01-hero",
+      "governing_claim_id": "CLM-D33-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D33",
+      "pattern_id": "P33",
+      "archetype": "comparison",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D33-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D33-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D33-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D33-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D33 와이즈 크로스보더 정산 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D33-hero-node-1",
+          "target": "D33-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D33-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 74
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 33
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M01",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D33-hero-node-1",
+          "D33-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D33-hero-title",
+          "D33-hero-node-1",
+          "D33-hero-node-2"
+        ],
+        "text_equivalent": "D33 와이즈 크로스보더 정산 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0C1F17",
+          "surface": "#143326",
+          "ink": "#ECFDF5",
+          "muted": "#A7F3D0",
+          "line": "#22543F",
+          "accent": "#6EE7B7",
+          "accent_secondary": "#FDE047",
+          "highlight": "#38BDF8",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "f72a37aeb3c5c7fb3982a60612902dd013ad29db04b35df7f73655df2cd87fbd"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D33",
+      "source_manifest_sha256": "03ecfc43668496da47437466a3bdb4161d191c16719edd800c6ead473f5e1e30",
+      "scene_id": "D33-sample-02-semantic",
+      "governing_claim_id": "CLM-D33-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D33",
+      "pattern_id": "P39",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D33-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D33-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D33-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D33-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D33 와이즈 크로스보더 정산 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D33-relationship-node-1",
+          "target": "D33-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D33-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 74
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 33
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M01",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D33-relationship-node-1",
+          "D33-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D33-relationship-title",
+          "D33-relationship-node-1",
+          "D33-relationship-node-2"
+        ],
+        "text_equivalent": "D33 와이즈 크로스보더 정산 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0C1F17",
+          "surface": "#143326",
+          "ink": "#ECFDF5",
+          "muted": "#A7F3D0",
+          "line": "#22543F",
+          "accent": "#6EE7B7",
+          "accent_secondary": "#FDE047",
+          "highlight": "#38BDF8",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "e34e4a517437e3d2e77f538c0d905b8910393fe72fbc648ad5d47e2ede18f08a"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D33",
+      "source_manifest_sha256": "03ecfc43668496da47437466a3bdb4161d191c16719edd800c6ead473f5e1e30",
+      "scene_id": "D33-sample-03-evidence",
+      "governing_claim_id": "CLM-D33-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D33",
+      "pattern_id": "P43",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D33-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D33-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D33-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D33-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D33 와이즈 크로스보더 정산 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D33-evidence-node-1",
+          "target": "D33-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D33-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 74
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 33
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M06",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D33-evidence-node-1",
+          "D33-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D33-evidence-title",
+          "D33-evidence-node-1",
+          "D33-evidence-node-2"
+        ],
+        "text_equivalent": "D33 와이즈 크로스보더 정산 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0C1F17",
+          "surface": "#143326",
+          "ink": "#ECFDF5",
+          "muted": "#A7F3D0",
+          "line": "#22543F",
+          "accent": "#6EE7B7",
+          "accent_secondary": "#FDE047",
+          "highlight": "#38BDF8",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "0e2fb456d9b6be465e85d6b2fe4aa64b9446a73c81ac6d1591481923e20205c6"
+    }
+  ]
+}

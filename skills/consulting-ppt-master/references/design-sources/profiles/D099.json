@@ -1,0 +1,102 @@
+{
+  "profile_id": "D99",
+  "padded_id": "D099",
+  "name": "Regulatory Gap Matrix",
+  "name_ko": "규제 충족성 갭 매트릭스",
+  "category_id": "CAT-17",
+  "reference_ids": [
+    "S21",
+    "S38",
+    "S05"
+  ],
+  "motion_track_ids": [
+    "M28"
+  ],
+  "pattern_ids": [
+    "P42",
+    "P44",
+    "P49"
+  ],
+  "design_dna": {
+    "chrome_style": "top_banner",
+    "header_layout": "left-accent-bar",
+    "card_style": "frosted-inset",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "top-hairline",
+    "grid_system": "rail-left-3-9",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D99",
+      "source_id": "S21",
+      "effective_source_id": "S21",
+      "role": "composition",
+      "publisher": "MOLEG (국가법령정보센터)",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://www.law.go.kr/",
+      "exact_example_url": "https://www.law.go.kr/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Public Statute Data (MOLEG / korean-law-node)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D99 (규제 충족성 갭 매트릭스) composition 역할에 대해 S21 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D99",
+      "source_id": "S38",
+      "effective_source_id": "S38",
+      "role": "relationship_data",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS UI Components)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D99 (규제 충족성 갭 매트릭스) relationship_data 역할에 대해 S38 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D99",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "motion_interaction",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/distortion-comparison.vg.json",
+      "file_path": "docs/examples/distortion-comparison.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D99 (규제 충족성 갭 매트릭스) motion_interaction 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

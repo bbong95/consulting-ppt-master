@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D116",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D116",
+      "source_manifest_sha256": "6117199d5a774b5f454316ef578b06863690ee9071219e5e1cf447ff77139584",
+      "scene_id": "D116-sample-01-hero",
+      "governing_claim_id": "CLM-D116-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S19"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D116",
+      "pattern_id": "P26",
+      "archetype": "evm_sla_scorecard",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D116-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D116-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D116-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D116-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D116 공급망 관제 타워 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D116-hero-node-1",
+          "target": "D116-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D116-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 77
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 56
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M15",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D116-hero-node-1",
+          "D116-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D116-hero-title",
+          "D116-hero-node-1",
+          "D116-hero-node-2"
+        ],
+        "text_equivalent": "D116 공급망 관제 타워 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0F1E2D",
+          "surface": "#1D3045",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#38BDF8",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "43fc9d554c6edbd2182142fca9330d708f951c7d0ea4f94c222d382c3a8f8188"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D116",
+      "source_manifest_sha256": "6117199d5a774b5f454316ef578b06863690ee9071219e5e1cf447ff77139584",
+      "scene_id": "D116-sample-02-semantic",
+      "governing_claim_id": "CLM-D116-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S19"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D116",
+      "pattern_id": "P34",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D116-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D116-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D116-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D116-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D116 공급망 관제 타워 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D116-relationship-node-1",
+          "target": "D116-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D116-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 77
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 56
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D116-relationship-node-1",
+          "D116-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D116-relationship-title",
+          "D116-relationship-node-1",
+          "D116-relationship-node-2"
+        ],
+        "text_equivalent": "D116 공급망 관제 타워 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0F1E2D",
+          "surface": "#1D3045",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#38BDF8",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "ca55884a9405ee1a6183aad1f84a6eec27886b271fec6f2ac7c0d7882201a762"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D116",
+      "source_manifest_sha256": "6117199d5a774b5f454316ef578b06863690ee9071219e5e1cf447ff77139584",
+      "scene_id": "D116-sample-03-evidence",
+      "governing_claim_id": "CLM-D116-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S07",
+        "S04",
+        "S19"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D116",
+      "pattern_id": "P46",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D116-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D116-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D116-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D116-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D116 공급망 관제 타워 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D116-evidence-node-1",
+          "target": "D116-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D116-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 77
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 56
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M25",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D116-evidence-node-1",
+          "D116-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D116-evidence-title",
+          "D116-evidence-node-1",
+          "D116-evidence-node-2"
+        ],
+        "text_equivalent": "D116 공급망 관제 타워 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0F1E2D",
+          "surface": "#1D3045",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#38BDF8",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "efd6d2a254c7b6bdb8bc9bbb043eccf2d46b00a812af76675bbd1e6fe32e86b7"
+    }
+  ]
+}

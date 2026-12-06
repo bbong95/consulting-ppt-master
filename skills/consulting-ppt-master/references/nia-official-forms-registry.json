@@ -1,0 +1,3451 @@
+{
+  "schema": "apex-nia-official-forms-registry-v1",
+  "version": "7.1.0-nia-ec",
+  "source_document": {
+    "source_id": "LOC-02",
+    "title": "전자정부지원사업 사업관리방안(2018.12)",
+    "total_physical_pages": 422,
+    "sha256": "b92e211e03124f90ba41cd18139f29ea9dc9951f905c800982c1bb2fa44acbfd"
+  },
+  "provenance_modes": [
+    "CUSTOMER_LOCKED",
+    "OFFICIAL_NATIVE",
+    "RECONSTRUCTED_REFERENCE",
+    "INTERNAL_DRAFT"
+  ],
+  "counts": {
+    "total_forms": 28,
+    "total_attachments": 52
+  },
+  "forms": [
+    {
+      "form_id": "FORM-2018-01",
+      "form_number": 1,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "개발사업용사업계획서",
+      "clean_title": "개발사업용 사업계획서",
+      "category": "PLANNING",
+      "process_codes": [
+        "PM.B01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 71,
+        "physical_page_end": 107,
+        "printed_page_start": 67,
+        "table_count": 48
+      },
+      "has_signature_block": true,
+      "pii_types_present": [
+        "RRN"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제1호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "lead_org",
+          "label": "주관기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "project_manager",
+          "label": "사업책임자",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NAME",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "budget_krw",
+          "label": "사업예산(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "period",
+          "label": "사업기간",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "scope_summary",
+          "label": "scope summary",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "expected_effects",
+          "label": "expected effects",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-02",
+      "form_number": 2,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "ISP용사업계획서",
+      "clean_title": "ISP용 사업계획서",
+      "category": "PLANNING",
+      "process_codes": [
+        "PM.B01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 140,
+        "physical_page_end": 163,
+        "printed_page_start": 136,
+        "table_count": 21
+      },
+      "has_signature_block": true,
+      "pii_types_present": [
+        "RRN"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제2호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "lead_org",
+          "label": "주관기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "project_manager",
+          "label": "사업책임자",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NAME",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "budget_krw",
+          "label": "사업예산(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "isp_scope",
+          "label": "isp scope",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "target_systems",
+          "label": "target systems",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "cloud_review",
+          "label": "cloud review",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-03",
+      "form_number": 3,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "개발사업용제안요청서",
+      "clean_title": "개발사업용 제안요청서",
+      "category": "RFP",
+      "process_codes": [
+        "PM.C01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 188,
+        "physical_page_end": 209,
+        "printed_page_start": 184,
+        "table_count": 12
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제3호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "procuring_org",
+          "label": "발주기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "budget_krw",
+          "label": "사업예산(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "requirements_summary",
+          "label": "requirements summary",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "eval_criteria",
+          "label": "eval criteria",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "submission_rules",
+          "label": "submission rules",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-04",
+      "form_number": 4,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "ISP용제안요청서",
+      "clean_title": "ISP용 제안요청서",
+      "category": "RFP",
+      "process_codes": [
+        "PM.C01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 229,
+        "physical_page_end": 247,
+        "printed_page_start": 225,
+        "table_count": 10
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제4호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "procuring_org",
+          "label": "발주기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "budget_krw",
+          "label": "사업예산(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "isp_activities",
+          "label": "isp activities",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "eval_criteria",
+          "label": "eval criteria",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "submission_rules",
+          "label": "submission rules",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-05",
+      "form_number": 5,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "분리발주용제안요청서",
+      "clean_title": "분리발주용 제안요청서",
+      "category": "RFP",
+      "process_codes": [
+        "PM.C01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 267,
+        "physical_page_end": 289,
+        "printed_page_start": 263,
+        "table_count": 18
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제5호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "procuring_org",
+          "label": "발주기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "item_name",
+          "label": "item name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "item_spec",
+          "label": "item spec",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "quantity",
+          "label": "quantity",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "delivery_deadline",
+          "label": "delivery deadline",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-06",
+      "form_number": 6,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "제안서보상대상의결서",
+      "clean_title": "제안서 보상대상 의결서",
+      "category": "CONTRACT",
+      "process_codes": [
+        "PM.C09"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 298,
+        "physical_page_end": 298,
+        "printed_page_start": 294,
+        "table_count": 2
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제6호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "lead_org",
+          "label": "주관기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "vendor_name",
+          "label": "vendor name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "compensation_eligible",
+          "label": "compensation eligible",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "committee_decision",
+          "label": "committee decision",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-07",
+      "form_number": 7,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "계약이행동의서",
+      "clean_title": "계약이행동의서",
+      "category": "CONTRACT",
+      "process_codes": [
+        "PM.C08"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 299,
+        "physical_page_end": 299,
+        "printed_page_start": 295,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제7호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "lead_org",
+          "label": "주관기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contractor_name",
+          "label": "contractor name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_number",
+          "label": "계약번호",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "agreement_date",
+          "label": "동의일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-08",
+      "form_number": 8,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "담당자통보서",
+      "clean_title": "담당자 통보서",
+      "category": "INITIATION",
+      "process_codes": [
+        "PM.D01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 300,
+        "physical_page_end": 300,
+        "printed_page_start": 296,
+        "table_count": 3
+      },
+      "has_signature_block": true,
+      "pii_types_present": [
+        "PHONE"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제8호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "supervisor_primary_name",
+          "label": "감독공무원(정) 성명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NAME",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "supervisor_primary_org",
+          "label": "감독공무원(정) 소속",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "supervisor_primary_phone",
+          "label": "감독공무원(정) 연락처",
+          "type": "pii_phone",
+          "required": true,
+          "sensitivity": "PII_PHONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "inspector_primary_name",
+          "label": "검사공무원(정) 성명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NAME",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "inspector_primary_phone",
+          "label": "검사공무원(정) 연락처",
+          "type": "pii_phone",
+          "required": true,
+          "sensitivity": "PII_PHONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-09",
+      "form_number": 9,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "선금신청서",
+      "clean_title": "선금 신청서",
+      "category": "PAYMENT",
+      "process_codes": [
+        "PM.D04"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "xlsx"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 303,
+        "physical_page_end": 304,
+        "printed_page_start": 299,
+        "table_count": 4
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "ACCOUNT"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제9호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "contract_number",
+          "label": "계약번호",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_period",
+          "label": "계약기간",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_amount_krw",
+          "label": "계약금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "advance_amount_krw",
+          "label": "선금신청금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "bank_name",
+          "label": "은행명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "account_holder",
+          "label": "예금주 성명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NAME",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "account_number",
+          "label": "계좌번호",
+          "type": "pii_account",
+          "required": true,
+          "sensitivity": "PII_ACCOUNT",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-10",
+      "form_number": 10,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "기성금신청서",
+      "clean_title": "기성금 신청서",
+      "category": "PAYMENT",
+      "process_codes": [
+        "PM.D04"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "xlsx"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 305,
+        "physical_page_end": 305,
+        "printed_page_start": 301,
+        "table_count": 3
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "ACCOUNT"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제10호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "contract_number",
+          "label": "계약번호",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_period",
+          "label": "계약기간",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_amount_krw",
+          "label": "계약금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "prior_paid_krw",
+          "label": "기신청금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "progress_claim_krw",
+          "label": "금회기성신청금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "remaining_krw",
+          "label": "미청구잔액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "bank_name",
+          "label": "은행명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "account_number",
+          "label": "계좌번호",
+          "type": "pii_account",
+          "required": true,
+          "sensitivity": "PII_ACCOUNT",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-11",
+      "form_number": 11,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "잔금신청서",
+      "clean_title": "잔금 신청서",
+      "category": "PAYMENT",
+      "process_codes": [
+        "PM.D04",
+        "PM.E02"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "xlsx"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 307,
+        "physical_page_end": 308,
+        "printed_page_start": 303,
+        "table_count": 3
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "ACCOUNT"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제11호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "contract_number",
+          "label": "계약번호",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_period",
+          "label": "계약기간",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_amount_krw",
+          "label": "계약금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "prior_paid_krw",
+          "label": "기신청금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "final_claim_krw",
+          "label": "잔금신청금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "settlement_balance_krw",
+          "label": "정산잔액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "bank_name",
+          "label": "은행명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "account_number",
+          "label": "계좌번호",
+          "type": "pii_account",
+          "required": true,
+          "sensitivity": "PII_ACCOUNT",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-12",
+      "form_number": 12,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "착수계",
+      "clean_title": "착수계",
+      "category": "INITIATION",
+      "process_codes": [
+        "PM.D01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "xlsx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 311,
+        "physical_page_end": 311,
+        "printed_page_start": 307,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제12호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_number",
+          "label": "계약번호",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_date",
+          "label": "계약일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_amount_krw",
+          "label": "계약금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "start_date",
+          "label": "착수일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "completion_date",
+          "label": "완료예정일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contractor_name",
+          "label": "contractor name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-13",
+      "form_number": 13,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "표준협약서",
+      "clean_title": "표준협약서",
+      "category": "CONTRACT",
+      "process_codes": [
+        "PM.B04",
+        "PM.C08"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 338,
+        "physical_page_end": 340,
+        "printed_page_start": 334,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제13호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "party_a_org",
+          "label": "party a org",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "party_b_org",
+          "label": "party b org",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "agreement_purpose",
+          "label": "agreement purpose",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "agreement_period",
+          "label": "협약기간",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "agreement_amount_krw",
+          "label": "협약금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-14",
+      "form_number": 14,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "주·월간업무현황보고서",
+      "clean_title": "주월간업무현황보고서",
+      "category": "PROGRESS",
+      "process_codes": [
+        "PM.D02"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "xlsx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 342,
+        "physical_page_end": 348,
+        "printed_page_start": 338,
+        "table_count": 9
+      },
+      "has_signature_block": false,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제14호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "reporting_period",
+          "label": "보고기간",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "planned_progress_pct",
+          "label": "planned progress pct",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "actual_progress_pct",
+          "label": "actual progress pct",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "key_issues",
+          "label": "key issues",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "next_period_plan",
+          "label": "next period plan",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-15",
+      "form_number": 15,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "변경요청서",
+      "clean_title": "변경요청서",
+      "category": "CHANGE",
+      "process_codes": [
+        "PM.D03"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 352,
+        "physical_page_end": 352,
+        "printed_page_start": 348,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제15호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "phase_name",
+          "label": "phase name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "change_request_id",
+          "label": "change request id",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "change_title",
+          "label": "change title",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "request_date",
+          "label": "요청일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "change_reason",
+          "label": "change reason",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "impact_scope",
+          "label": "impact scope",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-16",
+      "form_number": 16,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "변경요청목록대장",
+      "clean_title": "변경요청목록대장",
+      "category": "CHANGE",
+      "process_codes": [
+        "PM.D03"
+      ],
+      "recommended_formats": [
+        "xlsx",
+        "hwpx"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 353,
+        "physical_page_end": 353,
+        "printed_page_start": 349,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제16호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "change_request_id",
+          "label": "change request id",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "request_date",
+          "label": "요청일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "change_title",
+          "label": "change title",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "due_date",
+          "label": "처리기한",
+          "type": "date",
+          "required": false,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "processed_date",
+          "label": "처리일자",
+          "type": "date",
+          "required": false,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "status",
+          "label": "status",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-17",
+      "form_number": 17,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "변경요청통보서",
+      "clean_title": "변경요청통보서",
+      "category": "CHANGE",
+      "process_codes": [
+        "PM.D03"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 354,
+        "physical_page_end": 354,
+        "printed_page_start": 350,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제17호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "supervisor_name",
+          "label": "supervisor name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "change_request_id",
+          "label": "change request id",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "change_title",
+          "label": "change title",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "decision_result",
+          "label": "decision result",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "notice_date",
+          "label": "통보일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-18",
+      "form_number": 18,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "하도급승인내역서",
+      "clean_title": "하도급 승인 내역서",
+      "category": "SUBCONTRACT",
+      "process_codes": [
+        "PM.D05"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "xlsx"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 357,
+        "physical_page_end": 357,
+        "printed_page_start": 353,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제18호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "prime_contractor",
+          "label": "prime contractor",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "subcontractor_name",
+          "label": "subcontractor name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "subcontract_scope",
+          "label": "subcontract scope",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "subcontract_amount_krw",
+          "label": "하도급금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "approval_date",
+          "label": "승인일자",
+          "type": "date",
+          "required": false,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-19",
+      "form_number": 19,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "하도급적정성판단자기평가표",
+      "clean_title": "하도급적정성 판단 자기평가표",
+      "category": "SUBCONTRACT",
+      "process_codes": [
+        "PM.D05"
+      ],
+      "recommended_formats": [
+        "xlsx",
+        "hwpx"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 359,
+        "physical_page_end": 359,
+        "printed_page_start": 355,
+        "table_count": 2
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "PHONE"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제19호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "prime_contractor",
+          "label": "prime contractor",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "subcontractor_name",
+          "label": "subcontractor name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "self_eval_score",
+          "label": "self eval score",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contact_phone",
+          "label": "담당자 전화번호",
+          "type": "pii_phone",
+          "required": true,
+          "sensitivity": "PII_PHONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "eval_date",
+          "label": "평가일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-20",
+      "form_number": 20,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "하도급계약의적정성판단세부기준",
+      "clean_title": "하도급계약의 적정성 판단세부기준",
+      "category": "SUBCONTRACT",
+      "process_codes": [
+        "PM.D05"
+      ],
+      "recommended_formats": [
+        "xlsx",
+        "json"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 360,
+        "physical_page_end": 360,
+        "printed_page_start": 356,
+        "table_count": 8
+      },
+      "has_signature_block": false,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제20호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "criteria_version",
+          "label": "criteria version",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "evaluation_item",
+          "label": "evaluation item",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "max_score",
+          "label": "max score",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "deduction_rule",
+          "label": "deduction rule",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "evidence_required",
+          "label": "evidence required",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-21",
+      "form_number": 21,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "소프트웨어사업하도급계약준수확인서",
+      "clean_title": "소프트웨어사업 하도급계약 준수 확인서",
+      "category": "SUBCONTRACT",
+      "process_codes": [
+        "PM.D05"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 361,
+        "physical_page_end": 362,
+        "printed_page_start": 357,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제21호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "prime_contractor",
+          "label": "prime contractor",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "subcontractor_name",
+          "label": "subcontractor name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "compliance_items",
+          "label": "compliance items",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "verification_date",
+          "label": "확인일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-22",
+      "form_number": 22,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "준공검사확인서",
+      "clean_title": "준공검사확인서",
+      "category": "INSPECTION",
+      "process_codes": [
+        "PM.E01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 365,
+        "physical_page_end": 365,
+        "printed_page_start": 361,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제22호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "contract_number",
+          "label": "계약번호",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_period",
+          "label": "계약기간",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contract_amount_krw",
+          "label": "계약금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "inspection_date",
+          "label": "검사일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "inspection_result",
+          "label": "inspection result",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-23",
+      "form_number": 23,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "사업추진결과보고서",
+      "clean_title": "사업추진결과보고서",
+      "category": "COMPLETION",
+      "process_codes": [
+        "PM.E02"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 373,
+        "physical_page_end": 383,
+        "printed_page_start": 369,
+        "table_count": 7
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제23호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "lead_org",
+          "label": "주관기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "contractor_name",
+          "label": "contractor name",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "project_period",
+          "label": "수행기간",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "deliverables_summary",
+          "label": "deliverables summary",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "settlement_amount_krw",
+          "label": "정산금액(원)",
+          "type": "currency_krw",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "human_approval_signature",
+          "label": "승인자 서명 및 확인",
+          "type": "signature_guard",
+          "required": true,
+          "sensitivity": "SIGNATURE_GUARDED",
+          "editable_in_locked_mode": false,
+          "default_placeholder": "[서명 필요 / HUMAN_APPROVAL_REQUIRED]"
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-24",
+      "form_number": 24,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "최종산출물저장매체(CD 등)",
+      "clean_title": "최종산출물 저장매체(CD 등)",
+      "category": "COMPLETION",
+      "process_codes": [
+        "PM.E02"
+      ],
+      "recommended_formats": [
+        "json",
+        "xlsx",
+        "docx"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 384,
+        "physical_page_end": 388,
+        "printed_page_start": 380,
+        "table_count": 3
+      },
+      "has_signature_block": false,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제24호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "media_type",
+          "label": "media type",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "media_count",
+          "label": "media count",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "file_manifest_hash",
+          "label": "file manifest hash",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "submission_date",
+          "label": "제출일자",
+          "type": "date",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-25",
+      "form_number": 25,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "지표변경요청서",
+      "clean_title": "지표 변경요청서",
+      "category": "OPERATIONS",
+      "process_codes": [
+        "PM.F01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "xlsx"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 391,
+        "physical_page_end": 394,
+        "printed_page_start": 387,
+        "table_count": 5
+      },
+      "has_signature_block": false,
+      "pii_types_present": [],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제25호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "original_indicator",
+          "label": "original indicator",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "proposed_indicator",
+          "label": "proposed indicator",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "formula_change",
+          "label": "formula change",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "change_rationale",
+          "label": "change rationale",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-26",
+      "form_number": 26,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "운영보고서(시스템구축사업)",
+      "clean_title": "운영보고서(시스템 구축사업)",
+      "category": "OPERATIONS",
+      "process_codes": [
+        "PM.F01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "xlsx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 395,
+        "physical_page_end": 410,
+        "printed_page_start": 391,
+        "table_count": 36
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "EMAIL",
+        "PHONE"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제26호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "operating_org",
+          "label": "운영기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "reporting_year",
+          "label": "운영연도",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "service_availability_pct",
+          "label": "service availability pct",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "incident_count",
+          "label": "incident count",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "manager_phone",
+          "label": "담당자 전화번호",
+          "type": "pii_phone",
+          "required": true,
+          "sensitivity": "PII_PHONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "manager_email",
+          "label": "담당자 이메일",
+          "type": "pii_email",
+          "required": true,
+          "sensitivity": "PII_EMAIL",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-27",
+      "form_number": 27,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "운영보고서(BPR/ISP 및컨설팅사업)",
+      "clean_title": "운영보고서(BPR ISP 및 컨설팅 사업)",
+      "category": "OPERATIONS",
+      "process_codes": [
+        "PM.F01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 411,
+        "physical_page_end": 415,
+        "printed_page_start": 407,
+        "table_count": 8
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "PHONE"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제27호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "operating_org",
+          "label": "운영기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "utilization_status",
+          "label": "utilization status",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "follow_up_projects",
+          "label": "follow up projects",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "manager_phone",
+          "label": "담당자 전화번호",
+          "type": "pii_phone",
+          "required": true,
+          "sensitivity": "PII_PHONE",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    },
+    {
+      "form_id": "FORM-2018-28",
+      "form_number": 28,
+      "revision_id": "LOC-02-2018.12-seed-v1",
+      "official_title": "운영보고서(종료사업)",
+      "clean_title": "운영보고서(종료사업)",
+      "category": "OPERATIONS",
+      "process_codes": [
+        "PM.F01"
+      ],
+      "recommended_formats": [
+        "hwpx",
+        "docx",
+        "pdf"
+      ],
+      "source_ref": {
+        "source_id": "LOC-02",
+        "document_title": "전자정부지원사업 사업관리방안(2018.12)",
+        "physical_page_start": 416,
+        "physical_page_end": 422,
+        "printed_page_start": 412,
+        "table_count": 10
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "EMAIL",
+        "PHONE"
+      ],
+      "protected_zones": [
+        "서식 제목 및 번호 (별지 제28호 서식)",
+        "법적 근거 및 제출 안내 문구",
+        "표 헤더 및 고정 항목 레이블",
+        "결재 및 서명 검증란"
+      ],
+      "field_schema": [
+        {
+          "field_id": "project_name",
+          "label": "사업명",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "operating_org",
+          "label": "운영기관",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "termination_reason",
+          "label": "termination reason",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "post_action_summary",
+          "label": "post action summary",
+          "type": "text",
+          "required": true,
+          "sensitivity": "NONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "manager_phone",
+          "label": "담당자 전화번호",
+          "type": "pii_phone",
+          "required": true,
+          "sensitivity": "PII_PHONE",
+          "editable_in_locked_mode": true
+        },
+        {
+          "field_id": "manager_email",
+          "label": "담당자 이메일",
+          "type": "pii_email",
+          "required": true,
+          "sensitivity": "PII_EMAIL",
+          "editable_in_locked_mode": true
+        }
+      ],
+      "current_binding_status": "HISTORICAL_SEED_2018_NON_BINDING_UNTIL_CURRENT_VERIFIED",
+      "note": "2018.12 전자정부지원사업 사업관리방안 기준 역사적 시드 서식이며 현행 제출 시 최신 고시 및 발주기관 양식 확인이 필요함."
+    }
+  ],
+  "attachments": [
+    {
+      "attachment_id": "ATT-2018-01-01",
+      "parent_form_id": "FORM-2018-01",
+      "attachment_number": 1,
+      "official_title": "운영계획서",
+      "clean_title": "운영계획서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 108,
+        "physical_page_end": 115,
+        "printed_page_start": 104,
+        "table_count": 17
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "EMAIL",
+        "PHONE"
+      ]
+    },
+    {
+      "attachment_id": "ATT-2018-01-02",
+      "parent_form_id": "FORM-2018-01",
+      "attachment_number": 2,
+      "official_title": "기술적용계획표",
+      "clean_title": "기술적용계획표",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 116,
+        "physical_page_end": 122,
+        "printed_page_start": 112,
+        "table_count": 9
+      },
+      "has_signature_block": true,
+      "pii_types_present": [
+        "PHONE"
+      ]
+    },
+    {
+      "attachment_id": "ATT-2018-01-03",
+      "parent_form_id": "FORM-2018-01",
+      "attachment_number": 3,
+      "official_title": "상호운용성등기술평가표",
+      "clean_title": "상호운용성등기술평가표",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 123,
+        "physical_page_end": 126,
+        "printed_page_start": 119,
+        "table_count": 12
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-01-04",
+      "parent_form_id": "FORM-2018-01",
+      "attachment_number": 4,
+      "official_title": "연계·중복검토결과서",
+      "clean_title": "연계, 중복검토결과서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 127,
+        "physical_page_end": 128,
+        "printed_page_start": 123,
+        "table_count": 4
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "PHONE"
+      ]
+    },
+    {
+      "attachment_id": "ATT-2018-01-05",
+      "parent_form_id": "FORM-2018-01",
+      "attachment_number": 5,
+      "official_title": "적정사업기간산정서",
+      "clean_title": "적정사업기간산정서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 129,
+        "physical_page_end": 131,
+        "printed_page_start": 125,
+        "table_count": 2
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-01-06",
+      "parent_form_id": "FORM-2018-01",
+      "attachment_number": 6,
+      "official_title": "분리발주 검토 및 품목별 제외사유서",
+      "clean_title": "분리발주 검토 및 품목별 제외사유서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 132,
+        "physical_page_end": 134,
+        "printed_page_start": 128,
+        "table_count": 3
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-01-07",
+      "parent_form_id": "FORM-2018-01",
+      "attachment_number": 7,
+      "official_title": "소프트웨어 품질성능 평가시험 제외 사유서",
+      "clean_title": "소프트웨어 품질성능 평가시험 제외 사유서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 135,
+        "physical_page_end": 135,
+        "printed_page_start": 131,
+        "table_count": 2
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "PHONE"
+      ]
+    },
+    {
+      "attachment_id": "ATT-2018-01-08",
+      "parent_form_id": "FORM-2018-01",
+      "attachment_number": 8,
+      "official_title": "소프트웨어사업영향평가검토결과서",
+      "clean_title": "소프트웨어사업영향평가검토결과서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 136,
+        "physical_page_end": 137,
+        "printed_page_start": 132,
+        "table_count": 2
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-01-09",
+      "parent_form_id": "FORM-2018-01",
+      "attachment_number": 9,
+      "official_title": "연계기관간연계업무협약서(예시)",
+      "clean_title": "연계기관간연계업무협약서(예시)",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 138,
+        "physical_page_end": 139,
+        "printed_page_start": 134,
+        "table_count": 0
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-02-01",
+      "parent_form_id": "FORM-2018-02",
+      "attachment_number": 1,
+      "official_title": "기술적용계획표",
+      "clean_title": "기술적용계획표",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 164,
+        "physical_page_end": 170,
+        "printed_page_start": 160,
+        "table_count": 9
+      },
+      "has_signature_block": true,
+      "pii_types_present": [
+        "PHONE"
+      ]
+    },
+    {
+      "attachment_id": "ATT-2018-02-02",
+      "parent_form_id": "FORM-2018-02",
+      "attachment_number": 2,
+      "official_title": "상호운용성등기술평가표",
+      "clean_title": "상호운용성등기술평가표",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 171,
+        "physical_page_end": 174,
+        "printed_page_start": 167,
+        "table_count": 12
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-02-03",
+      "parent_form_id": "FORM-2018-02",
+      "attachment_number": 3,
+      "official_title": "연계·중복검토결과서",
+      "clean_title": "연계, 중복검토결과서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 175,
+        "physical_page_end": 176,
+        "printed_page_start": 171,
+        "table_count": 4
+      },
+      "has_signature_block": false,
+      "pii_types_present": [
+        "PHONE"
+      ]
+    },
+    {
+      "attachment_id": "ATT-2018-02-04",
+      "parent_form_id": "FORM-2018-02",
+      "attachment_number": 4,
+      "official_title": "연계기관간연계업무협약서(예시)",
+      "clean_title": "연계기관간연계업무협약서(예시)",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 177,
+        "physical_page_end": 178,
+        "printed_page_start": 173,
+        "table_count": 0
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-02-05",
+      "parent_form_id": "FORM-2018-02",
+      "attachment_number": 5,
+      "official_title": "기재부ISP 수립시준수해야하는필수구성항목",
+      "clean_title": "기재부ISP 수립시준수해야하는필수구성항목",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 179,
+        "physical_page_end": 179,
+        "printed_page_start": 175,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-02-06",
+      "parent_form_id": "FORM-2018-02",
+      "attachment_number": 6,
+      "official_title": "소프트웨어사업영향평가검토결과서",
+      "clean_title": "소프트웨어사업영향평가검토결과서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 180,
+        "physical_page_end": 182,
+        "printed_page_start": 176,
+        "table_count": 2
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-03-01",
+      "parent_form_id": "FORM-2018-03",
+      "attachment_number": 1,
+      "official_title": "사업자보안위규처리기준예시",
+      "clean_title": "사업자보안위규처리기준예시",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 210,
+        "physical_page_end": 211,
+        "printed_page_start": 206,
+        "table_count": 2
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-03-02",
+      "parent_form_id": "FORM-2018-03",
+      "attachment_number": 2,
+      "official_title": "보안위약금부과기준",
+      "clean_title": "보안위약금부과기준",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 212,
+        "physical_page_end": 212,
+        "printed_page_start": 208,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-03-03",
+      "parent_form_id": "FORM-2018-03",
+      "attachment_number": 3,
+      "official_title": "소프트웨어개발사업의적정사업기간종합산정서",
+      "clean_title": "소프트웨어개발사업의적정사업기간종합산정서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 213,
+        "physical_page_end": 213,
+        "printed_page_start": 209,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-03-04",
+      "parent_form_id": "FORM-2018-03",
+      "attachment_number": 4,
+      "official_title": "일반현황및연혁",
+      "clean_title": "일반현황및연혁",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 214,
+        "physical_page_end": 214,
+        "printed_page_start": 210,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-03-05",
+      "parent_form_id": "FORM-2018-03",
+      "attachment_number": 5,
+      "official_title": "자본금및매출액(최근3년)",
+      "clean_title": "자본금및매출액(최근3년)",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 215,
+        "physical_page_end": 215,
+        "printed_page_start": 211,
+        "table_count": 2
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-03-06",
+      "parent_form_id": "FORM-2018-03",
+      "attachment_number": 6,
+      "official_title": "기술적용계획표",
+      "clean_title": "기술적용계획표",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 216,
+        "physical_page_end": 222,
+        "printed_page_start": 212,
+        "table_count": 9
+      },
+      "has_signature_block": true,
+      "pii_types_present": [
+        "PHONE"
+      ]
+    },
+    {
+      "attachment_id": "ATT-2018-03-07",
+      "parent_form_id": "FORM-2018-03",
+      "attachment_number": 7,
+      "official_title": "소프트웨어사업하도급계획서",
+      "clean_title": "소프트웨어사업하도급계획서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 223,
+        "physical_page_end": 223,
+        "printed_page_start": 219,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-03-08",
+      "parent_form_id": "FORM-2018-03",
+      "attachment_number": 8,
+      "official_title": "소프트웨어사업영향평가검토결과서",
+      "clean_title": "소프트웨어사업영향평가검토결과서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 224,
+        "physical_page_end": 228,
+        "printed_page_start": 220,
+        "table_count": 4
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-04-01",
+      "parent_form_id": "FORM-2018-04",
+      "attachment_number": 1,
+      "official_title": "사업자보안위규처리기준예시",
+      "clean_title": "사업자보안위규처리기준예시",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 248,
+        "physical_page_end": 249,
+        "printed_page_start": 244,
+        "table_count": 2
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-04-02",
+      "parent_form_id": "FORM-2018-04",
+      "attachment_number": 2,
+      "official_title": "보안위약금부과기준",
+      "clean_title": "보안위약금부과기준",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 250,
+        "physical_page_end": 250,
+        "printed_page_start": 246,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-04-03",
+      "parent_form_id": "FORM-2018-04",
+      "attachment_number": 3,
+      "official_title": "일반현황및연혁",
+      "clean_title": "일반현황및연혁",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 251,
+        "physical_page_end": 251,
+        "printed_page_start": 247,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-04-04",
+      "parent_form_id": "FORM-2018-04",
+      "attachment_number": 4,
+      "official_title": "자본금및매출액(최근3년)",
+      "clean_title": "자본금및매출액(최근3년)",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 252,
+        "physical_page_end": 252,
+        "printed_page_start": 248,
+        "table_count": 2
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-04-05",
+      "parent_form_id": "FORM-2018-04",
+      "attachment_number": 5,
+      "official_title": "참여인력이력사항",
+      "clean_title": "참여인력이력사항",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 253,
+        "physical_page_end": 253,
+        "printed_page_start": 249,
+        "table_count": 2
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-04-06",
+      "parent_form_id": "FORM-2018-04",
+      "attachment_number": 6,
+      "official_title": "기술적용계획표",
+      "clean_title": "기술적용계획표",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 254,
+        "physical_page_end": 260,
+        "printed_page_start": 250,
+        "table_count": 9
+      },
+      "has_signature_block": true,
+      "pii_types_present": [
+        "PHONE"
+      ]
+    },
+    {
+      "attachment_id": "ATT-2018-04-07",
+      "parent_form_id": "FORM-2018-04",
+      "attachment_number": 7,
+      "official_title": "소프트웨어사업하도급계획서",
+      "clean_title": "소프트웨어사업하도급계획서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 261,
+        "physical_page_end": 261,
+        "printed_page_start": 257,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": [],
+      "note": "LOC-02 p.261 header prints [제3호서식붙임7] under 제4호 서식 (목차 기준 별지 제4호 서식 붙임 7)"
+    },
+    {
+      "attachment_id": "ATT-2018-04-08",
+      "parent_form_id": "FORM-2018-04",
+      "attachment_number": 8,
+      "official_title": "기재부정보화전략계획(ISP) 수립시준수해야하는필수구성항목",
+      "clean_title": "기재부정보화전략계획(ISP) 수립시준수해야하는필수구성항목",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 262,
+        "physical_page_end": 262,
+        "printed_page_start": 258,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-04-09",
+      "parent_form_id": "FORM-2018-04",
+      "attachment_number": 9,
+      "official_title": "소프트웨어사업영향평가검토결과서",
+      "clean_title": "소프트웨어사업영향평가검토결과서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 263,
+        "physical_page_end": 266,
+        "printed_page_start": 259,
+        "table_count": 6
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-05-01",
+      "parent_form_id": "FORM-2018-05",
+      "attachment_number": 1,
+      "official_title": "사업자보안위규처리기준예시",
+      "clean_title": "사업자보안위규처리기준예시",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 290,
+        "physical_page_end": 291,
+        "printed_page_start": 286,
+        "table_count": 2
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-05-02",
+      "parent_form_id": "FORM-2018-05",
+      "attachment_number": 2,
+      "official_title": "보안위약금부과기준",
+      "clean_title": "보안위약금부과기준",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 292,
+        "physical_page_end": 292,
+        "printed_page_start": 288,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-05-03",
+      "parent_form_id": "FORM-2018-05",
+      "attachment_number": 3,
+      "official_title": "일반현황및연혁",
+      "clean_title": "일반현황및연혁",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 293,
+        "physical_page_end": 293,
+        "printed_page_start": 289,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-05-04",
+      "parent_form_id": "FORM-2018-05",
+      "attachment_number": 4,
+      "official_title": "자본금및매출액(최근3년)",
+      "clean_title": "자본금및매출액(최근3년)",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 294,
+        "physical_page_end": 294,
+        "printed_page_start": 290,
+        "table_count": 2
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-05-05",
+      "parent_form_id": "FORM-2018-05",
+      "attachment_number": 5,
+      "official_title": "소프트웨어품질성능평가시험참여의향서",
+      "clean_title": "소프트웨어품질성능평가시험참여의향서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 295,
+        "physical_page_end": 295,
+        "printed_page_start": 291,
+        "table_count": 2
+      },
+      "has_signature_block": true,
+      "pii_types_present": [
+        "EMAIL",
+        "PHONE"
+      ]
+    },
+    {
+      "attachment_id": "ATT-2018-05-06",
+      "parent_form_id": "FORM-2018-05",
+      "attachment_number": 6,
+      "official_title": "소프트웨어사업영향평가검토결과서",
+      "clean_title": "소프트웨어사업영향평가검토결과서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 296,
+        "physical_page_end": 297,
+        "printed_page_start": 292,
+        "table_count": 2
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-10-01",
+      "parent_form_id": "FORM-2018-10",
+      "attachment_number": 1,
+      "official_title": "기성고확인조서",
+      "clean_title": "기성고확인조서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 306,
+        "physical_page_end": 306,
+        "printed_page_start": 302,
+        "table_count": 3
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-12-01",
+      "parent_form_id": "FORM-2018-12",
+      "attachment_number": 1,
+      "official_title": "계약책임자계",
+      "clean_title": "계약책임자계",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 312,
+        "physical_page_end": 312,
+        "printed_page_start": 308,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-12-02",
+      "parent_form_id": "FORM-2018-12",
+      "attachment_number": 2,
+      "official_title": "보안확약서",
+      "clean_title": "보안확약서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 313,
+        "physical_page_end": 313,
+        "printed_page_start": 309,
+        "table_count": 0
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-12-03",
+      "parent_form_id": "FORM-2018-12",
+      "attachment_number": 3,
+      "official_title": "보안서약서",
+      "clean_title": "보안서약서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 314,
+        "physical_page_end": 314,
+        "printed_page_start": 310,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-12-04",
+      "parent_form_id": "FORM-2018-12",
+      "attachment_number": 4,
+      "official_title": "청렴서약서",
+      "clean_title": "청렴서약서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 315,
+        "physical_page_end": 315,
+        "printed_page_start": 311,
+        "table_count": 0
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-12-05",
+      "parent_form_id": "FORM-2018-12",
+      "attachment_number": 5,
+      "official_title": "사업수행계획서",
+      "clean_title": "사업수행계획서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 316,
+        "physical_page_end": 327,
+        "printed_page_start": 312,
+        "table_count": 12
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-12-06",
+      "parent_form_id": "FORM-2018-12",
+      "attachment_number": 6,
+      "official_title": "산출내역서",
+      "clean_title": "산출내역서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 328,
+        "physical_page_end": 337,
+        "printed_page_start": 324,
+        "table_count": 19
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-14-01",
+      "parent_form_id": "FORM-2018-14",
+      "attachment_number": 1,
+      "official_title": "월간인력투입현황보고서",
+      "clean_title": "월간인력투입현황보고서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 349,
+        "physical_page_end": 350,
+        "printed_page_start": 345,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-18-01",
+      "parent_form_id": "FORM-2018-18",
+      "attachment_number": 1,
+      "official_title": "하도급계약승인신청서",
+      "clean_title": "하도급계약승인신청서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 358,
+        "physical_page_end": 358,
+        "printed_page_start": 354,
+        "table_count": 1
+      },
+      "has_signature_block": true,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-22-01",
+      "parent_form_id": "FORM-2018-22",
+      "attachment_number": 1,
+      "official_title": "검사확인서",
+      "clean_title": "검사확인서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 366,
+        "physical_page_end": 366,
+        "printed_page_start": 362,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-22-02",
+      "parent_form_id": "FORM-2018-22",
+      "attachment_number": 2,
+      "official_title": "검사의견서",
+      "clean_title": "검사의견서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 367,
+        "physical_page_end": 367,
+        "printed_page_start": 363,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-22-03",
+      "parent_form_id": "FORM-2018-22",
+      "attachment_number": 3,
+      "official_title": "준공조서",
+      "clean_title": "준공조서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 368,
+        "physical_page_end": 368,
+        "printed_page_start": 364,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-22-04",
+      "parent_form_id": "FORM-2018-22",
+      "attachment_number": 4,
+      "official_title": "기성부분산출내역",
+      "clean_title": "기성부분산출내역",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 369,
+        "physical_page_end": 369,
+        "printed_page_start": 365,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    },
+    {
+      "attachment_id": "ATT-2018-22-05",
+      "parent_form_id": "FORM-2018-22",
+      "attachment_number": 5,
+      "official_title": "평가의견서",
+      "clean_title": "평가의견서",
+      "source_ref": {
+        "source_id": "LOC-02",
+        "physical_page_start": 370,
+        "physical_page_end": 370,
+        "printed_page_start": 366,
+        "table_count": 1
+      },
+      "has_signature_block": false,
+      "pii_types_present": []
+    }
+  ]
+}

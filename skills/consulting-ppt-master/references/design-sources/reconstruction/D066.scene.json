@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D66",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D66",
+      "source_manifest_sha256": "4048e61257224c093c60c2ecd2ba5351fec4c512d8e286aa254c0afc4addbd48",
+      "scene_id": "D66-sample-01-hero",
+      "governing_claim_id": "CLM-D66-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D66",
+      "pattern_id": "P18",
+      "archetype": "security",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D66-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D66-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D66-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D66-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D66 센트리 관측 및 장애 대응 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D66-hero-node-1",
+          "target": "D66-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D66-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 67
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 36
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M02",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D66-hero-node-1",
+          "D66-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D66-hero-title",
+          "D66-hero-node-1",
+          "D66-hero-node-2"
+        ],
+        "text_equivalent": "D66 센트리 관측 및 장애 대응 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#111318",
+          "surface": "#1C2029",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#313747",
+          "accent": "#C2EF4E",
+          "accent_secondary": "#818CF8",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "b75b0bb1645906020acd2bf45d98bf9e033947f78ad021e8a5bfca6a06859e8a"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D66",
+      "source_manifest_sha256": "4048e61257224c093c60c2ecd2ba5351fec4c512d8e286aa254c0afc4addbd48",
+      "scene_id": "D66-sample-02-semantic",
+      "governing_claim_id": "CLM-D66-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D66",
+      "pattern_id": "P19",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D66-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D66-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D66-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D66-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D66 센트리 관측 및 장애 대응 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D66-relationship-node-1",
+          "target": "D66-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D66-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 67
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 36
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M02",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D66-relationship-node-1",
+          "D66-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D66-relationship-title",
+          "D66-relationship-node-1",
+          "D66-relationship-node-2"
+        ],
+        "text_equivalent": "D66 센트리 관측 및 장애 대응 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#111318",
+          "surface": "#1C2029",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#313747",
+          "accent": "#C2EF4E",
+          "accent_secondary": "#818CF8",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "6a30f38bd1e0a4d01a2f9c4e73832401d358f43b40538cef604b0778fe2bf8d9"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D66",
+      "source_manifest_sha256": "4048e61257224c093c60c2ecd2ba5351fec4c512d8e286aa254c0afc4addbd48",
+      "scene_id": "D66-sample-03-evidence",
+      "governing_claim_id": "CLM-D66-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D66",
+      "pattern_id": "P29",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D66-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D66-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D66-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D66-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D66 센트리 관측 및 장애 대응 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D66-evidence-node-1",
+          "target": "D66-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D66-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 67
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 36
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M07",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D66-evidence-node-1",
+          "D66-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D66-evidence-title",
+          "D66-evidence-node-1",
+          "D66-evidence-node-2"
+        ],
+        "text_equivalent": "D66 센트리 관측 및 장애 대응 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#111318",
+          "surface": "#1C2029",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#313747",
+          "accent": "#C2EF4E",
+          "accent_secondary": "#818CF8",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "2842e8299bb5c1b4016ae21deaffee2bfdfc0f8c87b819793b77472286f39eb1"
+    }
+  ]
+}

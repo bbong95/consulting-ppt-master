@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D144",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D144",
+      "source_manifest_sha256": "f36063b6e3acbde8ce49c76185c2c0fc56bcb8a813f1099939a870071f954107",
+      "scene_id": "D144-sample-01-hero",
+      "governing_claim_id": "CLM-D144-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S04",
+        "S13",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D144",
+      "pattern_id": "P41",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D144-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D144-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D144-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D144-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D144 키네틱 데이터 매니페스토 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D144-hero-node-1",
+          "target": "D144-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D144-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 65
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 54
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M01",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D144-hero-node-1",
+          "D144-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D144-hero-title",
+          "D144-hero-node-1",
+          "D144-hero-node-2"
+        ],
+        "text_equivalent": "D144 키네틱 데이터 매니페스토 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#101820",
+          "surface": "#1E2A38",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#5EEAD4",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "ce76e7cbcf502b2365eaeab6b0e11a641812701a82e0f67938edc3f41aded17d"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D144",
+      "source_manifest_sha256": "f36063b6e3acbde8ce49c76185c2c0fc56bcb8a813f1099939a870071f954107",
+      "scene_id": "D144-sample-02-semantic",
+      "governing_claim_id": "CLM-D144-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S04",
+        "S13",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D144",
+      "pattern_id": "P31",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D144-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D144-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D144-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D144-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D144 키네틱 데이터 매니페스토 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D144-relationship-node-1",
+          "target": "D144-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D144-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 65
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 54
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M04",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D144-relationship-node-1",
+          "D144-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D144-relationship-title",
+          "D144-relationship-node-1",
+          "D144-relationship-node-2"
+        ],
+        "text_equivalent": "D144 키네틱 데이터 매니페스토 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#101820",
+          "surface": "#1E2A38",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#5EEAD4",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "c060866ce98a7c9ffa1c3bffb407dff11bc15d8dff314aa2b7a54a767b68bbef"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D144",
+      "source_manifest_sha256": "f36063b6e3acbde8ce49c76185c2c0fc56bcb8a813f1099939a870071f954107",
+      "scene_id": "D144-sample-03-evidence",
+      "governing_claim_id": "CLM-D144-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S04",
+        "S13",
+        "S10"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D144",
+      "pattern_id": "P52",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D144-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D144-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D144-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D144-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D144 키네틱 데이터 매니페스토 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D144-evidence-node-1",
+          "target": "D144-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D144-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 65
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 54
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M21",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D144-evidence-node-1",
+          "D144-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D144-evidence-title",
+          "D144-evidence-node-1",
+          "D144-evidence-node-2"
+        ],
+        "text_equivalent": "D144 키네틱 데이터 매니페스토 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#101820",
+          "surface": "#1E2A38",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#5EEAD4",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "ae0564bd0ea4ff1ca5ba8338ecc398a05a2d57450a33d25fa59bdfc91c7331c4"
+    }
+  ]
+}

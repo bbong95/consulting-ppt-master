@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D35",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D35",
+      "source_manifest_sha256": "0013f89b9ec6b1ca8fbae0fe8da6bcb60f81ec4094b183ff8ff3a1fbdc019db2",
+      "scene_id": "D35-sample-01-hero",
+      "governing_claim_id": "CLM-D35-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S14",
+        "S19",
+        "S08"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D35",
+      "pattern_id": "P01",
+      "archetype": "strategy",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D35-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D35-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D35-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D35-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D35 아카이벌 세리프 모노그래프 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D35-hero-node-1",
+          "target": "D35-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D35-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 76
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 35
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M03",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D35-hero-node-1",
+          "D35-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D35-hero-title",
+          "D35-hero-node-1",
+          "D35-hero-node-2"
+        ],
+        "text_equivalent": "D35 아카이벌 세리프 모노그래프 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F5EFE2",
+          "surface": "#EBE2CE",
+          "ink": "#1E1A14",
+          "muted": "#574E41",
+          "line": "#D2C6B0",
+          "accent": "#2D5A3C",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#9A3412",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "72a7b326b0f737e7c4eb6ffeb5276fe72e803543f60ccaed916548ae848ff331"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D35",
+      "source_manifest_sha256": "0013f89b9ec6b1ca8fbae0fe8da6bcb60f81ec4094b183ff8ff3a1fbdc019db2",
+      "scene_id": "D35-sample-02-semantic",
+      "governing_claim_id": "CLM-D35-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S14",
+        "S19",
+        "S08"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D35",
+      "pattern_id": "P04",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D35-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D35-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D35-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D35-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D35 아카이벌 세리프 모노그래프 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D35-relationship-node-1",
+          "target": "D35-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D35-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 76
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 35
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M03",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D35-relationship-node-1",
+          "D35-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D35-relationship-title",
+          "D35-relationship-node-1",
+          "D35-relationship-node-2"
+        ],
+        "text_equivalent": "D35 아카이벌 세리프 모노그래프 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F5EFE2",
+          "surface": "#EBE2CE",
+          "ink": "#1E1A14",
+          "muted": "#574E41",
+          "line": "#D2C6B0",
+          "accent": "#2D5A3C",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#9A3412",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "90ffae6f7fd68bf5612b04d189a071d97c3744b1aee2434de7fbc0bebacef9dc"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D35",
+      "source_manifest_sha256": "0013f89b9ec6b1ca8fbae0fe8da6bcb60f81ec4094b183ff8ff3a1fbdc019db2",
+      "scene_id": "D35-sample-03-evidence",
+      "governing_claim_id": "CLM-D35-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S14",
+        "S19",
+        "S08"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D35",
+      "pattern_id": "P02",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D35-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D35-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D35-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D35-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D35 아카이벌 세리프 모노그래프 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D35-evidence-node-1",
+          "target": "D35-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D35-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 76
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 35
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M08",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D35-evidence-node-1",
+          "D35-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D35-evidence-title",
+          "D35-evidence-node-1",
+          "D35-evidence-node-2"
+        ],
+        "text_equivalent": "D35 아카이벌 세리프 모노그래프 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F5EFE2",
+          "surface": "#EBE2CE",
+          "ink": "#1E1A14",
+          "muted": "#574E41",
+          "line": "#D2C6B0",
+          "accent": "#2D5A3C",
+          "accent_secondary": "#1D4ED8",
+          "highlight": "#9A3412",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "08425d62d6a1a63bb29305836e4c97a079ec02ea449865a9609c18558682ffab"
+    }
+  ]
+}

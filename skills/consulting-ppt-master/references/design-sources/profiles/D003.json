@@ -1,0 +1,103 @@
+{
+  "profile_id": "D03",
+  "padded_id": "D003",
+  "name": "Mission Critical",
+  "name_ko": "미션 크리티컬 고가용성",
+  "category_id": "CAT-01",
+  "reference_ids": [
+    "S03",
+    "S07",
+    "S13"
+  ],
+  "motion_track_ids": [
+    "M03"
+  ],
+  "pattern_ids": [
+    "P23",
+    "P29",
+    "P46",
+    "P24"
+  ],
+  "design_dna": {
+    "chrome_style": "editorial_bar",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 4,
+    "border_width_pt": 1.0,
+    "accent_motif": "vertical-rule",
+    "grid_system": "split-50-50",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D03",
+      "source_id": "S03",
+      "effective_source_id": "S03",
+      "role": "composition",
+      "publisher": "USWDS",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://designsystem.digital.gov/components/data-visualizations/",
+      "exact_example_url": "https://designsystem.digital.gov/components/data-visualizations/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC0-1.0 / US Federal Public Domain",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D03 (미션 크리티컬 고가용성) composition 역할에 대해 S03 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D03",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "relationship_data",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/complex-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D03 (미션 크리티컬 고가용성) relationship_data 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D03",
+      "source_id": "S13",
+      "effective_source_id": "S13",
+      "role": "motion_interaction",
+      "publisher": "iart-ai",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/iart-ai/data-animation-skills",
+      "exact_example_url": "https://github.com/iart-ai/data-animation-skills/blob/6570c0c4fbc9daa8d7ac1f1163a890352344206b/scripts/contact-sheet.sh",
+      "file_path": "scripts/contact-sheet.sh",
+      "commit_sha": "6570c0c4fbc9daa8d7ac1f1163a890352344206b",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT-Check (License file recorded)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D03 (미션 크리티컬 고가용성) motion_interaction 역할에 대해 S13 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

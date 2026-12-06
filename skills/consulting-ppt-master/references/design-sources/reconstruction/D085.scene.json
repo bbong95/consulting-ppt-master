@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D85",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D85",
+      "source_manifest_sha256": "b7fdd33e60ba366dfca76765819228f06c678f8387785ce66b05def2db357517",
+      "scene_id": "D85-sample-01-hero",
+      "governing_claim_id": "CLM-D85-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S18",
+        "S07",
+        "S08"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D85",
+      "pattern_id": "P24",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D85-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D85-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D85-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D85-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D85 제로 트러스트 경계 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D85-hero-node-1",
+          "target": "D85-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D85-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 46
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 55
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M19",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D85-hero-node-1",
+          "D85-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D85-hero-title",
+          "D85-hero-node-1",
+          "D85-hero-node-2"
+        ],
+        "text_equivalent": "D85 제로 트러스트 경계 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0C1424",
+          "surface": "#1A263C",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#67E8F9",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "1b691a182f1a700de638e0d169256c5283cde2f439f4df76cb7a882539117eb2"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D85",
+      "source_manifest_sha256": "b7fdd33e60ba366dfca76765819228f06c678f8387785ce66b05def2db357517",
+      "scene_id": "D85-sample-02-semantic",
+      "governing_claim_id": "CLM-D85-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S18",
+        "S07",
+        "S08"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D85",
+      "pattern_id": "P26",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D85-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D85-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D85-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D85-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D85 제로 트러스트 경계 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D85-relationship-node-1",
+          "target": "D85-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D85-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 46
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 55
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M15",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D85-relationship-node-1",
+          "D85-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D85-relationship-title",
+          "D85-relationship-node-1",
+          "D85-relationship-node-2"
+        ],
+        "text_equivalent": "D85 제로 트러스트 경계 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0C1424",
+          "surface": "#1A263C",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#67E8F9",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "741a68a2e96851bbb28b5cda29effdbde90c307009c44d65016a93f1d201e8e3"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D85",
+      "source_manifest_sha256": "b7fdd33e60ba366dfca76765819228f06c678f8387785ce66b05def2db357517",
+      "scene_id": "D85-sample-03-evidence",
+      "governing_claim_id": "CLM-D85-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S18",
+        "S07",
+        "S08"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D85",
+      "pattern_id": "P22",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D85-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D85-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D85-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D85-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D85 제로 트러스트 경계 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D85-evidence-node-1",
+          "target": "D85-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D85-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 46
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 55
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M26",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D85-evidence-node-1",
+          "D85-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D85-evidence-title",
+          "D85-evidence-node-1",
+          "D85-evidence-node-2"
+        ],
+        "text_equivalent": "D85 제로 트러스트 경계 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#0C1424",
+          "surface": "#1A263C",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#334155",
+          "accent": "#67E8F9",
+          "accent_secondary": "#34D399",
+          "highlight": "#FBBF24",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "301b33cb9902bacee3773efcf866a59c708a681aeffde022df2da32143390333"
+    }
+  ]
+}

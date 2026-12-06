@@ -1,0 +1,102 @@
+{
+  "profile_id": "D102",
+  "padded_id": "D102",
+  "name": "Contract Negotiation Ledger",
+  "name_ko": "계약 협상 쟁점 원장",
+  "category_id": "CAT-17",
+  "reference_ids": [
+    "S21",
+    "S22",
+    "S01"
+  ],
+  "motion_track_ids": [
+    "M19",
+    "M28"
+  ],
+  "pattern_ids": [
+    "P43",
+    "P42",
+    "P19"
+  ],
+  "design_dna": {
+    "chrome_style": "corner_rule",
+    "header_layout": "left-accent-bar",
+    "card_style": "outline-accent",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "grid-crosshair",
+    "grid_system": "hero-3-panel",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D102",
+      "source_id": "S21",
+      "effective_source_id": "S21",
+      "role": "composition",
+      "publisher": "MOLEG (국가법령정보센터)",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://www.law.go.kr/",
+      "exact_example_url": "https://www.law.go.kr/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Public Statute Data (MOLEG / korean-law-node)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D102 (계약 협상 쟁점 원장) composition 역할에 대해 S21 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D102",
+      "source_id": "S22",
+      "effective_source_id": "S22",
+      "role": "relationship_data",
+      "publisher": "Publications Office of the EU",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "exact_example_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (Publications Office of the EU)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D102 (계약 협상 쟁점 원장) relationship_data 역할에 대해 S22 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D102",
+      "source_id": "S01",
+      "effective_source_id": "S01",
+      "role": "motion_interaction",
+      "publisher": "Microsoft Create",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/",
+      "exact_example_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/timelines",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Services Agreement (Design observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D102 (계약 협상 쟁점 원장) motion_interaction 역할에 대해 S01 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

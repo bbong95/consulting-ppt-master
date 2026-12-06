@@ -1,0 +1,102 @@
+{
+  "profile_id": "D107",
+  "padded_id": "D107",
+  "name": "Evidence Review Editorial",
+  "name_ko": "문헌 고찰 에디토리얼",
+  "category_id": "CAT-18",
+  "reference_ids": [
+    "S26",
+    "S27",
+    "S22"
+  ],
+  "motion_track_ids": [
+    "M19",
+    "M28"
+  ],
+  "pattern_ids": [
+    "P34",
+    "P42",
+    "P52"
+  ],
+  "design_dna": {
+    "chrome_style": "editorial_bar",
+    "header_layout": "left-accent-bar",
+    "card_style": "outline-accent",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "grid-crosshair",
+    "grid_system": "rail-left-3-9",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D107",
+      "source_id": "S26",
+      "effective_source_id": "S26",
+      "role": "composition",
+      "publisher": "PRISMA",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://www.prisma-statement.org/prisma-2020-flow-diagram?rq=flow+diagram",
+      "exact_example_url": "https://www.prisma-statement.org/prisma-2020-flow-diagram?rq=flow+diagram",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (PRISMA 2020 Flow Diagram)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D107 (문헌 고찰 에디토리얼) composition 역할에 대해 S26 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D107",
+      "source_id": "S27",
+      "effective_source_id": "S27",
+      "role": "relationship_data",
+      "publisher": "Cochrane",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.cochrane.org/ko/authors/handbooks-and-manuals/style-manual/tables-and-figures/figures",
+      "exact_example_url": "https://www.cochrane.org/ko/authors/handbooks-and-manuals/style-manual/tables-and-figures/figures",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Cochrane Handbook Style Rules (Observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D107 (문헌 고찰 에디토리얼) relationship_data 역할에 대해 S27 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D107",
+      "source_id": "S22",
+      "effective_source_id": "S22",
+      "role": "motion_interaction",
+      "publisher": "Publications Office of the EU",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "exact_example_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (Publications Office of the EU)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D107 (문헌 고찰 에디토리얼) motion_interaction 역할에 대해 S22 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

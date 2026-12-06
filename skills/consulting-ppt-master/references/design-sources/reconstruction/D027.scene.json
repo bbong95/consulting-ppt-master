@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D27",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D27",
+      "source_manifest_sha256": "0bc300cce1f7af51bbad2972754ba8d8588ca03e98a7b712aba780a1ef572810",
+      "scene_id": "D27-sample-01-hero",
+      "governing_claim_id": "CLM-D27-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D27",
+      "pattern_id": "P05",
+      "archetype": "strategy",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D27-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D27-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D27-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D27-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D27 미스트랄 앰버 프론티어 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D27-hero-node-1",
+          "target": "D27-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D27-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 68
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 57
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M27",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D27-hero-node-1",
+          "D27-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D27-hero-title",
+          "D27-hero-node-1",
+          "D27-hero-node-2"
+        ],
+        "text_equivalent": "D27 미스트랄 앰버 프론티어 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FBF4EC",
+          "surface": "#F4E6D6",
+          "ink": "#23150B",
+          "muted": "#5E4331",
+          "line": "#E2CBB2",
+          "accent": "#B83B0A",
+          "accent_secondary": "#0F766E",
+          "highlight": "#1D4ED8",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "0c4def15c44962bd7bb72cc250573890c89be558df862923bc51df934e27af97"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D27",
+      "source_manifest_sha256": "0bc300cce1f7af51bbad2972754ba8d8588ca03e98a7b712aba780a1ef572810",
+      "scene_id": "D27-sample-02-semantic",
+      "governing_claim_id": "CLM-D27-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D27",
+      "pattern_id": "P45",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D27-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D27-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D27-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D27-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D27 미스트랄 앰버 프론티어 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D27-relationship-node-1",
+          "target": "D27-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D27-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 68
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 57
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M27",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D27-relationship-node-1",
+          "D27-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D27-relationship-title",
+          "D27-relationship-node-1",
+          "D27-relationship-node-2"
+        ],
+        "text_equivalent": "D27 미스트랄 앰버 프론티어 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FBF4EC",
+          "surface": "#F4E6D6",
+          "ink": "#23150B",
+          "muted": "#5E4331",
+          "line": "#E2CBB2",
+          "accent": "#B83B0A",
+          "accent_secondary": "#0F766E",
+          "highlight": "#1D4ED8",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "cf08a8934c2dff5248c18952827770323b683a2d3bd9f3dc7e14bf8a01a6d73c"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D27",
+      "source_manifest_sha256": "0bc300cce1f7af51bbad2972754ba8d8588ca03e98a7b712aba780a1ef572810",
+      "scene_id": "D27-sample-03-evidence",
+      "governing_claim_id": "CLM-D27-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S03",
+        "S07",
+        "S13"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D27",
+      "pattern_id": "P01",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D27-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D27-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D27-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D27-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D27 미스트랄 앰버 프론티어 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D27-evidence-node-1",
+          "target": "D27-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D27-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 68
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 57
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M32",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D27-evidence-node-1",
+          "D27-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D27-evidence-title",
+          "D27-evidence-node-1",
+          "D27-evidence-node-2"
+        ],
+        "text_equivalent": "D27 미스트랄 앰버 프론티어 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#FBF4EC",
+          "surface": "#F4E6D6",
+          "ink": "#23150B",
+          "muted": "#5E4331",
+          "line": "#E2CBB2",
+          "accent": "#B83B0A",
+          "accent_secondary": "#0F766E",
+          "highlight": "#1D4ED8",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "e1afde530995484c0b2bc53e063900640ff61ffba91e9e8d907f6a054cb60408"
+    }
+  ]
+}

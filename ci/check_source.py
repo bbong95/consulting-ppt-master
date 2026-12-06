@@ -57,6 +57,82 @@ REQUIRED_REGISTER_IDS = (
     | {f"V61-{i:03}" for i in range(1, 26)}
     | {f"V70-{i:03}" for i in range(1, 31)}
 )
+REQUIRED_V71_IDS = (
+    REQUIRED_REGISTER_IDS
+    | {f"A{i:02}" for i in range(1, 37)}
+    | {f"DS{i:02}" for i in range(1, 13)}
+)
+REQUIRED_NIA_IDS = {f"NI{i:02}" for i in range(1, 49)}
+REQUIRED_V71_NIA_IDS = REQUIRED_V71_IDS | REQUIRED_NIA_IDS
+
+BASELINE_V70_SKILLS = frozenset({
+    "apex-art-direction-studio",
+    "apex-art-director",
+    "apex-composition-director",
+    "apex-data-motion",
+    "apex-editorial-refinement",
+    "apex-execution-core",
+    "apex-image-art-director",
+    "apex-infographic-first",
+    "apex-korean-copywriting",
+    "apex-layered-infographic",
+    "apex-lucian-uxui",
+    "apex-regression-certification",
+    "apex-release-audit",
+    "apex-semantic-director",
+    "apex-visual-engineering",
+    "architecture-visualizer",
+    "chart-craft-director",
+    "consulting-ppt-master",
+    "creative-director",
+    "data-storytelling",
+    "design-diversity-engine",
+    "design-profile-director",
+    "diagram-design",
+    "dual-render-studio",
+    "formal-document-publisher",
+    "live-office-interactive-embed",
+    "motion-engine",
+    "native-vector-engine",
+    "pptx-production",
+    "pptx-quality-audit",
+    "presentation-narrative",
+    "project-management-deliverables",
+    "proposal-knowledge-base",
+    "rfp-proposal-engine",
+    "semantic-motion-director",
+    "source-storyboard",
+    "source-style-adapter",
+    "studio-art-direction",
+    "studio-release-gate",
+    "visual-pattern-engine",
+    "visual-qa-engine",
+    "visual-render-bridge",
+})
+
+NIA_SKILLS = frozenset({
+    "public-isp-methodology",
+    "public-ismp-methodology",
+    "public-project-lifecycle",
+    "official-form-registry",
+    "deliverable-orchestrator",
+    "inspection-evidence-engine",
+    "government-cost-estimator",
+    "regulatory-compliance-engine",
+    "isp-final-review-auditor",
+    "contract-change-impact-engine",
+})
+
+EXPECTED_SKILLS = BASELINE_V70_SKILLS | NIA_SKILLS
+NIA_REFERENCE_CATALOGS = (
+    "nia-standards-registry.json",
+    "nia-methodology-catalog.json",
+    "nia-lifecycle-processes.json",
+    "nia-official-forms-registry.json",
+    "nia-ratebooks-catalog.json",
+    "nia-compliance-controls.json",
+)
+MIDDLE_DOTS = "\u00b7\u318d\u30fb\u2027\u2219\uff65"
 
 _HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 _DEUTERANOPIA_MATRIX = (
@@ -238,57 +314,100 @@ def validate_design_catalog_stdlib(cat_path: Path) -> tuple[list[str], int, int]
     return errors, len(cats), len(profs)
 
 
-def validate_register_stdlib(reg_path: Path) -> tuple[list[str], int]:
-    """Pure-stdlib validation of the 237-item V7.0.0 acceptance register & SHA-256 bindings."""
+def validate_register_stdlib(
+    reg_path: Path,
+    *,
+    expected_schema: str = "apex-v7-acceptance-register-v1",
+    expected_version: str = "7.0.0",
+    required_ids: set[str] | frozenset[str] = REQUIRED_REGISTER_IDS,
+    allowed_states: tuple[str, ...] = ("VERIFIED_SCOPE", "RESOLVED_SCREEN"),
+    require_evidence_states: tuple[str, ...] = ("VERIFIED_SCOPE", "RESOLVED_SCREEN"),
+    zero_dot_ids: set[str] | frozenset[str] = frozenset(),
+) -> tuple[list[str], int]:
+    """Pure-stdlib validation of an APEX acceptance register & SHA-256 bindings."""
     if not reg_path.is_file():
         return [f"missing acceptance register: {reg_path}"], 0
     reg = json.loads(reg_path.read_text(encoding="utf-8"))
     errors = []
-    if reg.get("schema") != "apex-v7-acceptance-register-v1":
-        errors.append(f"unexpected checklist schema: {reg.get('schema')}")
-    if reg.get("version") != "7.0.0":
-        errors.append(f"unexpected checklist version: {reg.get('version')}")
+    if reg.get("schema") != expected_schema:
+        errors.append(f"{reg_path.name}: unexpected checklist schema: {reg.get('schema')}")
+    if reg.get("version") != expected_version:
+        errors.append(f"{reg_path.name}: unexpected checklist version: {reg.get('version')}")
     rows = reg.get("items", [])
     ids = [r.get("id") for r in rows]
     counts = collections.Counter(ids)
-    missing = REQUIRED_REGISTER_IDS - set(ids)
+    missing = set(required_ids) - set(ids)
     if missing:
-        errors.append(f"missing required IDs: {sorted(missing)}")
+        errors.append(f"{reg_path.name}: missing required IDs: {sorted(missing)}")
     if any(v != 1 for v in counts.values()):
-        errors.append("duplicate requirement IDs")
+        errors.append(f"{reg_path.name}: duplicate requirement IDs")
     ref_root = reg_path.parent.resolve()
     for r in rows:
         k = r.get("id", "?")
         st = r.get("state")
-        if st not in ("VERIFIED_SCOPE", "RESOLVED_SCREEN"):
-            errors.append(f"{k}: unresolved or invalid state for V7.0.0 release: {st}")
+        if st not in allowed_states:
+            errors.append(f"{reg_path.name}:{k}: invalid state {st}")
         for field in ("requirement", "scope", "acceptance", "remaining", "observed"):
-            if not isinstance(r.get(field), str) or not r[field].strip():
-                errors.append(f"{k}: missing {field}")
+            val = r.get(field)
+            if not isinstance(val, str) or not val.strip():
+                errors.append(f"{reg_path.name}:{k}: missing {field}")
+            elif k in zero_dot_ids and any(d in val for d in MIDDLE_DOTS):
+                errors.append(f"{reg_path.name}:{k}: decorative middle dot in {field}")
         ev = r.get("evidence", [])
-        if not ev:
-            errors.append(f"{k}: missing evidence")
+        if st in require_evidence_states and not ev:
+            errors.append(f"{reg_path.name}:{k}: missing evidence")
         for item in ev:
             rel = item.get("path", "")
             digest = item.get("sha256", "")
             if not isinstance(rel, str) or not rel or "\\" in rel or rel.startswith("/") or ".." in Path(rel).parts:
-                errors.append(f"{k}: invalid evidence path {rel!r}")
+                errors.append(f"{reg_path.name}:{k}: invalid evidence path {rel!r}")
                 continue
             target = (ref_root / rel).resolve()
             try:
                 target.relative_to(ref_root)
             except ValueError:
-                errors.append(f"{k}: evidence path escapes references dir: {rel!r}")
+                errors.append(f"{reg_path.name}:{k}: evidence path escapes references dir: {rel!r}")
                 continue
             if not target.is_file():
-                errors.append(f"{k}: missing evidence file: {rel}")
+                errors.append(f"{reg_path.name}:{k}: missing evidence file: {rel}")
                 continue
             if not re.fullmatch(r"[0-9a-f]{64}", digest) or sha(target) != digest:
-                errors.append(f"{k}: evidence sha256 mismatch for {rel}")
+                errors.append(f"{reg_path.name}:{k}: evidence sha256 mismatch for {rel}")
     return errors, len(rows)
 
 
-def check(require_original: bool = False) -> int:
+def _validate_skill_frontmatter(skill_md: Path) -> list[str]:
+    errors: list[str] = []
+    skill_dir_name = skill_md.parent.name
+    raw = skill_md.read_bytes()
+    rel = skill_md.relative_to(ROOT).as_posix()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        errors.append(f"{rel}: contains UTF-8 BOM")
+    if not raw.startswith(b"---\n") and not raw.startswith(b"---\r\n"):
+        errors.append(f"{rel}: missing leading YAML frontmatter")
+        return errors
+    text = raw.decode("utf-8")
+    end_idx = text.find("\n---", 3)
+    if end_idx == -1:
+        errors.append(f"{rel}: unterminated YAML frontmatter")
+        return errors
+    fm = text[4:end_idx]
+    name_m = re.search(r"^name:\s*['\"]?([^'\"\r\n]+)['\"]?\s*$", fm, re.M)
+    desc_m = re.search(r"^description:\s*(.+)$", fm, re.M)
+    if not name_m or name_m.group(1).strip() != skill_dir_name:
+        got = name_m.group(1).strip() if name_m else "<missing>"
+        errors.append(f"{rel}: frontmatter name {got!r} != directory {skill_dir_name!r}")
+    if not desc_m or not desc_m.group(1).strip():
+        errors.append(f"{rel}: missing frontmatter description")
+    if skill_dir_name in NIA_SKILLS or skill_dir_name == "project-management-deliverables":
+        if b"\r\n" in raw:
+            errors.append(f"{rel}: contains CRLF line endings")
+        if any(d in text for d in MIDDLE_DOTS):
+            errors.append(f"{rel}: contains prohibited decorative middle dot")
+    return errors
+
+
+def check(require_original: bool = False, require_nia_catalogs: bool = False) -> int:
     errors = []
     for path in sorted([*SKILLS.rglob("*.py"), ROOT / "apex_cli.py", *(ROOT / "tools").rglob("*.py"), Path(__file__)]):
         try:
@@ -312,14 +431,20 @@ def check(require_original: bool = False) -> int:
 
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
     count = len(skill_files)
-    if count != 42:
-        errors.append(f"Expected 42 skills; found {count}")
+    actual_skill_names = {sf.parent.name for sf in skill_files}
+    if count != len(EXPECTED_SKILLS):
+        errors.append(f"Expected {len(EXPECTED_SKILLS)} skills (42 V7.0 + 10 NIA); found {count}")
+    missing_base = sorted(BASELINE_V70_SKILLS - actual_skill_names)
+    missing_nia = sorted(NIA_SKILLS - actual_skill_names)
+    unexpected_skills = sorted(actual_skill_names - EXPECTED_SKILLS)
+    if missing_base:
+        errors.append(f"Missing baseline V7.0 skills: {missing_base}")
+    if missing_nia:
+        errors.append(f"Missing NIA V7.1 skills: {missing_nia}")
+    if unexpected_skills:
+        errors.append(f"Unexpected skill directories: {unexpected_skills}")
     for sf in skill_files:
-        raw = sf.read_bytes()
-        if raw.startswith(b"\xef\xbb\xbf"):
-            errors.append(f"{sf.relative_to(ROOT)}: contains UTF-8 BOM")
-        if not raw.startswith(b"---\n") and not raw.startswith(b"---\r\n"):
-            errors.append(f"{sf.relative_to(ROOT)}: missing leading YAML frontmatter")
+        errors.extend(_validate_skill_frontmatter(sf))
 
     print(f"Source syntax and skill inventory: {count} skills; {len(errors)} issue(s).", flush=True)
 
@@ -383,13 +508,80 @@ def check(require_original: bool = False) -> int:
     if not reg_errs:
         print(f"Acceptance register V7.0.0: {item_count}/237 resolved, stdlib SHA-256 check passed.", flush=True)
 
+    v71_errs, v71_count = validate_register_stdlib(
+        REFERENCES / "v71-acceptance-checklist.json",
+        expected_schema="apex-v71-acceptance-register-v1",
+        expected_version="7.1.0-ec",
+        required_ids=REQUIRED_V71_IDS,
+        allowed_states=("VERIFIED_SCOPE", "RESOLVED_SCREEN", "PARTIAL", "BLOCKED_EXTERNAL", "OPEN"),
+        require_evidence_states=("VERIFIED_SCOPE", "RESOLVED_SCREEN"),
+    )
+    errors.extend(v71_errs)
+    if not v71_errs:
+        print(f"Acceptance register V7.1.0: {v71_count}/285 items, stdlib SHA-256 check passed.", flush=True)
+
+    nia_reg_errs, nia_count = validate_register_stdlib(
+        REFERENCES / "v71-nia-acceptance-checklist.json",
+        expected_schema="apex-v71-nia-acceptance-register-v1",
+        expected_version="7.1.0-nia-ec",
+        required_ids=REQUIRED_V71_NIA_IDS,
+        allowed_states=("VERIFIED_SCOPE", "RESOLVED_SCREEN", "PARTIAL", "BLOCKED_EXTERNAL", "OPEN"),
+        require_evidence_states=("VERIFIED_SCOPE", "RESOLVED_SCREEN"),
+        zero_dot_ids=REQUIRED_NIA_IDS,
+    )
+    errors.extend(nia_reg_errs)
+    if not nia_reg_errs:
+        print(f"Acceptance register V7.1.0-NIA: {nia_count}/333 items, stdlib SHA-256 check passed.", flush=True)
+
+    nia_contract = REFERENCES / "v71-nia-contract.md"
+    if not nia_contract.is_file():
+        errors.append("missing references/v71-nia-contract.md")
+    else:
+        raw_c = nia_contract.read_bytes()
+        if raw_c.startswith(b"\xef\xbb\xbf") or b"\r\n" in raw_c:
+            errors.append("v71-nia-contract.md: must be UTF-8 no-BOM with LF line endings")
+        txt_c = raw_c.decode("utf-8")
+        if any(d in txt_c for d in MIDDLE_DOTS):
+            errors.append("v71-nia-contract.md: contains prohibited decorative middle dot")
+
+    for doc_name in ("README.md", "DEPLOYMENT_STATUS.md", "AGENTS.md", "GEMINI.md", "CLAUDE.md"):
+        dp = ROOT / doc_name
+        if not dp.is_file():
+            errors.append(f"missing top-level doc: {doc_name}")
+        else:
+            raw_d = dp.read_bytes()
+            if raw_d.startswith(b"\xef\xbb\xbf"):
+                errors.append(f"{doc_name}: contains UTF-8 BOM")
+            if any(d in raw_d.decode("utf-8") for d in MIDDLE_DOTS):
+                errors.append(f"{doc_name}: contains prohibited decorative middle dot")
+
+    present_nia_cats = [name for name in NIA_REFERENCE_CATALOGS if (REFERENCES / name).is_file()]
+    if require_nia_catalogs or present_nia_cats:
+        for cat_name in NIA_REFERENCE_CATALOGS:
+            cp = REFERENCES / cat_name
+            if not cp.is_file():
+                errors.append(f"missing NIA reference catalog: {cat_name}")
+            else:
+                try:
+                    loaded = json.loads(cp.read_text(encoding="utf-8-sig"))
+                    if not isinstance(loaded, (dict, list)) or not loaded:
+                        errors.append(f"{cat_name}: must be a non-empty JSON object or array")
+                except (OSError, UnicodeError, ValueError) as exc:
+                    errors.append(f"{cat_name}: {exc}")
+        if not [e for e in errors if any(cn in e for cn in NIA_REFERENCE_CATALOGS)]:
+            print(f"NIA reference catalogs: {len(NIA_REFERENCE_CATALOGS)}/{len(NIA_REFERENCE_CATALOGS)} validated.", flush=True)
+    else:
+        print("NIA reference catalogs: deferred (pre-merge slice; none present yet).", flush=True)
+
     for err in errors:
         print(f"ERROR: {err}", file=sys.stderr, flush=True)
-    print(f"Static check V7.0.0: {count} skills; {len(errors)} issue(s).", flush=True)
+    print(f"Static check V7.1.0-NIA: {count} skills; {len(errors)} issue(s).", flush=True)
     return 2 if errors else 0
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--require-original", action="store_true", help="Enforce original upstream asset byte sizes.")
-    raise SystemExit(check(parser.parse_args().require_original))
+    parser.add_argument("--require-nia-catalogs", action="store_true", help="Fail if any of the 6 NIA reference catalogs is missing.")
+    args = parser.parse_args()
+    raise SystemExit(check(args.require_original, args.require_nia_catalogs))

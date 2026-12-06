@@ -1,0 +1,102 @@
+{
+  "profile_id": "D73",
+  "padded_id": "D073",
+  "name": "ISP Strategy Atlas",
+  "name_ko": "ISP 전략 아틀라스",
+  "category_id": "CAT-13",
+  "reference_ids": [
+    "S02",
+    "S22",
+    "S01"
+  ],
+  "motion_track_ids": [
+    "M10",
+    "M16"
+  ],
+  "pattern_ids": [
+    "P02",
+    "P03",
+    "P06"
+  ],
+  "design_dna": {
+    "chrome_style": "editorial_bar",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "vertical-rule",
+    "grid_system": "bento-weighted",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D73",
+      "source_id": "S02",
+      "effective_source_id": "S02",
+      "role": "composition",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/outline/outline_05.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/outline/outline_02.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS Design System Guidelines)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D73 (ISP 전략 아틀라스) composition 역할에 대해 S02 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D73",
+      "source_id": "S22",
+      "effective_source_id": "S22",
+      "role": "relationship_data",
+      "publisher": "Publications Office of the EU",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "exact_example_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (Publications Office of the EU)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D73 (ISP 전략 아틀라스) relationship_data 역할에 대해 S22 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D73",
+      "source_id": "S01",
+      "effective_source_id": "S01",
+      "role": "motion_interaction",
+      "publisher": "Microsoft Create",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/",
+      "exact_example_url": "https://powerpoint.cloud.microsoft/create/en/presentation-templates/business",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Services Agreement (Design observation only)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D73 (ISP 전략 아틀라스) motion_interaction 역할에 대해 S01 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

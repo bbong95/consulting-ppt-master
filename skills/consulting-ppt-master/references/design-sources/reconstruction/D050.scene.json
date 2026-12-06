@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D50",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D50",
+      "source_manifest_sha256": "9e4329ed0d9baf4b17440229de0059cfa6b93f4c83857d79c2e34d9a9abce477",
+      "scene_id": "D50-sample-01-hero",
+      "governing_claim_id": "CLM-D50-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D50",
+      "pattern_id": "P37",
+      "archetype": "data_kpi",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D50-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D50-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D50-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D50-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D50 유전체 빅데이터 분석 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D50-hero-node-1",
+          "target": "D50-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D50-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 51
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M18",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D50-hero-node-1",
+          "D50-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D50-hero-title",
+          "D50-hero-node-1",
+          "D50-hero-node-2"
+        ],
+        "text_equivalent": "D50 유전체 빅데이터 분석 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#092226",
+          "surface": "#10343A",
+          "ink": "#ECFEFF",
+          "muted": "#A5F3FC",
+          "line": "#1B525B",
+          "accent": "#2DD4BF",
+          "accent_secondary": "#FBBF24",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "3517a841b39cccf83afe239823935162adafe1cfa716bae9cf2d0128c92b8a1b"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D50",
+      "source_manifest_sha256": "9e4329ed0d9baf4b17440229de0059cfa6b93f4c83857d79c2e34d9a9abce477",
+      "scene_id": "D50-sample-02-semantic",
+      "governing_claim_id": "CLM-D50-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D50",
+      "pattern_id": "P36",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D50-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D50-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D50-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D50-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D50 유전체 빅데이터 분석 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D50-relationship-node-1",
+          "target": "D50-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D50-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 51
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M18",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D50-relationship-node-1",
+          "D50-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D50-relationship-title",
+          "D50-relationship-node-1",
+          "D50-relationship-node-2"
+        ],
+        "text_equivalent": "D50 유전체 빅데이터 분석 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#092226",
+          "surface": "#10343A",
+          "ink": "#ECFEFF",
+          "muted": "#A5F3FC",
+          "line": "#1B525B",
+          "accent": "#2DD4BF",
+          "accent_secondary": "#FBBF24",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "d84044c22e7960b65c03774b6da7b161f7238be6b300a56c2275469ddf378cc4"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D50",
+      "source_manifest_sha256": "9e4329ed0d9baf4b17440229de0059cfa6b93f4c83857d79c2e34d9a9abce477",
+      "scene_id": "D50-sample-03-evidence",
+      "governing_claim_id": "CLM-D50-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D50",
+      "pattern_id": "P31",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D50-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D50-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D50-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D50-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D50 유전체 빅데이터 분석 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D50-evidence-node-1",
+          "target": "D50-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D50-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 51
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M23",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D50-evidence-node-1",
+          "D50-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D50-evidence-title",
+          "D50-evidence-node-1",
+          "D50-evidence-node-2"
+        ],
+        "text_equivalent": "D50 유전체 빅데이터 분석 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#092226",
+          "surface": "#10343A",
+          "ink": "#ECFEFF",
+          "muted": "#A5F3FC",
+          "line": "#1B525B",
+          "accent": "#2DD4BF",
+          "accent_secondary": "#FBBF24",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "0638cec1dfe6f5bb3f94c11d8f5050fbdcf1ba72a24715305d4829aa636d0695"
+    }
+  ]
+}

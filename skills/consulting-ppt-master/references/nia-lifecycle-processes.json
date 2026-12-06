@@ -1,0 +1,535 @@
+{
+  "schema": "apex-nia-lifecycle-processes-v1",
+  "version": "7.1.0-nia-ec",
+  "source_reference": "LOC-03 전자정부지원사업 사업관리매뉴얼 V6.0 (2022.4)",
+  "namespace_policy": {
+    "prefix": "PM.",
+    "total_processes": 36,
+    "collision_guard": "모든 프로세스 ID는 PM.A01..PM.F03 네임스페이스를 사용하며 디자인 프로파일 D01..D144와 충돌하는 D01..D12 단독 표기를 금지한다."
+  },
+  "status_enum": [
+    "NOT_STARTED",
+    "DRAFT",
+    "SUBMITTED",
+    "UNDER_REVIEW",
+    "CORRECTION_REQUIRED",
+    "APPROVED",
+    "SUPERSEDED",
+    "CANCELLED",
+    "BLOCKED"
+  ],
+  "allowed_transitions": {
+    "NOT_STARTED": ["DRAFT", "CANCELLED", "BLOCKED"],
+    "DRAFT": ["SUBMITTED", "CANCELLED", "BLOCKED"],
+    "SUBMITTED": ["UNDER_REVIEW", "CORRECTION_REQUIRED", "BLOCKED"],
+    "UNDER_REVIEW": ["APPROVED", "CORRECTION_REQUIRED", "BLOCKED"],
+    "CORRECTION_REQUIRED": ["DRAFT", "SUBMITTED", "CANCELLED", "BLOCKED"],
+    "APPROVED": ["SUPERSEDED"],
+    "BLOCKED": ["DRAFT", "SUBMITTED", "UNDER_REVIEW", "CANCELLED"],
+    "SUPERSEDED": [],
+    "CANCELLED": []
+  },
+  "evidence_gated_targets": ["SUBMITTED", "UNDER_REVIEW", "APPROVED", "SUPERSEDED"],
+  "stakeholder_roles": [
+    {"role_id": "LEAD_AGENCY", "name": "주관기관", "description": "지원사업 정책 및 과제 주관 부처 또는 기관"},
+    {"role_id": "SPECIALIZED_AGENCY", "name": "전문기관", "description": "전자정부지원사업 총괄 및 전문 관리기관(NIA 등)"},
+    {"role_id": "CONTRACTING_AGENCY", "name": "발주기관", "description": "계약 체결, 대금 지급, 검사 및 최종 승인 책임 기관"},
+    {"role_id": "PROCUREMENT_AGENCY", "name": "조달기관", "description": "입찰공고, 가격평가, 조달계약 체결 지원 기관(조달청 등)"},
+    {"role_id": "CONTRACTOR", "name": "수행사업자", "description": "용역 수행, 산출물 작성, 시험 및 시정조치 이행 사업자"},
+    {"role_id": "AUDIT_FIRM", "name": "감리법인", "description": "법정 정보시스템 감리 수행 독립 기관"},
+    {"role_id": "PMO", "name": "PMO", "description": "사업관리 지원 및 산출물/일정/위험 검토 조직"}
+  ],
+  "stages": [
+    {
+      "stage_group": "A",
+      "stage_code": "A00",
+      "name": "발주/계획 (과제발굴 및 예산편성)",
+      "continuous_track": false,
+      "process_ids": ["PM.A01", "PM.A02", "PM.A03", "PM.A04", "PM.A05"]
+    },
+    {
+      "stage_group": "B",
+      "stage_code": "B00",
+      "name": "착수 (사업계획 수립 및 사전협의)",
+      "continuous_track": false,
+      "process_ids": ["PM.B01", "PM.B02", "PM.B03", "PM.B04"]
+    },
+    {
+      "stage_group": "C",
+      "stage_code": "C00",
+      "name": "분석/설계 (발주, RFP, 보안성검토 및 계약)",
+      "continuous_track": false,
+      "process_ids": ["PM.C01", "PM.C02", "PM.C03", "PM.C04", "PM.C05", "PM.C06", "PM.C07", "PM.C08", "PM.C09"]
+    },
+    {
+      "stage_group": "D",
+      "stage_code": "D00",
+      "name": "구축/시험 (착수, 진도, 변경, 품질, 보안 및 점검)",
+      "continuous_track": false,
+      "process_ids": ["PM.D01", "PM.D02", "PM.D03", "PM.D04", "PM.D05", "PM.D06", "PM.D07", "PM.D08", "PM.D09", "PM.D10", "PM.D11", "PM.D12"]
+    },
+    {
+      "stage_group": "E",
+      "stage_code": "E00",
+      "name": "전개/종료 (검사, 정산 및 하자보수)",
+      "continuous_track": false,
+      "process_ids": ["PM.E01", "PM.E02", "PM.E03"]
+    },
+    {
+      "stage_group": "F",
+      "stage_code": "F00",
+      "name": "상시관리 (성과관리, 감리 및 위임발주 전 주기 트랙)",
+      "continuous_track": true,
+      "process_ids": ["PM.F01", "PM.F02", "PM.F03"]
+    }
+  ],
+  "processes": [
+    {
+      "id": "PM.A01", "stage_group": "A", "stage_code": "A00", "printed_page": 28,
+      "name": "차년도 지원사업 과제 발굴", "continuous_track": false,
+      "inputs": ["정책방향", "기관 수요", "현안 문제 및 사업규모 후보"],
+      "outputs": ["과제제안서", "수요대장"],
+      "depends_on": [],
+      "approval_gate": "주관기관 수요 제출 및 전문기관 접수 확인 (선정 전 상태 유지)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "R", "SPECIALIZED_AGENCY": "A", "CONTRACTING_AGENCY": "C", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.A02", "stage_group": "A", "stage_code": "A00", "printed_page": 28,
+      "name": "지원사업 후보과제 검토 및 대상과제 선정", "continuous_track": false,
+      "inputs": ["후보과제 목록", "중복성/필요성/시급성/예산 검토"],
+      "outputs": ["선정 검토표", "선정 근거서"],
+      "depends_on": ["PM.A01"],
+      "approval_gate": "평가기준 및 선정위원 승인 필수 (미선정 이력 보존)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "A", "CONTRACTING_AGENCY": "R", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.A03", "stage_group": "A", "stage_code": "A00", "printed_page": 28,
+      "name": "중기재정 과제 제출 및 기재부 심의 대응", "continuous_track": false,
+      "inputs": ["연차별 투자계획", "비용 산출근거"],
+      "outputs": ["중기재정 제출자료", "심의 질의대응표"],
+      "depends_on": ["PM.A02"],
+      "approval_gate": "기초자료와 연차별 합계 일치 및 질의회신 증빙 연결",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI"],
+      "default_raci": {"LEAD_AGENCY": "A", "SPECIALIZED_AGENCY": "R", "CONTRACTING_AGENCY": "C", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "I"}
+    },
+    {
+      "id": "PM.A04", "stage_group": "A", "stage_code": "A00", "printed_page": 29,
+      "name": "차년도 예산(안) 마련 및 기재부 심의 대응", "continuous_track": false,
+      "inputs": ["예산 요구서", "비용 산출근거", "사업 타당성 자료"],
+      "outputs": ["예산요구서", "심의 대응자료"],
+      "depends_on": ["PM.A03"],
+      "approval_gate": "요청액, 검토액, 확정액 상태 분리 및 수정 이력 보존",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "A", "SPECIALIZED_AGENCY": "R", "CONTRACTING_AGENCY": "C", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "I"}
+    },
+    {
+      "id": "PM.A05", "stage_group": "A", "stage_code": "A00", "printed_page": 29,
+      "name": "차년도 예산 국회 심의 및 확정", "continuous_track": false,
+      "inputs": ["정부 예산안", "국회 심의 및 의결 자료"],
+      "outputs": ["확정예산 기준선"],
+      "depends_on": ["PM.A04"],
+      "approval_gate": "실제 국회 확정 증거 없으면 REQUESTED 상태 유지 (자동 확정 금지)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "A", "SPECIALIZED_AGENCY": "R", "CONTRACTING_AGENCY": "I", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "I"}
+    },
+    {
+      "id": "PM.B01", "stage_group": "B", "stage_code": "B00", "printed_page": 34,
+      "name": "사업계획서 제출", "continuous_track": false,
+      "inputs": ["확정 범위", "확정예산", "사업 목표 및 추진체계"],
+      "outputs": ["사업계획서 초안"],
+      "depends_on": ["PM.A05"],
+      "approval_gate": "계약이 아닌 계획 상태 명시 및 공식 서식 매핑",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "R", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.B02", "stage_group": "B", "stage_code": "B00", "printed_page": 34,
+      "name": "사전협의", "continuous_track": false,
+      "inputs": ["유사/중복성 점검자료", "연계 계획", "사업계획서"],
+      "outputs": ["사전협의 신청서", "검토 및 조치 대장"],
+      "depends_on": ["PM.B01"],
+      "approval_gate": "적용 대상성 확인 및 협의 회신과 조치 추적",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "PUBLIC_AI"],
+      "default_raci": {"LEAD_AGENCY": "R", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.B03", "stage_group": "B", "stage_code": "B00", "printed_page": 35,
+      "name": "사업계획서 검토 및 조정", "continuous_track": false,
+      "inputs": ["사전협의 의견", "범위/예산/일정 조정안"],
+      "outputs": ["검토 결과서", "사업계획 변경안"],
+      "depends_on": ["PM.B02"],
+      "approval_gate": "버전 차이 및 의견별 반영 근거와 해결 상태 기록",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "R", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.B04", "stage_group": "B", "stage_code": "B00", "printed_page": 36,
+      "name": "사업계획서 확정", "continuous_track": false,
+      "inputs": ["최종 검토안"],
+      "outputs": ["승인 사업계획 기준선"],
+      "depends_on": ["PM.B03"],
+      "approval_gate": "승인자와 승인일자 실제 증거 필수 (미확정 자동 승인 금지)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "A", "CONTRACTING_AGENCY": "R", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "I"}
+    },
+    {
+      "id": "PM.C01", "stage_group": "C", "stage_code": "C00", "printed_page": 52,
+      "name": "제안요청서(RFP) 작성", "continuous_track": false,
+      "inputs": ["승인 사업계획", "상세 요구사항", "계약조건 및 평가기준"],
+      "outputs": ["제안요청서 (RFP)", "요구사항 목록"],
+      "depends_on": ["PM.B04"],
+      "approval_gate": "발주자/제안자 시점 분리 및 요구사항 ID와 평가 배점 합계 검증",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "R"}
+    },
+    {
+      "id": "PM.C02", "stage_group": "C", "stage_code": "C00", "printed_page": 52,
+      "name": "국가정보원 보안성 검토", "continuous_track": false,
+      "inputs": ["목표 아키텍처", "보안 조건", "검토 대상성 판단"],
+      "outputs": ["보안성 검토 요청자료", "조치대장"],
+      "depends_on": ["PM.C01"],
+      "approval_gate": "공식 요청/회신/조치 확인 필수 및 민감 자료 외부 전송 금지",
+      "applicable_project_types": ["SI_BUILD", "PUBLIC_AI"],
+      "default_raci": {"LEAD_AGENCY": "R", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.C03", "stage_group": "C", "stage_code": "C00", "printed_page": 54,
+      "name": "조달발주 의뢰", "continuous_track": false,
+      "inputs": ["확정 RFP", "발주 조건", "조달 서류"],
+      "outputs": ["조달요청 패키지"],
+      "depends_on": ["PM.C01"],
+      "approval_gate": "계약 방식, 분리발주 구매 범위, 첨부 적정성 및 실제 발주 권한 확인",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "R", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.C04", "stage_group": "C", "stage_code": "C00", "printed_page": 54,
+      "name": "입찰공고", "continuous_track": false,
+      "inputs": ["조달요청 패키지", "공고문 및 정정/질의"],
+      "outputs": ["공고 스냅샷", "제출조건 명세"],
+      "depends_on": ["PM.C03"],
+      "approval_gate": "공고 수정 이력, 절대 날짜 및 불일치 시 사전질의 처리",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "R", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "I"}
+    },
+    {
+      "id": "PM.C05", "stage_group": "C", "stage_code": "C00", "printed_page": 58,
+      "name": "입찰마감", "continuous_track": false,
+      "inputs": ["실제 마감일시", "제안서 접수 정보"],
+      "outputs": ["제출 점검표", "접수 대장"],
+      "depends_on": ["PM.C04"],
+      "approval_gate": "마감기한, 포맷, 분량, 자격 확인 (접수 증거 없으면 미제출)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "R", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "I"}
+    },
+    {
+      "id": "PM.C06", "stage_group": "C", "stage_code": "C00", "printed_page": 58,
+      "name": "제안서 평가", "continuous_track": false,
+      "inputs": ["평가기준", "제출 제안서", "실제 평가위원 채점 기록"],
+      "outputs": ["제안서 평가표", "질의응답 대장"],
+      "depends_on": ["PM.C05"],
+      "approval_gate": "기술 원점수, 환산점수, 가격점수 분리 (임의 점수 생성 금지)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "R", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.C07", "stage_group": "C", "stage_code": "C00", "printed_page": 60,
+      "name": "기술 협상", "continuous_track": false,
+      "inputs": ["RFP", "제안서", "평가의견", "협상 요구사항"],
+      "outputs": ["기술협상 합의안", "요구사항 변경표"],
+      "depends_on": ["PM.C06"],
+      "approval_gate": "협상 결과 승인 여부와 계약 편입 여부 분리",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "R"}
+    },
+    {
+      "id": "PM.C08", "stage_group": "C", "stage_code": "C00", "printed_page": 61,
+      "name": "계약 체결", "continuous_track": false,
+      "inputs": ["최종 계약서", "특수조건", "기술협상 합의안"],
+      "outputs": ["계약 기준선", "요구사항 추적표 (RTM)"],
+      "depends_on": ["PM.C07"],
+      "approval_gate": "서명 및 효력 검증 후 최종 범위, 일정, 금액 기준선 고정",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "R", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.C09", "stage_group": "C", "stage_code": "C00", "printed_page": 62,
+      "name": "제안서 보상", "continuous_track": false,
+      "inputs": ["보상 대상 요건", "평가 결과"],
+      "outputs": ["제안서 보상 검토 및 의결 자료"],
+      "depends_on": ["PM.C06"],
+      "approval_gate": "법령상 보상 적용 대상 사업만 수행 및 실제 승인/금액 근거 필수",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "PUBLIC_AI"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "R", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "I"}
+    },
+    {
+      "id": "PM.D01", "stage_group": "D", "stage_code": "D00", "printed_page": 65,
+      "name": "사업 착수", "continuous_track": false,
+      "inputs": ["계약 기준선", "사업수행계획서", "투입인력 명단"],
+      "outputs": ["착수계", "착수보고서", "WBS 마스터 공정표", "산출물 일정표"],
+      "depends_on": ["PM.C08"],
+      "approval_gate": "착수 제출/검토/승인 분리, 계약 일치 및 담당 R&R 확인",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.D02", "stage_group": "D", "stage_code": "D00", "printed_page": 69,
+      "name": "진도 관리", "continuous_track": false,
+      "inputs": ["승인 기준선", "실제 진척 내역", "작업 산출물"],
+      "outputs": ["주간 및 월간 보고서", "EVM 진척표"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "계획/실적/예측 분리, 실측 없으면 BASELINE_ONLY 유지 (임의 진척률 금지)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.D03", "stage_group": "D", "stage_code": "D00", "printed_page": 71,
+      "name": "변경 관리", "continuous_track": false,
+      "inputs": ["변경요청서", "원본 기준선", "변경 영향 분석"],
+      "outputs": ["변경요청서", "변경요청목록대장", "변경요청통보서", "비용/일정 영향표"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "승인 전 원본 기준선 불변, 승인 시 신규 revision 생성 및 하위 항목 STALE 전파",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.D04", "stage_group": "D", "stage_code": "D00", "printed_page": 74,
+      "name": "대금 관리", "continuous_track": false,
+      "inputs": ["계약서", "기성 검사 증거", "지급조건"],
+      "outputs": ["선금/기성금/잔금 신청서", "지급 대장"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "금액/부가세/지급액 대사 및 신청 상태와 실제 지급 완료 구분",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "C", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "I"}
+    },
+    {
+      "id": "PM.D05", "stage_group": "D", "stage_code": "D00", "printed_page": 76,
+      "name": "하도급 관리", "continuous_track": false,
+      "inputs": ["계약 조건", "하도급 예정 및 승인 요청 자료"],
+      "outputs": ["하도급 승인 내역서", "적정성 자기평가표", "준수 확인서"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "현행 법령상 하도급 제한/예외 검증 및 승인 범위와 실제 이행 대사",
+      "applicable_project_types": ["SI_BUILD", "MAINTENANCE_ITO", "PUBLIC_AI"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.D06", "stage_group": "D", "stage_code": "D00", "printed_page": 82,
+      "name": "위험 관리", "continuous_track": false,
+      "inputs": ["위험 원인", "발생 가능성 및 영향도", "완화 대응계획"],
+      "outputs": ["위험관리대장"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "평가척도 버전, 위험의 이슈 전이 추적 및 책임자 검토",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.D07", "stage_group": "D", "stage_code": "D00", "printed_page": 85,
+      "name": "이슈 관리", "continuous_track": false,
+      "inputs": ["실제 발생사실", "영향 범위", "조치 내역"],
+      "outputs": ["이슈관리대장"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "담당자, 기한, 조치 및 종료 근거 확인 (자동 종결 금지)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.D08", "stage_group": "D", "stage_code": "D00", "printed_page": 88,
+      "name": "품질 관리", "continuous_track": false,
+      "inputs": ["품질관리계획", "산출물", "검토 및 시험 기록"],
+      "outputs": ["품질점검표", "품질검토 결과서", "시정조치 대장"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "검사 범위, 증적, 검토자, 결함 상태 분리 (미검증 PASS 금지)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "C", "PMO": "C"}
+    },
+    {
+      "id": "PM.D09", "stage_group": "D", "stage_code": "D00", "printed_page": 91,
+      "name": "보안 관리", "continuous_track": false,
+      "inputs": ["계약 보안조건", "보안지침", "자산 및 점검 기록"],
+      "outputs": ["보안관리계획서", "보안점검 결과서"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "비밀정보 접근권한, 실제 수행 증거 및 민감정보 마스킹",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "C", "PMO": "C"}
+    },
+    {
+      "id": "PM.D10", "stage_group": "D", "stage_code": "D00", "printed_page": 97,
+      "name": "안전 관리", "continuous_track": false,
+      "inputs": ["적용 작업환경", "안전위험 요소", "안전관리계획"],
+      "outputs": ["안전점검표", "안전교육 기록"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "현장 환경 적용성 확인 및 실제 교육/점검 근거",
+      "applicable_project_types": ["SI_BUILD", "MAINTENANCE_ITO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.D11", "stage_group": "D", "stage_code": "D00", "printed_page": 98,
+      "name": "개인정보보호", "continuous_track": false,
+      "inputs": ["개인정보 처리 흐름", "처리 근거", "위탁 및 보호조치"],
+      "outputs": ["개인정보 보호대책", "개인정보 점검표"],
+      "depends_on": ["PM.D01"],
+      "approval_gate": "최소화, 보존/파기, 접근통제 증거 및 현행 개인정보 보호법 확인",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "C", "PMO": "C"}
+    },
+    {
+      "id": "PM.D12", "stage_group": "D", "stage_code": "D00", "printed_page": 101,
+      "name": "추진실태점검", "continuous_track": false,
+      "inputs": ["계약", "진도", "품질", "보안 및 현장 점검 자료"],
+      "outputs": ["추진실태점검 결과서", "시정조치 결과서"],
+      "depends_on": ["PM.D02", "PM.D08", "PM.D09"],
+      "approval_gate": "점검 근거, 책임, 시정조치 및 후속 재검토 확인",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "A", "CONTRACTING_AGENCY": "R", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "C", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.E01", "stage_group": "E", "stage_code": "E00", "printed_page": 105,
+      "name": "검사", "continuous_track": false,
+      "inputs": ["계약서", "요구사항", "최종 산출물", "시험 결과 및 증적"],
+      "outputs": ["검사요청서", "검사조서 초안", "준공검사확인서 초안"],
+      "depends_on": ["PM.D02", "PM.D08", "PM.D09"],
+      "approval_gate": "발주기관 검사자 실제 권한, 기준, 증거 확인 (수행사업자 자가 승인 금지)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "C", "PMO": "C"}
+    },
+    {
+      "id": "PM.E02", "stage_group": "E", "stage_code": "E00", "printed_page": 107,
+      "name": "정산 및 사업 완료", "continuous_track": false,
+      "inputs": ["검사 결과", "최종 정산 금액", "최종 산출물 및 저장매체"],
+      "outputs": ["정산서", "사업추진결과보고서", "인수인계 자료", "최종산출물 매니페스트"],
+      "depends_on": ["PM.E01", "PM.D04"],
+      "approval_gate": "승인된 최종본, 지급/정산 대사 및 미결사항 표기",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "C", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.E03", "stage_group": "E", "stage_code": "E00", "printed_page": 111,
+      "name": "하자보수", "continuous_track": false,
+      "inputs": ["계약상 하자 범위 및 기간", "하자 접수 기록"],
+      "outputs": ["하자보수계획서", "하자 처리대장"],
+      "depends_on": ["PM.E02"],
+      "approval_gate": "시작/종료일, 무상 하자와 유상 유지관리 구분 및 종료 증거 필수",
+      "applicable_project_types": ["SI_BUILD", "PUBLIC_AI"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "I", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "R", "AUDIT_FIRM": "I", "PMO": "I"}
+    },
+    {
+      "id": "PM.F01", "stage_group": "F", "stage_code": "F00", "printed_page": 115,
+      "name": "성과관리", "continuous_track": true,
+      "inputs": ["성과 목표 및 지표", "운영 실측 자료"],
+      "outputs": ["성과 및 운영 보고서", "지표 변경요청서"],
+      "depends_on": [],
+      "approval_gate": "기준선, 목표, 실적, 측정 기간/단위 및 근거 보존 (실측 없으면 BASELINE_ONLY)",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "A", "SPECIALIZED_AGENCY": "R", "CONTRACTING_AGENCY": "R", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "C", "AUDIT_FIRM": "I", "PMO": "C"}
+    },
+    {
+      "id": "PM.F02", "stage_group": "F", "stage_code": "F00", "printed_page": 120,
+      "name": "정보시스템 감리", "continuous_track": true,
+      "inputs": ["감리 적용성 판단", "감리 계약", "단계별 산출물 및 시험 자료"],
+      "outputs": ["감리 준비자료", "감리 대응대장", "시정조치 및 재확인 결과"],
+      "depends_on": [],
+      "approval_gate": "법적 독립 감리법인과 수행사업자 내부 점검 분리 (수행사업자 자가 감리 통과 금지)",
+      "applicable_project_types": ["SI_BUILD", "MAINTENANCE_ITO", "PUBLIC_AI"],
+      "default_raci": {"LEAD_AGENCY": "I", "SPECIALIZED_AGENCY": "C", "CONTRACTING_AGENCY": "A", "PROCUREMENT_AGENCY": "I", "CONTRACTOR": "C", "AUDIT_FIRM": "R", "PMO": "C"}
+    },
+    {
+      "id": "PM.F03", "stage_group": "F", "stage_code": "F00", "printed_page": 123,
+      "name": "위임발주", "continuous_track": true,
+      "inputs": ["위임 범위", "실제 위임 권한", "위임발주 계약 조건"],
+      "outputs": ["권한 및 업무 책임 분장표", "위임발주 대장"],
+      "depends_on": [],
+      "approval_gate": "적용성, 법적 위임 권한 승인 및 위임 범위 확인 필수",
+      "applicable_project_types": ["SI_BUILD", "ISP_ISMP", "MAINTENANCE_ITO", "PUBLIC_AI", "PMO"],
+      "default_raci": {"LEAD_AGENCY": "A", "SPECIALIZED_AGENCY": "R", "CONTRACTING_AGENCY": "R", "PROCUREMENT_AGENCY": "C", "CONTRACTOR": "I", "AUDIT_FIRM": "I", "PMO": "C"}
+    }
+  ],
+  "appendix_inventory": {
+    "source_loc": "LOC-03 p129~p222",
+    "appendices": [
+      {
+        "appendix_id": "APP-1",
+        "title": "부록 1 사업관리 매뉴얼 가이드맵",
+        "printed_page": 129,
+        "currency_review_status": "REFERENCE_GUIDE",
+        "items": [
+          {"item_id": "APP-1-01", "title": "단계별 사업관리 프로세스 전체 흐름도 및 적용 가이드맵", "linked_processes": ["PM.A01", "PM.B01", "PM.C01", "PM.D01", "PM.E01", "PM.F01"]}
+        ]
+      },
+      {
+        "appendix_id": "APP-2",
+        "title": "부록 2 주요 참고자료 (2-1 ~ 2-18)",
+        "printed_page": 133,
+        "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK",
+        "items": [
+          {"item_id": "APP-2-01", "ref_no": "2-1", "title": "사업계획서 작성 목차", "linked_processes": ["PM.B01", "PM.B04"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-02", "ref_no": "2-2", "title": "11개 유형별 상세 요구사항 작성 기준", "linked_processes": ["PM.C01"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-03", "ref_no": "2-3", "title": "사전협의 및 중복/연계 검토 기준", "linked_processes": ["PM.B02"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-04", "ref_no": "2-4", "title": "보안 및 개인정보보호 기준", "linked_processes": ["PM.C02", "PM.D09", "PM.D11"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-05", "ref_no": "2-5", "title": "공통서비스 연계 및 활용 기준", "linked_processes": ["PM.C01", "PM.D01"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-06", "ref_no": "2-6", "title": "공공 웹사이트 구축 및 관리 기준", "linked_processes": ["PM.C01", "PM.D08"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-07", "ref_no": "2-7", "title": "SW 개발보안(시큐어코딩) 기준", "linked_processes": ["PM.D08", "PM.D09"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-08", "ref_no": "2-8", "title": "기관 간 정보연계 기준", "linked_processes": ["PM.B02", "PM.D01"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-09", "ref_no": "2-9", "title": "상용SW 직접구매 및 분리발주 기준", "linked_processes": ["PM.C01", "PM.C03"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-10", "ref_no": "2-10", "title": "입찰 및 제안서 평가 기준", "linked_processes": ["PM.C04", "PM.C06"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-11", "ref_no": "2-11", "title": "공동수급 운영 기준", "linked_processes": ["PM.C05", "PM.C08", "PM.D01"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-12", "ref_no": "2-12", "title": "대기업 참여제한 및 중소SW 참여 예외 기준", "linked_processes": ["PM.C03", "PM.C05"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-13", "ref_no": "2-13", "title": "입찰가격 평점 산정 기준", "linked_processes": ["PM.C06"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-14", "ref_no": "2-14", "title": "기술협상 수행 기준", "linked_processes": ["PM.C07"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-15", "ref_no": "2-15", "title": "계약 변경금액 산정 기준", "linked_processes": ["PM.D03"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-16", "ref_no": "2-16", "title": "대금결제 선행조건 확인 기준", "linked_processes": ["PM.D04"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-17", "ref_no": "2-17", "title": "하도급 적정성 판단 기준", "linked_processes": ["PM.D05"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"},
+          {"item_id": "APP-2-18", "ref_no": "2-18", "title": "검사 및 지체상금 산정 기준", "linked_processes": ["PM.E01", "PM.E02"], "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK"}
+        ]
+      },
+      {
+        "appendix_id": "APP-3",
+        "title": "부록 3 표준 산출물 및 점검 서식 연계",
+        "printed_page": 191,
+        "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK",
+        "items": [
+          {"item_id": "APP-3-01", "title": "단계별 표준 산출물 정의 및 서식 연계 매핑", "linked_processes": ["PM.B01", "PM.C01", "PM.D01", "PM.D02", "PM.D03", "PM.E01", "PM.E02"]}
+        ]
+      },
+      {
+        "appendix_id": "APP-4",
+        "title": "부록 4 단계별 관련 법령 및 제도 현황",
+        "printed_page": 209,
+        "currency_review_status": "REQUIRES_CURRENT_LAW_CHECK",
+        "items": [
+          {"item_id": "APP-4-01", "title": "전자정부법 및 시행령 적용 매핑", "linked_processes": ["PM.B02", "PM.F02", "PM.F03"]},
+          {"item_id": "APP-4-02", "title": "소프트웨어진흥법 및 국가계약법 적용 매핑", "linked_processes": ["PM.C01", "PM.C03", "PM.C08", "PM.D03", "PM.D05", "PM.E01"]},
+          {"item_id": "APP-4-03", "title": "개인정보 보호법 및 정보시스템 안정성 관련 법령 매핑", "linked_processes": ["PM.C02", "PM.D09", "PM.D11"]}
+        ]
+      }
+    ]
+  },
+  "standard_deliverable_inventory": [
+    {"deliverable_id": "STD-DEL-01", "process_id": "PM.A01", "appendix_ref": "APP-1-01", "title": "차년도 지원사업 과제제안서 및 수요대장", "owner_role": "LEAD_AGENCY", "formats": ["hwpx", "docx"]},
+    {"deliverable_id": "STD-DEL-02", "process_id": "PM.B01", "appendix_ref": "APP-2-01", "title": "사업계획서 (개발/ISP)", "owner_role": "CONTRACTING_AGENCY", "formats": ["hwpx", "docx", "pdf"]},
+    {"deliverable_id": "STD-DEL-03", "process_id": "PM.B02", "appendix_ref": "APP-2-03", "title": "사전협의서 및 중복/연계 검토대장", "owner_role": "CONTRACTING_AGENCY", "formats": ["hwpx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-04", "process_id": "PM.C01", "appendix_ref": "APP-2-02", "title": "제안요청서(RFP) 및 요구사항 상세 목록", "owner_role": "CONTRACTING_AGENCY", "formats": ["hwpx", "docx", "pdf"]},
+    {"deliverable_id": "STD-DEL-05", "process_id": "PM.C02", "appendix_ref": "APP-2-04", "title": "보안성 검토 자료 및 조치대장", "owner_role": "LEAD_AGENCY", "formats": ["hwpx", "docx"]},
+    {"deliverable_id": "STD-DEL-06", "process_id": "PM.C03", "appendix_ref": "APP-2-09", "title": "조달발주 의뢰 패키지 및 분리발주 명세", "owner_role": "CONTRACTING_AGENCY", "formats": ["hwpx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-07", "process_id": "PM.C06", "appendix_ref": "APP-2-10", "title": "제안서 평가표 및 질의응답 대장", "owner_role": "PROCUREMENT_AGENCY", "formats": ["xlsx", "pdf"]},
+    {"deliverable_id": "STD-DEL-08", "process_id": "PM.C07", "appendix_ref": "APP-2-14", "title": "기술협상 합의안 및 요구사항 변경표", "owner_role": "CONTRACTING_AGENCY", "formats": ["hwpx", "docx"]},
+    {"deliverable_id": "STD-DEL-09", "process_id": "PM.C08", "appendix_ref": "APP-2-11", "title": "계약서, 계약 기준선 및 초기 RTM", "owner_role": "CONTRACTING_AGENCY", "formats": ["pdf", "xlsx"]},
+    {"deliverable_id": "STD-DEL-10", "process_id": "PM.D01", "appendix_ref": "APP-3-01", "title": "착수계, 사업수행계획서, WBS 및 산출물 일정표", "owner_role": "CONTRACTOR", "formats": ["hwpx", "docx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-11", "process_id": "PM.D02", "appendix_ref": "APP-3-01", "title": "주간 및 월간 업무현황보고서", "owner_role": "CONTRACTOR", "formats": ["hwpx", "docx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-12", "process_id": "PM.D03", "appendix_ref": "APP-2-15", "title": "변경요청서, 변경요청목록대장 및 변경요청통보서", "owner_role": "CONTRACTING_AGENCY", "formats": ["hwpx", "docx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-13", "process_id": "PM.D04", "appendix_ref": "APP-2-16", "title": "선금/기성금/잔금 신청서 및 지급 대장", "owner_role": "CONTRACTOR", "formats": ["hwpx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-14", "process_id": "PM.D05", "appendix_ref": "APP-2-17", "title": "하도급 승인 내역서, 적정성 자기평가표 및 준수 확인서", "owner_role": "CONTRACTOR", "formats": ["hwpx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-15", "process_id": "PM.D06", "appendix_ref": "APP-3-01", "title": "위험관리대장", "owner_role": "CONTRACTOR", "formats": ["xlsx"]},
+    {"deliverable_id": "STD-DEL-16", "process_id": "PM.D07", "appendix_ref": "APP-3-01", "title": "이슈관리대장", "owner_role": "CONTRACTOR", "formats": ["xlsx"]},
+    {"deliverable_id": "STD-DEL-17", "process_id": "PM.D08", "appendix_ref": "APP-2-07", "title": "품질점검표, 품질검토 결과서 및 시정조치 대장", "owner_role": "CONTRACTOR", "formats": ["hwpx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-18", "process_id": "PM.D09", "appendix_ref": "APP-2-04", "title": "보안관리계획서 및 보안점검 결과서", "owner_role": "CONTRACTOR", "formats": ["hwpx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-19", "process_id": "PM.D11", "appendix_ref": "APP-4-03", "title": "개인정보 보호대책 및 점검표", "owner_role": "CONTRACTOR", "formats": ["hwpx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-20", "process_id": "PM.E01", "appendix_ref": "APP-2-18", "title": "검사요청서, 검사조서 및 준공검사확인서 초안", "owner_role": "CONTRACTING_AGENCY", "formats": ["hwpx", "docx", "pdf"]},
+    {"deliverable_id": "STD-DEL-21", "process_id": "PM.E02", "appendix_ref": "APP-3-01", "title": "정산서, 사업추진결과보고서 및 최종산출물 저장매체 매니페스트", "owner_role": "CONTRACTING_AGENCY", "formats": ["hwpx", "docx", "json"]},
+    {"deliverable_id": "STD-DEL-22", "process_id": "PM.E03", "appendix_ref": "APP-3-01", "title": "하자보수계획서 및 하자 처리대장", "owner_role": "CONTRACTOR", "formats": ["hwpx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-23", "process_id": "PM.F01", "appendix_ref": "APP-3-01", "title": "성과 및 운영 보고서, 지표 변경요청서", "owner_role": "SPECIALIZED_AGENCY", "formats": ["hwpx", "docx", "xlsx"]},
+    {"deliverable_id": "STD-DEL-24", "process_id": "PM.F02", "appendix_ref": "APP-4-01", "title": "감리 대응대장 및 시정조치 재확인 결과", "owner_role": "AUDIT_FIRM", "formats": ["hwpx", "xlsx", "pdf"]},
+    {"deliverable_id": "STD-DEL-25", "process_id": "PM.F03", "appendix_ref": "APP-4-01", "title": "위임발주 권한 분장표 및 위임발주 대장", "owner_role": "LEAD_AGENCY", "formats": ["hwpx", "xlsx"]}
+  ]
+}

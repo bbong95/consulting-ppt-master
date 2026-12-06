@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D06",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D06",
+      "source_manifest_sha256": "08bd8c92dcb5627ca58ed189b86b4d53bcf32174eee5f313f7461628f04f2bc3",
+      "scene_id": "D06-sample-01-hero",
+      "governing_claim_id": "CLM-D06-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D06",
+      "pattern_id": "P25",
+      "archetype": "infrastructure",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D06-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D06-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D06-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D06-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D06 입체 인프라 구성 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D06-hero-node-1",
+          "target": "D06-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D06-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 47
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 36
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M06",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D06-hero-node-1",
+          "D06-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D06-hero-title",
+          "D06-hero-node-1",
+          "D06-hero-node-2"
+        ],
+        "text_equivalent": "D06 입체 인프라 구성 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F8FAFC",
+          "surface": "#EBF1F8",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#1D4ED8",
+          "accent_secondary": "#0D9488",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "76151efc883a4c919d5552a7a70de4285f20f82720a70a186b78f267123cb4aa"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D06",
+      "source_manifest_sha256": "08bd8c92dcb5627ca58ed189b86b4d53bcf32174eee5f313f7461628f04f2bc3",
+      "scene_id": "D06-sample-02-semantic",
+      "governing_claim_id": "CLM-D06-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D06",
+      "pattern_id": "P30",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D06-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D06-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D06-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D06-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D06 입체 인프라 구성 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D06-relationship-node-1",
+          "target": "D06-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D06-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 47
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 36
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M06",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D06-relationship-node-1",
+          "D06-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D06-relationship-title",
+          "D06-relationship-node-1",
+          "D06-relationship-node-2"
+        ],
+        "text_equivalent": "D06 입체 인프라 구성 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F8FAFC",
+          "surface": "#EBF1F8",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#1D4ED8",
+          "accent_secondary": "#0D9488",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "a8d982d5fe1c3df7eb946686e6e8ef3af87a6fe5dbce96d932b393865892fb78"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D06",
+      "source_manifest_sha256": "08bd8c92dcb5627ca58ed189b86b4d53bcf32174eee5f313f7461628f04f2bc3",
+      "scene_id": "D06-sample-03-evidence",
+      "governing_claim_id": "CLM-D06-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S22",
+        "S23",
+        "S06"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D06",
+      "pattern_id": "P24",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D06-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D06-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D06-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D06-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D06 입체 인프라 구성 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D06-evidence-node-1",
+          "target": "D06-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D06-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 47
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 36
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M11",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D06-evidence-node-1",
+          "D06-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D06-evidence-title",
+          "D06-evidence-node-1",
+          "D06-evidence-node-2"
+        ],
+        "text_equivalent": "D06 입체 인프라 구성 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F8FAFC",
+          "surface": "#EBF1F8",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#1D4ED8",
+          "accent_secondary": "#0D9488",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "c411c1e05b66be899845f783e5ceba83072b8302ce67f706c7f4a186e414bf2f"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "profile_id": "D78",
+  "padded_id": "D078",
+  "name": "Public Implementation Roadmap",
+  "name_ko": "공공 이행 로드맵",
+  "category_id": "CAT-13",
+  "reference_ids": [
+    "S04",
+    "S05",
+    "S17"
+  ],
+  "motion_track_ids": [
+    "M21",
+    "M22"
+  ],
+  "pattern_ids": [
+    "P16",
+    "P18",
+    "P20"
+  ],
+  "design_dna": {
+    "chrome_style": "left_stripe",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "vertical-rule",
+    "grid_system": "hero-3-panel",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D78",
+      "source_id": "S04",
+      "effective_source_id": "S04",
+      "role": "composition",
+      "publisher": "Observable / D3",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://observablehq.com/@d3/-/collection/gallery",
+      "exact_example_url": "docs/d3-geo/azimuthal.md",
+      "file_path": "docs/d3-geo/azimuthal.md",
+      "commit_sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 429,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "ISC",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D78 (공공 이행 로드맵) composition 역할에 대해 S04 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D78",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "relationship_data",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/u-district-cuisine.vg.json",
+      "file_path": "docs/examples/u-district-cuisine.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D78 (공공 이행 로드맵) relationship_data 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D78",
+      "source_id": "S17",
+      "effective_source_id": "S17",
+      "role": "motion_interaction",
+      "publisher": "FEMA",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "exact_example_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "US Government Public Domain (FEMA HSEEP)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D78 (공공 이행 로드맵) motion_interaction 역할에 대해 S17 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

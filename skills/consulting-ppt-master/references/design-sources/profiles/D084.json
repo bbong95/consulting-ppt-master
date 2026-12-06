@@ -1,0 +1,103 @@
+{
+  "profile_id": "D84",
+  "padded_id": "D084",
+  "name": "Continuity Exercise Board",
+  "name_ko": "연속성 훈련 검증 보드",
+  "category_id": "CAT-14",
+  "reference_ids": [
+    "S17",
+    "S05",
+    "S22"
+  ],
+  "motion_track_ids": [
+    "M21",
+    "M28"
+  ],
+  "pattern_ids": [
+    "P44",
+    "P48",
+    "P49"
+  ],
+  "design_dna": {
+    "chrome_style": "capsule_nav",
+    "header_layout": "left-accent-bar",
+    "card_style": "frosted-inset",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "top-hairline",
+    "grid_system": "timeline-horizontal",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D84",
+      "source_id": "S17",
+      "effective_source_id": "S17",
+      "role": "composition",
+      "publisher": "FEMA",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "exact_example_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "US Government Public Domain (FEMA HSEEP)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D84 (연속성 훈련 검증 보드) composition 역할에 대해 S17 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D84",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "relationship_data",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/bar-chart.vg.json",
+      "file_path": "docs/examples/bar-chart.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D84 (연속성 훈련 검증 보드) relationship_data 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D84",
+      "source_id": "S22",
+      "effective_source_id": "S22",
+      "role": "motion_interaction",
+      "publisher": "Publications Office of the EU",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "exact_example_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY 4.0 (Publications Office of the EU)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D84 (연속성 훈련 검증 보드) motion_interaction 역할에 대해 S22 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

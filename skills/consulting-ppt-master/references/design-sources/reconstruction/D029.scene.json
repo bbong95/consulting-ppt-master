@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D29",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D29",
+      "source_manifest_sha256": "08db88fe977de66ded7b1ea9af12fc58f69626353802e29932a43575eb30c500",
+      "scene_id": "D29-sample-01-hero",
+      "governing_claim_id": "CLM-D29-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S14",
+        "S19",
+        "S08"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D29",
+      "pattern_id": "P21",
+      "archetype": "architecture",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D29-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D29-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D29-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D29-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D29 스트라이프 메리디안 핀테크 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D29-hero-node-1",
+          "target": "D29-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D29-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 70
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 59
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D29-hero-node-1",
+          "D29-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D29-hero-title",
+          "D29-hero-node-1",
+          "D29-hero-node-2"
+        ],
+        "text_equivalent": "D29 스트라이프 메리디안 핀테크 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F4F5F7",
+          "surface": "#FFFFFF",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#D1D8E0",
+          "accent": "#533AFD",
+          "accent_secondary": "#0F766E",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "aacfabbd69f0362c351ae43dcfe250f1cedd5da21b2b6d7e0d88873d9c1bd7cc"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D29",
+      "source_manifest_sha256": "08db88fe977de66ded7b1ea9af12fc58f69626353802e29932a43575eb30c500",
+      "scene_id": "D29-sample-02-semantic",
+      "governing_claim_id": "CLM-D29-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S14",
+        "S19",
+        "S08"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D29",
+      "pattern_id": "P02",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D29-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D29-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D29-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D29-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D29 스트라이프 메리디안 핀테크 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D29-relationship-node-1",
+          "target": "D29-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D29-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 70
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 59
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M29",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D29-relationship-node-1",
+          "D29-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D29-relationship-title",
+          "D29-relationship-node-1",
+          "D29-relationship-node-2"
+        ],
+        "text_equivalent": "D29 스트라이프 메리디안 핀테크 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F4F5F7",
+          "surface": "#FFFFFF",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#D1D8E0",
+          "accent": "#533AFD",
+          "accent_secondary": "#0F766E",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "65dcccea1a67c037e8f86dc08e5ea4d59d36f390776145154bb945fc55f5ae9d"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D29",
+      "source_manifest_sha256": "08db88fe977de66ded7b1ea9af12fc58f69626353802e29932a43575eb30c500",
+      "scene_id": "D29-sample-03-evidence",
+      "governing_claim_id": "CLM-D29-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S14",
+        "S19",
+        "S08"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D29",
+      "pattern_id": "P01",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D29-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D29-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D29-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D29-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D29 스트라이프 메리디안 핀테크 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D29-evidence-node-1",
+          "target": "D29-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D29-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 70
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 59
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M02",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D29-evidence-node-1",
+          "D29-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D29-evidence-title",
+          "D29-evidence-node-1",
+          "D29-evidence-node-2"
+        ],
+        "text_equivalent": "D29 스트라이프 메리디안 핀테크 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F4F5F7",
+          "surface": "#FFFFFF",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#D1D8E0",
+          "accent": "#533AFD",
+          "accent_secondary": "#0F766E",
+          "highlight": "#B45309",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#FFFFFF"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "0c74e3c09c6bac1d6b9e861fe1392b90eb5c07f3a071517e7568d3b0b53e5f86"
+    }
+  ]
+}

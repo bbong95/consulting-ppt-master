@@ -1,0 +1,102 @@
+{
+  "profile_id": "D138",
+  "padded_id": "D138",
+  "name": "Change Control Decision Room",
+  "name_ko": "변경 리스크 통제 결정실",
+  "category_id": "CAT-23",
+  "reference_ids": [
+    "S17",
+    "S07",
+    "S38"
+  ],
+  "motion_track_ids": [
+    "M19",
+    "M28"
+  ],
+  "pattern_ids": [
+    "P19",
+    "P44",
+    "P48"
+  ],
+  "design_dna": {
+    "chrome_style": "ledger_rule",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "vertical-rule",
+    "grid_system": "split-6-6",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D138",
+      "source_id": "S17",
+      "effective_source_id": "S17",
+      "role": "composition",
+      "publisher": "FEMA",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "exact_example_url": "https://preptoolkit.fema.gov/web/hseep-resources/download-templates",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "US Government Public Domain (FEMA HSEEP)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D138 (변경 리스크 통제 결정실) composition 역할에 대해 S17 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D138",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "relationship_data",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/complex-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D138 (변경 리스크 통제 결정실) relationship_data 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D138",
+      "source_id": "S38",
+      "effective_source_id": "S38",
+      "role": "motion_interaction",
+      "publisher": "KRDS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "exact_example_url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (KRDS UI Components)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D138 (변경 리스크 통제 결정실) motion_interaction 역할에 대해 S38 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

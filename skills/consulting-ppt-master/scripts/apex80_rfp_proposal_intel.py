@@ -21,6 +21,7 @@ from apex75_consulting_intel import (
     polish_korean_consulting_copy,
     score_governing_message,
 )
+import apex88_source_forensics as _a88
 
 __all__ = [
     'BLUEPRINT_SECTIONS',
@@ -829,14 +830,21 @@ def _extract_from_inventory(inv: dict[str, Any], label: str) -> tuple[list[dict[
             current_section = next((g for g in hm.groups() if g), current_section).strip()
         origin = str(u.get('origin_type') or _detect_origin_type(txt, current_section, container))
         level, clean_txt = _bullet_depth(txt)
-        units.append({
+        unit_rec: dict[str, Any] = {
             'source_id': str(u.get('id') or u.get('source_id') or _make_source_id(label, loc, idx)),
             'text': clean_txt if level > 0 else txt,
             'section': str(u.get('section') or current_section),
             'location': loc,
             'origin_type': origin,
             'bullet_level': level,
-        })
+        }
+        if isinstance(u.get('cells'), list):
+            unit_rec['cells'] = list(u['cells'])
+        if u.get('table_locator'):
+            unit_rec['table_locator'] = u['table_locator']
+        if u.get('is_table_cell') is not None:
+            unit_rec['is_table_cell'] = bool(u['is_table_cell'])
+        units.append(unit_rec)
     return units, list(inv.get('tables', []))
 
 
@@ -1368,6 +1376,35 @@ def _extract_requirements_with_reconciliation(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     dynamic_prefixes = _discover_dynamic_req_prefixes(units, tables)
     req_id_re = _compile_req_id_re(dynamic_prefixes)
+
+    # P0-01: Vertical-card requirement tables & count-summary table reconciliation
+    vertical_cards = _a88.extract_vertical_card_requirements(units, req_id_re)
+    if vertical_cards:
+        sum_info = _a88.extract_summary_count_table(units)
+        recon = _a88.reconcile_requirement_inventory(sum_info, vertical_cards)
+        mismatches = recon.get('category_mismatches', [])
+        missing_labels = [
+            f"{m.get('category', 'MISMATCH')}({m.get('expected')}!={m.get('actual')})"
+            for m in mismatches
+            if isinstance(m, dict)
+        ]
+        reconciliation = {
+            'has_summary_table': recon['has_summary_table'],
+            'reconciliation_status': recon['reconciliation_status'],
+            'summary_table_req_ids': [],
+            'detail_req_ids': [c['req_id'] for c in vertical_cards],
+            'summary_count': recon['summary_count'],
+            'detail_count': recon['detail_count'],
+            'summary_category_counts': recon.get('summary_category_counts', {}),
+            'detail_category_counts': recon.get('detail_category_counts', {}),
+            'category_mismatches': mismatches,
+            'missing_in_detail': missing_labels,
+            'extra_in_detail': [],
+            'reconciled': recon['reconciled'],
+            'discovered_prefixes': list(dynamic_prefixes),
+        }
+        return vertical_cards, [], reconciliation
+
     table_kinds, table_cols = _classify_req_tables(units, req_id_re)
 
     formal_reqs: list[dict[str, Any]] = []
@@ -1924,6 +1961,24 @@ def _extract_evaluation_criteria_ex(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     dynamic_prefixes = _discover_dynamic_req_prefixes(units, tables)
     req_id_re = _compile_req_id_re(dynamic_prefixes)
+
+    # P0-02: Forensic hierarchy extraction for multi-page/merged evaluation tables (e.g. 평가항목 | 세부평가항목 | 평가기준 | 배점)
+    has_merged_detail_eval_table = False
+    for u in units:
+        if u.get('is_table_cell') or u.get('origin_type') != 'table':
+            continue
+        c_list = _unit_cells(u)
+        hdr_c = [re.sub(r'\s+', '', c) for c in c_list]
+        if (
+            any(k in h for h in hdr_c for k in ('세부평가항목', '세부항목', '심사항목'))
+            and any(k in h for h in hdr_c for k in ('평가항목', '평가부문', '평가영역', '대항목'))
+        ):
+            has_merged_detail_eval_table = True
+            break
+    if has_merged_detail_eval_table:
+        f_criteria, f_summary = _a88.extract_evaluation_hierarchy(units, req_id_re)
+        if f_criteria:
+            return f_criteria, f_summary
     criteria: list[dict[str, Any]] = []
     seen_names: set[str] = set()
     eval_table_headers: dict[str, dict[str, int | None]] = {}
@@ -2307,11 +2362,15 @@ def _extract_writing_guidelines(units: list[dict[str, Any]]) -> dict[str, Any]:
         'volume_limit': 'RFP에 별도 분량 제한 없음',
         'has_explicit_volume_limit': False,
         'max_pages': None,
+        'proposal_max_pages': None,
+        'proposal_max_sheets': None,
+        'presentation_max_pages': None,
         'max_presentation_minutes': None,
         'max_qa_minutes': None,
         'paper_size': None,
         'submission_formats': [],
         'submission_method': [],
+        'bid_constraints': [],
         'source_ids': [],
     }
     in_toc = False
@@ -2392,6 +2451,29 @@ def _extract_writing_guidelines(units: list[dict[str, Any]]) -> dict[str, Any]:
 
         if matched and sid not in guide['source_ids']:
             guide['source_ids'].append(sid)
+
+    # P0-03: Structured BidConstraint extraction (handles parentheticals like '200페이지(100장) 이내', 'A4 30쪽(단면, 양면 무관) 이내')
+    f_constraints, f_overrides = _a88.extract_bid_constraints(units)
+    if f_constraints:
+        guide['bid_constraints'] = f_constraints
+        if f_overrides.get('proposal_max_pages') is not None:
+            guide['proposal_max_pages'] = f_overrides['proposal_max_pages']
+        if f_overrides.get('proposal_max_sheets') is not None:
+            guide['proposal_max_sheets'] = f_overrides['proposal_max_sheets']
+        if f_overrides.get('presentation_max_pages') is not None:
+            guide['presentation_max_pages'] = f_overrides['presentation_max_pages']
+        if f_overrides.get('has_explicit_volume_limit') and f_overrides.get('max_pages') is not None:
+            guide['has_explicit_volume_limit'] = True
+            guide['max_pages'] = f_overrides['max_pages']
+            guide['volume_limit'] = f_overrides['volume_limit']
+        if guide['max_presentation_minutes'] is None and f_overrides.get('max_presentation_minutes') is not None:
+            guide['max_presentation_minutes'] = f_overrides['max_presentation_minutes']
+        if guide['max_qa_minutes'] is None and f_overrides.get('max_qa_minutes') is not None:
+            guide['max_qa_minutes'] = f_overrides['max_qa_minutes']
+        for fc in f_constraints:
+            for fsid in fc.get('source_ids', []):
+                if fsid and fsid not in guide['source_ids']:
+                    guide['source_ids'].append(fsid)
     return guide
 
 
@@ -2607,6 +2689,7 @@ def _build_analysis_payload(
         'evaluation_criteria': evaluation_criteria,
         'evaluation_summary': eval_summary,
         'writing_guidelines': writing_guidelines,
+        'bid_constraints': list(writing_guidelines.get('bid_constraints', [])),
         'constraints': constraints,
         'omissions': omissions,
         'conflicts': conflicts,

@@ -1,0 +1,103 @@
+{
+  "profile_id": "D95",
+  "padded_id": "D095",
+  "name": "Lakehouse Flow Architecture",
+  "name_ko": "레이크하우스 흐름 아키텍처",
+  "category_id": "CAT-16",
+  "reference_ids": [
+    "S14",
+    "S15",
+    "S20"
+  ],
+  "motion_track_ids": [
+    "M16",
+    "M15"
+  ],
+  "pattern_ids": [
+    "P21",
+    "P26",
+    "P22"
+  ],
+  "design_dna": {
+    "chrome_style": "capsule_nav",
+    "header_layout": "full-width-band",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 4,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "asymmetric-8-4",
+    "bg_motif": "dark-horizon"
+  },
+  "bindings": [
+    {
+      "profile_id": "D95",
+      "source_id": "S14",
+      "effective_source_id": "S14",
+      "role": "composition",
+      "publisher": "AWS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://aws.amazon.com/architecture/icons/",
+      "exact_example_url": "https://aws.amazon.com/architecture/well-architected/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "AWS Architecture Icons Trademark Guidelines (Brand-neutral default)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D95 (레이크하우스 흐름 아키텍처) composition 역할에 대해 S14 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D95",
+      "source_id": "S15",
+      "effective_source_id": "S15",
+      "role": "relationship_data",
+      "publisher": "Microsoft Azure",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "exact_example_url": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Microsoft Azure Icon Terms (Brand-neutral default)",
+      "rights_status": "OBSERVATION_ONLY",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D95 (레이크하우스 흐름 아키텍처) relationship_data 역할에 대해 S15 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D95",
+      "source_id": "S20",
+      "effective_source_id": "S20",
+      "role": "motion_interaction",
+      "publisher": "OpenLineage",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/OpenLineage/OpenLineage/blob/main/spec/OpenLineage.md",
+      "exact_example_url": "https://github.com/OpenLineage/OpenLineage/blob/eb2313393cde2fd798ea6dd589e3fc7d9103fd18/spec/OpenLineage.md",
+      "file_path": "spec/OpenLineage.md",
+      "commit_sha": "eb2313393cde2fd798ea6dd589e3fc7d9103fd18",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "Apache-2.0",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D95 (레이크하우스 흐름 아키텍처) motion_interaction 역할에 대해 S20 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

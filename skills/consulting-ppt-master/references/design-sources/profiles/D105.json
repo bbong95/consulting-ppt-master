@@ -1,0 +1,104 @@
+{
+  "profile_id": "D105",
+  "padded_id": "D105",
+  "name": "Explainer Concept Canvas",
+  "name_ko": "개념 설명 캔버스",
+  "category_id": "CAT-18",
+  "reference_ids": [
+    "S37",
+    "S08",
+    "S12"
+  ],
+  "motion_track_ids": [
+    "M03",
+    "M16"
+  ],
+  "pattern_ids": [
+    "P21",
+    "P30",
+    "P51"
+  ],
+  "design_dna": {
+    "chrome_style": "minimal_monograph",
+    "header_layout": "left-accent-bar",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "bento-weighted",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D105",
+      "source_id": "S37",
+      "effective_source_id": "S37",
+      "role": "composition",
+      "publisher": "NASA SVS",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.nasa.gov/stem-content/scientific-visualization-studio-gallery/",
+      "exact_example_url": "https://www.nasa.gov/stem-content/scientific-visualization-studio-gallery/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "NASA Media Usage Guidelines (US Govt Public Domain)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D105 (개념 설명 캔버스) composition 역할에 대해 S37 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D105",
+      "source_id": "S08",
+      "effective_source_id": "S08",
+      "role": "relationship_data",
+      "publisher": "Three.js",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://threejs.org/examples/",
+      "exact_example_url": "examples/misc_exporter_obj.html",
+      "file_path": "examples/misc_exporter_obj.html",
+      "commit_sha": "6ee26cd7974b48312c653304a7df6d34dc2e9081",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D105 (개념 설명 캔버스) relationship_data 역할에 대해 S08 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D105",
+      "source_id": "S12",
+      "effective_source_id": "S12",
+      "role": "motion_interaction",
+      "publisher": "iart-ai",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/iart-ai/motion-skills",
+      "exact_example_url": "https://github.com/iart-ai/motion-skills/blob/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f/tools/verify/contact-sheet.sh",
+      "file_path": "tools/verify/contact-sheet.sh",
+      "commit_sha": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT-Check (License file recorded)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D105 (개념 설명 캔버스) motion_interaction 역할에 대해 S12 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

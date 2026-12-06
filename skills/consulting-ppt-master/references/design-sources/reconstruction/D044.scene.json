@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D44",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D44",
+      "source_manifest_sha256": "cbfd992337e1cd3478d2ee1d3514e497bbd2b36261f33bca72a2229f7d5c6107",
+      "scene_id": "D44-sample-01-hero",
+      "governing_claim_id": "CLM-D44-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D44",
+      "pattern_id": "P14",
+      "archetype": "product_workflow",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D44-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D44-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D44-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D44-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D44 레이캐스트 커맨드 다크 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D44-hero-node-1",
+          "target": "D44-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D44-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 45
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 44
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M12",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D44-hero-node-1",
+          "D44-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D44-hero-title",
+          "D44-hero-node-1",
+          "D44-hero-node-2"
+        ],
+        "text_equivalent": "D44 레이캐스트 커맨드 다크 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#141821",
+          "surface": "#1E2433",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#313B52",
+          "accent": "#FB7185",
+          "accent_secondary": "#FDE047",
+          "highlight": "#38BDF8",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "996cfe1adb4f531bfbb836099d83e2243aedeba6ad0c223ca3a280ddae29174b"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D44",
+      "source_manifest_sha256": "cbfd992337e1cd3478d2ee1d3514e497bbd2b36261f33bca72a2229f7d5c6107",
+      "scene_id": "D44-sample-02-semantic",
+      "governing_claim_id": "CLM-D44-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D44",
+      "pattern_id": "P20",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D44-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D44-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D44-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D44-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D44 레이캐스트 커맨드 다크 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D44-relationship-node-1",
+          "target": "D44-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D44-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 45
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 44
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M12",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D44-relationship-node-1",
+          "D44-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D44-relationship-title",
+          "D44-relationship-node-1",
+          "D44-relationship-node-2"
+        ],
+        "text_equivalent": "D44 레이캐스트 커맨드 다크 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#141821",
+          "surface": "#1E2433",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#313B52",
+          "accent": "#FB7185",
+          "accent_secondary": "#FDE047",
+          "highlight": "#38BDF8",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "9800e6d403ccafbc9a62cebcebceb04dae2aac0c06db210e6b308b6fbd2c163b"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D44",
+      "source_manifest_sha256": "cbfd992337e1cd3478d2ee1d3514e497bbd2b36261f33bca72a2229f7d5c6107",
+      "scene_id": "D44-sample-03-evidence",
+      "governing_claim_id": "CLM-D44-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D44",
+      "pattern_id": "P11",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D44-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D44-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D44-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D44-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D44 레이캐스트 커맨드 다크 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D44-evidence-node-1",
+          "target": "D44-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D44-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 45
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 44
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M17",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D44-evidence-node-1",
+          "D44-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D44-evidence-title",
+          "D44-evidence-node-1",
+          "D44-evidence-node-2"
+        ],
+        "text_equivalent": "D44 레이캐스트 커맨드 다크 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#141821",
+          "surface": "#1E2433",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#313B52",
+          "accent": "#FB7185",
+          "accent_secondary": "#FDE047",
+          "highlight": "#38BDF8",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "ec0f340aedaa4a9024adca41bcd9415536a900baadae2be6d1f5b1721c5d4ad3"
+    }
+  ]
+}

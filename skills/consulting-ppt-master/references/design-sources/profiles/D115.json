@@ -1,0 +1,104 @@
+{
+  "profile_id": "D115",
+  "padded_id": "D115",
+  "name": "Industrial Process Cutaway",
+  "name_ko": "산업 공정 단면도",
+  "category_id": "CAT-20",
+  "reference_ids": [
+    "S08",
+    "S09",
+    "S07"
+  ],
+  "motion_track_ids": [
+    "M25",
+    "M16"
+  ],
+  "pattern_ids": [
+    "P25",
+    "P21",
+    "P30"
+  ],
+  "design_dna": {
+    "chrome_style": "ledger_rule",
+    "header_layout": "left-accent-bar",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "rail-left-3-9",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D115",
+      "source_id": "S08",
+      "effective_source_id": "S08",
+      "role": "composition",
+      "publisher": "Three.js",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://threejs.org/examples/",
+      "exact_example_url": "examples/physics_ammo_rope.html",
+      "file_path": "examples/physics_ammo_rope.html",
+      "commit_sha": "6ee26cd7974b48312c653304a7df6d34dc2e9081",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D115 (산업 공정 단면도) composition 역할에 대해 S08 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D115",
+      "source_id": "S09",
+      "effective_source_id": "S09",
+      "role": "relationship_data",
+      "publisher": "CloudAI-X",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://github.com/CloudAI-X/threejs-skills",
+      "exact_example_url": "https://github.com/CloudAI-X/threejs-skills/blob/0e181866f095b5f06d005133876e926515390d95/skills/threejs-postprocessing/SKILL.md",
+      "file_path": "skills/threejs-postprocessing/SKILL.md",
+      "commit_sha": "0e181866f095b5f06d005133876e926515390d95",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D115 (산업 공정 단면도) relationship_data 역할에 대해 S09 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D115",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "motion_interaction",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D115 (산업 공정 단면도) motion_interaction 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

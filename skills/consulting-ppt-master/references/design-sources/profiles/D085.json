@@ -1,0 +1,103 @@
+{
+  "profile_id": "D85",
+  "padded_id": "D085",
+  "name": "Zero Trust Boundary",
+  "name_ko": "제로 트러스트 경계",
+  "category_id": "CAT-15",
+  "reference_ids": [
+    "S18",
+    "S07",
+    "S08"
+  ],
+  "motion_track_ids": [
+    "M19",
+    "M15"
+  ],
+  "pattern_ids": [
+    "P24",
+    "P26",
+    "P22"
+  ],
+  "design_dna": {
+    "chrome_style": "precision_grid",
+    "header_layout": "full-width-band",
+    "card_style": "sharp-ledger",
+    "corner_radius_pt": 4,
+    "border_width_pt": 0.75,
+    "accent_motif": "corner-brackets",
+    "grid_system": "matrix-2x2",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D85",
+      "source_id": "S18",
+      "effective_source_id": "S18",
+      "role": "composition",
+      "publisher": "NIST",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "exact_example_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "NIST Public Domain (SP 800-207 Zero Trust)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D85 (제로 트러스트 경계) composition 역할에 대해 S18 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D85",
+      "source_id": "S07",
+      "effective_source_id": "S07",
+      "role": "relationship_data",
+      "publisher": "IBM Carbon Design System",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://www.carbondesignsystem.com/building-blocks/data-visualization/flow-charts",
+      "exact_example_url": "https://www.carbondesignsystem.com/data-visualization/basic-charts/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "Apache-2.0 (Docs guide observation)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D85 (제로 트러스트 경계) relationship_data 역할에 대해 S07 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D85",
+      "source_id": "S08",
+      "effective_source_id": "S08",
+      "role": "motion_interaction",
+      "publisher": "Three.js",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://threejs.org/examples/",
+      "exact_example_url": "examples/css3d_youtube.html",
+      "file_path": "examples/css3d_youtube.html",
+      "commit_sha": "6ee26cd7974b48312c653304a7df6d34dc2e9081",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "MIT",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D85 (제로 트러스트 경계) motion_interaction 역할에 대해 S08 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

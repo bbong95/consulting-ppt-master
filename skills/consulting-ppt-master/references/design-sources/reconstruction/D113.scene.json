@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D113",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D113",
+      "source_manifest_sha256": "78f6c953ce3f6bd0fcaeeb31176b09573843fc553628abe8f7200ad9b63b78e0",
+      "scene_id": "D113-sample-01-hero",
+      "governing_claim_id": "CLM-D113-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S23",
+        "S03",
+        "S24"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D113",
+      "pattern_id": "P40",
+      "archetype": "evm_sla_scorecard",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D113-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D113-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D113-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D113-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D113 지역 복지 자원 지도 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D113-hero-node-1",
+          "target": "D113-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D113-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 74
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 53
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M24",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D113-hero-node-1",
+          "D113-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D113-hero-title",
+          "D113-hero-node-1",
+          "D113-hero-node-2"
+        ],
+        "text_equivalent": "D113 지역 복지 자원 지도 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F6F8F0",
+          "surface": "#ECEEE8",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#3F6212",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "53ed5ab8b1e2f9c9a241ac30f5bc6d2eae0a340d4417902d5bee229af68bc70e"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D113",
+      "source_manifest_sha256": "78f6c953ce3f6bd0fcaeeb31176b09573843fc553628abe8f7200ad9b63b78e0",
+      "scene_id": "D113-sample-02-semantic",
+      "governing_claim_id": "CLM-D113-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S23",
+        "S03",
+        "S24"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D113",
+      "pattern_id": "P41",
+      "archetype": "architecture_layered",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D113-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D113-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D113-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D113-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D113 지역 복지 자원 지도 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D113-relationship-node-1",
+          "target": "D113-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D113-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 74
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 53
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M24",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D113-relationship-node-1",
+          "D113-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D113-relationship-title",
+          "D113-relationship-node-1",
+          "D113-relationship-node-2"
+        ],
+        "text_equivalent": "D113 지역 복지 자원 지도 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F6F8F0",
+          "surface": "#ECEEE8",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#3F6212",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "f03c6d5a0b30ec402be1db8ec0b573d74446a7ae02b22df5c7e2f64cc74b7ee0"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D113",
+      "source_manifest_sha256": "78f6c953ce3f6bd0fcaeeb31176b09573843fc553628abe8f7200ad9b63b78e0",
+      "scene_id": "D113-sample-03-evidence",
+      "governing_claim_id": "CLM-D113-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S23",
+        "S03",
+        "S24"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D113",
+      "pattern_id": "P42",
+      "archetype": "evaluation_split_chart",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D113-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D113-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D113-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D113-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D113 지역 복지 자원 지도 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D113-evidence-node-1",
+          "target": "D113-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D113-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 74
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 53
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M22",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D113-evidence-node-1",
+          "D113-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D113-evidence-title",
+          "D113-evidence-node-1",
+          "D113-evidence-node-2"
+        ],
+        "text_equivalent": "D113 지역 복지 자원 지도 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#F6F8F0",
+          "surface": "#ECEEE8",
+          "ink": "#0F172A",
+          "muted": "#475569",
+          "line": "#CBD5E1",
+          "accent": "#3F6212",
+          "accent_secondary": "#0F766E",
+          "highlight": "#F59E0B",
+          "on_accent": "#FFFFFF",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "f6c34a0addcc04d5fd76abd626ade8aff4244e39b6b0177f19021b7ea673f0c9"
+    }
+  ]
+}

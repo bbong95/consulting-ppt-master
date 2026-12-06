@@ -1,0 +1,103 @@
+{
+  "profile_id": "D118",
+  "padded_id": "D118",
+  "name": "Climate Risk Scenario",
+  "name_ko": "기후 리스크 시나리오",
+  "category_id": "CAT-20",
+  "reference_ids": [
+    "S30",
+    "S16",
+    "S05"
+  ],
+  "motion_track_ids": [
+    "M24",
+    "M12"
+  ],
+  "pattern_ids": [
+    "P40",
+    "P38",
+    "P36"
+  ],
+  "design_dna": {
+    "chrome_style": "editorial_bar",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "vertical-rule",
+    "grid_system": "hero-3-panel",
+    "bg_motif": "subtle-grid"
+  },
+  "bindings": [
+    {
+      "profile_id": "D118",
+      "source_id": "S30",
+      "effective_source_id": "S22",
+      "role": "composition",
+      "publisher": "Publications Office of the EU",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "exact_example_url": "https://data.europa.eu/apps/data-in-publications-guide/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "BLOCKED_SOURCE_ACCESS",
+      "license_expression": "CC BY 4.0 (Publications Office of the EU)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D118 (기후 리스크 시나리오) composition 역할에 대해 S22 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": "Primary source S30 returned HTTP 403 (BLOCKED_SOURCE_ACCESS); fell back to verified S22."
+    },
+    {
+      "profile_id": "D118",
+      "source_id": "S16",
+      "effective_source_id": "S03",
+      "role": "relationship_data",
+      "publisher": "USWDS",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://designsystem.digital.gov/components/data-visualizations/",
+      "exact_example_url": "https://designsystem.digital.gov/components/table/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "BLOCKED_SOURCE_ACCESS",
+      "license_expression": "CC0-1.0 / US Federal Public Domain",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D118 (기후 리스크 시나리오) relationship_data 역할에 대해 S03 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": "Primary source S16 returned HTTP 403 (BLOCKED_SOURCE_ACCESS); fell back to verified S03."
+    },
+    {
+      "profile_id": "D118",
+      "source_id": "S05",
+      "effective_source_id": "S05",
+      "role": "motion_interaction",
+      "publisher": "Vega",
+      "reference_type": "REUSABLE_CODE",
+      "official_entry_url": "https://vega.github.io/vega/examples/",
+      "exact_example_url": "docs/examples/interactive-legend.vg.json",
+      "file_path": "docs/examples/interactive-legend.vg.json",
+      "commit_sha": "b9ccad2597147b41da4111d74cc37453bb9c8cc7",
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_GITHUB_TREE",
+      "license_expression": "BSD-3-Clause",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction",
+        "reuse_patterns_with_notice"
+      ],
+      "independent_reconstruction_basis": "D118 (기후 리스크 시나리오) motion_interaction 역할에 대해 S05 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

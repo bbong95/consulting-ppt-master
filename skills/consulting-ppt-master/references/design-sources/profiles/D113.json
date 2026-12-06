@@ -1,0 +1,101 @@
+{
+  "profile_id": "D113",
+  "padded_id": "D113",
+  "name": "Community Welfare Map",
+  "name_ko": "지역 복지 자원 지도",
+  "category_id": "CAT-19",
+  "reference_ids": [
+    "S23",
+    "S16",
+    "S24"
+  ],
+  "motion_track_ids": [
+    "M24"
+  ],
+  "pattern_ids": [
+    "P40",
+    "P41",
+    "P42"
+  ],
+  "design_dna": {
+    "chrome_style": "corner_rule",
+    "header_layout": "left-accent-bar",
+    "card_style": "clean-hairline",
+    "corner_radius_pt": 2,
+    "border_width_pt": 0.75,
+    "accent_motif": "vertical-rule",
+    "grid_system": "bento-weighted",
+    "bg_motif": "clean-canvas"
+  },
+  "bindings": [
+    {
+      "profile_id": "D113",
+      "source_id": "S23",
+      "effective_source_id": "S23",
+      "role": "composition",
+      "publisher": "KOSIS",
+      "reference_type": "DOMAIN_EVIDENCE",
+      "official_entry_url": "https://kosis.kr/visual/dataVisualExp/explain.do",
+      "exact_example_url": "https://kosis.kr/visual/dataVisualExp/explain.do",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "KOGL Type 1 (Statistics Korea KOSIS)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D113 (지역 복지 자원 지도) composition 역할에 대해 S23 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    },
+    {
+      "profile_id": "D113",
+      "source_id": "S16",
+      "effective_source_id": "S03",
+      "role": "relationship_data",
+      "publisher": "USWDS",
+      "reference_type": "REUSABLE_ASSET",
+      "official_entry_url": "https://designsystem.digital.gov/components/data-visualizations/",
+      "exact_example_url": "https://designsystem.digital.gov/components/data-visualizations/",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "BLOCKED_SOURCE_ACCESS",
+      "license_expression": "CC0-1.0 / US Federal Public Domain",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D113 (지역 복지 자원 지도) relationship_data 역할에 대해 S03 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": "Primary source S16 returned HTTP 403 (BLOCKED_SOURCE_ACCESS); fell back to verified S03."
+    },
+    {
+      "profile_id": "D113",
+      "source_id": "S24",
+      "effective_source_id": "S24",
+      "role": "motion_interaction",
+      "publisher": "WHO",
+      "reference_type": "VISUAL_REFERENCE",
+      "official_entry_url": "https://data.who.int/about/datadot/data-design-language",
+      "exact_example_url": "https://data.who.int/about/datadot/data-design-language",
+      "file_path": null,
+      "commit_sha": null,
+      "retrieved_at": "2026-12-06T11:32:00.767145+00:00",
+      "http_status": 200,
+      "access_status": "VERIFIED_ACCESSIBLE",
+      "license_expression": "CC BY-NC-SA 3.0 IGO (Design pattern observation only)",
+      "rights_status": "VERIFIED_PUBLIC",
+      "allowed_actions": [
+        "analyze_structure",
+        "independent_reconstruction"
+      ],
+      "independent_reconstruction_basis": "D113 (지역 복지 자원 지도) motion_interaction 역할에 대해 S24 구조 원리를 독자 16:9 네이티브 도식으로 재구성",
+      "fallback_note": ""
+    }
+  ]
+}

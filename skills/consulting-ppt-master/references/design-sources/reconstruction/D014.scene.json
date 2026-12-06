@@ -1,0 +1,435 @@
+{
+  "schema": "apex-profile-scene-set-v71",
+  "profile_id": "D14",
+  "slides": [
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D14",
+      "source_manifest_sha256": "0f90cd78abcc9d010f61833101fbfd5781bba3aaf0c04784e5f2d97795fa2c8c",
+      "scene_id": "D14-sample-01-hero",
+      "governing_claim_id": "CLM-D14-hero",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D14",
+      "pattern_id": "P59",
+      "archetype": "cover",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D14-hero-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D14-hero-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D14-hero-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D14-hero-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D14 국방 및 국가안보 체계 (hero)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D14-hero-node-1",
+          "target": "D14-hero-node-2",
+          "relation": "hero"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D14-hero-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 55
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 44
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M14",
+        "intent": "semantic_hero",
+        "duration_ms": 1400,
+        "tracks": [
+          "D14-hero-node-1",
+          "D14-hero-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D14-hero-title",
+          "D14-hero-node-1",
+          "D14-hero-node-2"
+        ],
+        "text_equivalent": "D14 국방 및 국가안보 체계 hero 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#1F2933",
+          "surface": "#2A3642",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#475569",
+          "accent": "#7DD3FC",
+          "accent_secondary": "#FBBF24",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "10c9a6e3efd0daff012c5c16c61ae5cfa16e2177fa7e9860a803c2ee7c0d4de0"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D14",
+      "source_manifest_sha256": "0f90cd78abcc9d010f61833101fbfd5781bba3aaf0c04784e5f2d97795fa2c8c",
+      "scene_id": "D14-sample-02-semantic",
+      "governing_claim_id": "CLM-D14-relationship",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D14",
+      "pattern_id": "P29",
+      "archetype": "requirement_bento",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D14-relationship-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D14-relationship-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D14-relationship-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D14-relationship-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D14 국방 및 국가안보 체계 (relationship)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D14-relationship-node-1",
+          "target": "D14-relationship-node-2",
+          "relation": "relationship"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D14-relationship-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 55
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 44
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M14",
+        "intent": "semantic_relationship",
+        "duration_ms": 1400,
+        "tracks": [
+          "D14-relationship-node-1",
+          "D14-relationship-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D14-relationship-title",
+          "D14-relationship-node-1",
+          "D14-relationship-node-2"
+        ],
+        "text_equivalent": "D14 국방 및 국가안보 체계 relationship 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#1F2933",
+          "surface": "#2A3642",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#475569",
+          "accent": "#7DD3FC",
+          "accent_secondary": "#FBBF24",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "bdcf1b2c82e036b26f3156b21964187ae5aec99742abc49a3fc0910e4097bfc2"
+    },
+    {
+      "schema": "apex-scene-ir-v71",
+      "project_id": "ATLAS-D14",
+      "source_manifest_sha256": "0f90cd78abcc9d010f61833101fbfd5781bba3aaf0c04784e5f2d97795fa2c8c",
+      "scene_id": "D14-sample-03-evidence",
+      "governing_claim_id": "CLM-D14-evidence",
+      "claim_status": "EXAMPLE",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S12"
+      ],
+      "requirement_ids": [],
+      "evaluation_ids": [],
+      "profile_id": "D14",
+      "pattern_id": "P21",
+      "archetype": "evidence_guard_split",
+      "candidate_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "layers": {
+        "L0": "template_protection",
+        "L1": "text_free_context_art",
+        "L2": "semantic_native_geometry",
+        "L3": "editable_data_chart_table",
+        "L4": "editable_korean_text",
+        "L5": "semantic_motion_interaction",
+        "L6": "provenance_and_audit_trace"
+      },
+      "entities": [
+        {
+          "id": "D14-evidence-bg",
+          "layer": "L1",
+          "kind": "procedural_backdrop",
+          "contains_text": false,
+          "safe_zone": [
+            0.5,
+            0.5,
+            12.33,
+            6.5
+          ]
+        },
+        {
+          "id": "D14-evidence-node-1",
+          "layer": "L2",
+          "kind": "primary_frame",
+          "editable": true,
+          "bounds": [
+            0.6,
+            1.4,
+            5.6,
+            4.8
+          ]
+        },
+        {
+          "id": "D14-evidence-node-2",
+          "layer": "L2",
+          "kind": "secondary_panel",
+          "editable": true,
+          "bounds": [
+            6.5,
+            1.4,
+            6.2,
+            4.8
+          ]
+        },
+        {
+          "id": "D14-evidence-title",
+          "layer": "L4",
+          "kind": "textbox",
+          "editable": true,
+          "text": "[EXAMPLE] D14 국방 및 국가안보 체계 (evidence)"
+        }
+      ],
+      "edges": [
+        {
+          "source": "D14-evidence-node-1",
+          "target": "D14-evidence-node-2",
+          "relation": "evidence"
+        }
+      ],
+      "data_sets": [
+        {
+          "id": "D14-evidence-ds",
+          "unit": "%",
+          "example_data": true,
+          "series": [
+            {
+              "label": "EXAMPLE-A",
+              "value": 55
+            },
+            {
+              "label": "EXAMPLE-B",
+              "value": 44
+            }
+          ]
+        }
+      ],
+      "asset_roles": [
+        "procedural_backdrop",
+        "native_diagram",
+        "editable_chart"
+      ],
+      "motion": {
+        "recipe_id": "M19",
+        "intent": "semantic_evidence",
+        "duration_ms": 1400,
+        "tracks": [
+          "D14-evidence-node-1",
+          "D14-evidence-node-2"
+        ],
+        "reduced_motion": "final_static"
+      },
+      "accessibility": {
+        "reading_order": [
+          "D14-evidence-title",
+          "D14-evidence-node-1",
+          "D14-evidence-node-2"
+        ],
+        "text_equivalent": "D14 국방 및 국가안보 체계 evidence 예시",
+        "contrast_verified": true
+      },
+      "constraints": {
+        "layout": "16:9",
+        "template_mode": "NEW_DECK",
+        "palette": {
+          "bg": "#1F2933",
+          "surface": "#2A3642",
+          "ink": "#F8FAFC",
+          "muted": "#CBD5E1",
+          "line": "#475569",
+          "accent": "#7DD3FC",
+          "accent_secondary": "#FBBF24",
+          "highlight": "#FB7185",
+          "on_accent": "#0B1220",
+          "on_highlight": "#0B1220"
+        }
+      },
+      "review_state": "UNVERIFIED",
+      "scene_sha256": "5b1f274bbf48c4a4ac0a21cc740d619cf7b9c5984be9eee5e066e29b4526a89b"
+    }
+  ]
+}
