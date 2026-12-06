@@ -30,13 +30,27 @@ def probe_runtime_capabilities() -> dict[str, Any]:
         'path': lo,
     }
 
+    # Import alone does not establish that the browser executable works.
+    import subprocess
+    browser_probe = """from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True, timeout=10000)
     try:
-        from playwright.sync_api import sync_playwright  # noqa: F401
-        pw_ok = True
-    except Exception:
-        pw_ok = False
+        page = browser.new_page()
+        page.set_content('<title>apex-probe</title>', timeout=5000)
+        if page.title() != 'apex-probe': raise RuntimeError('unexpected page title')
+    finally:
+        browser.close()
+"""
+    try:
+        result = subprocess.run([sys.executable, '-c', browser_probe], capture_output=True, timeout=20)
+        pw_ok = result.returncode == 0
+        detail = 'browser_launch_and_page_verified' if pw_ok else 'browser_launch_failed'
+    except (OSError, subprocess.TimeoutExpired):
+        pw_ok, detail = False, 'browser_probe_failed_or_timed_out'
     caps['providers']['playwright_chromium'] = {
         'status': 'LOCAL_EXECUTABLE_READY' if pw_ok else 'UNAVAILABLE',
+        'probe': detail,
     }
 
     try:
@@ -66,7 +80,7 @@ def probe_runtime_capabilities() -> dict[str, Any]:
             except OSError:
                 reg_ok = False
             caps['providers'][label] = {
-                'status': 'LOCAL_EXECUTABLE_READY' if reg_ok else 'UNAVAILABLE',
+                'status': 'REGISTERED_UNVERIFIED' if reg_ok else 'UNAVAILABLE',
                 'prog_id': prog_id,
             }
     else:
