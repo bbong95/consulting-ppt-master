@@ -1,20 +1,41 @@
-# Consulting PPT Master V7.0.0 (Sovereign Proposal, PM & Visual Studio)
+# Consulting PPT Master V7.0.0 + V7.1.0-NIA (Sovereign Proposal, PM, Public IT & Visual Studio)
 
 **English** | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
 [![Release v7.0.0](https://img.shields.io/badge/Release-v7.0.0%20Official-0A66C2)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
-[![Skills 42](https://img.shields.io/badge/Skills-42%20Unified-1F883D)](#complete-42-skill-ecosystem)
-[![Tests 817/817](https://img.shields.io/badge/Tests-817%2F817%20PASS-1F883D)](skills/consulting-ppt-master/references/v70-official-selftest.json)
-[![Acceptance 237/237](https://img.shields.io/badge/Acceptance-237%2F237%20Resolved-0A66C2)](skills/consulting-ppt-master/references/v70-acceptance-checklist.md)
-[![Design Matrix 72 Visual DNA](https://img.shields.io/badge/Visual%20DNA-12%20Cat%20%2F%2072%20Profiles%20WCAG%20AA-6E40C9)](#12-category-72-profile-visual-dna-matrix)
+[![EC v7.1.0-nia](https://img.shields.io/badge/Engineering%20Candidate-v7.1.0--nia--ec-8250DF)](skills/consulting-ppt-master/references/v71-nia-contract.md)
+[![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#complete-52-skill-ecosystem)
+[![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
+[![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#12-category-72-profile-visual-dna-matrix)
 
-> **Official Release `v7.0.0`** — Multi-LLM **Sovereign Proposal, PM & Visual Studio** (`42` unified skills, `43` regression suites, `237` acceptance IDs). Expands V6.1.0 with multi-file & `.docx` RFP forensics + pre-bid inquiry `.xlsx` + 5-format binary KB + `korean-law-node` verification + `B1`–`B10` / `G1`–`G10` gates (`apex80`–`apex82`), **12-Category / 72-Profile True Visual DNA** with 8-pair WCAG 2.1 AA + CVD separation (`apex83`), **Baseline-Safe 3-Track PM Deliverables** with static Excel AST auditing (`apex84`), **Formal `.docx` / KS X 6101 `.hwpx` / PDF Publisher** (`apex85`), **9-Archetype Visual Render Bridge & D3 v7.9.2 Offline HTML** (`apex86`), **Opt-In Macro-Free Live Office Interactive Embed** (`apex87`), and **`apex_cli.py doctor`**.
+> **Official Release `v7.0.0` (Pinned) + `v7.1.0-nia-ec` NIA Public IT Engine (Engineering Candidate)** — Preserves the certified `v7.0.0` baseline (`plugin.json` pinned at `"7.0.0"`, `42` baseline skills, `237/237` V7.0.0 acceptance IDs, `7` demo/JS assets) and extends it to **`52` unified skills**, **`58` regression suites** (`apex01`–`apex102`), **`333` acceptance IDs** (`237` V7.0.0 + `48` V7.1 + `48` NIA `NI01`–`NI48`), **`24`-Category / `144`-Profile Visual DNA**, and **`29` unified `apex_cli.py` subcommands** (including `8` lazy NIA Public IT subcommands).
 >
-> 📖 **Step-by-Step User Guides**: [English User Guide](docs/USER_GUIDE.md) | [한국어 상세 사용 가이드](docs/USER_GUIDE.ko.md) — 5-minute quickstart, 1-sentence RFP & PM prompt recipes, Task Input Card, full 16-subcommand `apex_cli.py` reference, `G1`–`G10` / `B1`–`B10` / `PM1`–`PM8` gates & FAQ.
+> 📖 **Step-by-Step User Guides**: [English User Guide](docs/USER_GUIDE.md) | [한국어 상세 사용 가이드](docs/USER_GUIDE.ko.md) | [V7.1.0 NIA Contract](skills/consulting-ppt-master/references/v71-nia-contract.md) — 5-minute quickstart, 1-sentence RFP & PM prompt recipes, Task Input Card, full `apex_cli.py` reference, `G1`–`G10` / `B1`–`B10` / `PM1`–`PM8` / `NI01`–`NI48` gates & FAQ.
 
 ---
 
-## What's New in V7.0.0
+## What's New in V7.1.0-NIA (`apex88`–`apex102`)
+
+1. **NIA Public Standards KB & Local Verification (`apex96_public_standard_kb.py`, `apex_cli.py standards`)**:
+   - Polite discovery & sync for NIA boards (`99852`, `99860`, `99953`), content-addressed attachment ingestion, garbled CID PDF recovery, `LOC-01`–`LOC-03` SHA-256 verification, 6 strict lifecycle booleans (`listed`, `post_opened`, `attachment_acquired`, `full_pages_parsed`, `review_approved`, `currency_verified`), and 8 status enums.
+2. **ISP/ISMP Methodology & 2025.12 Final Review (`apex97_isp_ismp_methodology.py`, `apex_cli.py public-plan`)**:
+   - Encodes `ISP-01`–`ISP-17` (4 phases), `ISMP-01`–`ISMP-20` (4 phases), and `ISP-R01`–`ISP-R12` (with 2025.12 9th edition cloud-first & DR alignment). Rejects automatic `<20억 KRW` ISP exemptions (`CONDITIONAL_REVIEW_REQUIRED`).
+3. **36-Process e-Gov Lifecycle & Immutable Change Impact (`apex98_public_lifecycle.py`, `apex_cli.py public-lifecycle`)**:
+   - Registers `PM.A01`–`PM.F03` (`F00` continuous track, zero `D01`–`D144` collision), stakeholder RACI, evidence-gated transitions, immutable frozen baseline snapshots, and `STALE` cascade propagation across WBS, deliverables, inspection, cost, and schedule.
+4. **28 Official Forms & Offline 8-Format Inspection Evidence (`apex99_official_form_engine.py`, `apex100_inspection_evidence.py`, `public-form`, `public-audit`)**:
+   - Registers `FORM-2018-01`–`FORM-2018-28` + 52 attachments across 4 provenance modes (`CUSTOMER_LOCKED`, `OFFICIAL_NATIVE`, `RECONSTRUCTED_REFERENCE`, `INTERNAL_DRAFT`) with PII masking and `[서명 필요 / HUMAN_APPROVAL_REQUIRED]` forgery guards.
+   - Offline deterministic No-AI inspection across 8 formats (`.hwp`, `.hwpx`, `.pdf`, `.pptx`, `.docx`, `.xlsx`, `.xlsm`, `.txt`) with SHA-256 source/capture binding, strict denominator separation, and automatic `STALE` retesting.
+5. **Pure `Decimal` Cost, Audit Fee & Excel Oracle Parity (`apex101_government_cost_engine.py`, `apex_cli.py public-cost`)**:
+   - Pure `decimal.Decimal` arithmetic with KRW statutory rounding, strict separation of `build_cost`, `ops_cost`, `tco`, `audit_fee`, `proposal_price`, and `contract_price`, versioned ratebooks (`2024.5`, `2025.1`, `2026.1`), static Excel AST checks, and Excel COM parity comparison.
+6. **5-Track Audit, LAW-01 Ops/SLA, Public AI, N13 Visuals & Release Gate (`apex102_compliance_audit.py`, `public-audit`, `public-ops`, `public-gate`)**:
+   - Enforces 5 audit role tracks (`AUDIT_PROCUREMENT`, `AUDITOR_WORKSPACE`, `VENDOR_PREP`, `OWNER_INSPECTION`, `INTERNAL_QA`), LAW-01 ops/SOP/SLA playbooks (`BASELINE_ONLY` when actuals absent), Public AI `REG-12`/`AI-02` vs draft separation, N13 `D73`–`D138` visual binding, and `NI01`–`NI48` fail-closed verification.
+7. **V7.1 Core Forensics, Security, 144 Visual DNA, M01–M32 Motion & Excel AST (`apex88`–`apex95`)**:
+   - Adds `forensic`, `runtime`, `release`, `motion`, and `critic` CLI commands alongside 24-category / 144-profile Visual DNA (`design-profiles-catalog-v71.json`) and M01–M32 semantic motion.
+
+---
+
+## What's New in V7.0.0 (Preserved Certified Baseline)
 
 1. **Multi-File RFP-to-Proposal Integrated Engine (`apex80`, `apex81`, `apex82`)**:
    - **Multi-File & `.docx` RFP Bundle (`analyze_rfp_bundle`)**: Parses `.pdf`, `.hwp`, `.hwpx`, `.docx`, `.xlsx`, `.md`, and `.txt` together, merges multi-page PDF tables, emits `ocr_required` warnings for scanned PDFs, and flags `cross_doc_conflicts`.
@@ -155,7 +176,7 @@ python apex_cli.py doctor
 
 ### Method 3 — Unified Global Multi-LLM Skills Setup (`~/.agents/skills/` SSOT)
 
-Install all **42 skills** once into `~/.agents/skills/` and link every AI coding assistant on your workstation:
+Install all **52 skills** once into `~/.agents/skills/` and link every AI coding assistant on your workstation:
 
 | Host / Agent | Integration Entry in Repo | Global Skills Target |
 |---|---|---|
@@ -280,20 +301,36 @@ python apex_cli.py live-office validate --path ./out_interactive.pptx
 python apex_cli.py live-office emit-ltsc-job --slides-dir ./html_slides --out-dir ./ltsc_out --mode pphtml
 ```
 
-### Example 5 — Integrity, 237-Item Acceptance & 43-Suite Regression Verification
+### Example 5 — Integrity, Acceptance (`237` / `285` / `333`) & 58-Suite Regression Verification
 
 ```bash
-# Pure-stdlib SHA-256 register + 42-skill + 72-Visual-DNA-profile + 4 demo PPTX check
+# Pure-stdlib SHA-256 registers (237 + 285 + 333) + 52-skill + 72-Visual-DNA-profile + 4 demo PPTX check
 python ci/check_source.py --require-original
 
 # Full 237-item V7.0.0 acceptance register validation
 python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json
 
-# Run all 43 regression suites (817 tests)
+# NIA 333-item V7.1.0-nia-ec acceptance register validation
+python apex_cli.py public-gate acceptance --out .verify/nia_acceptance.json
+
+# Run all 58 registered regression suites (apex01..apex102)
 python apex_cli.py selftest --out .verify/selftest
 ```
 
-### Example 6 — Natural-Language AI Agent Prompts (1-Sentence UX Ready)
+### Example 6 — NIA Public IT CLI Workflows (`standards`, `public-plan`, `public-lifecycle`, `public-form`, `public-audit`, `public-cost`, `public-ops`, `public-gate`)
+
+```bash
+python apex_cli.py standards discover --board 99852 --board 99860
+python apex_cli.py public-plan classify --project ./project.json
+python apex_cli.py public-lifecycle select --project-type SI_BUILD
+python apex_cli.py public-form list
+python apex_cli.py public-audit inspect --rfp ./rfp_criteria.json --candidates ./out/report.docx
+python apex_cli.py public-cost audit-fee --project-cost 1500000000 --ratebook-version 2026.1
+python apex_cli.py public-ops playbook --system ./system.json --sla-contract ./sla.json
+python apex_cli.py public-gate verify --run-dir ./out_nia
+```
+
+### Example 7 — Natural-Language AI Agent Prompts (1-Sentence UX Ready)
 
 1. **1-Sentence Multi-File RFP-to-Proposal Package**:
    > *"`@consulting-ppt-master` Analyze the attached multi-file RFP bundle and build a complete V7.0.0 bid proposal package (`.docx`/`.hwpx`, 9-archetype PPTX, D3 v7.9.2 HTML, 1:1 script, pre-bid `.xlsx`, PM annex) with Red Team and `B1`–`B10` / `G1`–`G10` gate verification."*
@@ -304,21 +341,22 @@ python apex_cli.py selftest --out .verify/selftest
 
 ---
 
-<a id="complete-42-skill-ecosystem"></a>
+<a id="complete-52-skill-ecosystem"></a>
 
-## Complete 42-Skill Ecosystem
+## Complete 52-Skill Ecosystem (42 Baseline + 10 NIA Domain Skills)
 
 | Category | Skills (`skills/*/SKILL.md`) |
 |---|---|
 | **Orchestration & Core** (3) | `consulting-ppt-master`, `apex-execution-core`, `source-storyboard` |
 | **RFP Proposal, KB, Design Profiles, PM, Formal Docs, Visual Bridge & Live Office (V6.1–V7.0)** (7) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables`, `formal-document-publisher`, `visual-render-bridge`, `live-office-interactive-embed` |
+| **NIA Public IT Standards, Methodology, Lifecycle, Forms, Inspection, Cost & Compliance (V7.1-NIA)** (10) | `public-isp-methodology`, `public-ismp-methodology`, `public-project-lifecycle`, `official-form-registry`, `deliverable-orchestrator`, `inspection-evidence-engine`, `government-cost-estimator`, `regulatory-compliance-engine`, `isp-final-review-auditor`, `contract-change-impact-engine` |
 | **Narrative & Copywriting** (3) | `presentation-narrative`, `apex-korean-copywriting`, `source-style-adapter` |
 | **Art Direction & Visual Systems** (9) | `creative-director`, `apex-art-director`, `apex-art-direction-studio`, `studio-art-direction`, `apex-composition-director`, `apex-editorial-refinement`, `design-diversity-engine`, `visual-pattern-engine`, `apex-visual-engineering` |
 | **Infographics, Diagrams & Charts** (8) | `apex-infographic-first`, `apex-layered-infographic`, `apex-image-art-director`, `architecture-visualizer`, `chart-craft-director`, `data-storytelling`, `diagram-design`, `native-vector-engine` |
 | **Motion, Web Runtime & Dual Render** (6) | `apex-data-motion`, `apex-semantic-director`, `apex-lucian-uxui`, `dual-render-studio`, `motion-engine`, `semantic-motion-director` |
 | **Production & Release QA Gates** (6) | `pptx-production`, `pptx-quality-audit`, `visual-qa-engine`, `apex-regression-certification`, `apex-release-audit`, `studio-release-gate` |
 
-*(Total: `3 + 7 + 3 + 9 + 8 + 6 + 6 = 42` verified skills under `skills/`.)*
+*(Total: `3 + 7 + 10 + 3 + 9 + 8 + 6 + 6 = 52` verified skills under `skills/`.)*
 
 ---
 
@@ -340,6 +378,14 @@ python apex_cli.py selftest --out .verify/selftest
 | `apex85_formal_doc_engine.py` | Formal publisher: pure-Python KS X 6101 `.hwpx` (+ `apex58_hancom` round-trip), executive `.docx`, honest LibreOffice `.pdf` & `apply_content_envelope` |
 | `apex86_visual_bridge.py` | 9-archetype PPTX (`13` `chrome_style` geometries, auto-pagination, `--template` lock), D3 `7.9.2` HTML (per-slide palette & 9 motion classes) & LibreOffice/Playwright QA |
 | `apex87_live_office_embed.py` | Opt-in macro-free M365 `we:webextension` (`fa000000210`) + `mc:AlternateContent` + PNG fallback for `.pptx`/`.xlsx`, 3D Stack & GoalSeek widgets, LTSC manifests (MIT attribution for `Krocean/*`) |
+| `apex88_source_forensics.py` – `apex95_runtime_adapters.py` | V7.1 RFP source forensics (`apex88`), fail-closed ZIP/security evidence gate (`apex89`), SceneIR (`apex90`), 144-profile Visual Atlas (`apex91`), M01–M32 semantic motion (`apex92`), render critic (`apex93`), real Excel formula AST & COM/LO recalc (`apex94`), host runtime adapters (`apex95`) |
+| `apex96_public_standard_kb.py` | NIA board discovery & sync (`99852`, `99860`, `99953`), 6 lifecycle booleans, 8 status enums, `LOC-01`–`LOC-03` verification & garbled CID PDF recovery (`nia-standards-registry.json`) |
+| `apex97_isp_ismp_methodology.py` | `ISP-01`–`17`, `ISMP-01`–`20`, `ISP-R01`–`12` (2025.12 9th ed. cloud-first & DR alignment), zero `<20억` auto-exemption (`nia-methodology-catalog.json`) |
+| `apex98_public_lifecycle.py` | `PM.A01`–`PM.F03` 36-process e-Gov catalog (`F00` continuous track), stakeholder RACI, immutable frozen baseline & `STALE` cascade propagation (`nia-lifecycle-processes.json`) |
+| `apex99_official_form_engine.py` | `FORM-2018-01`–`28` + 52 attachments, 4 provenance modes, PII masking, `[서명 필요 / HUMAN_APPROVAL_REQUIRED]` forgery guard & layout fidelity comparison (`nia-official-forms-registry.json`) |
+| `apex100_inspection_evidence.py` | Offline deterministic No-AI 8-format (`.hwp`/`.hwpx`/`.pdf`/`.pptx`/`.docx`/`.xlsx`/`.xlsm`/`.txt`) inspection, SHA-256 capture binding, strict denominator separation & `STALE` retest |
+| `apex101_government_cost_engine.py` | Pure `Decimal` FP/MM/HW and audit fee estimation, strict cost bucket separation, `2024.5`/`2025.1`/`2026.1` ratebooks, AST checks & Excel COM parity (`nia-ratebooks-catalog.json`) |
+| `apex102_compliance_audit.py` | 5 audit role tracks, LAW-01 ops/SOP/SLA (`BASELINE_ONLY`), Public AI `REG-12`/`AI-02` vs draft separation, N13 `D73`–`D138` visual binding & `NI01`–`NI48` release gate (`nia-compliance-controls.json`) |
 
 ---
 
@@ -349,4 +395,4 @@ python apex_cli.py selftest --out .verify/selftest
 - **SHA-256 mismatch on Windows checkouts**: Ensure `.gitattributes` (`* text=auto eol=lf`) is active and run `git add --renormalize .` if local CRLF conversions occurred.
 - **PDF & Excel dependencies**: `requirements.txt` pins conservative bounds (`PyMuPDF>=1.24,<2.0`, `openpyxl>=3.1.2,<4.0`, `python-docx`, `defusedxml`) verified with `pip check`.
 - **Private Proposal KB Protection**: `PROPOSAL_KNOWLEDGE_BASE/` is listed in `.gitignore`, audited by `apex_cli.py proposal kb-audit`, and scanned post-write inside OOXML ZIP parts by `G10`.
-- **Documentation**: [User Guide (EN)](docs/USER_GUIDE.md) | [상세 사용 가이드 (KO)](docs/USER_GUIDE.ko.md) | [V7.0.0 Contract](skills/consulting-ppt-master/references/v70-contract.md) | [V7.0.0 Release Audit](skills/consulting-ppt-master/references/v70-official-release-audit.md) | [External Reference Register](skills/consulting-ppt-master/references/external-reference-register.md) | [docs/INSTALL.md](docs/INSTALL.md) | [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) | [AGENTS.md](AGENTS.md) | [CLAUDE.md](CLAUDE.md) | [GEMINI.md](GEMINI.md) | [Official `v7.0.0` Release](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
+- **Documentation**: [User Guide (EN)](docs/USER_GUIDE.md) | [상세 사용 가이드 (KO)](docs/USER_GUIDE.ko.md) | [V7.0.0 Contract](skills/consulting-ppt-master/references/v70-contract.md) | [V7.1.0-NIA Contract](skills/consulting-ppt-master/references/v71-nia-contract.md) | [V7.1.0-NIA 333-ID Register](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json) | [V7.0.0 Release Audit](skills/consulting-ppt-master/references/v70-official-release-audit.md) | [External Reference Register](skills/consulting-ppt-master/references/external-reference-register.md) | [docs/INSTALL.md](docs/INSTALL.md) | [DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md) | [AGENTS.md](AGENTS.md) | [CLAUDE.md](CLAUDE.md) | [GEMINI.md](GEMINI.md) | [Official `v7.0.0` Release](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
