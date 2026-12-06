@@ -29,11 +29,14 @@ jobs:
         run: |
           python apex_cli.py --help
           python apex_cli.py doctor
-      - name: Validate V7.0.0 12-Category / 72-Profile Design Matrix
-        run: python apex_cli.py profiles validate
+      - name: Validate V7.0.0 12-Category / 72-Profile & V7.1.0 24-Category / 144-Profile Design Matrix
+        run: |
+          python apex_cli.py profiles validate
+          python apex_cli.py profiles categories --v71
+          python apex_cli.py profiles list --v71 | tail -n 5
       - name: Verify V7.0.0 3-Track PM Deliverables catalog
         run: python apex_cli.py pm catalog
-      - name: Execute V7.0.0 self-contained CI regression suites (25 modules)
+      - name: Execute V7.0.0 + V7.1.0 + NIA self-contained CI regression suites (40 modules)
         working-directory: skills/consulting-ppt-master/scripts
         run: |
           set -euo pipefail
@@ -44,6 +47,10 @@ jobs:
             test_apex58 test_apex64 test_apex67 test_apex68 test_apex70 \
             test_apex72 test_apex73 test_apex79 \
             test_apex80 test_apex81 test_apex82 test_apex83 test_apex84 \
-            test_apex85 test_apex86 test_apex87
-      - name: Check V7.0.0 237-item acceptance register binding
-        run: python ci/check_source.py --require-original
+            test_apex85 test_apex86 test_apex87 \
+            test_apex88 test_apex89 test_apex90 test_apex91 test_apex92 \
+            test_apex93 test_apex94 test_apex95 \
+            test_apex96 test_apex97 test_apex98 test_apex99 test_apex100 \
+            test_apex101 test_apex102
+      - name: Check V7.0.0 + V7.1.0 + NIA 333-item acceptance registers & catalogs
+        run: python ci/check_source.py --require-original --require-nia-catalogs

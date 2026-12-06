@@ -9,7 +9,7 @@
 [![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#منظومة-المهارات-الموحدة-42-مهارة)
 [![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
 [![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
-[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#مصفوفة-التصميم-المصنفة-12-فئة-72-ملفًا)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#مصفوفة-التصميم-المصنفة-24-فئة-144-ملفًا)
 
 > **الإصدار الرسمي `v7.0.0` + محرك NIA للأنظمة العامة `v7.1.0-nia-ec` (مرشح هندسي)** — يحافظ على خط الأساس المعتمد (`42` مهارة أساسية، `237` بند قبول، `7` أصول أساسية) ويوسّعه إلى **`52` مهارة موحدة**، و**`58` حزمة اختبار انحداري (`apex01`–`apex102`, `904` اختبارات ناجحة)**، و**`333` بند قبول (شاملة `NI01`–`NI48`)**، و**`24` فئة / `144` ملف Visual DNA**، و**`29` أمرًا عبر `apex_cli.py` (تشمل `8` أوامر NIA)**.
 >
@@ -80,28 +80,48 @@ flowchart LR
 | **Pillar E — خط أساس V6.0.0 وفحص `doctor`** (`apex76` / `apex79` / `apex_cli.py`) | تنوع 60 شريحة `PASS_ZERO_SIMILARITY` + E2E ذهبي + `doctor` `CORE_READY` (`Python 3.13.2`، Pretendard `14`، LibreOffice `26.2.2.2`، Playwright، Windows COM) + 4 ملفات PPTX أصلية سليمة | [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) \| [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
 | **Pillar F — سجل القبول الرسمي (237 بندًا)** (`apex64_acceptance.py`) | **إغلاق `237 / 237` بندًا بالكامل** (`182` V6.0.0 + `25` V6.1.0 + `30` V7.0.0؛ `VERIFIED_SCOPE: 221`، `RESOLVED_SCREEN: 16`، `formal_release_eligible: true`، `errors: []`) | [v70-acceptance-checklist.md](skills/consulting-ppt-master/references/v70-acceptance-checklist.md) \| [v70-official-release-audit.md](skills/consulting-ppt-master/references/v70-official-release-audit.md) |
 
+### ملخص التحقق المتكامل للإصدار V7.1.0 + NIA
+
+| محور التحقق | النطاق والنتائج | الدليل |
+|---|---|---|
+| **اختبارات الانحدار (58 حزمة)** (`apex60_selftest.py`) | **`58 / 58` حزمة، `904 / 904` اختبار PASS** (`0` فشل، `0` تخطي؛ يشغل GitHub Actions CI `40` وحدة ذاتية الاكتفاء) | [apex60_selftest.py](skills/consulting-ppt-master/scripts/apex60_selftest.py) |
+| **مصفوفة 24 فئة / 144 ملف Visual DNA** (`apex83` / `apex91`) | **`24 / 24` فئة، `144 / 144` ملفًا (`D01`–`D144`)**، `432` مرجع تصميم، وصفات حركة `M01`–`M32`، ودعم `--v71` / `--all` عبر CLI | [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) |
+| **52 مهارة و333 بند قبول ومطابقة Excel COM** (`apex96`–`102`) | **`52` مهارة** (`42` أساسية + `10` لـ NIA)، **`333` بند قبول** (شاملة `NI01`–`NI48`)، و**`0 / 120` فوارق Excel COM** مقابل ملفات NIA الرسمية | [v71-nia-contract.md](skills/consulting-ppt-master/references/v71-nia-contract.md) \| [v71-nia-acceptance-checklist.json](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json) |
+
 ---
 
-<a id="مصفوفة-التصميم-المصنفة-12-فئة-72-ملفًا"></a>
+<a id="مصفوفة-التصميم-المصنفة-24-فئة-144-ملفًا"></a>
 
-## مصفوفة التصميم المصنفة (12 فئة / 72 ملفًا)
+## مصفوفة التصميم المصنفة (24 فئة / 144 ملفًا: `D01`–`D144`)
 
-جميع الملفات الـ 72 في [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) (`apex-design-profiles-v70`) معتمدة وفق 8 أزواج WCAG 2.1 AA وفصل CVD (`Delta-E >= 15.0`).
+تجمع بين الملفات الأساسية الـ 72 في [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) (`CAT-01`–`12`, `D01`–`D72`) والملفات الـ 72 الإضافية للقطاعات وNIA في [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) (`CAT-13`–`24`, `D73`–`D144`)، معتمدة وفق WCAG 2.1 AA وCVD (`python apex_cli.py profiles categories --v71`).
 
 | معرف الفئة | الفئة الموضوعية | النطاق | العدد | الاستخدام الرئيسي |
 |---|---|---|---|---|
-| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | عروض مجالس الإدارة واستشارات ISP والحوكمة (متوافق مع `elite-design-profiles.json`) |
-| `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | مناقصات القطاع العام، مصفوفات الامتثال، الحكومة الرقمية والمدن الذكية |
-| `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | البنية السحابية الأصلية، منصات DevOps، والبنية التحتية الموزعة |
-| `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | النماذج التأسيسية، عناقيد GPU، وتدفقات الذكاء الاصطناعي الوكيل |
-| `CAT-05` | Finance, Banking, Fintech & IR | `D29` – `D34` | 6 | المدفوعات، البنوك المؤسسية، الأصول الرقمية، وعلاقات المستثمرين |
-| `CAT-06` | Editorial, Publishing, Media & Research | `D35` – `D40` | 6 | الأبحاث التخصصية، الموجزات التحليلية، والشبكات الطباعية السويسرية |
-| `CAT-07` | SaaS, Product & Workspace Design | `D41` – `D46` | 6 | منتجات B2B SaaS، مساحات العمل التعاونية، ولوحات القياس |
-| `CAT-08` | Healthcare, Bio-Pharma & Life Sciences | `D47` – `D51` | 5 | التجارب السريرية، أبحاث الأدوية، منصات المستشفيات EMR وعلم الجينوم |
-| `CAT-09` | Manufacturing, Mobility, Energy & Industrial | `D52` – `D57` | 6 | هندسة السيارات، الطيران، المصانع الذكية، والطاقة النظيفة ESG |
-| `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | منصات المستهلك، الضيافة، الوكالات الإبداعية، وتجارة التجزئة الفاخرة |
-| `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | لوحات OLAP الفورية، تقارير BI، والمراقبة التشغيلية |
-| `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | أغلفة مميزة عالية التأثير، زجاج داكن، وعروض رئيسية |
+| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | عروض مجالس الإدارة واستشارات ISP والحوكمة |
+| `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | مناقصات القطاع العام ومصفوفات الامتثال والحكومة الرقمية |
+| `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | البنية السحابية الأصلية ومنصات DevOps والبنية الموزعة |
+| `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | النماذج التأسيسية وعناقيد GPU وتدفقات الذكاء الوكيل |
+| `CAT-05` | Finance, Banking, Fintech & IR | `D29` – `D34` | 6 | المدفوعات والبنوك المؤسسية والأصول الرقمية وعلاقات المستثمرين |
+| `CAT-06` | Editorial, Publishing, Media & Research | `D35` – `D40` | 6 | الأبحاث التخصصية والموجزات والشبكات السويسرية |
+| `CAT-07` | SaaS, Product & Workspace Design | `D41` – `D46` | 6 | منتجات SaaS ومساحات العمل ولوحات التتبع |
+| `CAT-08` | Healthcare, Bio-Pharma & Life Sciences | `D47` – `D51` | 5 | التجارب السريرية وأبحاث الأدوية ومنصات EMR |
+| `CAT-09` | Manufacturing, Mobility, Energy & Industrial | `D52` – `D57` | 6 | السيارات والطيران والمصانع الذكية والطاقة النظيفة |
+| `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | منصات المستهلك والضيافة والوكالات الإبداعية |
+| `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | لوحات OLAP الفورية وتقارير BI والمراقبة التشغيلية |
+| `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | أغلفة مميزة والزجاج الداكن والعروض الرئيسية |
+| `CAT-13` | Public ISP & Information Planning | `D73` – `D78` | 6 | تخطيط ISP/ISMP العام وخرائط التحول السحابي |
+| `CAT-14` | Disaster Safety & Business Continuity | `D79` – `D84` | 6 | الاستجابة للكوارث وبنية التعافي واستمرارية الأعمال |
+| `CAT-15` | Cybersecurity & Privacy Governance | `D85` – `D90` | 6 | الثقة الصفرية وضوابط ISMS-P والخصوصية وعمليات SOC |
+| `CAT-16` | Data Governance & Analytics | `D91` – `D96` | 6 | تتبع البيانات وجودة الكتالوجات والبيانات الحكومية المفتوحة |
+| `CAT-17` | Legal, Policy & Regulatory Compliance | `D97` – `D102` | 6 | تدقيق اللوائح الحكومية والمشتريات وحوكمة الذكاء الاصطناعي |
+| `CAT-18` | Education, Research & Academic | `D103` – `D108` | 6 | منصات التعليم والمنح البحثية والمنهجيات العلمية |
+| `CAT-19` | Healthcare, Senior Care & Welfare | `D109` – `D114` | 6 | شبكات الرعاية العامة والصحة الإقليمية والواجهات الميسرة |
+| `CAT-20` | Industrial, Energy & Environment | `D115` – `D120` | 6 | الشبكات الذكية وبيانات ESG والمراقبة البيئية |
+| `CAT-21` | Finance, Budget & Investment | `D121` – `D126` | 6 | توزيع الميزانية العامة وتكاليف FP/MM وتكلفة التدقيق |
+| `CAT-22` | Product, UX & Service Innovation | `D127` – `D132` | 6 | تصميم تجربة المواطن وإعادة هندسة الخدمات الرقمية |
+| `CAT-23` | Program Management & PMO Operations | `D133` – `D138` | 6 | مكاتب إدارة المشاريع لـ 36 عملية ولوحات SLA/EVM |
+| `CAT-24` | Signature Design, Culture & Storytelling | `D139` – `D144` | 6 | العروض الوثائقية والرسومات المعمارية ومشاهد WebGL |
 
 ---
 
@@ -115,19 +135,21 @@ cd consulting-ppt-master
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt && python -m playwright install chromium
 
-# 1. التشخيص وسلامة المستودع وسجل 237/237 و43 حزمة (817 اختبارًا)
+# 1. التشخيص وسلامة المستودع وسجل 333/333 و58 حزمة (904 اختبارات)
 python apex_cli.py doctor
-python ci/check_source.py --require-original
+python ci/check_source.py --require-original --require-nia-catalogs
 python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json
+python apex_cli.py public-gate acceptance --out .verify/nia_acceptance.json
 python apex_cli.py selftest --out .verify/selftest
 
 # 2. حزمة مقترح RFP متعدد الملفات وبوابات B1-B10 + G1-G10
 python apex_cli.py proposal run --rfp ./notice.pdf --rfp ./rfp.hwpx --rfp ./sow.docx --out ./out_proposal --render-qa --interactive-office
 python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.hwpx
 
-# 3. مصفوفة Visual DNA (72 ملفًا) ومخرجات PM الآمنة لخط الأساس
+# 3. مصفوفة 24 فئة / 144 Visual DNA ومخرجات PM الآمنة لخط الأساس
 python apex_cli.py profiles validate
-python apex_cli.py profiles showcase --out-dir ./out_profiles
+python apex_cli.py profiles categories --v71
+python apex_cli.py profiles showcase --all --out-dir ./out_atlas
 python apex_cli.py pm run --type SI_BUILD --out ./out_pm_si --excel-recalc --render-qa --interactive-office
 
 # 4. المستندات الرسمية (.docx/.hwpx) وجسر العرض البصري وتضمين M365 دون ماكرو
@@ -142,12 +164,13 @@ python apex_cli.py live-office showcase-widgets --out-dir ./out_live
 
 <a id="منظومة-المهارات-الموحدة-42-مهارة"></a>
 
-## منظومة المهارات الموحدة (42 مهارة)
+## منظومة المهارات الموحدة (52 مهارة: 42 أساسية + 10 NIA)
 
 | الفئة | المهارات المشمولة (`skills/*/SKILL.md`) |
 |---|---|
 | **التنسيق والنواة الأساسية** (3) | `consulting-ppt-master`, `apex-execution-core`, `source-storyboard` |
 | **RFP وKB والتصميم وPM والوثائق الرسمية وجسر العرض وتضمين Office (V6.1–V7.0)** (7) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables`, `formal-document-publisher`, `visual-render-bridge`, `live-office-interactive-embed` |
+| **معايير ومنهجيات ونماذج وتدقيق وتكاليف NIA العامة (V7.1-NIA)** (10) | `public-isp-methodology`, `public-ismp-methodology`, `public-project-lifecycle`, `official-form-registry`, `deliverable-orchestrator`, `inspection-evidence-engine`, `government-cost-estimator`, `regulatory-compliance-engine`, `isp-final-review-auditor`, `contract-change-impact-engine` |
 | **السرد وصياغة المحتوى** (3) | `presentation-narrative`, `apex-korean-copywriting`, `source-style-adapter` |
 | **التوجيه الفني والأنظمة البصرية** (9) | `creative-director`, `apex-art-director`, `apex-art-direction-studio`, `studio-art-direction`, `apex-composition-director`, `apex-editorial-refinement`, `design-diversity-engine`, `visual-pattern-engine`, `apex-visual-engineering` |
 | **الإنفوجرافيك والمخططات والرسوم البيانية** (8) | `apex-infographic-first`, `apex-layered-infographic`, `apex-image-art-director`, `architecture-visualizer`, `chart-craft-director`, `data-storytelling`, `diagram-design`, `native-vector-engine` |

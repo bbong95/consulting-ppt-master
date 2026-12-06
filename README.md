@@ -7,7 +7,7 @@
 [![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#complete-52-skill-ecosystem)
 [![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
 [![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
-[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#12-category-72-profile-visual-dna-matrix)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#24-category-144-profile-visual-dna-matrix)
 
 > **Official Release `v7.0.0` (Pinned) + `v7.1.0-nia-ec` NIA Public IT Engine (Engineering Candidate)** — Preserves the certified `v7.0.0` baseline (`plugin.json` pinned at `"7.0.0"`, `42` baseline skills, `237/237` V7.0.0 acceptance IDs, `7` demo/JS assets) and extends it to **`52` unified skills**, **`58` regression suites** (`apex01`–`apex102`), **`333` acceptance IDs** (`237` V7.0.0 + `48` V7.1 + `48` NIA `NI01`–`NI48`), **`24`-Category / `144`-Profile Visual DNA**, and **`29` unified `apex_cli.py` subcommands** (including `8` lazy NIA Public IT subcommands).
 >
@@ -65,14 +65,14 @@
 
 ```mermaid
 flowchart LR
-    A["Multi-File RFP Bundle (.pdf/.hwpx/.docx/.xlsx) + 5-Format KB"] --> B["RFP Forensics, Pre-Bid Sheet & BM25/Law Hook (apex80 / apex81)"]
-    B --> C["72-Profile Visual DNA & 42 Skills (apex83)"]
-    C --> D["9-Archetype PPTX + D3 v7.9.2 HTML Bridge (apex86) & Formal .docx/.hwpx (apex85)"]
-    D --> E["Proposal Package + 1:1 Script + PM Annex (apex82) & 3-Track PM (apex84)"]
-    E --> F["Opt-In Macro-Free M365 Embed (apex87)"]
-    E --> G["Fail-Closed Gates: G1-G10 + B1-B10 + PM1-PM8 + OOXML ZIP Scan"]
+    A["Multi-File RFP Bundle (.pdf/.hwpx/.docx/.xlsx) + 5-Format KB"] --> B["RFP Forensics & Pre-Bid Sheet (apex80/81/88) + NIA Standards KB (apex96)"]
+    B --> C["24-Cat / 144-Profile Visual DNA (apex83/91) & 52 Skills"]
+    C --> D["9-Archetype PPTX + M01-M32 Motion (apex86/90/92) & Formal .docx/.hwpx (apex85/99)"]
+    D --> E["Proposal + 1:1 Script (apex82) & 3-Track PM / 36-Process Lifecycle (apex84/97/98)"]
+    E --> F["Opt-In Macro-Free M365 Embed (apex87) & Decimal Audit Cost Oracle (apex101)"]
+    E --> G["Fail-Closed Gates: G1-G10 + B1-B10 + PM1-PM8 + NI01-NI48 + OOXML ZIP Scan"]
     F --> G
-    G --> H["Release-Approved Deliverables + 237/237 Register + SBOM"]
+    G --> H["Verified Deliverables + 333 Managed Acceptance IDs + SBOM"]
 ```
 
 ---
@@ -88,17 +88,25 @@ flowchart LR
 | **Pillar E — Preserved V6.0.0 Baseline & Doctor** (`apex76` / `apex79` / `apex_cli.py`) | **60-Slide Diversity** `PASS_ZERO_SIMILARITY` (`min_distance = 11`) + **Golden E2E** `FULL_LIVE_E2E_PASS` + **Doctor** `CORE_READY` (`Python 3.13.2`, `14` Pretendard fonts, LibreOffice `26.2.2.2`, Playwright Chromium, Windows Excel/PowerPoint/Hancom COM) + 4 original demo PPTXs intact | [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) \| [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
 | **Pillar F — 237-Item Acceptance Register** (`apex64_acceptance.py`) | **`237 / 237` resolved** (`182` V6.0.0 + `25` V6.1.0 + `30` V7.0.0 `V70-001`..`V70-030`; `VERIFIED_SCOPE: 221`, `RESOLVED_SCREEN: 16`, `formal_release_eligible: true`, `errors: []`, schema `apex-v7-acceptance-register-v1`) | [v70-acceptance-checklist.md](skills/consulting-ppt-master/references/v70-acceptance-checklist.md) \| [v70-official-release-audit.md](skills/consulting-ppt-master/references/v70-official-release-audit.md) |
 
+### V7.1.0 + NIA Integrated Verification Summary
+
+| Pillar | Scope & Verified Outcome | Evidence |
+|---|---|---|
+| **58-Suite Regression** (`apex60_selftest.py`) | **`58 / 58` suites, `904 / 904` tests PASS** (`0` failures, `0` skips across `apex01`–`apex102`; GitHub Actions Linux CI runs `40` self-contained suites) | [apex60_selftest.py](skills/consulting-ppt-master/scripts/apex60_selftest.py) |
+| **24-Cat / 144-Profile Visual DNA Atlas** (`apex83` / `apex91` / `apex92`) | **`24 / 24` categories, `144 / 144` profiles (`D01`–`D144`)**, `432` profile source bindings (`design-sources/`), `M01`–`M32` semantic motion recipes & CLI `--v71` / `--all` atlas | [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) |
+| **NIA Standards, Cost Oracle & 52 Skills** (`apex96`–`apex102`) | **`52` skills** (`42` V7.0 + `10` NIA), **`333` acceptance IDs** (`237` V7.0 + `48` V7.1 + `48` `NI01`–`NI48`), `29` CLI subcommands (`27` NIA actions), **`0/120` Excel COM oracle mismatches** vs official NIA `AUD-01`–`03` XLSX (`max_abs_diff_krw = 0`), `235` + `108` live NIA board posts indexed | [v71-nia-contract.md](skills/consulting-ppt-master/references/v71-nia-contract.md) \| [v71-nia-acceptance-checklist.json](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json) |
+
 ---
 
-<a id="12-category-72-profile-visual-dna-matrix"></a>
+<a id="24-category-144-profile-visual-dna-matrix"></a>
 
-## 12-Category / 72-Profile Visual DNA Matrix
+## 24-Category / 144-Profile Visual DNA Matrix (`D01`–`D144`)
 
-All 72 profiles in [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) (`apex-design-profiles-v70`) enforce 8-pair WCAG 2.1 AA contrast (`>= 4.5:1`), CVD `Delta-E >= 15.0` separation, unique `visual_dna` geometry/typography tokens, and multi-profile deck pairing (`pair-for-proposal`).
+All **72 baseline profiles (`CAT-01`–`CAT-12`, `D01`–`D72`)** in [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) and all **72 extended NIA / domain profiles (`CAT-13`–`CAT-24`, `D73`–`D144`)** in [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) (144 total, `432` individual source bindings) enforce WCAG 2.1 AA contrast (`>= 4.5:1`), CVD separation, unique `visual_dna` tokens, and CLI access via `python apex_cli.py profiles categories --v71` and `python apex_cli.py profiles list --v71`.
 
 | Category ID | Topic Category | Profile Range | Count | Primary Use Cases |
 |---|---|---|---|---|
-| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | Boardroom proposals, ISP consulting, governance, executive keynotes (`elite-design-profiles.json` compatible) |
+| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | Boardroom proposals, ISP consulting, governance (`elite-design-profiles.json` compatible) |
 | `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | Public RFP bidding, compliance matrices, digital government, defense, smart cities |
 | `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | Cloud-native architecture, DevOps platforms, developer tooling, distributed infra |
 | `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | Foundation models, GPU compute clusters, agentic AI workflows, autonomous systems |
@@ -110,6 +118,18 @@ All 72 profiles in [design-profiles-catalog.json](skills/consulting-ppt-master/r
 | `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | Consumer platforms, hospitality brands, creative agencies, luxury retail, brand media |
 | `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | Real-time OLAP dashboards, BI reporting, observability ops, visual data explainers |
 | `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | High-impact signature covers, dark glass, tactile skeuomorphic controls, keynotes |
+| `CAT-13` | Public ISP & Information Planning | `D73` – `D78` | 6 | NIA ISP/ISMP masterplans, As-Is/To-Be roadmaps, cloud-first & budget planning |
+| `CAT-14` | Disaster Safety & Business Continuity | `D79` – `D84` | 6 | National disaster response, active-active DR topology, RTO/RPO resilience drills |
+| `CAT-15` | Cybersecurity & Privacy Governance | `D85` – `D90` | 6 | Zero-trust architecture, ISMS-P/PIPA privacy controls, SOC threat telemetry |
+| `CAT-16` | Data Governance & Analytics | `D91` – `D96` | 6 | Data mesh/lineage, metadata quality catalogs, public open-data ecosystems |
+| `CAT-17` | Legal, Policy & Regulatory Compliance | `D97` – `D102` | 6 | e-Gov statutory audits, procurement rules, public AI compliance & policy briefs |
+| `CAT-18` | Education, Research & Academic | `D103` – `D108` | 6 | EdTech platforms, university research grants, scientific methodology decks |
+| `CAT-19` | Healthcare, Senior Care & Welfare | `D109` – `D114` | 6 | Public welfare networks, regional digital health, accessible senior care UI |
+| `CAT-20` | Industrial, Energy & Environment | `D115` – `D120` | 6 | Smart grid telemetry, ESG decarbonization, SCADA & environmental monitoring |
+| `CAT-21` | Finance, Budget & Investment | `D121` – `D126` | 6 | Public budget allocation, FP/MM/audit-fee TCO analysis, investment cases |
+| `CAT-22` | Product, UX & Service Innovation | `D127` – `D132` | 6 | Citizen journey blueprints, digital service redesign, UX benchmark studies |
+| `CAT-23` | Program Management & PMO Operations | `D133` – `D138` | 6 | 36-process e-Gov PMO war-rooms, SLA/EVM control towers, audit findings tracking |
+| `CAT-24` | Signature Design, Culture & Storytelling | `D139` – `D144` | 6 | Documentary keynotes, architectural monochrome, WebGL cosmos & kinetic manifestos |
 
 ---
 
@@ -137,8 +157,8 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 
-# Verify repository integrity, 42 skills, 72 Visual DNA profiles, 237/237 SHA-256 register, and environment readiness
-python ci/check_source.py --require-original
+# Verify repository integrity, 52 skills, 144 Visual DNA sources, 237/285/333 registers, and environment readiness
+python ci/check_source.py --require-original --require-nia-catalogs
 python apex_cli.py doctor
 python apex_cli.py --help
 ```
@@ -249,16 +269,17 @@ python apex_cli.py proposal run --rfp ./notice.pdf --rfp ./rfp.hwpx --rfp ./sow.
 python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.hwpx
 ```
 
-### Example 2 — 12-Category / 72-Profile Visual DNA Matrix (`profiles`)
+### Example 2 — 24-Category / 144-Profile Visual DNA Matrix (`profiles`)
 
 ```bash
-python apex_cli.py profiles categories
-python apex_cli.py profiles list --category CAT-02
-python apex_cli.py profiles recommend public_cloud --top-k 5
-python apex_cli.py profiles pair-for-proposal public_cloud --rfp-title "Public Cloud DR Migration"
+python apex_cli.py profiles categories --v71
+python apex_cli.py profiles list --v71
+python apex_cli.py profiles list --v71 --category CAT-13
+python apex_cli.py profiles recommend public_cloud --v71 --top-k 5
+python apex_cli.py profiles pair-for-proposal public_cloud --v71 --rfp-title "Public Cloud DR Migration"
 python apex_cli.py profiles validate
-python apex_cli.py profiles showcase --out-dir ./out_profiles
-python apex_cli.py profiles export-design-md D11 --output DESIGN.md
+python apex_cli.py profiles showcase --all --out-dir ./out_atlas
+python apex_cli.py profiles export-design-md D73 --v71 --output DESIGN.md
 ```
 
 ### Example 3 — 3-Track Baseline-Safe & Execution-Tracked PM Deliverables (`pm`)

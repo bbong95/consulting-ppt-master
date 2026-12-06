@@ -7,7 +7,7 @@
 [![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#전체-52개-통합-스킬-생태계)
 [![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
 [![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
-[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#12-카테고리-72-프로파일-visual-dna-매트릭스)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#24-카테고리-144-프로파일-visual-dna-매트릭스)
 
 > **공식 릴리즈 `v7.0.0` 기반 + `v7.1.0-nia-ec` NIA 공공 정보화사업 전문 엔진 (Engineering Candidate)** — 인증된 `v7.0.0` 기준선(`plugin.json` `"7.0.0"` 고정, 기본 42개 스킬, 237개 V7.0 수용 기준, 7종 핵심 에셋)을 100% 보존하면서 **통합 52개 스킬(기본 42개 + NIA 10개)**, **58개 회귀 스위트(`apex01`~`apex102`, 904개 테스트 PASS)**, **333개 수용 기준(V7.0 237 + V7.1 48 + NIA 48 `NI01`~`NI48`)**, **24카테고리 144프로파일 Visual DNA**, **29개 통합 CLI 하위 명령(신규 NIA 8종 포함)**으로 확장했습니다.
 >
@@ -65,19 +65,19 @@
 
 ```mermaid
 flowchart LR
-    A["다중 파일 RFP 번들 (.pdf/.hwpx/.docx/.xlsx) + 5포맷 KB"] --> B["RFP 포렌식, 사전질의서 및 BM25/법령 훅 (apex80 / apex81)"]
-    B --> C["72프로파일 Visual DNA 및 42개 스킬 (apex83)"]
-    C --> D["9아키타입 PPTX + D3 v7.9.2 HTML 브리지 (apex86) & 공식 .docx/.hwpx (apex85)"]
-    D --> E["제안 패키지 + 1:1 스크립트 + PM 부록 (apex82) & 3트랙 PM (apex84)"]
-    E --> F["옵트인 무매크로 M365 라이브 오피스 임베드 (apex87)"]
-    E --> G["Fail-Closed 게이트: G1-G10 + B1-B10 + PM1-PM8 + OOXML ZIP 스캔"]
+    A["다중 파일 RFP 번들 (.pdf/.hwpx/.docx/.xlsx) + 5포맷 KB"] --> B["RFP 포렌식/사전질의서 (apex80/81/88) + NIA 표준 KB (apex96)"]
+    B --> C["24카테고리 144프로파일 Visual DNA (apex83/91) 및 52개 스킬"]
+    C --> D["9아키타입 PPTX + M01~M32 모션 (apex86/90/92) + 공식 .docx/.hwpx (apex85/99)"]
+    D --> E["제안서/스크립트 (apex82) + 3트랙 PM / 36프로세스 생애주기 (apex84/97/98)"]
+    E --> F["무매크로 M365 임베드 (apex87) + 순수 Decimal 대가산정 오라클 (apex101)"]
+    E --> G["Fail-Closed 게이트: G1-G10 + B1-B10 + PM1-PM8 + NI01-NI48 + OOXML ZIP 스캔"]
     F --> G
-    G --> H["배포 승인 산출물 + 237/237 수용 원장 + SBOM"]
+    G --> H["검증 산출물 + 333항목 수용 원장 + SBOM"]
 ```
 
 ---
 
-## 공식 V7.0.0 인증 요약
+## 공식 V7.0.0 인증 요약 (보존 기준선)
 
 | 검증 영역 | 범위 및 실측 결과 | 증적 문서 |
 |---|---|---|
@@ -88,28 +88,48 @@ flowchart LR
 | **Pillar E — V6.0.0 기준선 및 `doctor` 진단** (`apex76` / `apex79` / `apex_cli.py`) | **60장 다양성** `PASS_ZERO_SIMILARITY`(`min_distance = 11`) + **골든 E2E** `FULL_LIVE_E2E_PASS` + **Doctor** `CORE_READY`(`Python 3.13.2`, Pretendard `14`종, LibreOffice `26.2.2.2`, Playwright Chromium, Windows Excel/PowerPoint/한컴 COM) + 원본 데모 PPTX 4종 무손상 | [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) \| [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
 | **Pillar F — 237항목 수용 원장** (`apex64_acceptance.py`) | **`237 / 237` 전항목 해소** (V6.0.0 `182` + V6.1.0 `25` + V7.0.0 `30` `V70-001`~`V70-030`; `VERIFIED_SCOPE: 221`, `RESOLVED_SCREEN: 16`, `formal_release_eligible: true`, `errors: []`, 스키마 `apex-v7-acceptance-register-v1`) | [v70-acceptance-checklist.md](skills/consulting-ppt-master/references/v70-acceptance-checklist.md) \| [v70-official-release-audit.md](skills/consulting-ppt-master/references/v70-official-release-audit.md) |
 
+### V7.1.0 + NIA 통합 검증 요약
+
+| 검증 영역 | 범위 및 실측 결과 | 증적 문서 |
+|---|---|---|
+| **58개 스위트 통합 회귀** (`apex60_selftest.py`) | **`58 / 58` 스위트, `904 / 904` 테스트 PASS** (`0` 실패, `0` 스킵, `apex01`~`apex102` 전수 통과; GitHub Actions CI `40`개 모듈 자동 실행) | [apex60_selftest.py](skills/consulting-ppt-master/scripts/apex60_selftest.py) |
+| **24카테고리 144프로파일 Visual DNA 아틀라스** (`apex83` / `apex91`) | **`24 / 24` 카테고리, `144 / 144` 프로파일 (`D01`~`D144`)**, `432`건 출처 바인딩, `M01`~`M32` 모션, CLI `--v71` / `--all` 아틀라스 지원 | [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) |
+| **52개 스킬, 333개 수용 ID 및 Excel COM 오라클** (`apex96`~`102`) | **`52`개 스킬**(기존 42 + NIA 10), **`333`개 수용 ID**(`NI01`~`NI48` 포함), NIA `AUD-01`~`03` 실물 XLSX 40벡터 Excel COM 대사 **불일치 `0 / 120`건(`max_abs_diff_krw = 0`)**, 게시판 `235 + 108`건 실수집 | [v71-nia-contract.md](skills/consulting-ppt-master/references/v71-nia-contract.md) \| [v71-nia-acceptance-checklist.json](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json) |
+
 ---
 
-<a id="12-카테고리-72-프로파일-visual-dna-매트릭스"></a>
+<a id="24-카테고리-144-프로파일-visual-dna-매트릭스"></a>
 
-## 12카테고리 / 72프로파일 Visual DNA 매트릭스
+## 24카테고리 / 144프로파일 Visual DNA 매트릭스 (`D01`~`D144`)
 
-[design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json)(`apex-design-profiles-v70`)의 72개 프로파일은 8쌍 WCAG 2.1 AA(4.5:1 이상), CVD 색각이상 분리(`Delta-E >= 15.0`), 고유 `visual_dna` 기하/서체 토큰 검증을 통과했으며 장표 역할별 멀티 프로파일 페어링(`pair-for-proposal`)을 지원합니다.
+[design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json)(`V7.0.0` 기본 72종 `CAT-01`~`CAT-12`)과 [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json)(`V7.1.0-NIA` 확장 72종 포함 전체 144종 `CAT-01`~`CAT-24`, 출처 432건 바인딩)을 `python apex_cli.py profiles categories --v71` 및 `python apex_cli.py profiles list --v71`로 바로 조회하고 페어링할 수 있습니다.
 
-| 카테고리 ID | 주제 영역 (한국어) | 영문 주제명 | 프로파일 범위 | 개수 |
-|---|---|---|---|---|
-| `CAT-01` | 핵심 컨설팅 및 임원 전략 | Core Consulting & Executive Strategy | `D01` ~ `D10` | 10 |
-| `CAT-02` | 공공 부문 거브테크 및 RFP 입찰 | Public Sector, Gov-Tech & RFP Bidding | `D11` ~ `D16` | 6 |
-| `CAT-03` | 엔터프라이즈 클라우드 및 개발 인프라 | Enterprise Cloud, DevTools & Infrastructure | `D17` ~ `D22` | 6 |
-| `CAT-04` | 인공지능 딥테크 및 사이버네틱스 | AI, Deep-Tech & Cybernetic Systems | `D23` ~ `D28` | 6 |
-| `CAT-05` | 금융 은행 핀테크 및 투자자 IR | Finance, Banking, Fintech & IR | `D29` ~ `D34` | 6 |
-| `CAT-06` | 에디토리얼 출판 미디어 및 연구 | Editorial, Publishing, Media & Research | `D35` ~ `D40` | 6 |
-| `CAT-07` | SaaS 프로덕트 및 워크스페이스 | SaaS, Product & Workspace Design | `D41` ~ `D46` | 6 |
-| `CAT-08` | 헬스케어 바이오 제약 및 생명과학 | Healthcare, Bio-Pharma & Life Sciences | `D47` ~ `D51` | 5 |
-| `CAT-09` | 제조 모빌리티 에너지 및 산업 | Manufacturing, Mobility, Energy & Industrial | `D52` ~ `D57` | 6 |
-| `CAT-10` | 커머스 리테일 브랜드 및 에이전시 | Commerce, Retail, Brand & Agency | `D58` ~ `D62` | 5 |
-| `CAT-11` | 데이터 시각화 BI 및 임원 대시보드 | Data Visualization, BI & Executive Dashboards | `D63` ~ `D67` | 5 |
-| `CAT-12` | 아트 디렉션 시그니처 및 감성 연출 | Atmospheric, Tactile & Signature Art Direction | `D68` ~ `D72` | 5 |
+| 카테고리 ID | 주제 영역 (한국어) | 영문 주제명 | 프로파일 범위 | 개수 | 주요 활용 분야 |
+|---|---|---|---|---|---|
+| `CAT-01` | 핵심 컨설팅 및 임원 전략 | Core Consulting & Executive Strategy | `D01` ~ `D10` | 10 | 이사회 보고, ISP 전략, 거버넌스 (`elite-design-profiles.json` 호환) |
+| `CAT-02` | 공공 부문 거브테크 및 RFP 입찰 | Public Sector, Gov-Tech & RFP Bidding | `D11` ~ `D16` | 6 | 공공 RFP 입찰, 준거성 매트릭스, 디지털 정부, 스마트시티 |
+| `CAT-03` | 엔터프라이즈 클라우드 및 개발 인프라 | Enterprise Cloud, DevTools & Infrastructure | `D17` ~ `D22` | 6 | 클라우드 네이티브 아키텍처, DevOps 플랫폼, 분산 인프라 |
+| `CAT-04` | 인공지능 딥테크 및 사이버네틱스 | AI, Deep-Tech & Cybernetic Systems | `D23` ~ `D28` | 6 | 파운데이션 모델, GPU 클러스터, 에이전틱 AI 워크플로우 |
+| `CAT-05` | 금융 은행 핀테크 및 투자자 IR | Finance, Banking, Fintech & IR | `D29` ~ `D34` | 6 | 결제, 기관 금융, 디지털 자산, 투자자 IR |
+| `CAT-06` | 에디토리얼 출판 미디어 및 연구 | Editorial, Publishing, Media & Research | `D35` ~ `D40` | 6 | 연구 보고서, 정책 브리프, 스위스 타이포그래피 그리드 |
+| `CAT-07` | SaaS 프로덕트 및 워크스페이스 | SaaS, Product & Workspace Design | `D41` ~ `D46` | 6 | B2B SaaS 로드맵, 협업 워크스페이스, 텔레메트리 UI |
+| `CAT-08` | 헬스케어 바이오 제약 및 생명과학 | Healthcare, Bio-Pharma & Life Sciences | `D47` ~ `D51` | 5 | 임상시험, 제약 R&D, 병원 EMR, 유전체 분석 |
+| `CAT-09` | 제조 모빌리티 에너지 및 산업 | Manufacturing, Mobility, Energy & Industrial | `D52` ~ `D57` | 6 | 스마트 팩토리, 모빌리티, 항공우주, 청정에너지 ESG |
+| `CAT-10` | 커머스 리테일 브랜드 및 에이전시 | Commerce, Retail, Brand & Agency | `D58` ~ `D62` | 5 | 커머스 플랫폼, 호스피탈리티, 브랜드 에이전시 |
+| `CAT-11` | 데이터 시각화 BI 및 임원 대시보드 | Data Visualization, BI & Executive Dashboards | `D63` ~ `D67` | 5 | 실시간 OLAP 대시보드, BI 리포트, 관측성 운영 |
+| `CAT-12` | 아트 디렉션 시그니처 및 감성 연출 | Atmospheric, Tactile & Signature Art Direction | `D68` ~ `D72` | 5 | 시그니처 표지, 다크 글래스, 촉감형 키노트 |
+| `CAT-13` | 공공 ISP 및 정보화 기획 | Public ISP & Information Planning | `D73` ~ `D78` | 6 | NIA ISP/ISMP 마스터플랜, 현황 목표 설계, 클라우드 전환 로드맵 |
+| `CAT-14` | 재난안전 및 업무연속성 | Disaster Safety & Business Continuity | `D79` ~ `D84` | 6 | 국가재난관리, DR 아키텍처 토폴로지, RTO/RPO 복구 훈련 |
+| `CAT-15` | 사이버보안 및 개인정보 | Cybersecurity & Privacy Governance | `D85` ~ `D90` | 6 | 제로트러스트, ISMS-P 및 개인정보 보호, SOC 보안 관제 |
+| `CAT-16` | 데이터 거버넌스 및 분석 | Data Governance & Analytics | `D91` ~ `D96` | 6 | 데이터 리니지, 품질 카탈로그, 공공 데이터 개방 체계 |
+| `CAT-17` | 법률 정책 및 규제 | Legal, Policy & Regulatory Compliance | `D97` ~ `D102` | 6 | 전자정부 법령 감사, 조달 규정, 공공 AI 규제 준수 |
+| `CAT-18` | 교육 연구 및 학술 발표 | Education, Research & Academic | `D103` ~ `D108` | 6 | 에듀테크 플랫폼, 학술 연구 과제, 방법론 아키텍처 |
+| `CAT-19` | 보건의료 고령친화 및 복지 | Healthcare, Senior Care & Welfare | `D109` ~ `D114` | 6 | 공공 복지 연계망, 지역 의료, 고령친화 접근성 UI |
+| `CAT-20` | 산업 에너지 및 환경 | Industrial, Energy & Environment | `D115` ~ `D120` | 6 | 스마트 그리드 텔레메트리, ESG 탄소중립, 환경 모니터링 |
+| `CAT-21` | 금융 예산 및 투자 의사결정 | Finance, Budget & Investment | `D121` ~ `D126` | 6 | 공공 예산 배분, FP/MM 및 감리대가 TCO 분석, 투자 심의 |
+| `CAT-22` | 제품 UX 및 서비스 혁신 | Product, UX & Service Innovation | `D127` ~ `D132` | 6 | 대국민 여정 청사진, 디지털 행정 서비스 혁신, UX 벤치마크 |
+| `CAT-23` | 사업관리 운영 및 PMO | Program Management & PMO Operations | `D133` ~ `D138` | 6 | 36프로세스 전자정부 PMO 상황실, SLA/EVM 통제판, 감리 이행점검 |
+| `CAT-24` | 시그니처 디자인 문화 및 스토리텔링 | Signature Design, Culture & Storytelling | `D139` ~ `D144` | 6 | 다큐멘터리 키노트, 건축 모노크롬 도면, WebGL 코스모스 |
 
 ---
 
@@ -137,8 +157,8 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 
-# 저장소 무결성, 42개 스킬, 72 Visual DNA 프로파일, 237/237 SHA-256 수용 원장 및 환경 진단
-python ci/check_source.py --require-original
+# 저장소 무결성, 52개 스킬, 144 Visual DNA 출처, 237/285/333 수용 원장 및 환경 진단
+python ci/check_source.py --require-original --require-nia-catalogs
 python apex_cli.py doctor
 python apex_cli.py --help
 ```
@@ -176,7 +196,7 @@ python apex_cli.py doctor
 
 ### 방법 3 — 통합 전역 멀티 LLM 스킬 설치 (`~/.agents/skills/` SSOT)
 
-**42개 스킬**을 단일 진실 공급원(`~/.agents/skills/`)에 한 번 설치하고, 사용 중인 모든 AI 에이전트와 자동 연결합니다.
+**52개 스킬**을 단일 진실 공급원(`~/.agents/skills/`)에 한 번 설치하고, 사용 중인 모든 AI 에이전트와 자동 연결합니다.
 
 | 호스트 / 에이전트 | 저장소 내 연동 파일 | 전역 스킬 경로 |
 |---|---|---|
@@ -249,16 +269,17 @@ python apex_cli.py proposal run --rfp ./notice.pdf --rfp ./rfp.hwpx --rfp ./sow.
 python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.hwpx
 ```
 
-### 예시 2 — 12카테고리 72프로파일 Visual DNA 매트릭스 (`profiles`)
+### 예시 2 — 24카테고리 144프로파일 Visual DNA 매트릭스 (`profiles`)
 
 ```bash
-python apex_cli.py profiles categories
-python apex_cli.py profiles list --category CAT-02
-python apex_cli.py profiles recommend public_cloud --top-k 5
-python apex_cli.py profiles pair-for-proposal public_cloud --rfp-title "공공 클라우드 DR 전환"
+python apex_cli.py profiles categories --v71
+python apex_cli.py profiles list --v71
+python apex_cli.py profiles list --v71 --category CAT-13
+python apex_cli.py profiles recommend public_cloud --v71 --top-k 5
+python apex_cli.py profiles pair-for-proposal public_cloud --v71 --rfp-title "공공 클라우드 DR 전환"
 python apex_cli.py profiles validate
-python apex_cli.py profiles showcase --out-dir ./out_profiles
-python apex_cli.py profiles export-design-md D11 --output DESIGN.md
+python apex_cli.py profiles showcase --all --out-dir ./out_atlas
+python apex_cli.py profiles export-design-md D73 --v71 --output DESIGN.md
 ```
 
 ### 예시 3 — 3트랙 기준선 안전 및 실적 추적 PM 산출물 (`pm`)

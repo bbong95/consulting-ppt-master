@@ -7,7 +7,7 @@
 [![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#42種類の統合スキルエコシステム)
 [![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
 [![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
-[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#12カテゴリ72プロファイルvisual-dnaマトリクス)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#24カテゴリ144プロファイルvisual-dnaマトリクス)
 
 > **公式リリース `v7.0.0` 維持 + `v7.1.0-nia-ec` NIA 公共情報化エンジン (Engineering Candidate)** — `v7.0.0` 基準（`42` 基底スキル、`237` 受入 ID、`7` 重要アセット）を保護しつつ、**`52` 統合スキル**、**`58` 回帰スイート (`apex01`–`apex102`, `904` テスト PASS)**、**`333` 受入 ID (`NI01`–`NI48` 含む)**、**`24` カテゴリ / `144` Visual DNA プロファイル**、**`29` 統合 CLI サブコマンド（NIA 8 コマンド含む）**へ拡張しました。
 >
@@ -74,28 +74,48 @@ flowchart LR
 | **Pillar E — V6.0.0 ベースライン & `doctor`** (`apex76` / `apex79` / `apex_cli.py`) | **60 枚視覚多様性** `PASS_ZERO_SIMILARITY` + **ゴールデン E2E** `FULL_LIVE_E2E_PASS` + **Doctor** `CORE_READY`（`Python 3.13.2`、Pretendard `14` 種、LibreOffice `26.2.2.2`、Playwright Chromium、Windows COM）+ 原典デモ PPTX 4 種無変更 | [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) \| [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
 | **Pillar F — 237 項目受入台帳** (`apex64_acceptance.py`) | **`237 / 237` 全項目解決済み**（`182` V6.0.0 + `25` V6.1.0 + `30` V7.0.0 `V70-001`..`V70-030`；`VERIFIED_SCOPE: 221`、`RESOLVED_SCREEN: 16`、`formal_release_eligible: true`、`errors: []`、スキーマ `apex-v7-acceptance-register-v1`） | [v70-acceptance-checklist.md](skills/consulting-ppt-master/references/v70-acceptance-checklist.md) \| [v70-official-release-audit.md](skills/consulting-ppt-master/references/v70-official-release-audit.md) |
 
+### V7.1.0 + NIA 統合検証サマリー
+
+| 検証項目 | 範囲および検証結果 | 証跡ドキュメント |
+|---|---|---|
+| **58 スイート全回帰テスト** (`apex60_selftest.py`) | **`58 / 58` スイート、`904 / 904` テスト PASS**（`0` 失敗、`0` スキップ；GitHub Actions CI では自己完結 `40` モジュールを実行） | [apex60_selftest.py](skills/consulting-ppt-master/scripts/apex60_selftest.py) |
+| **24 カテゴリ / 144 Visual DNA アトラス** (`apex83` / `apex91`) | **`24 / 24` カテゴリ、`144 / 144` プロファイル (`D01`–`D144`)**、`432` 出典バインディング、`M01`–`M32` モーション、`--v71` / `--all` CLI 対応 | [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) |
+| **52 スキル・333 受入 ID・Excel COM オラクル** (`apex96`–`102`) | **`52` スキル**（基底 `42` + NIA `10`）、**`333` 受入 ID**（`NI01`–`NI48` 含む）、**`0 / 120` Excel COM 差異**（NIA 公式 `AUD-01`–`03` XLSX、`max_abs_diff_krw = 0`） | [v71-nia-contract.md](skills/consulting-ppt-master/references/v71-nia-contract.md) \| [v71-nia-acceptance-checklist.json](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json) |
+
 ---
 
-<a id="12カテゴリ72プロファイルvisual-dnaマトリクス"></a>
+<a id="24カテゴリ144プロファイルvisual-dnaマトリクス"></a>
 
-## 12 カテゴリ / 72 プロファイル Visual DNA マトリクス
+## 24 カテゴリ / 144 プロファイル Visual DNA マトリクス (`D01`–`D144`)
 
-[design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json)（`apex-design-profiles-v70`）の全 72 プロファイルが 8 ペア WCAG 2.1 AA（>= 4.5:1）と CVD 分離（`Delta-E >= 15.0`）をクリアしています。
+[design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json)（V7.0 基底 `CAT-01`–`12`, `D01`–`D72`）および [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json)（V7.1-NIA 拡張 `CAT-13`–`24`, `D73`–`D144`、計 144 種 / 432 出典）を WCAG 2.1 AA・CVD 分離で検証済みです（`python apex_cli.py profiles categories --v71`）。
 
 | カテゴリ ID | トピックカテゴリ | プロファイル範囲 | 数 | 主な用途 |
 |---|---|---|---|---|
-| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | 取締役会資料、ISP 戦略、ガバナンス（`elite-design-profiles.json` 互換） |
-| `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | 公共 RFP 入札、要件準拠表、デジタル政府、防衛・スマートシティ |
-| `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | クラウドネイティブ設計、DevOps 基盤、分散インフラ・DR |
-| `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | 基盤モデル、GPU クラスタ、エージェンティック AI、自律システム |
-| `CAT-05` | Finance, Banking, Fintech & IR | `D29` – `D34` | 6 | 決済、機関銀行、デジタル資産、クロスボーダー決済、投資家向け IR |
-| `CAT-06` | Editorial, Publishing, Media & Research | `D35` – `D40` | 6 | 研究モノグラフ、調査ブリーフ、学術誌、スイス・タイポグラフィ |
-| `CAT-07` | SaaS, Product & Workspace Design | `D41` – `D46` | 6 | B2B SaaS 製品、協業ワークスペース、テレメトリ分析、コマンド UI |
-| `CAT-08` | Healthcare, Bio-Pharma & Life Sciences | `D47` – `D51` | 5 | 臨床試験、製薬 R&D、病院 EMR 基盤、ゲノミクス、医療ケア |
-| `CAT-09` | Manufacturing, Mobility, Energy & Industrial | `D52` – `D57` | 6 | 自動車、航空宇宙テレメトリ、スマート工場、クリーンエネルギー ESG |
-| `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | 消費者プラットフォーム、ホスピタリティ、クリエイティブ・リテール |
-| `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | リアルタイム OLAP、BI レポート、オブザーバビリティ運用、データ解説 |
-| `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | シグネチャー表紙、ダークグラス、タクタイル表現、キーノート |
+| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | 取締役会資料、ISP 戦略、ガバナンス |
+| `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | 公共 RFP 入札、準拠表、デジタル政府 |
+| `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | クラウドネイティブ、DevOps、分散 DR 基盤 |
+| `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | 基盤モデル、GPU クラスタ、エージェント AI |
+| `CAT-05` | Finance, Banking, Fintech & IR | `D29` – `D34` | 6 | 決済、機関銀行、デジタル資産、投資家向け IR |
+| `CAT-06` | Editorial, Publishing, Media & Research | `D35` – `D40` | 6 | 研究モノグラフ、政策ブリーフ、スイスグリッド |
+| `CAT-07` | SaaS, Product & Workspace Design | `D41` – `D46` | 6 | B2B SaaS、協業ワークスペース、テレメトリ |
+| `CAT-08` | Healthcare, Bio-Pharma & Life Sciences | `D47` – `D51` | 5 | 臨床試験、製薬 R&D、病院 EMR、ゲノミクス |
+| `CAT-09` | Manufacturing, Mobility, Energy & Industrial | `D52` – `D57` | 6 | 自動車・航空、スマート工場、クリーンエネルギー |
+| `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | リテール、ホスピタリティ、クリエイティブ |
+| `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | リアルタイム OLAP、BI、オブザーバビリティ |
+| `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | シグネチャー表紙、ダークグラス、キーノート |
+| `CAT-13` | Public ISP & Information Planning | `D73` – `D78` | 6 | NIA ISP/ISMP 計画、現状・目標設計、クラウド移行 |
+| `CAT-14` | Disaster Safety & Business Continuity | `D79` – `D84` | 6 | 国家災害対応、DR トポロジ、RTO/RPO 事業継続 |
+| `CAT-15` | Cybersecurity & Privacy Governance | `D85` – `D90` | 6 | ゼロトラスト、ISMS-P/個人情報管理、SOC 分析 |
+| `CAT-16` | Data Governance & Analytics | `D91` – `D96` | 6 | データリネージ、品質カタログ、公共データ基盤 |
+| `CAT-17` | Legal, Policy & Regulatory Compliance | `D97` – `D102` | 6 | 電子政府法令監査、調達規程、公共 AI 準拠 |
+| `CAT-18` | Education, Research & Academic | `D103` – `D108` | 6 | EdTech 基盤、学術研究費、方法論ブリーフ |
+| `CAT-19` | Healthcare, Senior Care & Welfare | `D109` – `D114` | 6 | 公共福祉連携、地域医療、シニア向け UI |
+| `CAT-20` | Industrial, Energy & Environment | `D115` – `D120` | 6 | スマートグリッド、ESG 脱炭素、環境監視 |
+| `CAT-21` | Finance, Budget & Investment | `D121` – `D126` | 6 | 公共予算配分、FP/MM・監理対価 TCO、投資評価 |
+| `CAT-22` | Product, UX & Service Innovation | `D127` – `D132` | 6 | 国民サービス設計、UX ベンチマーク、DX 刷新 |
+| `CAT-23` | Program Management & PMO Operations | `D133` – `D138` | 6 | 36 プロセス PMO ウォールーム、SLA/EVM 管理 |
+| `CAT-24` | Signature Design, Culture & Storytelling | `D139` – `D144` | 6 | ドキュメンタリー、建築図面、WebGL 3D 表現 |
 
 ---
 
@@ -108,19 +128,21 @@ python3 -m venv .venv && source .venv/bin/activate
 python -m pip install --upgrade pip && python -m pip install -r requirements.txt
 python -m playwright install chromium
 
-# 1. 環境診断・整合性検証・237 項目台帳・43 スイート (817 テスト)
+# 1. 環境診断・整合性検証・333 項目台帳・58 スイート (904 テスト)
 python apex_cli.py doctor
-python ci/check_source.py --require-original
+python ci/check_source.py --require-original --require-nia-catalogs
 python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json
+python apex_cli.py public-gate acceptance --out .verify/nia_acceptance.json
 python apex_cli.py selftest --out .verify/selftest
 
 # 2. 複数ファイル RFP-to-Proposal パッケージ & ゲート検証
 python apex_cli.py proposal run --rfp ./notice.pdf --rfp ./rfp.hwpx --rfp ./sow.docx --out ./out_proposal --render-qa --interactive-office
 python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.hwpx
 
-# 3. Visual DNA 72 プロファイル & 3 トラック PM 成果物
+# 3. 24 カテゴリ / 144 Visual DNA アトラス & 3 トラック PM 成果物
 python apex_cli.py profiles validate
-python apex_cli.py profiles showcase --out-dir ./out_profiles
+python apex_cli.py profiles categories --v71
+python apex_cli.py profiles showcase --all --out-dir ./out_atlas
 python apex_cli.py pm run --type SI_BUILD --out ./out_pm_si --excel-recalc --render-qa --interactive-office
 
 # 4. 公式文書 (.docx/.hwpx)・視覚ブリッジ (9アーキタイプ/D3)・無マクロ M365 埋込
@@ -129,8 +151,8 @@ python apex_cli.py visual compose-pptx ./specs.json --out-pptx ./out_visual.pptx
 python apex_cli.py live-office showcase-widgets --out-dir ./out_live
 ```
 
-- **公式リリース ZIP (`v7.0.0`)**: [GitHub Releases (`v7.0.0`)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0)
-- **統合グローバル SSOT**: `skills/` 配下の全 **42 スキル** を `~/.agents/skills/` へコピーし、Claude Code（[CLAUDE.md](CLAUDE.md)）/ Codex（[AGENTS.md](AGENTS.md)）/ Gemini CLI（[GEMINI.md](GEMINI.md)）/ Cursor / Windsurf へリンクしてください（スクリプトは [README.md](README.md) 参照）。
+- **リリース ZIP**: [GitHub Releases](https://github.com/bbong95/consulting-ppt-master/releases) から最新版をダウンロードしてください。
+- **統合グローバル SSOT**: `skills/` 配下の全 **52 スキル** を `~/.agents/skills/` へコピーし、Claude Code（[CLAUDE.md](CLAUDE.md)）/ Codex（[AGENTS.md](AGENTS.md)）/ Gemini CLI（[GEMINI.md](GEMINI.md)）/ Cursor / Windsurf へリンクしてください（スクリプトは [README.md](README.md) 参照）。
 
 ### AI エージェント自然言語プロンプト例（1 文実行 UX）
 
@@ -143,12 +165,13 @@ python apex_cli.py live-office showcase-widgets --out-dir ./out_live
 
 <a id="42種類の統合スキルエコシステム"></a>
 
-## 42 種類の統合スキルエコシステム
+## 52 種類の統合スキルエコシステム (基底 42 + NIA 10)
 
 | カテゴリ | スキル名 (`skills/*/SKILL.md`) |
 |---|---|
 | **オーケストレーション・コア** (3) | `consulting-ppt-master`, `apex-execution-core`, `source-storyboard` |
 | **RFP 提案・KB・Visual DNA・PM・公式文書・視覚・ライブオフィス (V6.1–V7.0)** (7) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables`, `formal-document-publisher`, `visual-render-bridge`, `live-office-interactive-embed` |
+| **NIA 公共標準・方法論・生計・書式・検査・対価・監理 (V7.1-NIA)** (10) | `public-isp-methodology`, `public-ismp-methodology`, `public-project-lifecycle`, `official-form-registry`, `deliverable-orchestrator`, `inspection-evidence-engine`, `government-cost-estimator`, `regulatory-compliance-engine`, `isp-final-review-auditor`, `contract-change-impact-engine` |
 | **構成・コピーライティング** (3) | `presentation-narrative`, `apex-korean-copywriting`, `source-style-adapter` |
 | **アートディレクション・視覚体系** (9) | `creative-director`, `apex-art-director`, `apex-art-direction-studio`, `studio-art-direction`, `apex-composition-director`, `apex-editorial-refinement`, `design-diversity-engine`, `visual-pattern-engine`, `apex-visual-engineering` |
 | **インフォグラフィック・図解・チャート** (8) | `apex-infographic-first`, `apex-layered-infographic`, `apex-image-art-director`, `architecture-visualizer`, `chart-craft-director`, `data-storytelling`, `diagram-design`, `native-vector-engine` |

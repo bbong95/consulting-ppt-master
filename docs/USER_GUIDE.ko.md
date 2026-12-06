@@ -15,7 +15,7 @@
 |---|---|
 | **다중 파일 RFP로 1문장 만에 입찰 제안서 패키지 만들기** | [시나리오 A: 1문장 RFP-to-Proposal 통합 패키지](#시나리오-a-1문장-rfp-to-proposal-10대-산출물-패키지) |
 | **구축(SI) / ISP / 유지보수 기준선 안전 PM 산출물 일괄 생성하기** | [시나리오 B: 3트랙 기준선 안전 사업관리(PM) 산출물 패키지](#시나리오-b-3트랙-사업관리pm-산출물-패키지) |
-| **12개 주제 카테고리 / 72개 Visual DNA 프로파일 고르기** | [12카테고리 72프로파일 Visual DNA 매트릭스](#12카테고리-72프로파일-디자인-매트릭스) |
+| **24개 주제 카테고리 / 144개 Visual DNA 프로파일 고르기** | [24카테고리 144프로파일 Visual DNA 매트릭스](#24카테고리-144프로파일-디자인-매트릭스) |
 | **회사 로고와 기존 양식(템플릿)은 그대로 두고 내용만 채우기** | [시나리오 D: 회사 기존 템플릿 안전하게 채우기](#시나리오-d-회사-기존-템플릿-안전하게-채우기) |
 | **이미 만든 PPT의 겹침, 오탈자, 차트만 깔끔하게 손보기** | [시나리오 E: 기존 PPT 다듬고 차트 업그레이드하기](#시나리오-e-기존-ppt-초안-다듬고-차트-업그레이드하기) |
 | **NIA 공공 정보화사업(ISP/ISMP/감리/대가/공식서식) 수행하기** | [시나리오 H: NIA 공공 정보화사업 전문 엔진 (`V7.1.0-NIA`)](#시나리오-h-nia-공공-정보화사업-전문-엔진-v710-nia) |
@@ -61,11 +61,11 @@
 
 ---
 
-<a id="12카테고리-72프로파일-디자인-매트릭스"></a>
+<a id="24카테고리-144프로파일-디자인-매트릭스"></a>
 
-## 12카테고리 72프로파일 Visual DNA 매트릭스 (`D01`~`D72`)
+## 24카테고리 / 144프로파일 Visual DNA 매트릭스 (`D01`~`D144`)
 
-V7.0.0은 [design-profiles-catalog.json](../skills/consulting-ppt-master/references/design-profiles-catalog.json)(`apex-design-profiles-v70`)의 **72개 프로파일** 전체에 고유 `visual_dna` 기하/서체 규칙, **8쌍 WCAG 2.1 AA(4.5:1 이상)** 대비(`accent_on_bg`, `accent_on_surface`, `on_accent`, `on_highlight` 포함), 그리고 **CVD 색각이상 분리(`Delta-E >= 15.0`)** 검증을 적용했습니다.
+[design-profiles-catalog.json](../skills/consulting-ppt-master/references/design-profiles-catalog.json)(V7.0.0 기준 72종 `D01`~`D72`)과 [design-profiles-catalog-v71.json](../skills/consulting-ppt-master/references/design-profiles-catalog-v71.json)(V7.1.0-NIA 통합 144종 `D01`~`D144`, `432`건 출처 바인딩) 전체에 고유 `visual_dna` 기하/서체 규칙, WCAG 2.1 AA 대비, CVD 색각이상 분리 검증을 적용했습니다. `python apex_cli.py profiles categories --v71`로 전체 조회할 수 있습니다.
 
 | 카테고리 ID | 주제 영역 (한국어) | 영문 주제명 | 프로파일 |
 |---|---|---|---|
@@ -81,6 +81,18 @@ V7.0.0은 [design-profiles-catalog.json](../skills/consulting-ppt-master/referen
 | `CAT-10` | 커머스 리테일 브랜드 및 에이전시 | Commerce, Retail, Brand & Agency | `D58`~`D62` |
 | `CAT-11` | 데이터 시각화 BI 및 임원 대시보드 | Data Visualization, BI & Executive Dashboards | `D63`~`D67` |
 | `CAT-12` | 아트 디렉션 시그니처 및 감성 연출 | Atmospheric, Tactile & Signature Art Direction | `D68`~`D72` |
+| `CAT-13` | 공공 ISP 및 정보화 기획 | Public ISP & Information Planning | `D73`~`D78` |
+| `CAT-14` | 재난안전 및 업무연속성 | Disaster Safety & Business Continuity | `D79`~`D84` |
+| `CAT-15` | 사이버보안 및 개인정보 | Cybersecurity & Privacy Governance | `D85`~`D90` |
+| `CAT-16` | 데이터 거버넌스 및 분석 | Data Governance & Analytics | `D91`~`D96` |
+| `CAT-17` | 법률 정책 및 규제 | Legal, Policy & Regulatory Compliance | `D97`~`D102` |
+| `CAT-18` | 교육 연구 및 학술 발표 | Education, Research & Academic | `D103`~`D108` |
+| `CAT-19` | 보건의료 고령친화 및 복지 | Healthcare, Senior Care & Welfare | `D109`~`D114` |
+| `CAT-20` | 산업 에너지 및 환경 | Industrial, Energy & Environment | `D115`~`D120` |
+| `CAT-21` | 금융 예산 및 투자 의사결정 | Finance, Budget & Investment | `D121`~`D126` |
+| `CAT-22` | 제품 UX 및 서비스 혁신 | Product, UX & Service Innovation | `D127`~`D132` |
+| `CAT-23` | 사업관리 운영 및 PMO | Program Management & PMO Operations | `D133`~`D138` |
+| `CAT-24` | 시그니처 디자인 문화 및 스토리텔링 | Signature Design, Culture & Storytelling | `D139`~`D144` |
 
 ---
 
@@ -101,12 +113,12 @@ Set-Location consulting-ppt-master
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 
-# 3) 정상 설치 및 환경 진단 확인 (42개 스킬, 72 Visual DNA, 237/237 원장 -> "0 issue(s)" + CORE_READY!)
-python ci/check_source.py --require-original
+# 3) 정상 설치 및 환경 진단 확인 (52개 스킬, 144 Visual DNA, 237/285/333 원장 -> "0 issue(s)" + CORE_READY!)
+python ci/check_source.py --require-original --require-nia-catalogs
 python apex_cli.py doctor
 ```
 
-**Windows에서 내가 쓰는 모든 AI 도구에 42개 스킬 한 번에 연결하기:**
+**Windows에서 내가 쓰는 모든 AI 도구에 52개 스킬 한 번에 연결하기:**
 ```powershell
 $ssot = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force -Path $ssot | Out-Null
@@ -132,9 +144,10 @@ Get-ChildItem ".\skills" -Directory | ForEach-Object {
 # V7.0.0 사전 환경 진단
 python apex_cli.py doctor
 
-# 12카테고리 72프로파일 Visual DNA 검증 및 쇼케이스 생성
+# 24카테고리 144프로파일 Visual DNA 조회 및 72/144 아틀라스 쇼케이스 생성
 python apex_cli.py profiles validate
-python apex_cli.py profiles showcase --out-dir .verify/profiles_showcase
+python apex_cli.py profiles categories --v71
+python apex_cli.py profiles showcase --all --out-dir .verify/atlas_144
 
 # 3트랙 PM 산출물 카탈로그 확인
 python apex_cli.py pm catalog
@@ -319,7 +332,7 @@ python apex_cli.py public-gate verify --run-dir ./out_nia --out ./out_nia/gate_v
 - **네, 가능합니다.** 한 번만 설치해 두시면 Claude Code, Codex, Antigravity, Gemini CLI, Cursor 같은 AI 채팅창에 1문장 한국어 프롬프트만 입력해 다중 RFP 제안서, 공식 `.docx`/`.hwpx`, 3트랙 PM 산출물까지 생성하실 수 있습니다.
 
 **Q2. 유료 API 키(OpenAI / Gemini)가 꼭 있어야 하나요?**
-- **아니요.** 다중 파일 RFP 분석, 12종 제안 산출물 패키지, 공식 `.docx`/`.hwpx` 생성, 72프로파일 Visual DNA 페어링, 3트랙 PM 산출물, 무매크로 M365 임베드, D3 `7.9.2` 오프라인 HTML 생성, 43개 스위트(`817`개 테스트) 전체 검증까지 유료 API 키 없이 100% 오프라인으로 동작합니다.
+- **아니요.** 다중 파일 RFP 분석, 12종 제안 산출물 패키지, 공식 `.docx`/`.hwpx` 생성, 144프로파일 Visual DNA 페어링, 3트랙 PM 산출물, 무매크로 M365 임베드, D3 `7.9.2` 오프라인 HTML 생성, NIA 7대 엔진, 58개 스위트(`904`개 테스트) 전체 검증까지 유료 API 키 없이 100% 오프라인으로 동작합니다.
 
 **Q3. 사내 실적, 인력 경력서, 단가표가 GitHub 공개 저장소로 유출될 위험은 없나요?**
 - **없습니다.** `PROPOSAL_KNOWLEDGE_BASE/`는 `.gitignore`에 기본 차단되어 있으며 `kb-audit`와 V7.0.0 `G10`이 모든 최종 파일을 기록한 뒤 **OOXML ZIP 내부 XML 파트(`.pptx`/`.docx`/`.hwpx`/`.xlsx`)까지** 개인정보와 단가표 유출을 자동 검사합니다.

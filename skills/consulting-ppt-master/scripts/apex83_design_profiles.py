@@ -2012,21 +2012,24 @@ def build_profile_showcase_pptx(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="apex83_design_profiles.py",
-        description="APEX V7.0.0 12-Category / 72-Profile Design Matrix CLI",
+        description="APEX V7.0.0 12-Category / 72-Profile & V7.1 24-Category / 144-Profile Design Matrix CLI",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_list = sub.add_parser("list", help="List design profiles with optional filters")
-    p_list.add_argument("--category", help="Filter by category ID (CAT-01..CAT-12) or name")
+    p_list.add_argument("--category", help="Filter by category ID (CAT-01..CAT-24) or name")
     p_list.add_argument("--theme", choices=("light", "dark"), help="Filter by theme mode")
     p_list.add_argument("--query", help="Search text across domains, names, and intent")
+    p_list.add_argument("--v71", action="store_true", help="Use extended V7.1 24-category / 144-profile catalog")
     p_list.add_argument("--json", action="store_true", help="Output JSON")
 
-    p_cats = sub.add_parser("categories", help="List all 12 topic categories")
+    p_cats = sub.add_parser("categories", help="List all 12 V7.0 (or 24 with --v71) topic categories")
+    p_cats.add_argument("--v71", action="store_true", help="Use extended V7.1 24-category / 144-profile catalog")
     p_cats.add_argument("--json", action="store_true", help="Output JSON")
 
-    p_show = sub.add_parser("show", help="Show full detail for a profile (D01..D72)")
-    p_show.add_argument("profile_id", help="Profile ID (e.g., D01, D23)")
+    p_show = sub.add_parser("show", help="Show full detail for a profile (D01..D72, or D01..D144 with --v71)")
+    p_show.add_argument("profile_id", help="Profile ID (e.g., D01, D23, D73)")
+    p_show.add_argument("--v71", action="store_true", help="Use extended V7.1 24-category / 144-profile catalog")
     p_show.add_argument("--json", action="store_true", help="Output JSON")
 
     p_rec = sub.add_parser("recommend", help="Recommend profiles for a target domain")
@@ -2035,12 +2038,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_rec.add_argument("--role", help="Preferred slide role (e.g., architecture, cover)")
     p_rec.add_argument("--section", help="Preferred proposal section")
     p_rec.add_argument("--top-k", type=int, default=5, help="Number of profiles to return")
+    p_rec.add_argument("--v71", action="store_true", help="Use extended V7.1 24-category / 144-profile catalog")
     p_rec.add_argument("--json", action="store_true", help="Output JSON")
 
     p_pair = sub.add_parser("pair-for-proposal", help="Select a 5-role profile suite for a proposal")
     p_pair.add_argument("domain", help="Target domain or industry")
     p_pair.add_argument("--theme", choices=("light", "dark"), help="Theme preference")
     p_pair.add_argument("--rfp-title", default="", help="Optional RFP project title")
+    p_pair.add_argument("--v71", action="store_true", help="Use extended V7.1 24-category / 144-profile catalog")
     p_pair.add_argument("--json", action="store_true", help="Output JSON")
 
     p_val = sub.add_parser("validate", help="Validate 12 categories, 72 profiles, WCAG AA, and compatibility")
@@ -2049,12 +2054,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_val.add_argument("--json", action="store_true", help="Output JSON")
 
     p_dmd = sub.add_parser("export-design-md", help="Export a profile as DESIGN.md")
-    p_dmd.add_argument("profile_id", help="Profile ID (D01..D72)")
+    p_dmd.add_argument("profile_id", help="Profile ID (D01..D72, or D01..D144 with --v71)")
     p_dmd.add_argument("--output", type=Path, help="Write output to file (LF, UTF-8)")
+    p_dmd.add_argument("--v71", action="store_true", help="Use extended V7.1 24-category / 144-profile catalog")
 
     p_st = sub.add_parser("export-studio-theme", help="Export a studio_theme.py-compatible palette JSON")
-    p_st.add_argument("profile_id", help="Profile ID (D01..D72)")
+    p_st.add_argument("profile_id", help="Profile ID (D01..D72, or D01..D144 with --v71)")
     p_st.add_argument("--output", type=Path, help="Write output JSON to file (LF, UTF-8)")
+    p_st.add_argument("--v71", action="store_true", help="Use extended V7.1 24-category / 144-profile catalog")
 
     p_sc = sub.add_parser("showcase", help="Generate offline HTML and editable PPTX showcase (72 V7.0 profiles default; 144 V7.1 Atlas with --all)")
     p_sc.add_argument("--out-dir", type=Path, required=True, help="Directory to write showcase HTML and PPTX")
@@ -2085,8 +2092,10 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _dispatch_cli(args: argparse.Namespace) -> int:
+    catalog = load_catalog(include_v71=True) if getattr(args, "v71", False) else None
+
     if args.command == "categories":
-        cats = list_categories()
+        cats = list_categories(catalog=catalog)
         if args.json:
             print(json.dumps(cats, ensure_ascii=False, indent=2))
         else:
@@ -2095,7 +2104,7 @@ def _dispatch_cli(args: argparse.Namespace) -> int:
         return 0
 
     if args.command == "list":
-        profs = list_profiles(category=args.category, theme=args.theme, query=args.query)
+        profs = list_profiles(category=args.category, theme=args.theme, query=args.query, catalog=catalog)
         if args.json:
             print(json.dumps(profs, ensure_ascii=False, indent=2))
         else:
@@ -2105,7 +2114,7 @@ def _dispatch_cli(args: argparse.Namespace) -> int:
         return 0
 
     if args.command == "show":
-        prof = get_profile(args.profile_id)
+        prof = get_profile(args.profile_id, catalog=catalog)
         contrast = check_profile_contrast(prof)
         if args.json:
             print(json.dumps({"profile": prof, "contrast": contrast}, ensure_ascii=False, indent=2))
@@ -2124,6 +2133,7 @@ def _dispatch_cli(args: argparse.Namespace) -> int:
             slide_role=args.role,
             proposal_section=args.section,
             top_k=args.top_k,
+            catalog=catalog,
         )
         if args.json:
             print(json.dumps(recs, ensure_ascii=False, indent=2))
@@ -2137,6 +2147,7 @@ def _dispatch_cli(args: argparse.Namespace) -> int:
             args.domain,
             theme_preference=args.theme,
             rfp_title=args.rfp_title,
+            catalog=catalog,
         )
         if args.json:
             print(json.dumps(paired, ensure_ascii=False, indent=2))
@@ -2153,12 +2164,12 @@ def _dispatch_cli(args: argparse.Namespace) -> int:
         return 0 if report["valid"] else 1
 
     if args.command == "export-design-md":
-        md = export_design_md(args.profile_id)
+        md = export_design_md(args.profile_id, catalog=catalog)
         _write_output(md, args.output)
         return 0
 
     if args.command == "export-studio-theme":
-        theme_obj = export_studio_theme(args.profile_id)
+        theme_obj = export_studio_theme(args.profile_id, catalog=catalog)
         _write_output(json.dumps(theme_obj, ensure_ascii=False, indent=2), args.output)
         return 0
 

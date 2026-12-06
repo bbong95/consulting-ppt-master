@@ -7,7 +7,7 @@
 [![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#écosystème-complet-des-42-compétences)
 [![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
 [![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
-[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#matrice-design-12-catégories-72-profils)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#matrice-design-24-catégories-144-profils)
 
 > **Release officielle `v7.0.0` + Moteur IT Public NIA `v7.1.0-nia-ec` (Engineering Candidate)** — Préserve la base certifiée `v7.0.0` (`42` compétences, `237` critères d'acceptation, `7` actifs de base) tout en l'étendant à **`52` compétences unifiées**, **`58` suites de régression (`apex01`–`apex102`, `904` tests PASS)**, **`333` critères d'acceptation (dont `NI01`–`NI48`)**, **`24` catégories / `144` profils Visual DNA** et **`29` sous-commandes CLI unifiées (dont `8` commandes NIA)**.
 >
@@ -74,28 +74,48 @@ flowchart LR
 | **Pillar E — Socle V6.0.0 & `doctor`** (`apex76` / `apex79` / `apex_cli.py`) | Diversité 60 slides `PASS_ZERO_SIMILARITY` + Golden E2E `FULL_LIVE_E2E_PASS` + `doctor` `CORE_READY` (`Python 3.13.2`, `14` Pretendard, LibreOffice `26.2.2.2`, Playwright, Windows COM) + 4 PPTX démo intacts | [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) \| [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
 | **Pillar F — Registre d'acceptation 237 points** (`apex64_acceptance.py`) | **`237 / 237` résolus** (`182` V6.0.0 + `25` V6.1.0 + `30` V7.0.0 ; `VERIFIED_SCOPE: 221`, `RESOLVED_SCREEN: 16`, `formal_release_eligible: true`, `errors: []`, schéma `apex-v7-acceptance-register-v1`) | [v70-acceptance-checklist.md](skills/consulting-ppt-master/references/v70-acceptance-checklist.md) \| [v70-official-release-audit.md](skills/consulting-ppt-master/references/v70-official-release-audit.md) |
 
+### Synthèse de vérification intégrée V7.1.0 + NIA
+
+| Pilier | Périmètre et résultats vérifiés | Preuves |
+|---|---|---|
+| **58 suites de régression** (`apex60_selftest.py`) | **`58 / 58` suites, `904 / 904` tests PASS** (`0` échec, `0` ignoré ; `40` suites autonomes sur GitHub Actions CI) | [apex60_selftest.py](skills/consulting-ppt-master/scripts/apex60_selftest.py) |
+| **Atlas Visual DNA 24 cat. / 144 profils** (`apex83` / `apex91`) | **`24 / 24` catégories, `144 / 144` profils (`D01`–`D144`)**, `432` sources liées, `M01`–`M32` motion, CLI `--v71` / `--all` | [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) |
+| **52 compétences, 333 IDs & Oracle Excel COM** (`apex96`–`102`) | **`52` compétences** (`42` socle + `10` NIA), **`333` IDs** (dont `NI01`–`NI48`), **`0 / 120` écart Excel COM** face aux classeurs NIA officiels (`max_abs_diff_krw = 0`) | [v71-nia-contract.md](skills/consulting-ppt-master/references/v71-nia-contract.md) \| [v71-nia-acceptance-checklist.json](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json) |
+
 ---
 
-<a id="matrice-design-12-catégories-72-profils"></a>
+<a id="matrice-design-24-catégories-144-profils"></a>
 
-## Matrice Visual DNA (12 catégories / 72 profils)
+## Matrice Visual DNA (24 catégories / 144 profils : `D01`–`D144`)
 
-Les 72 profils de [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) (`apex-design-profiles-v70`) respectent 8 paires WCAG 2.1 AA (>= 4.5:1) et la séparation CVD (`Delta-E >= 15.0`).
+Associe les 72 profils de base [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json) (`CAT-01`–`12`, `D01`–`D72`) aux 72 profils étendus sectoriels et NIA de [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) (`CAT-13`–`24`, `D73`–`D144`) (`python apex_cli.py profiles categories --v71`).
 
 | ID Catégorie | Catégorie thématique | Plage | Nb | Cas d'usage principaux |
 |---|---|---|---|---|
-| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | Comités de direction, conseil ISP, gouvernance (compatible `elite-design-profiles.json`) |
-| `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | Appels d'offres publics, matrices de conformité, État numérique, villes intelligentes |
-| `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | Architecture cloud-native, plateformes DevOps, infra distribuée & PRA |
-| `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | Modèles de fondation, clusters GPU, flux IA agentiques, systèmes autonomes |
-| `CAT-05` | Finance, Banking, Fintech & IR | `D29` – `D34` | 6 | Paiements, banque institutionnelle, actifs numériques, relations investisseurs |
-| `CAT-06` | Editorial, Publishing, Media & Research | `D35` – `D40` | 6 | Monographies de recherche, notes d'analyse, grilles typographiques suisses |
-| `CAT-07` | SaaS, Product & Workspace Design | `D41` – `D46` | 6 | Produits B2B SaaS, espaces collaboratifs, télémétrie et interfaces de commande |
-| `CAT-08` | Healthcare, Bio-Pharma & Life Sciences | `D47` – `D51` | 5 | Essais cliniques, R&D pharmaceutique, plateformes EMR hospitalières, génomique |
-| `CAT-09` | Manufacturing, Mobility, Energy & Industrial | `D52` – `D57` | 6 | Automobile, aérospatiale, usines intelligentes, énergie propre ESG, semi-conducteurs |
-| `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | Plateformes grand public, hôtellerie, agences créatives, retail de luxe |
-| `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | Tableaux de bord OLAP temps réel, reporting BI, observabilité opérationnelle |
-| `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | Couvertures signature, verre sombre, contrôles tactiles et keynotes |
+| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | Comités de direction, conseil ISP, gouvernance |
+| `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | Appels d'offres publics, conformité, État numérique |
+| `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | Architecture cloud-native, DevOps, infra distribuée & PRA |
+| `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | Modèles de fondation, clusters GPU, IA agentique |
+| `CAT-05` | Finance, Banking, Fintech & IR | `D29` – `D34` | 6 | Paiements, banque institutionnelle, actifs numériques, IR |
+| `CAT-06` | Editorial, Publishing, Media & Research | `D35` – `D40` | 6 | Monographies de recherche, grilles typographiques suisses |
+| `CAT-07` | SaaS, Product & Workspace Design | `D41` – `D46` | 6 | Produits B2B SaaS, télémétrie, interfaces de commande |
+| `CAT-08` | Healthcare, Bio-Pharma & Life Sciences | `D47` – `D51` | 5 | Essais cliniques, R&D pharma, EMR, génomique |
+| `CAT-09` | Manufacturing, Mobility, Energy & Industrial | `D52` – `D57` | 6 | Automobile, aérospatiale, usines intelligentes, ESG |
+| `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | Grand public, hôtellerie, agences, retail de luxe |
+| `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | Tableaux OLAP temps réel, BI, observabilité |
+| `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | Couvertures signature, verre sombre, keynotes |
+| `CAT-13` | Public ISP & Information Planning | `D73` – `D78` | 6 | Schémas directeurs NIA ISP/ISMP, cloud-first & feuilles de route |
+| `CAT-14` | Disaster Safety & Business Continuity | `D79` – `D84` | 6 | Sécurité civile, topologies DR, continuité RTO/RPO |
+| `CAT-15` | Cybersecurity & Privacy Governance | `D85` – `D90` | 6 | Zero-trust, ISMS-P / protection des données, télémétrie SOC |
+| `CAT-16` | Data Governance & Analytics | `D91` – `D96` | 6 | Lignage de données, catalogues qualité, open data public |
+| `CAT-17` | Legal, Policy & Regulatory Compliance | `D97` – `D102` | 6 | Audits réglementaires e-Gov, marchés publics, conformité IA |
+| `CAT-18` | Education, Research & Academic | `D103` – `D108` | 6 | EdTech, subventions académiques, dossiers scientifiques |
+| `CAT-19` | Healthcare, Senior Care & Welfare | `D109` – `D114` | 6 | Réseaux de protection sociale, santé territoriale, accessibilité |
+| `CAT-20` | Industrial, Energy & Environment | `D115` – `D120` | 6 | Réseaux intelligents, décarbonation ESG, suivi environnemental |
+| `CAT-21` | Finance, Budget & Investment | `D121` – `D126` | 6 | Budgets publics, TCO FP/MM/audit, dossiers d'investissement |
+| `CAT-22` | Product, UX & Service Innovation | `D127` – `D132` | 6 | Parcours citoyens, refonte de services publics, UX |
+| `CAT-23` | Program Management & PMO Operations | `D133` – `D138` | 6 | PMO 36 processus e-Gov, tours de contrôle SLA/EVM, audits |
+| `CAT-24` | Signature Design, Culture & Storytelling | `D139` – `D144` | 6 | Keynotes documentaires, architecture monochrome, cosmos WebGL |
 
 ---
 
@@ -107,19 +127,21 @@ cd consulting-ppt-master
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt && python -m playwright install chromium
 
-# 1. Diagnostic, intégrité, registre 237/237 & 43 suites (817 tests)
+# 1. Diagnostic, intégrité, registres 237/285/333 & 58 suites (904 tests)
 python apex_cli.py doctor
-python ci/check_source.py --require-original
+python ci/check_source.py --require-original --require-nia-catalogs
 python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json
+python apex_cli.py public-gate acceptance --out .verify/nia_acceptance.json
 python apex_cli.py selftest --out .verify/selftest
 
 # 2. Lot RFP multi-fichiers & portes B1-B10 + G1-G10
 python apex_cli.py proposal run --rfp ./notice.pdf --rfp ./rfp.hwpx --rfp ./sow.docx --out ./out_proposal --render-qa --interactive-office
 python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.hwpx
 
-# 3. 72 Visual DNA & livrables PM 3 filières sûrs sur la ligne de base
+# 3. 24 cat. / 144 Visual DNA & livrables PM 3 filières sûrs sur la ligne de base
 python apex_cli.py profiles validate
-python apex_cli.py profiles showcase --out-dir ./out_profiles
+python apex_cli.py profiles categories --v71
+python apex_cli.py profiles showcase --all --out-dir ./out_atlas
 python apex_cli.py pm run --type SI_BUILD --out ./out_pm_si --excel-recalc --render-qa --interactive-office
 
 # 4. Documents formels (.docx/.hwpx), pont visuel (9 archétypes/D3), intégration M365 sans macro
@@ -132,12 +154,13 @@ python apex_cli.py live-office showcase-widgets --out-dir ./out_live
 
 <a id="écosystème-complet-des-42-compétences"></a>
 
-## Écosystème complet des 42 compétences
+## Écosystème complet des 52 compétences (42 socle + 10 NIA)
 
 | Catégorie | Compétences incluses (`skills/*/SKILL.md`) |
 |---|---|
 | **Orchestration & Noyau** (3) | `consulting-ppt-master`, `apex-execution-core`, `source-storyboard` |
 | **RFP, KB, Visual DNA, PM, Docs formels, Pont visuel & Office live (V6.1–V7.0)** (7) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables`, `formal-document-publisher`, `visual-render-bridge`, `live-office-interactive-embed` |
+| **Normes, Méthodologie, Cycle de vie, Formulaires, Inspection, Coûts & Audit NIA (V7.1-NIA)** (10) | `public-isp-methodology`, `public-ismp-methodology`, `public-project-lifecycle`, `official-form-registry`, `deliverable-orchestrator`, `inspection-evidence-engine`, `government-cost-estimator`, `regulatory-compliance-engine`, `isp-final-review-auditor`, `contract-change-impact-engine` |
 | **Narration & Rédaction** (3) | `presentation-narrative`, `apex-korean-copywriting`, `source-style-adapter` |
 | **Direction artistique & Systèmes visuels** (9) | `creative-director`, `apex-art-director`, `apex-art-direction-studio`, `studio-art-direction`, `apex-composition-director`, `apex-editorial-refinement`, `design-diversity-engine`, `visual-pattern-engine`, `apex-visual-engineering` |
 | **Infographies, Schémas & Graphiques** (8) | `apex-infographic-first`, `apex-layered-infographic`, `apex-image-art-director`, `architecture-visualizer`, `chart-craft-director`, `data-storytelling`, `diagram-design`, `native-vector-engine` |

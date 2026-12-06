@@ -15,7 +15,7 @@
 |---|---|
 | **Turn a multi-file RFP bundle into a 12-part bid proposal in 1 sentence** | [Scenario A: 1-Sentence Multi-File RFP-to-Proposal Package](#scenario-a-1-sentence-rfp-to-proposal-10-deliverable-package) |
 | **Generate baseline-safe SI / ISP / Maintenance PM deliverables (`.xlsx` + `.docx`/`.hwpx` + PPTX + HTML)** | [Scenario B: 3-Track Project Management Deliverables](#scenario-b-3-track-lifecycle-pm-deliverables) |
-| **Pick from 12 topic categories / 72 Visual DNA profiles (WCAG AA + CVD)** | [12-Category / 72-Profile Visual DNA Matrix](#12-category-72-profile-design-matrix) |
+| **Pick from 24 topic categories / 144 Visual DNA profiles (WCAG AA + CVD)** | [24-Category / 144-Profile Visual DNA Matrix](#24-category-144-profile-design-matrix) |
 | **Update a company template safely without moving logos or headers** | [Scenario D: Locked Company Template Update](#scenario-d-safely-updating-a-locked-company-template) |
 | **Fix text overlaps and upgrade screenshot charts in an existing PPT** | [Scenario E: Audit & Upgrade an Existing Draft PPT](#scenario-e-polishing--upgrading-an-existing-ppt-draft) |
 | **Run NIA Public IT workflows (ISP/ISMP, 36-process lifecycle, 28 forms, Decimal audit cost)** | [Scenario H: NIA Public IT Engine (`V7.1.0-NIA`)](#scenario-h-nia-public-it-engine-v710-nia) |
@@ -61,11 +61,11 @@ Even on conference-room PCs without PowerPoint or internet access, opening `04_o
 
 ---
 
-<a id="12-category-72-profile-design-matrix"></a>
+<a id="24-category-144-profile-design-matrix"></a>
 
-## 12-Category / 72-Profile Visual DNA Matrix (`D01`–`D72`)
+## 24-Category / 144-Profile Visual DNA Matrix (`D01`–`D144`)
 
-V7.0.0 upgrades all **72 profiles** in [design-profiles-catalog.json](../skills/consulting-ppt-master/references/design-profiles-catalog.json) (`apex-design-profiles-v70`) with distinct `visual_dna` geometries, **8-pair WCAG 2.1 AA >= 4.5:1** contrast (including `accent_on_bg`, `accent_on_surface`, `on_accent`, `on_highlight`), and **CVD separation (`Delta-E >= 15.0`)**.
+All **72 baseline profiles (`CAT-01`–`CAT-12`, `D01`–`D72`)** in [design-profiles-catalog.json](../skills/consulting-ppt-master/references/design-profiles-catalog.json) and all **72 extended NIA / domain profiles (`CAT-13`–`CAT-24`, `D73`–`D144`)** in [design-profiles-catalog-v71.json](../skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) enforce WCAG 2.1 AA contrast, CVD separation, and unique visual geometry (`python apex_cli.py profiles categories --v71`).
 
 | Category ID | Topic Category | Profiles | Best For |
 |---|---|---|---|
@@ -81,6 +81,18 @@ V7.0.0 upgrades all **72 profiles** in [design-profiles-catalog.json](../skills/
 | `CAT-10` | Commerce, Retail, Brand & Agency | `D58`–`D62` | Consumer platforms, brand storytelling, luxury retail, agencies |
 | `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63`–`D67` | Real-time OLAP dashboards, BI reporting, observability ops |
 | `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68`–`D72` | High-impact covers, dark glass, tactile skeuomorphic keynotes |
+| `CAT-13` | Public ISP & Information Planning | `D73`–`D78` | NIA ISP/ISMP plans, As-Is/To-Be roadmaps, cloud-first transitions |
+| `CAT-14` | Disaster Safety & Business Continuity | `D79`–`D84` | National disaster response, DR architecture, RTO/RPO resilience |
+| `CAT-15` | Cybersecurity & Privacy Governance | `D85`–`D90` | Zero-trust systems, ISMS-P/PIPA compliance, SOC telemetry |
+| `CAT-16` | Data Governance & Analytics | `D91`–`D96` | Data lineage, quality catalogs, public open-data architecture |
+| `CAT-17` | Legal, Policy & Regulatory Compliance | `D97`–`D102` | e-Gov statutory audits, procurement rules, public AI compliance |
+| `CAT-18` | Education, Research & Academic | `D103`–`D108` | EdTech platforms, university research grants, scientific briefs |
+| `CAT-19` | Healthcare, Senior Care & Welfare | `D109`–`D114` | Public welfare systems, regional health, accessible UIs |
+| `CAT-20` | Industrial, Energy & Environment | `D115`–`D120` | Smart grid telemetry, ESG decarbonization, environmental monitoring |
+| `CAT-21` | Finance, Budget & Investment | `D121`–`D126` | Public budgets, FP/MM/audit-fee TCO analysis, investment decks |
+| `CAT-22` | Product, UX & Service Innovation | `D127`–`D132` | Citizen service design, UX benchmarks, digital transformation |
+| `CAT-23` | Program Management & PMO Operations | `D133`–`D138` | 36-process e-Gov PMO war-rooms, SLA/EVM control towers |
+| `CAT-24` | Signature Design, Culture & Storytelling | `D139`–`D144` | Documentary keynotes, architectural monochrome, WebGL cosmos |
 
 ---
 
@@ -101,12 +113,12 @@ Set-Location consulting-ppt-master
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 
-# 3) Verify repository & environment (42 skills, 72 Visual DNA profiles, 237/237 register -> "0 issue(s)")
-python ci/check_source.py --require-original
+# 3) Verify repository & environment (52 skills, 144 Visual DNA sources, 237/285/333 registers -> "0 issue(s)")
+python ci/check_source.py --require-original --require-nia-catalogs
 python apex_cli.py doctor
 ```
 
-**Link all 42 skills globally to your AI assistants on Windows:**
+**Link all 52 skills globally to your AI assistants on Windows:**
 ```powershell
 $ssot = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force -Path $ssot | Out-Null
@@ -132,9 +144,10 @@ Get-ChildItem ".\skills" -Directory | ForEach-Object {
 # Run V7.0.0 preflight environment doctor
 python apex_cli.py doctor
 
-# Validate all 72 Visual DNA profiles & generate interactive showcase
+# Inspect 24-category / 144-profile Visual DNA & generate Atlas showcase
 python apex_cli.py profiles validate
-python apex_cli.py profiles showcase --out-dir .verify/profiles_showcase
+python apex_cli.py profiles categories --v71
+python apex_cli.py profiles showcase --all --out-dir .verify/atlas_144
 
 # Inspect 3-track PM deliverables catalog
 python apex_cli.py pm catalog
@@ -301,7 +314,7 @@ python apex_cli.py public-gate verify --run-dir ./out_nia --out ./out_nia/gate_v
 - **No.** Once set up (or linked into Claude Code / Codex / Antigravity / Gemini CLI / Cursor / Windsurf), you can run multi-file RFP proposals, `.docx`/`.hwpx` publishing, or 3-track PM deliverables with a single plain-language sentence.
 
 **Q2. Do I need paid OpenAI or Gemini API keys?**
-- **No.** Multi-file RFP parsing, 12-part proposal packaging, `.docx`/`.hwpx` building, 72-profile Visual DNA pairing, 3-track PM deliverables, macro-free M365 Office embedding, D3 `7.9.2` HTML compilation, and all `43` regression suites (`817` tests) run 100% offline with zero paid API keys.
+- **No.** Multi-file RFP parsing, 12-part proposal packaging, `.docx`/`.hwpx` building, 144-profile Visual DNA pairing, 3-track PM deliverables, macro-free M365 Office embedding, D3 `7.9.2` HTML compilation, the 7 NIA engines, and all `58` regression suites (`904` tests) run 100% offline with zero paid API keys.
 
 **Q3. Will my private company references, resumes, or pricing leak to GitHub?**
 - **No.** `PROPOSAL_KNOWLEDGE_BASE/` is gitignored, `kb-audit` runs `scan_public_repo_leak`, and V7.0.0 `G10` runs a post-write leak scan across all generated files **including internal OOXML ZIP XML parts** (`.pptx`/`.docx`/`.hwpx`/`.xlsx`).

@@ -7,7 +7,7 @@
 [![Skills 52](https://img.shields.io/badge/Skills-52%20Unified-1F883D)](#完整-42-项统一技能生态)
 [![Selftest 58 Suites](https://img.shields.io/badge/Selftest-58%20Suites%20Registered-1F883D)](skills/consulting-ppt-master/scripts/apex60_selftest.py)
 [![Acceptance 333 IDs](https://img.shields.io/badge/Acceptance-333%20Managed%20IDs-0A66C2)](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json)
-[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#12-分类-72-visual-dna-矩阵)
+[![Design Matrix 144 Visual DNA](https://img.shields.io/badge/Visual%20DNA-24%20Cat%20%2F%20144%20Profiles%20WCAG%20AA-6E40C9)](#24-分类-144-visual-dna-矩阵)
 
 > **正式基线 `v7.0.0` + `v7.1.0-nia-ec` NIA 公共信息化专业引擎 (Engineering Candidate)** — 在完整保留 `v7.0.0` 基线（`42` 项基础技能、`237` 项验收标准、`7` 项核心资产）基础上，扩展至 **`52` 项统一技能**、**`58` 套回归测试 (`apex01`–`apex102`, `904` 项通过)**、**`333` 项验收标准（含 `NI01`–`NI48`）**、**`24` 分类 / `144` 配置 Visual DNA** 及 **`29` 个 `apex_cli.py` 命令（含 `8` 个 NIA 公共 IT 子命令）**。
 >
@@ -75,28 +75,48 @@ flowchart LR
 | **Pillar E — V6.0.0 基线与 `doctor`** (`apex76` / `apex79` / `apex_cli.py`) | **60 页多样性** `PASS_ZERO_SIMILARITY` + **黄金 E2E** `FULL_LIVE_E2E_PASS` + **Doctor** `CORE_READY`（`Python 3.13.2`、`14` Pretendard 字体、LibreOffice `26.2.2.2`、Playwright Chromium、Windows COM）+ 4 个原始示例 PPTX 完整保留 | [v60-official-live-e2e.json](skills/consulting-ppt-master/references/v60-official-live-e2e.json) \| [v70-live-fullstack-e2e.json](skills/consulting-ppt-master/references/v70-live-fullstack-e2e.json) |
 | **Pillar F — 237 项验收台账闭环** (`apex64_acceptance.py`) | **`237 / 237` 全部闭环**（`182` V6.0.0 + `25` V6.1.0 + `30` V7.0.0 `V70-001`..`V70-030`；`VERIFIED_SCOPE: 221`、`RESOLVED_SCREEN: 16`、`formal_release_eligible: true`、`errors: []`、Schema `apex-v7-acceptance-register-v1`） | [v70-acceptance-checklist.md](skills/consulting-ppt-master/references/v70-acceptance-checklist.md) \| [v70-official-release-audit.md](skills/consulting-ppt-master/references/v70-official-release-audit.md) |
 
+### V7.1.0 + NIA 集成验证摘要
+
+| 验证维度 | 覆盖范围与实测结果 | 证据文件 |
+|---|---|---|
+| **58 套件全量回归** (`apex60_selftest.py`) | **`58 / 58` 套件，`904 / 904` 用例 PASS**（`0` 失败，`0` 跳过；GitHub Actions CI 执行 `40` 个自包含模块） | [apex60_selftest.py](skills/consulting-ppt-master/scripts/apex60_selftest.py) |
+| **24 分类 / 144 Visual DNA 图谱** (`apex83` / `apex91`) | **`24 / 24` 分类，`144 / 144` 配置 (`D01`–`D144`)**、`432` 来源绑定、`M01`–`M32` 语义动效、支持 `--v71` / `--all` CLI | [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json) |
+| **52 技能・333 验收 ID・Excel COM 对账** (`apex96`–`102`) | **`52` 技能**（基底 `42` + NIA `10`）、**`333` 验收 ID**（含 `NI01`–`NI48`）、**`0 / 120` Excel COM 偏差**（NIA 官方 `AUD-01`–`03` XLSX，`max_abs_diff_krw = 0`） | [v71-nia-contract.md](skills/consulting-ppt-master/references/v71-nia-contract.md) \| [v71-nia-acceptance-checklist.json](skills/consulting-ppt-master/references/v71-nia-acceptance-checklist.json) |
+
 ---
 
-<a id="12-分类-72-visual-dna-矩阵"></a>
+<a id="24-分类-144-visual-dna-矩阵"></a>
 
-## 12 分类 / 72 项 Visual DNA 矩阵
+## 24 分类 / 144 项 Visual DNA 矩阵 (`D01`–`D144`)
 
-[design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json)（`apex-design-profiles-v70`）全部 72 项配置均通过 8 组 WCAG 2.1 AA（>= 4.5:1）与 CVD 分离（`Delta-E >= 15.0`）验证。
+结合 [design-profiles-catalog.json](skills/consulting-ppt-master/references/design-profiles-catalog.json)（V7.0 基线 `CAT-01`–`12`, `D01`–`D72`）与 [design-profiles-catalog-v71.json](skills/consulting-ppt-master/references/design-profiles-catalog-v71.json)（V7.1-NIA 扩展 `CAT-13`–`24`, `D73`–`D144`，共 144 项 / 432 来源），通过 WCAG 2.1 AA 与 CVD 分离验证（`python apex_cli.py profiles categories --v71`）。
 
 | 分类 ID | 主题分类 | 配置范围 | 数量 | 适用场景 |
 |---|---|---|---|---|
-| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | 董事会战略报告、ISP 咨询、治理与高管主题演讲（兼容 `elite-design-profiles.json`） |
-| `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | 公共部门 RFP 投标、合规矩阵、数字政府、国防与智慧城市 |
-| `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | 云原生架构、DevOps 平台、开发者工具与分布式灾备基础设施 |
-| `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | 基础大模型、GPU 算力集群、智能体工作流与自主系统 |
-| `CAT-05` | Finance, Banking, Fintech & IR | `D29` – `D34` | 6 | 支付清算、机构银行、数字资产、跨境结算与投资者关系 IR |
+| `CAT-01` | Core Consulting & Executive Strategy | `D01` – `D10` | 10 | 董事会战略报告、ISP 咨询、治理与高管演讲 |
+| `CAT-02` | Public Sector, Gov-Tech & RFP Bidding | `D11` – `D16` | 6 | 公共部门 RFP 投标、合规矩阵、数字政府与智慧城市 |
+| `CAT-03` | Enterprise Cloud, DevTools & Infrastructure | `D17` – `D22` | 6 | 云原生架构、DevOps 平台、分布式灾备基础设施 |
+| `CAT-04` | AI, Deep-Tech & Cybernetic Systems | `D23` – `D28` | 6 | 基础大模型、GPU 集群、智能体工作流与自主系统 |
+| `CAT-05` | Finance, Banking, Fintech & IR | `D29` – `D34` | 6 | 支付清算、机构银行、数字资产与投资者关系 IR |
 | `CAT-06` | Editorial, Publishing, Media & Research | `D35` – `D40` | 6 | 研究专著、深度简报、学术期刊与瑞士网格排版 |
-| `CAT-07` | SaaS, Product & Workspace Design | `D41` – `D46` | 6 | B2B SaaS 产品、协作工作台、遥测分析与现代命令界面 |
-| `CAT-08` | Healthcare, Bio-Pharma & Life Sciences | `D47` – `D51` | 5 | 临床试验、医药研发、医院 EMR 平台、基因组学与患者护理 |
-| `CAT-09` | Manufacturing, Mobility, Energy & Industrial | `D52` – `D57` | 6 | 汽车工程、航空航天遥测、智能工厂、清洁能源 ESG 与晶圆制造 |
-| `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | 消费平台、酒店品牌、创意代理、奢侈零售与品牌传播 |
-| `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | 实时 OLAP 看板、BI 报表、可观测性运维与可视化数据解读 |
-| `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | 高冲击力封面、暗色玻璃质感、拟物交互与主题演讲 |
+| `CAT-07` | SaaS, Product & Workspace Design | `D41` – `D46` | 6 | B2B SaaS、协作工作台、遥测分析与命令界面 |
+| `CAT-08` | Healthcare, Bio-Pharma & Life Sciences | `D47` – `D51` | 5 | 临床试验、医药研发、医院 EMR 与基因组学 |
+| `CAT-09` | Manufacturing, Mobility, Energy & Industrial | `D52` – `D57` | 6 | 汽车航天、智能工厂、清洁能源 ESG 与半导体 |
+| `CAT-10` | Commerce, Retail, Brand & Agency | `D58` – `D62` | 5 | 消费平台、酒店、创意代理与高端零售 |
+| `CAT-11` | Data Visualization, BI & Executive Dashboards | `D63` – `D67` | 5 | 实时 OLAP 看板、BI 报表与可观测性运维 |
+| `CAT-12` | Atmospheric, Tactile & Signature Art Direction | `D68` – `D72` | 5 | 标志性封面、暗色玻璃质感与主题演讲 |
+| `CAT-13` | Public ISP & Information Planning | `D73` – `D78` | 6 | NIA ISP/ISMP 规划、现状目标蓝图与云优先路线 |
+| `CAT-14` | Disaster Safety & Business Continuity | `D79` – `D84` | 6 | 国家应急响应、主备灾备拓扑与 RTO/RPO 连续性 |
+| `CAT-15` | Cybersecurity & Privacy Governance | `D85` – `D90` | 6 | 零信任安全、ISMS-P/隐私合规与 SOC 态势 |
+| `CAT-16` | Data Governance & Analytics | `D91` – `D96` | 6 | 数据血缘、质量目录与公共开放数据体系 |
+| `CAT-17` | Legal, Policy & Regulatory Compliance | `D97` – `D102` | 6 | 电子政务法规审计、采购规范与公共 AI 合规 |
+| `CAT-18` | Education, Research & Academic | `D103` – `D108` | 6 | 教育科技平台、高校科研立项与方法论简报 |
+| `CAT-19` | Healthcare, Senior Care & Welfare | `D109` – `D114` | 6 | 公共福利协同、区域医疗与适老化界面 |
+| `CAT-20` | Industrial, Energy & Environment | `D115` – `D120` | 6 | 智能电网遥测、ESG 脱碳与环境监测 |
+| `CAT-21` | Finance, Budget & Investment | `D121` – `D126` | 6 | 公共预算分配、FP/MM 监理 TCO 与投资决策 |
+| `CAT-22` | Product, UX & Service Innovation | `D127` – `D132` | 6 | 公民旅程蓝图、政务体验重构与服务基准 |
+| `CAT-23` | Program Management & PMO Operations | `D133` – `D138` | 6 | 36 流程 PMO 作战室、SLA/EVM 控制塔 |
+| `CAT-24` | Signature Design, Culture & Storytelling | `D139` – `D144` | 6 | 纪录片主旨演讲、建筑单色制图与 WebGL 宇宙视觉 |
 
 ---
 
@@ -109,19 +129,21 @@ python3 -m venv .venv && source .venv/bin/activate
 python -m pip install --upgrade pip && python -m pip install -r requirements.txt
 python -m playwright install chromium
 
-# 1. 环境体检、源码完整性、237 项台账与 43 套件 (817 用例) 全量回归
+# 1. 环境体检、源码完整性、333 项台账与 58 套件 (904 用例) 全量回归
 python apex_cli.py doctor
-python ci/check_source.py --require-original
+python ci/check_source.py --require-original --require-nia-catalogs
 python apex_cli.py accept skills/consulting-ppt-master/references/v70-acceptance-checklist.json --out .verify/acceptance.json
+python apex_cli.py public-gate acceptance --out .verify/nia_acceptance.json
 python apex_cli.py selftest --out .verify/selftest
 
 # 2. 多文件 RFP-to-Proposal 交付包与门禁校验
 python apex_cli.py proposal run --rfp ./notice.pdf --rfp ./rfp.hwpx --rfp ./sow.docx --out ./out_proposal --render-qa --interactive-office
 python apex_cli.py proposal gate ./out_proposal --rfp ./rfp.hwpx
 
-# 3. 72 Visual DNA 与三轨基线安全 PM 交付物
+# 3. 24 分类 / 144 Visual DNA 图谱与三轨基线安全 PM 交付物
 python apex_cli.py profiles validate
-python apex_cli.py profiles showcase --out-dir ./out_profiles
+python apex_cli.py profiles categories --v71
+python apex_cli.py profiles showcase --all --out-dir ./out_atlas
 python apex_cli.py pm run --type SI_BUILD --out ./out_pm_si --excel-recalc --render-qa --interactive-office
 
 # 4. 正式文档 (.docx/.hwpx)、视觉渲染桥 (9原型/D3)、无宏 M365 交互嵌入
@@ -130,8 +152,8 @@ python apex_cli.py visual compose-pptx ./specs.json --out-pptx ./out_visual.pptx
 python apex_cli.py live-office showcase-widgets --out-dir ./out_live
 ```
 
-- **官方发布 ZIP (`v7.0.0`)**：前往 [GitHub Releases (`v7.0.0`)](https://github.com/bbong95/consulting-ppt-master/releases/tag/v7.0.0) 下载 `consulting-ppt-master-v7.0.0-official.zip`。
-- **统一全局多模型 SSOT**：将 `skills/` 下全部 **42 项技能** 复制至 `~/.agents/skills/`，并链接至 Claude Code（[CLAUDE.md](CLAUDE.md)）、Codex（[AGENTS.md](AGENTS.md)）、Gemini CLI（[GEMINI.md](GEMINI.md)）、Cursor 与 Windsurf（脚本见 [README.md](README.md)）。
+- **发布 ZIP 下载**：前往 [GitHub Releases](https://github.com/bbong95/consulting-ppt-master/releases) 下载最新版本压缩包。
+- **统一全局多模型 SSOT**：将 `skills/` 下全部 **52 项技能** 复制至 `~/.agents/skills/`，并链接至 Claude Code（[CLAUDE.md](CLAUDE.md)）、Codex（[AGENTS.md](AGENTS.md)）、Gemini CLI（[GEMINI.md](GEMINI.md)）、Cursor 与 Windsurf（脚本见 [README.md](README.md)）。
 
 ### AI 代理一句话自然语言提示词示例
 
@@ -144,12 +166,13 @@ python apex_cli.py live-office showcase-widgets --out-dir ./out_live
 
 <a id="完整-42-项统一技能生态"></a>
 
-## 完整 42 项统一技能生态
+## 完整 52 项统一技能生态 (基础 42 项 + NIA 10 项)
 
 | 类别 | 包含技能 (`skills/*/SKILL.md`) |
 |---|---|
 | **核心编排** (3) | `consulting-ppt-master`, `apex-execution-core`, `source-storyboard` |
 | **RFP 提案、KB、Visual DNA、PM、正式文档、视觉桥与实时办公 (V6.1–V7.0)** (7) | `rfp-proposal-engine`, `proposal-knowledge-base`, `design-profile-director`, `project-management-deliverables`, `formal-document-publisher`, `visual-render-bridge`, `live-office-interactive-embed` |
+| **NIA 公共标准、方法论、生命周期、表单、取证、造价与合规 (V7.1-NIA)** (10) | `public-isp-methodology`, `public-ismp-methodology`, `public-project-lifecycle`, `official-form-registry`, `deliverable-orchestrator`, `inspection-evidence-engine`, `government-cost-estimator`, `regulatory-compliance-engine`, `isp-final-review-auditor`, `contract-change-impact-engine` |
 | **叙事与文案规范** (3) | `presentation-narrative`, `apex-korean-copywriting`, `source-style-adapter` |
 | **艺术指导与视觉体系** (9) | `creative-director`, `apex-art-director`, `apex-art-direction-studio`, `studio-art-direction`, `apex-composition-director`, `apex-editorial-refinement`, `design-diversity-engine`, `visual-pattern-engine`, `apex-visual-engineering` |
 | **信息图、架构图与图表** (8) | `apex-infographic-first`, `apex-layered-infographic`, `apex-image-art-director`, `architecture-visualizer`, `chart-craft-director`, `data-storytelling`, `diagram-design`, `native-vector-engine` |
