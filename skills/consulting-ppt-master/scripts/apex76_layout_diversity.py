@@ -1250,6 +1250,10 @@ def _split_overflowing_slide(slide: dict[str, Any], font_path: str) -> list[dict
         for cl, cell in zip(part, grid['cells']):
             # Translate cluster relative to its bounding box into cell['box'].
             boxes = [x['box'] for x in cl if x.get('box')]
+            if not boxes:
+                # A standalone connector or other unpositioned object cannot be
+                # safely moved. Abort this candidate instead of losing content.
+                return None
             if boxes:
                 ox = min(b[0] for b in boxes)
                 oy = min(b[1] for b in boxes)
@@ -1453,10 +1457,19 @@ def autonomous_repair_loop(
         if vis['critical'] or txt_chk['errors'] or contrast_fails:
             after_defects.extend([{'type': 'post_render_failure', 'detail': x} for x in (vis['critical'] + txt_chk['errors'] + contrast_fails)])
 
-    status = 'REPAIRED_VERIFIED_REVIEW_ONLY' if not after_defects else 'BLOCKED'
+    content_changed = any(a['step'] == 'compress' for a in actions)
+    if after_defects:
+        status = 'BLOCKED'
+    elif content_changed:
+        status = 'REPAIRED_CONTENT_REVIEW_REQUIRED'
+    elif verification.get('rendered'):
+        status = 'REPAIRED_VERIFIED_REVIEW_ONLY'
+    else:
+        status = 'REPAIRED_STATIC_REVIEW_ONLY'
     result = {
         'status': status,
         'release_eligible': False,
+        'content_review_required': content_changed,
         'before_defect_count': len(before_defects),
         'after_defect_count': len(after_defects),
         'before_defects': before_defects,
