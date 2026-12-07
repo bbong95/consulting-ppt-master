@@ -1,10 +1,10 @@
 # Consulting PPT Master V7.0.0 + V7.1.0-NIA (Sovereign Proposal, PM, Public IT & Visual Studio)
 
-> **공개 개발 프리뷰 — 2026년 12월.** main 매니페스트는 7.0.0이며 NIA 개발 후보 코드가 포함되어 있습니다. 개인용 7.1.1 패키지와 동일하지 않으며 전체 인증 완료 상태가 아닙니다. [안정화 PR](https://github.com/bbong95/consulting-ppt-master/pull/3) | [실제 회귀시험](https://github.com/bbong95/consulting-ppt-master/actions/runs/47717889667): 59개 중 48개 통과, 11개 실패. 아래 기존 배지와 기록은 과거 범위를 나타냅니다.
+> **공개 개발 프리뷰 — 2026년 12월.** main 매니페스트는 7.0.0이며 NIA 개발 후보 코드가 포함되어 있습니다. 개인용 7.1.1 패키지와 동일하지 않으며 전체 인증 완료 상태가 아닙니다. [안정화 PR](https://github.com/bbong95/consulting-ppt-master/pull/3) | [실제 회귀시험](https://github.com/bbong95/consulting-ppt-master/actions/runs/47717889667): 최신 이식형 CI 59개 중 58개 통과, Windows 호스트 제한 1개, 실패 0개. [최신 CI](https://github.com/bbong95/consulting-ppt-master/actions/runs/47721696643). 안정화 PR #3은 main에 병합됐습니다. 아래 기존 배지와 기록은 과거 범위를 나타냅니다.
 >
 > **빠른 시작:** 저장소를 복제하고 Python 3.12 가상환경에서 `requirements.txt`를 설치한 후 `python apex_cli.py --help`, `python apex_cli.py doctor`를 실행합니다. 확장 디자인 카탈로그는 `python apex_cli.py profiles list --v71`로 조회합니다. [상세 사용법](docs/USER_GUIDE.ko.md). 실제 Office, 한컴, 글꼴 및 브라우저 검증은 환경별로 필요합니다. 공개 이슈에 실제 고객 문서를 첨부하지 마십시오.
 >
-> **권리:** 저장소 공개는 오픈소스 라이선스 부여와 다릅니다. 프로젝트 전체 라이선스와 외부 자산 권리 검토는 미완료입니다. [보안 정책](SECURITY.md)을 확인하십시오.
+> **권리:** 저장소 공개는 오픈소스 라이선스 부여와 다릅니다. 권리가 확인된 자체 코드의 라이선스는 MIT로 선택했으며, 프로젝트 전체 및 외부 자산의 권리 검토는 미완료입니다. [라이선스 및 공개 패키지 정책](docs/LICENSING.md). [보안 정책](SECURITY.md)을 확인하십시오.
 
 
 [English](README.md) | **한국어** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
