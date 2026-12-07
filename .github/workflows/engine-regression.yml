@@ -18,11 +18,29 @@ jobs:
       - name: Install legacy layout measurement fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y fonts-nanum
+          sudo apt-get install -y fonts-nanum fonts-noto-cjk libreoffice-impress libreoffice-calc libreoffice-writer tesseract-ocr
           test -f /usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf
           test -f /usr/share/fonts/truetype/nanum/NanumBarunGothicBold.ttf
+      - name: Install versioned upstream Pretendard fonts for CI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pretendard-src" "$HOME/.local/share/fonts/apex-ci"
+          for family in Pretendard PretendardJP; do
+            curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' \
+              "https://github.com/orioncactus/pretendard/releases/download/v1.3.9/$family-1.3.9.zip" \
+              --output "$RUNNER_TEMP/$family.zip"
+            unzip -q "$RUNNER_TEMP/$family.zip" -d "$RUNNER_TEMP/pretendard-src/$family"
+          done
+          find "$RUNNER_TEMP/pretendard-src" -type f \( -name 'Pretendard-*.otf' -o -name 'PretendardJP-*.otf' \) -exec cp {} "$HOME/.local/share/fonts/apex-ci/" \;
+          test -f "$HOME/.local/share/fonts/apex-ci/Pretendard-Regular.otf"
+          test -f "$HOME/.local/share/fonts/apex-ci/PretendardJP-Regular.otf"
+          fc-cache -f
+          echo "APEX_PRETENDARD_DIR=$HOME/.local/share/fonts/apex-ci" >> "$GITHUB_ENV"
       - name: Install runtime dependencies
         run: python -m pip install -r requirements.txt
+      - name: Install browser runtime
+        run: python -m playwright install --with-deps chromium
       - name: Check dependency consistency
         run: python -m pip check
       - name: Check V7.0.0 CLI startup & environment doctor
@@ -45,4 +63,5 @@ jobs:
           name: regression-evidence
           path: runs/regression/
       - name: Check V7.0.0 + V7.1.0 + NIA 333-item acceptance registers & catalogs
+        if: always()
         run: python ci/check_source.py --require-original --require-nia-catalogs
