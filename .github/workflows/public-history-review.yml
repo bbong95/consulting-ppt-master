@@ -1,0 +1,33 @@
+name: Public history review
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ci/check_public_history.py'
+      - 'ci/test_public_history.py'
+      - '.github/workflows/public-history-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify scanner with synthetic history
+        run: python ci/test_public_history.py
+      - name: Review reachable Git history
+        run: python ci/check_public_history.py --out runs/history/summary.json
+      - name: Publish aggregate findings only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-history-summary
+          path: runs/history/summary.json
