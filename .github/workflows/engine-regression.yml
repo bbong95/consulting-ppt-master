@@ -54,8 +54,10 @@ jobs:
           python apex_cli.py profiles list --v71 | tail -n 5
       - name: Verify V7.0.0 3-Track PM Deliverables catalog
         run: python apex_cli.py pm catalog
-      - name: Execute all discovered regression suites
-        run: python ci/run_regression.py --out runs/regression --timeout 180 --jobs 1
+      - name: Validate regression status accounting
+        run: python ci/test_regression_runner.py
+      - name: Execute portable regression; native Office remains uncertified
+        run: python ci/run_regression.py --out runs/regression --timeout 180 --jobs 1 --scope portable
       - name: Preserve regression evidence
         if: always()
         uses: actions/upload-artifact@v4
