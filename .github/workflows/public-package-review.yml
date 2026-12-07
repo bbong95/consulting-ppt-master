@@ -1,0 +1,27 @@
+name: Public package policy
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ci/public_package.py'
+      - 'ci/test_public_package.py'
+      - '.github/workflows/public-package-review.yml'
+  pull_request:
+    paths:
+      - 'ci/public_package.py'
+      - 'ci/test_public_package.py'
+      - '.github/workflows/public-package-review.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python ci/test_public_package.py
