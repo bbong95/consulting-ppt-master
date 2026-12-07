@@ -216,6 +216,13 @@ class TestAlphaOcclusionAndGlyphContrast(unittest.TestCase):
         self.assertEqual([x['id'] for x in rep['failures']], ['bad'])
         self.assertGreaterEqual(rep['results'][0]['effective_contrast'], 4.5)
 
+    def test_blank_render_does_not_certify_declared_contrast(self):
+        im = Image.new('RGB', (1280, 720), '#FFFFFF')
+        el = {'id': 'missing', 'type': 'text', 'box': [80, 80, 400, 60], 'text': 'Missing ink', 'size': 24, 'color': '#000000'}
+        rep = analyze_glyph_contrast(im, [el], font_path=self.font)
+        self.assertEqual(rep['status'], 'CONTRAST_FAIL')
+        self.assertFalse(rep['results'][0]['raster_evidence_present'])
+
 
 class TestAutonomousRepairLoop(unittest.TestCase):
     def setUp(self):
@@ -262,7 +269,8 @@ class TestAutonomousRepairLoop(unittest.TestCase):
         ]
         sc = self._base_scene(cards)
         rep = autonomous_repair_loop(sc, self.r / 'rep_split', font_path=self.font, render_verify=False)
-        self.assertEqual(rep['status'], 'REPAIRED_VERIFIED_REVIEW_ONLY', rep)
+        self.assertEqual(rep['status'], 'REPAIRED_STATIC_REVIEW_ONLY', rep)
+        self.assertFalse(rep['verification']['rendered'])
         self.assertTrue(any(a['step'] == 'slide_split' for a in rep['actions']))
         from apex56_integrity import load
         repaired = load(rep['repaired_scene_path'])
@@ -280,9 +288,10 @@ class TestAutonomousRepairLoop(unittest.TestCase):
              'text': 'Bounded size adjust text', 'size': 24, 'color': '#14374D', 'source_ids': SRC, 'repair': {'allow': True, 'min_size': 12}},
         ])
         def _compress(el, limit):
-            return '매출 120억원 및 비용 30% 절감'
+            return '매출 120억원 비용 30% 절감'
         rep = autonomous_repair_loop(sc, self.r / 'rep_comp', font_path=self.font, render_verify=False, allow_compression=True, compression_fn=_compress)
-        self.assertEqual(rep['status'], 'REPAIRED_VERIFIED_REVIEW_ONLY', rep)
+        self.assertEqual(rep['status'], 'REPAIRED_CONTENT_REVIEW_REQUIRED', rep)
+        self.assertTrue(rep['content_review_required'])
         self.assertTrue(any(a['step'] == 'compress' for a in rep['actions']))
         self.assertTrue(any(a['step'] == 'bounded_size_adjust' for a in rep['actions']))
 

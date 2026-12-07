@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -403,6 +404,7 @@ class WindowsOfficeComTests(unittest.TestCase):
             bad_anims,
         )
 
+    @unittest.skipUnless(sys.platform == 'win32', 'native Windows Office host required')
     def test_18_real_powerpoint_com_animations_pdf_and_lo_parity(self) -> None:
         before_pids = set(list_office_pids(('POWERPNT.EXE',)).keys())
         src = self.root / 'anim_in.pptx'
@@ -463,6 +465,7 @@ class WindowsOfficeComTests(unittest.TestCase):
         self.assertEqual(res['office_pids_remaining'], [])
         self.assertEqual(set(list_office_pids(('POWERPNT.EXE',)).keys()) - before_pids, set())
 
+    @unittest.skipUnless(sys.platform == 'win32', 'native Windows Office host required')
     def test_19_real_excel_com_recalculation_and_formula_error_detection(self) -> None:
         before_pids = set(list_office_pids(('EXCEL.EXE',)).keys())
         good_xlsx = self.root / 'calc_ok.xlsx'
@@ -503,6 +506,7 @@ class WindowsOfficeComTests(unittest.TestCase):
         self.assertEqual(res_err['office_pids_remaining'], [])
         self.assertEqual(set(list_office_pids(('EXCEL.EXE',)).keys()) - before_pids, set())
 
+    @unittest.skipUnless(sys.platform == 'win32', 'native Windows Office host required')
     def test_20_real_ci_template_protection_end_to_end(self) -> None:
         before_pids = set(list_office_pids().keys())
         tmpl_path, text_plan = _build_ci_template_fixture(self.root)
@@ -550,6 +554,7 @@ class WindowsOfficeComTests(unittest.TestCase):
         self.assertEqual(res['font_audit']['status'], 'PASS')
         self.assertEqual(set(list_office_pids().keys()) - before_pids, set())
 
+    @unittest.skipUnless(sys.platform == 'win32', 'native Windows Office host required')
     def test_21_powerpoint_com_auto_discovery_editable_only(self) -> None:
         before_pids = set(list_office_pids(('POWERPNT.EXE',)).keys())
         src = self.root / 'auto_in.pptx'

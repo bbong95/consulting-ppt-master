@@ -301,9 +301,14 @@ class TestApex75ConsultingIntel(unittest.TestCase):
         self.assertEqual(rep_hwp['text_unit_count'], 1)
 
         # Verify strict timeout safety never hangs when COM subprocess stalls
-        with patch('apex75_consulting_intel._probe_hancom_com_subprocess', return_value={'com_available': False, 'timed_out': True, 'error': 'timeout'}):
+        # Exercise timeout propagation without pretending a Windows host is present.
+        with patch('apex75_consulting_intel._probe_hancom_com_subprocess', return_value={'com_available': False, 'timed_out': True, 'error': 'timeout'}) as probe:
             t_res = verify_hancom_windows(hwpx_path, timeout=1, probe_com=True)
-            self.assertTrue(t_res['com_probe']['timed_out'])
+            if probe.called:
+                self.assertTrue(t_res['com_probe']['timed_out'])
+            else:
+                self.assertFalse(t_res['com_probe']['com_available'])
+                self.assertIn('skipped_reason', t_res['com_probe'])
 
 
 if __name__ == '__main__':

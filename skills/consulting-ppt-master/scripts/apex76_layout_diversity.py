@@ -1050,33 +1050,35 @@ def analyze_glyph_contrast(
         gmask = np.asarray(gmask_im, dtype=np.uint8) > 80
 
         patch_lum = lum_img[y0:y1, x0:x1]
-        if gmask.sum() >= 4:
-            # Build local halo around glyph strokes (3px dilation minus 1px dilation).
-            dil1 = _dilate_bool(gmask, 1)
-            dil3 = _dilate_bool(gmask, 3)
-            halo = dil3 & (~dil1)
-            bg_pixels = patch_lum[halo] if halo.sum() >= 6 else patch_lum[~gmask]
-        else:
-            bg_pixels = patch_lum.ravel()
-
-        if bg_pixels.size == 0:
-            bg_pixels = patch_lum.ravel()
-
+        patch_rgb = arr[y0:y1, x0:x1]
         fg_hex = el.get('color') or INK
         fg_lum = luminance(fg_hex)
-        # Also sample rendered pixels inside glyph core if available.
-        if gmask.sum() >= 4:
-            fg_samples = patch_lum[gmask]
-            # Use pixel closest to expected polarity (darker if dark fg, brighter if light fg).
-            measured_fg_lum = float(np.percentile(fg_samples, 15 if fg_lum < 0.5 else 85))
+        # Renderers can shift glyphs relative to a PIL mask (font metrics, hinting,
+        # antialiasing). Locate observed near-foreground core pixels within the
+        # text element's own box instead of certifying synthetic mask pixels.
+        # This remains a raster screen; text identity is checked separately.
+        target_rgb = np.asarray(_rgb_tuple(fg_hex), dtype=np.int16)
+        core = np.max(np.abs(patch_rgb.astype(np.int16) - target_rgb), axis=2) <= 24
+        expected_count = int(gmask.sum())
+        core_count = int(core.sum())
+        required_core = max(4, min(32, math.ceil(expected_count * 0.03)))
+        # Exclude observed strokes and their immediate antialiasing fringe from
+        # background samples. Do not substitute a declared color for missing ink.
+        bg_mask = ~_dilate_bool(core, 3)
+        bg_pixels = patch_lum[bg_mask]
+        has_evidence = expected_count >= 4 and core_count >= required_core and bg_pixels.size >= 6
+        if has_evidence:
+            measured_fg_lum = float(np.median(patch_lum[core]))
+            med_bg = float(np.median(bg_pixels))
+            # Background nearest the foreground luminance is the adverse case.
+            low_bg, high_bg = (float(np.percentile(bg_pixels, q)) for q in (10, 90))
+            worst_bg = min(max(fg_lum, low_bg), high_bg)
+            med_ratio = _contrast_from_lums(measured_fg_lum, med_bg)
+            worst_ratio = _contrast_from_lums(fg_lum, worst_bg)
+            effective_ratio = min(med_ratio, worst_ratio)
         else:
-            measured_fg_lum = fg_lum
-
-        med_bg = float(np.median(bg_pixels))
-        worst_bg = float(np.percentile(bg_pixels, 90 if fg_lum < 0.5 else 10))
-        med_ratio = _contrast_from_lums(measured_fg_lum, med_bg)
-        worst_ratio = _contrast_from_lums(fg_lum, worst_bg)
-        effective_ratio = min(med_ratio, worst_ratio)
+            med_bg = float(np.median(patch_lum))
+            med_ratio = worst_ratio = effective_ratio = 1.0
 
         rec = {
             'id': el.get('id', ''),
@@ -1087,6 +1089,9 @@ def analyze_glyph_contrast(
             'worst_case_contrast': round(worst_ratio, 2),
             'effective_contrast': round(effective_ratio, 2),
             'fg_color': fg_hex,
+            'observed_core_pixels': core_count,
+            'required_core_pixels': required_core,
+            'raster_evidence_present': bool(has_evidence),
             'bg_luminance_median': round(med_bg, 4),
             'pass': effective_ratio >= limit,
         }
@@ -1250,6 +1255,10 @@ def _split_overflowing_slide(slide: dict[str, Any], font_path: str) -> list[dict
         for cl, cell in zip(part, grid['cells']):
             # Translate cluster relative to its bounding box into cell['box'].
             boxes = [x['box'] for x in cl if x.get('box')]
+            if not boxes:
+                # A standalone connector or other unpositioned object cannot be
+                # safely moved. Abort this candidate instead of losing content.
+                return None
             if boxes:
                 ox = min(b[0] for b in boxes)
                 oy = min(b[1] for b in boxes)
@@ -1453,10 +1462,19 @@ def autonomous_repair_loop(
         if vis['critical'] or txt_chk['errors'] or contrast_fails:
             after_defects.extend([{'type': 'post_render_failure', 'detail': x} for x in (vis['critical'] + txt_chk['errors'] + contrast_fails)])
 
-    status = 'REPAIRED_VERIFIED_REVIEW_ONLY' if not after_defects else 'BLOCKED'
+    content_changed = any(a['step'] == 'compress' for a in actions)
+    if after_defects:
+        status = 'BLOCKED'
+    elif content_changed:
+        status = 'REPAIRED_CONTENT_REVIEW_REQUIRED'
+    elif verification.get('rendered'):
+        status = 'REPAIRED_VERIFIED_REVIEW_ONLY'
+    else:
+        status = 'REPAIRED_STATIC_REVIEW_ONLY'
     result = {
         'status': status,
         'release_eligible': False,
+        'content_review_required': content_changed,
         'before_defect_count': len(before_defects),
         'after_defect_count': len(after_defects),
         'before_defects': before_defects,

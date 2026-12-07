@@ -7,7 +7,7 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
@@ -18,11 +18,29 @@ jobs:
       - name: Install legacy layout measurement fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y fonts-nanum
+          sudo apt-get install -y fonts-nanum fonts-noto-cjk libreoffice-impress libreoffice-calc libreoffice-writer tesseract-ocr
           test -f /usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf
           test -f /usr/share/fonts/truetype/nanum/NanumBarunGothicBold.ttf
+      - name: Install versioned upstream Pretendard fonts for CI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pretendard-src" "$HOME/.local/share/fonts/apex-ci"
+          for family in Pretendard PretendardJP; do
+            curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' \
+              "https://github.com/orioncactus/pretendard/releases/download/v1.3.9/$family-1.3.9.zip" \
+              --output "$RUNNER_TEMP/$family.zip"
+            unzip -q "$RUNNER_TEMP/$family.zip" -d "$RUNNER_TEMP/pretendard-src/$family"
+          done
+          find "$RUNNER_TEMP/pretendard-src" -type f \( -name 'Pretendard-*.otf' -o -name 'PretendardJP-*.otf' \) -exec cp {} "$HOME/.local/share/fonts/apex-ci/" \;
+          test -f "$HOME/.local/share/fonts/apex-ci/Pretendard-Regular.otf"
+          test -f "$HOME/.local/share/fonts/apex-ci/PretendardJP-Regular.otf"
+          fc-cache -f
+          echo "APEX_PRETENDARD_DIR=$HOME/.local/share/fonts/apex-ci" >> "$GITHUB_ENV"
       - name: Install runtime dependencies
         run: python -m pip install -r requirements.txt
+      - name: Install browser runtime
+        run: python -m playwright install --with-deps chromium
       - name: Check dependency consistency
         run: python -m pip check
       - name: Check V7.0.0 CLI startup & environment doctor
@@ -36,21 +54,16 @@ jobs:
           python apex_cli.py profiles list --v71 | tail -n 5
       - name: Verify V7.0.0 3-Track PM Deliverables catalog
         run: python apex_cli.py pm catalog
-      - name: Execute V7.0.0 + V7.1.0 + NIA self-contained CI regression suites (40 modules)
-        working-directory: skills/consulting-ppt-master/scripts
-        run: |
-          set -euo pipefail
-          python -m unittest -v \
-            test_premium_v55 test_release_gate_v41 test_composition_gate_v50 \
-            test_image_gate_v42 test_art_workorder_v54 test_refine_v54 test_refine_v53 \
-            test_universal_v51 test_universal_v52 \
-            test_apex58 test_apex64 test_apex67 test_apex68 test_apex70 \
-            test_apex72 test_apex73 test_apex79 \
-            test_apex80 test_apex81 test_apex82 test_apex83 test_apex84 \
-            test_apex85 test_apex86 test_apex87 \
-            test_apex88 test_apex89 test_apex90 test_apex91 test_apex92 \
-            test_apex93 test_apex94 test_apex95 \
-            test_apex96 test_apex97 test_apex98 test_apex99 test_apex100 \
-            test_apex101 test_apex102
+      - name: Validate regression status accounting
+        run: python ci/test_regression_runner.py
+      - name: Execute portable regression; native Office remains uncertified
+        run: python ci/run_regression.py --out runs/regression --timeout 180 --jobs 1 --scope portable
+      - name: Preserve regression evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-evidence
+          path: runs/regression/
       - name: Check V7.0.0 + V7.1.0 + NIA 333-item acceptance registers & catalogs
+        if: always()
         run: python ci/check_source.py --require-original --require-nia-catalogs
