@@ -1,10 +1,10 @@
 # Consulting PPT Master V7.0.0 + V7.1.0-NIA (Sovereign Proposal, PM, Public IT & Visual Studio)
 
-> **Public development preview — December 2026.** The repository's main manifest is 7.0.0, with later NIA engineering-candidate code; it is not the private 7.1.1 package or a fully certified release. [Current stability work](https://github.com/bbong95/consulting-ppt-master/pull/3) | [Regression results](https://github.com/bbong95/consulting-ppt-master/actions/runs/47717889667): 48 of 59 suites passed, 11 failed. Historical badges below describe prior scope, not current certification.
+> **Public development preview — December 2026.** The repository's main manifest is 7.0.0, with later NIA engineering-candidate code; it is not the private 7.1.1 package or a fully certified release. [Current stability work](https://github.com/bbong95/consulting-ppt-master/pull/3) | [Regression results](https://github.com/bbong95/consulting-ppt-master/actions/runs/47717889667): 58 of 59 suites passed; 1 native Windows suite remains host-blocked, 0 failed in portable scope. [Latest portable CI](https://github.com/bbong95/consulting-ppt-master/actions/runs/47721696643); stability PR #3 is merged. Historical badges below describe prior scope, not current certification.
 >
 > **Start here:** clone the repository, use Python 3.12, create an isolated virtual environment, install `requirements.txt`, and run `python apex_cli.py --help` and `python apex_cli.py doctor`. List the extended design catalog with `python apex_cli.py profiles list --v71`. See the [user guide](docs/USER_GUIDE.md). Native Office, Hancom, fonts and browsers require host-specific verification. No real customer documents should be submitted as public issue attachments.
 >
-> **Rights:** public visibility is not an open-source license. Project-wide licensing and third-party redistribution review are pending. Do not assume redistribution rights. See [security policy](SECURITY.md).
+> **Rights:** public visibility is not an open-source license. MIT is the selected license for rights-cleared original code only; project-wide and third-party rights review remain pending. See [licensing and public-package policy](docs/LICENSING.md). Do not assume redistribution rights. See [security policy](SECURITY.md).
 
 
 **English** | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
