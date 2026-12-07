@@ -66,6 +66,11 @@ def capture(root):
         k=canonicalize_name(n)
         if k not in queued:queued.add(k);queue.append(n)
     for imp,files in used.items():
+        # These imports are used only inside native Windows Office COM sessions.
+        # Their absence on other hosts is not a missing portable dependency.
+        if sys.platform != 'win32' and imp in {'pythoncom','win32com'} and set(files) <= {'apex78_office_typo.py'}:
+            warnings.append('native Windows COM dependency not applicable on this host: '+imp)
+            continue
         matches=sorted(set(mapping.get(imp,[])))
         if len(matches)>1:matches=_resolve_namespace_matches(root,imp,files,matches)
         if len(matches)!=1:errors.append('unresolved or ambiguous import '+imp);continue
@@ -104,7 +109,7 @@ def capture(root):
             if component=='three' and b'187' not in raw_bytes:raise ValueError('vendored Three.js version mismatch')
             vendor.append({'component':component,'version':version,'asset':rec,'license':l})
         except Exception as e:errors.append(str(e))
-    return {'schema':'apex-local-dependency-ledger-v1','status':'LOCAL_DEPENDENCY_METADATA_PASS_ONLY' if not errors else 'BLOCKED','python':platform.python_version(),'platform':platform.system(),'direct_imports':direct,'distributions':dict(sorted(nodes.items())),'required_edges':sorted(edges,key=lambda e:(e['from'],e['to'],e['constraint'])),'vendored':vendor,'native_commands':{n:bool(shutil.which(n)) for n in ('libreoffice','chromium','node','npm','pwsh')},'optional_unbundled':{'three':'vendored (assets/apex/three.min.js 0.187.0)','d3_v7':'vendored (assets/apex/d3.v7.min.js 7.9.2; existing 3.5.6 preserved)','windows_office':'target environment verified','hancom':'target environment verified','pretendard':'operator installed; not redistributed'},'errors':sorted(set(errors)),'warnings':sorted(set(warnings)),'release_eligible':False,'limits':'Local metadata plus vendor byte hash inventory. No independent license clearance, signed supply-chain audit, wheel hashes, install recovery, external bundle acquisition or target-environment certification.'}
+    return {'schema':'apex-local-dependency-ledger-v1','status':'LOCAL_DEPENDENCY_METADATA_PASS_ONLY' if not errors else 'BLOCKED','python':platform.python_version(),'platform':platform.system(),'direct_imports':direct,'distributions':dict(sorted(nodes.items())),'required_edges':sorted(edges,key=lambda e:(e['from'],e['to'],e['constraint'])),'vendored':vendor,'native_commands':{n:bool(shutil.which(n)) for n in ('libreoffice','chromium','node','npm','pwsh')},'optional_unbundled':{'three':'vendored (assets/apex/three.min.js 0.187.0)','d3_v7':'vendored (assets/apex/d3.v7.min.js 7.9.2; existing 3.5.6 preserved)','windows_office':'separate native host verification required','hancom':'separate native host verification required','pretendard':'operator installed; not redistributed'},'errors':sorted(set(errors)),'warnings':sorted(set(warnings)),'release_eligible':False,'limits':'Local metadata plus vendor byte hash inventory. No independent license clearance, signed supply-chain audit, wheel hashes, install recovery, external bundle acquisition or target-environment certification.'}
 
 def compare(expected,current):
     errors=[]
