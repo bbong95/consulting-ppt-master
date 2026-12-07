@@ -216,6 +216,13 @@ class TestAlphaOcclusionAndGlyphContrast(unittest.TestCase):
         self.assertEqual([x['id'] for x in rep['failures']], ['bad'])
         self.assertGreaterEqual(rep['results'][0]['effective_contrast'], 4.5)
 
+    def test_blank_render_does_not_certify_declared_contrast(self):
+        im = Image.new('RGB', (1280, 720), '#FFFFFF')
+        el = {'id': 'missing', 'type': 'text', 'box': [80, 80, 400, 60], 'text': 'Missing ink', 'size': 24, 'color': '#000000'}
+        rep = analyze_glyph_contrast(im, [el], font_path=self.font)
+        self.assertEqual(rep['status'], 'CONTRAST_FAIL')
+        self.assertFalse(rep['results'][0]['raster_evidence_present'])
+
 
 class TestAutonomousRepairLoop(unittest.TestCase):
     def setUp(self):
